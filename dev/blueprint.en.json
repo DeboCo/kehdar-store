@@ -3,6 +3,7 @@
   "landingPage": "/",
   "preferredVersions": { "php": "8.3", "wp": "latest" },
   "steps": [
+    { "step": "defineWpConfigConsts", "consts": { "WP_DEVELOPMENT_MODE": "theme" } },
     { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
     { "step": "activateTheme", "themeFolderName": "kdar" },
     { "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/", "blogname": "K.DAR" } },

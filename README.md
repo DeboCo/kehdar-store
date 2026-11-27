@@ -15,3 +15,7 @@ First boot downloads WordPress and WooCommerce and takes 1 to 3 minutes. Wait fo
 `npm run test:e2e` starts both sites and runs the Playwright projects `en` and `ar` (about 5 minutes cold). Stop any manually started server on ports 9400/9401 first.
 
 Specs and the plan live in `docs/superpowers/`.
+
+## Releasing
+
+Bump the `Version` in `wp-content/themes/kdar/style.css` on each release (WordPress caches theme patterns by version on live sites; the local Playground sites run in development mode so they do not).

@@ -37,13 +37,19 @@ test.describe('desktop', () => {
     }
   });
 
-  test('desktop: utility bar, menu and promo strip are present', async ({ page }) => {
+  test('desktop: utility bar, menu and promo strip are present', async ({ page }, info) => {
     await page.goto('/');
     await expect(page.locator('.kdar-utility .kdar-lang-slot')).toBeVisible();
     await expect(page.locator('.kdar-utility').getByText('Store locator')).toBeVisible();
     await expect(page.locator('nav.kdar-menu')).toBeVisible();
     await expect(page.locator('.kdar-promo')).toContainText('Free delivery across Egypt');
-    await expect(page.locator('.kdar-promo')).toContainText('newsletter');
+    await expect(page.locator('.kdar-promo').getByRole('link', { name: /newsletter/ })).toHaveAttribute('href', '#newsletter');
+    await expect(page.locator('.kdar-promo svg')).toHaveCount(2);
+    const account = page.locator('.kdar-header .wp-block-woocommerce-customer-account');
+    await expect(account).not.toContainText('Login');
+    if (info.project.name === 'en') await expect(account).toContainText('Account');
+    await expect(page.locator('.kdar-utility .kdar-lang-slot a')).toHaveAttribute('lang', info.project.name === 'en' ? 'ar' : 'en');
+    await expect(page.locator('.kdar-header .kdar-cart-label')).toBeVisible();
     await expect(page.locator('.kdar-mark')).toBeHidden();
   });
 
@@ -53,6 +59,27 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/product-category\/perfumes\/?$/);
     const res = await page.goto('/product-category/perfumes/');
     expect(res?.status()).toBe(200);
+  });
+});
+
+for (const width of [390, 768, 1440]) {
+  test.describe(`width ${width}`, () => {
+    test.use({ viewport: { width, height: 900 } });
+    test(`no horizontal scroll at ${width}`, async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('.kdar-header')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    });
+  });
+}
+
+test.describe('tablet', () => {
+  test.use({ viewport: { width: 768, height: 900 } });
+  test('tablet 768: menu button replaces the menu row', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('nav.kdar-menu .wp-block-navigation__responsive-container-open')).toBeVisible();
+    await expect(page.locator('nav.kdar-menu').getByRole('link', { name: 'Perfumes' })).toBeHidden();
+    await expect(page.locator('.kdar-header .kdar-mark')).toBeVisible();
   });
 });
 
@@ -67,20 +94,59 @@ test.describe('phone', () => {
 
   test('phone header controls are at least 44px', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.kdar-header .kdar-mark')).toBeVisible();
-    const small = await page.evaluate(() => {
-      const out: string[] = [];
-      document.querySelectorAll('.kdar-utility a, .kdar-utility button, .kdar-header a, .kdar-header button').forEach((el) => {
-        const r = el.getBoundingClientRect();
-        const cs = getComputedStyle(el);
-        if (cs.display === 'none' || cs.visibility === 'hidden' || r.width === 0 || r.height === 0) return;
-        if (r.width < 43.99 || r.height < 43.99) {
-          out.push(`${el.tagName}.${(el as HTMLElement).className} ${Math.round(r.width)}x${Math.round(r.height)}`);
-        }
-      });
-      return out;
-    });
-    expect(small).toEqual([]);
+    const menuBtn = page.locator('nav.kdar-menu .wp-block-navigation__responsive-container-open');
+    const markLink = page.locator('.kdar-header .kdar-brand-link');
+    const cartBtn = page.locator('.kdar-header .wc-block-mini-cart__button');
+    await expect(menuBtn).toBeVisible();
+    await expect(markLink).toBeVisible();
+    await expect(cartBtn).toBeVisible();
+    await expect(page.locator('.kdar-header .wp-block-woocommerce-customer-account')).toBeHidden();
+
+    const measure = (scope: string) =>
+      page.evaluate((sel) => {
+        const out: string[] = [];
+        let count = 0;
+        document.querySelectorAll(sel).forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || r.width === 0 || r.height === 0) return;
+          count++;
+          if (r.width < 43.99 || r.height < 43.99) out.push(`${el.tagName}.${(el as HTMLElement).className} ${Math.round(r.width)}x${Math.round(r.height)}`);
+        });
+        return { out, count };
+      }, scope);
+
+    const closed = await measure('.kdar-utility a, .kdar-utility button, .kdar-header a, .kdar-header button');
+    expect(closed.count).toBeGreaterThanOrEqual(5); // language, locator, menu, mark, cart
+    expect(closed.out).toEqual([]);
+
+    await menuBtn.click();
+    const overlay = page.locator('nav.kdar-menu .wp-block-navigation__responsive-container.is-menu-open');
+    await expect(overlay.getByRole('link', { name: 'Account' })).toBeVisible();
+    const open = await measure('.kdar-menu .is-menu-open a, .kdar-menu .is-menu-open button');
+    expect(open.count).toBeGreaterThanOrEqual(8); // close, search button, 5 links, account
+    expect(open.out).toEqual([]);
+  });
+
+  test('phone: focus order is menu, mark, cart and matches the visual order', async ({ page }, info) => {
+    await page.goto('/');
+    const menuBtn = page.locator('nav.kdar-menu .wp-block-navigation__responsive-container-open');
+    const markLink = page.locator('.kdar-header .kdar-brand-link');
+    const cartBtn = page.locator('.kdar-header .wc-block-mini-cart__button');
+    await expect(cartBtn).toBeVisible();
+    await menuBtn.focus();
+    const xs: number[] = [];
+    const record = async () =>
+      xs.push(await page.evaluate(() => { const r = document.activeElement!.getBoundingClientRect(); return r.x + r.width / 2; }));
+    await record();
+    await page.keyboard.press('Tab');
+    await expect(markLink).toBeFocused();
+    await record();
+    await page.keyboard.press('Tab');
+    await expect(cartBtn).toBeFocused();
+    await record();
+    const sorted = [...xs].sort((a, b) => (info.project.name === 'ar' ? b - a : a - b));
+    expect(xs).toEqual(sorted);
   });
 
   test('phone: one promo line and menu opens with search first', async ({ page }) => {

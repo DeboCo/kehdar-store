@@ -63,7 +63,18 @@
 	font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; color: var(--wp--preset--color--ink);
 }
 :root[dir="rtl"] .kdar-actions a { letter-spacing: 0; }
-.kdar-actions .wc-block-mini-cart__badge { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--on-ink); }
+.kdar-actions .wc-block-mini-cart__badge { background-color: var(--wp--preset--color--ink) !important; color: var(--wp--preset--color--on-ink) !important; }
+.kdar-actions .wc-block-mini-cart__amount { display: none; }
+.kdar-actions .wc-block-customer-account__link { padding: 0 6px; }
+.kdar-cart-label { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; }
+:root[dir="rtl"] .kdar-cart-label { letter-spacing: 0; }
+nav.kdar-menu .wp-block-navigation-item.kdar-nav-account { display: none; }
+
+/* Promo icons */
+.kdar-promo-item { display: inline-flex; align-items: center; gap: 10px; }
+.kdar-promo-item a { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.kdar-promo-item a:hover { text-decoration: underline; }
+.kdar-icon { flex: none; }
 
 /* Menu row */
 nav.kdar-menu { grid-area: menu; justify-self: center; margin-block-start: 4px; }
@@ -108,17 +119,18 @@ nav.kdar-menu { grid-area: menu; justify-self: center; margin-block-start: 4px; 
 	.kdar-brand-link { min-width: 44px; min-height: 44px; }
 	nav.kdar-menu { justify-self: start; margin: 0; }
 	.kdar-actions { gap: 0; }
-	/* Labels stay for screen readers; only the icons show. */
-	.kdar-actions .wp-block-woocommerce-customer-account .label {
-		position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-	}
 	.kdar-menu .wp-block-navigation__responsive-container-open,
 	.kdar-menu .wp-block-navigation__responsive-container-close { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; color: var(--wp--preset--color--ink); }
 	.kdar-menu .wp-block-navigation__responsive-container.is-menu-open { background: var(--wp--preset--color--paper); color: var(--wp--preset--color--ink); }
 	.kdar-menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { align-items: stretch; width: 100%; }
-	.kdar-menu .is-menu-open .wp-block-navigation-item__content { display: block; padding: 14px 0; font-size: 15px; border-bottom: 0; }
+	.kdar-menu .is-menu-open .wp-block-navigation-item__content { display: flex; align-items: center; min-width: 44px; min-height: 48px; padding: 0; font-size: 15px; border-bottom: 0; }
 	.kdar-menu .is-menu-open .kdar-nav-search { display: block; width: 100%; max-width: none; margin-block-end: 8px; }
 	.kdar-menu .is-menu-open .wp-block-navigation__responsive-container-content { padding-inline: var(--wp--preset--spacing--gutter); }
+	/* Phones show menu button, mark and cart only; Account moves into the menu overlay. */
+	.kdar-header .wp-block-woocommerce-customer-account { display: none; }
+	nav.kdar-menu .is-menu-open .wp-block-navigation-item.kdar-nav-account { display: block; }
+	.kdar-header .wp-block-search__button { min-width: 44px; min-height: 44px; }
+	.kdar-cart-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 	.kdar-promo { padding-block: 10px; }
 	.kdar-promo .kdar-promo-item + .kdar-promo-item { display: none; }
 }
