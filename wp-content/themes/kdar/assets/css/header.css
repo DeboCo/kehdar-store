@@ -77,7 +77,8 @@ nav.kdar-menu .wp-block-navigation-item.kdar-nav-account { display: none; }
 .kdar-icon { flex: none; }
 
 /* Menu row */
-nav.kdar-menu { grid-area: menu; justify-self: center; margin-block-start: 4px; }
+nav.kdar-menu-desktop { grid-area: menu; justify-self: center; margin-block-start: 4px; }
+nav.kdar-menu-phone { display: none; }
 .kdar-menu .wp-block-navigation__container { column-gap: clamp(16px, 2.4vw, 44px); }
 .kdar-menu .wp-block-navigation-item__content {
 	padding: 12px 0 14px; border-bottom: 2px solid transparent;
@@ -98,12 +99,6 @@ nav.kdar-menu { grid-area: menu; justify-self: center; margin-block-start: 4px; 
 .kdar-promo p { margin: 0; font-size: 13px; letter-spacing: 0.02em; }
 :root[dir="rtl"] .kdar-promo p { letter-spacing: 0; }
 
-/* The navigation block switches to its overlay at 600px; K.DAR switches at 960px. */
-@media (min-width: 600px) and (max-width: 960px) {
-	.kdar-menu .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
-	.kdar-menu .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; }
-}
-
 /* Phones and small tablets */
 @media (max-width: 960px) {
 	.kdar-utility a { min-width: 44px; min-height: 44px; }
@@ -117,7 +112,8 @@ nav.kdar-menu { grid-area: menu; justify-self: center; margin-block-start: 4px; 
 	.kdar-logo { display: none; }
 	.kdar-mark { display: block; }
 	.kdar-brand-link { min-width: 44px; min-height: 44px; }
-	nav.kdar-menu { justify-self: start; margin: 0; }
+	nav.kdar-menu-desktop { display: none; }
+	nav.kdar-menu-phone { display: block; grid-area: menu; justify-self: start; margin: 0; }
 	.kdar-actions { gap: 0; }
 	.kdar-menu .wp-block-navigation__responsive-container-open,
 	.kdar-menu .wp-block-navigation__responsive-container-close { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; color: var(--wp--preset--color--ink); }

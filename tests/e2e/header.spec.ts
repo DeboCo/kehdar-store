@@ -41,7 +41,7 @@ test.describe('desktop', () => {
     await page.goto('/');
     await expect(page.locator('.kdar-utility .kdar-lang-slot')).toBeVisible();
     await expect(page.locator('.kdar-utility').getByText('Store locator')).toBeVisible();
-    await expect(page.locator('nav.kdar-menu')).toBeVisible();
+    await expect(page.locator('nav.kdar-menu-desktop')).toBeVisible();
     await expect(page.locator('.kdar-promo')).toContainText('Free delivery across Egypt');
     await expect(page.locator('.kdar-promo').getByRole('link', { name: /newsletter/ })).toHaveAttribute('href', '#newsletter');
     await expect(page.locator('.kdar-promo svg')).toHaveCount(2);
@@ -53,9 +53,35 @@ test.describe('desktop', () => {
     await expect(page.locator('.kdar-mark')).toBeHidden();
   });
 
+  test('desktop: focus order is search, logo, account, cart, then the menu', async ({ page }, info) => {
+    await page.goto('/');
+    const header = page.locator('.kdar-header');
+    await expect(header.locator('.wc-block-mini-cart__button')).toBeVisible();
+    await header.locator('.wp-block-search__input').first().focus();
+    const expected = [
+      header.locator('.wp-block-search__button').first(),
+      header.locator('.kdar-brand-link'),
+      header.locator('.wp-block-woocommerce-customer-account a'),
+      header.locator('.wc-block-mini-cart__button'),
+      page.locator('nav.kdar-menu-desktop').getByRole('link').first(),
+    ];
+    const pos = async () => page.evaluate(() => { const r = document.activeElement!.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    const seq = [await pos()];
+    for (const loc of expected) {
+      await page.keyboard.press('Tab');
+      await expect(loc).toBeFocused();
+      seq.push(await pos());
+    }
+    // Row one reads start to end (mirrored on ar); the menu row comes after it, below.
+    const row = seq.slice(0, 5).map((p) => p.x);
+    const sorted = [...row].sort((a, b) => (info.project.name === 'ar' ? b - a : a - b));
+    expect(row).toEqual(sorted);
+    expect(seq[5].y).toBeGreaterThan(seq[4].y);
+  });
+
   test('menu links go to category pages', async ({ page }) => {
     await page.goto('/');
-    await page.locator('nav.kdar-menu').getByRole('link', { name: 'Perfumes' }).click();
+    await page.locator('nav.kdar-menu-desktop').getByRole('link', { name: 'Perfumes' }).click();
     await expect(page).toHaveURL(/\/product-category\/perfumes\/?$/);
     const res = await page.goto('/product-category/perfumes/');
     expect(res?.status()).toBe(200);
@@ -77,8 +103,8 @@ test.describe('tablet', () => {
   test.use({ viewport: { width: 768, height: 900 } });
   test('tablet 768: menu button replaces the menu row', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('nav.kdar-menu .wp-block-navigation__responsive-container-open')).toBeVisible();
-    await expect(page.locator('nav.kdar-menu').getByRole('link', { name: 'Perfumes' })).toBeHidden();
+    await expect(page.locator('nav.kdar-menu-phone .wp-block-navigation__responsive-container-open')).toBeVisible();
+    await expect(page.locator('nav.kdar-menu-desktop').getByRole('link', { name: 'Perfumes' })).toBeHidden();
     await expect(page.locator('.kdar-header .kdar-mark')).toBeVisible();
   });
 });
@@ -94,7 +120,7 @@ test.describe('phone', () => {
 
   test('phone header controls are at least 44px', async ({ page }) => {
     await page.goto('/');
-    const menuBtn = page.locator('nav.kdar-menu .wp-block-navigation__responsive-container-open');
+    const menuBtn = page.locator('nav.kdar-menu-phone .wp-block-navigation__responsive-container-open');
     const markLink = page.locator('.kdar-header .kdar-brand-link');
     const cartBtn = page.locator('.kdar-header .wc-block-mini-cart__button');
     await expect(menuBtn).toBeVisible();
@@ -121,7 +147,7 @@ test.describe('phone', () => {
     expect(closed.out).toEqual([]);
 
     await menuBtn.click();
-    const overlay = page.locator('nav.kdar-menu .wp-block-navigation__responsive-container.is-menu-open');
+    const overlay = page.locator('nav.kdar-menu-phone .wp-block-navigation__responsive-container.is-menu-open');
     await expect(overlay.getByRole('link', { name: 'Account' })).toBeVisible();
     const open = await measure('.kdar-menu .is-menu-open a, .kdar-menu .is-menu-open button');
     expect(open.count).toBeGreaterThanOrEqual(8); // close, search button, 5 links, account
@@ -130,7 +156,7 @@ test.describe('phone', () => {
 
   test('phone: focus order is menu, mark, cart and matches the visual order', async ({ page }, info) => {
     await page.goto('/');
-    const menuBtn = page.locator('nav.kdar-menu .wp-block-navigation__responsive-container-open');
+    const menuBtn = page.locator('nav.kdar-menu-phone .wp-block-navigation__responsive-container-open');
     const markLink = page.locator('.kdar-header .kdar-brand-link');
     const cartBtn = page.locator('.kdar-header .wc-block-mini-cart__button');
     await expect(cartBtn).toBeVisible();

@@ -3,7 +3,7 @@
 <!-- wp:group {"className":"kdar-header"} -->
 <div class="wp-block-group kdar-header"><!-- wp:search {"label":"Search products","showLabel":false,"placeholder":"Search products","buttonText":"Search","buttonUseIcon":true,"query":{"post_type":"product"},"namespace":"woocommerce/product-search","className":"kdar-search"} /-->
 
-<!-- wp:navigation {"ariaLabel":"Primary","overlayMenu":"mobile","icon":"menu","showSubmenuIcon":false,"layout":{"type":"flex","justifyContent":"center"},"className":"kdar-menu"} -->
+<!-- wp:navigation {"ariaLabel":"Primary","overlayMenu":"always","icon":"menu","showSubmenuIcon":false,"layout":{"type":"flex","justifyContent":"center"},"className":"kdar-menu kdar-menu-phone"} -->
 <!-- wp:search {"label":"Search products","showLabel":false,"placeholder":"Search products","buttonText":"Search","buttonUseIcon":true,"query":{"post_type":"product"},"namespace":"woocommerce/product-search","className":"kdar-nav-search"} /-->
 
 <!-- wp:navigation-link {"label":"New &amp; notable","type":"custom","url":"/product-tag/new/","kind":"custom","isTopLevelLink":true} /-->
@@ -26,7 +26,22 @@
 <div class="wp-block-group kdar-actions"><!-- wp:woocommerce/customer-account {"displayStyle":"icon_and_text"} /-->
 
 <!-- wp:woocommerce/mini-cart {"addToCartBehaviour":"open_drawer","productCountVisibility":"always"} /--></div>
-<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:navigation {"ariaLabel":"Primary","overlayMenu":"never","showSubmenuIcon":false,"layout":{"type":"flex","justifyContent":"center"},"className":"kdar-menu kdar-menu-desktop"} -->
+<!-- wp:navigation-link {"label":"New &amp; notable","type":"custom","url":"/product-tag/new/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Perfumes","type":"custom","url":"/product-category/perfumes/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Cosmetics","type":"custom","url":"/product-category/cosmetics/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"Gifts","type":"custom","url":"/product-category/gifts/","kind":"custom","isTopLevelLink":true} /-->
+
+<!-- wp:navigation-link {"label":"House of K.DAR","type":"custom","url":"/the-story-of-k-dar/","kind":"custom","isTopLevelLink":true} /-->
+
+
+<!-- wp:navigation-link {"label":"Account","type":"custom","url":"/my-account/","kind":"custom","isTopLevelLink":true,"className":"kdar-nav-account"} /-->
+<!-- /wp:navigation --></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"kdar/promo-strip"} /-->
