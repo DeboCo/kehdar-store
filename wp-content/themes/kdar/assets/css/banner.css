@@ -1,0 +1,58 @@
+/* K.DAR page banner: dark band, pattern art layer behind the copy.
+   The fade/mask applies ONLY to .kdar-banner__art, which never holds a logo or mark. */
+
+.kdar-banner {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: grid;
+	align-items: center;
+	min-height: clamp(240px, 28vw, 380px);
+	margin-block: 0;
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--on-ink);
+}
+
+.kdar-banner__art {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	--kdar-banner-fade: linear-gradient(to right, rgba(0, 0, 0, 0.12), #000 60%);
+	-webkit-mask-image: var(--kdar-banner-fade);
+	mask-image: var(--kdar-banner-fade);
+}
+:root[dir="rtl"] .kdar-banner__art { --kdar-banner-fade: linear-gradient(to left, rgba(0, 0, 0, 0.12), #000 60%); }
+
+/* The pattern tile is a mask over a pale gold fill, so it reads on the dark band. */
+.kdar-banner__art::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--wp--preset--color--accent-light);
+	opacity: 0.16;
+	-webkit-mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
+	mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
+}
+
+.kdar-banner__copy { padding-block: 56px; }
+.kdar-banner__copy > * { max-width: 32rem; margin-block: 0; }
+.kdar-banner h1 { margin-block-end: 14px; font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 600; color: inherit; }
+.kdar-banner p { font-size: 17px; }
+
+.kdar-draft-notice {
+	display: inline-block;
+	margin-block: 0;
+	padding: 4px 10px;
+	border: 1px solid var(--wp--preset--color--border);
+	background: var(--wp--preset--color--mist);
+	color: var(--wp--preset--color--ink);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+@media (max-width: 960px) {
+	.kdar-banner { min-height: 200px; }
+	.kdar-banner__copy { padding-block: 40px; }
+}

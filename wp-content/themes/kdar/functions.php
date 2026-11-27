@@ -10,7 +10,9 @@ add_action(
 	function () {
 		// filemtime() versions bust caches whenever a file changes.
 		wp_enqueue_style( 'kdar-style', get_stylesheet_uri(), array(), (string) filemtime( get_theme_file_path( 'style.css' ) ) );
-		wp_enqueue_style( 'kdar-header', get_theme_file_uri( 'assets/css/header.css' ), array( 'kdar-style' ), (string) filemtime( get_theme_file_path( 'assets/css/header.css' ) ) );
+		foreach ( array( 'header', 'footer', 'banner' ) as $kdar_css ) {
+			wp_enqueue_style( 'kdar-' . $kdar_css, get_theme_file_uri( 'assets/css/' . $kdar_css . '.css' ), array( 'kdar-style' ), (string) filemtime( get_theme_file_path( 'assets/css/' . $kdar_css . '.css' ) ) );
+		}
 		// Absolute URL: a relative url() in a custom property would resolve against whichever stylesheet uses it.
 		wp_add_inline_style( 'kdar-style', ':root{--kdar-pattern:url("' . esc_url_raw( get_theme_file_uri( 'assets/brand/pattern-tile.svg' ) ) . '")}' );
 	}
@@ -133,7 +135,15 @@ add_filter(
 				'innerContent' => array(),
 			)
 		);
-		return preg_replace( '#(<div[^>]*class="wp-block-navigation__responsive-container-content"[^>]*>)#', '$1' . $search, $content, 1 );
+		// A callback, so "$1" or backslashes in the search HTML are never read as backreferences.
+		return preg_replace_callback(
+			'#(<div[^>]*class="wp-block-navigation__responsive-container-content"[^>]*>)#',
+			static function ( $m ) use ( $search ) {
+				return $m[1] . $search;
+			},
+			$content,
+			1
+		);
 	},
 	10,
 	2
