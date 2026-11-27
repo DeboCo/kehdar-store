@@ -10,3 +10,11 @@ License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: kdar
 */
+
+:root {
+	--kdar-pattern: url("assets/brand/pattern-tile.svg");
+}
+
+:root[dir="rtl"] body {
+	font-family: var(--wp--preset--font-family--body-ar);
+}

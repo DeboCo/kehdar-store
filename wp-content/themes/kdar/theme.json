@@ -2,6 +2,228 @@
   "$schema": "https://schemas.wp.org/trunk/theme.json",
   "version": 3,
   "settings": {
-    "layout": { "contentSize": "720px", "wideSize": "1200px" }
+    "layout": {
+      "contentSize": "720px",
+      "wideSize": "1200px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "ink",
+          "name": "Ink",
+          "color": "#231f20"
+        },
+        {
+          "slug": "ink-soft",
+          "name": "Ink Soft",
+          "color": "#3a3536"
+        },
+        {
+          "slug": "text",
+          "name": "Text",
+          "color": "#4f4c4d"
+        },
+        {
+          "slug": "muted",
+          "name": "Muted",
+          "color": "#656263"
+        },
+        {
+          "slug": "on-ink",
+          "name": "On Ink",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "surface",
+          "name": "Surface",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "paper",
+          "name": "Paper",
+          "color": "#faf9f8"
+        },
+        {
+          "slug": "mist",
+          "name": "Mist",
+          "color": "#f6f4f1"
+        },
+        {
+          "slug": "canvas",
+          "name": "Canvas",
+          "color": "#f3f1ec"
+        },
+        {
+          "slug": "stage",
+          "name": "Stage",
+          "color": "#eeebe5"
+        },
+        {
+          "slug": "line",
+          "name": "Line",
+          "color": "#e8e2da"
+        },
+        {
+          "slug": "border",
+          "name": "Border",
+          "color": "#dcd4c7"
+        },
+        {
+          "slug": "accent",
+          "name": "Accent",
+          "color": "#8a7045"
+        },
+        {
+          "slug": "accent-light",
+          "name": "Accent Light",
+          "color": "#d0c6b5"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "body-en",
+          "name": "Montserrat",
+          "fontFamily": "\"Montserrat\", system-ui, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Montserrat",
+              "fontWeight": "300",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/montserrat-latin-300-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Montserrat",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/montserrat-latin-400-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Montserrat",
+              "fontWeight": "500",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/montserrat-latin-500-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Montserrat",
+              "fontWeight": "600",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/montserrat-latin-600-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Montserrat",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/montserrat-latin-700-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Montserrat",
+              "fontWeight": "800",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/montserrat-latin-800-normal.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "body-ar",
+          "name": "IBM Plex Sans Arabic",
+          "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "IBM Plex Sans Arabic",
+              "fontWeight": "300",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "IBM Plex Sans Arabic",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "IBM Plex Sans Arabic",
+              "fontWeight": "500",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "IBM Plex Sans Arabic",
+              "fontWeight": "600",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "IBM Plex Sans Arabic",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "slug": "wrap",
+          "name": "Wrap",
+          "size": "1440px"
+        },
+        {
+          "slug": "gutter",
+          "name": "Gutter",
+          "size": "clamp(16px, 4.5vw, 64px)"
+        },
+        {
+          "slug": "section",
+          "name": "Section",
+          "size": "clamp(64px, 8vw, 112px)"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--paper)",
+      "text": "var(--wp--preset--color--text)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body-en)"
+    }
   }
 }
