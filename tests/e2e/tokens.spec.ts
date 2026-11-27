@@ -35,3 +35,22 @@ test('no requests to Google Fonts', async ({ page }) => {
   await page.goto('/');
   expect(hits).toEqual([]);
 });
+
+test('body uses the brand font for the page direction', async ({ page }) => {
+  await page.goto('/');
+  const r = await page.evaluate(() => ({
+    rtl: document.documentElement.dir === 'rtl',
+    ff: getComputedStyle(document.body).fontFamily,
+  }));
+  expect(r.ff).toContain(r.rtl ? 'IBM Plex Sans Arabic' : 'Montserrat');
+});
+
+test('--kdar-pattern points at a reachable svg', async ({ page }) => {
+  await page.goto('/');
+  const val = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--kdar-pattern'));
+  const m = val.match(/url\(\s*["']?([^"')]+)["']?\s*\)/);
+  expect(m, `--kdar-pattern was "${val}"`).not.toBeNull();
+  const res = await page.request.get(new URL(m![1], page.url()).toString());
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('svg');
+});
