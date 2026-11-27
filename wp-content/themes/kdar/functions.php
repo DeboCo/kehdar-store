@@ -41,85 +41,100 @@ add_filter(
  * One editable menu, two navigation blocks.
  *
  * The header has a phone navigation (menu button, overlay) before the logo and a desktop navigation after
- * the cart, so Tab follows the visual order at every width. Both render the items of ONE wp_navigation post
- * ("K.DAR primary menu"), created on first use; staff edit that menu under Appearance > Editor > Navigation.
- * The items written inline in parts/header.html are only a fallback.
+ * the cart, so Tab follows the visual order at every width. Neither block has items or a ref in
+ * parts/header.html: core's navigation block then uses the most recently published wp_navigation post,
+ * in the Site Editor and on the front end alike. That post, "K.DAR primary menu", is created once
+ * (theme activation, or the dev seed) and is edited under Appearance > Editor > Navigation.
+ * The front end only reads; it never creates the menu.
  */
-function kdar_primary_menu_blocks() {
-	$id = (int) get_option( 'kdar_primary_menu_id' );
-	if ( ! $id || 'wp_navigation' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
-		$link    = static function ( $label, $url, $extra = '' ) {
-			return '<!-- wp:navigation-link ' . wp_json_encode(
-				array_merge(
-					array(
-						'label'          => $label,
-						'type'           => 'custom',
-						'url'            => $url,
-						'kind'           => 'custom',
-						'isTopLevelLink' => true,
-					),
-					$extra ? array( 'className' => $extra ) : array()
-				),
-				JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-			) . ' /-->';
-		};
-		$content = implode(
-			"\n\n",
-			array(
-				$link( 'New & notable', '/product-tag/new/' ),
-				$link( 'Perfumes', '/product-category/perfumes/' ),
-				$link( 'Cosmetics', '/product-category/cosmetics/' ),
-				$link( 'Gifts', '/product-category/gifts/' ),
-				$link( 'House of K.DAR', '/the-story-of-k-dar/' ),
-				$link( 'Account', '/my-account/', 'kdar-nav-account' ),
-			)
-		);
-		$id      = (int) wp_insert_post(
-			array(
-				'post_type'    => 'wp_navigation',
-				'post_status'  => 'publish',
-				'post_title'   => 'K.DAR primary menu',
-				'post_name'    => 'kdar-primary-menu',
-				'post_content' => $content,
-			)
-		);
-		update_option( 'kdar_primary_menu_id', $id );
+function kdar_create_primary_menu() {
+	if ( get_option( 'kdar_primary_menu_created' ) ) {
+		return; // Created before; staff may have renamed or deleted it on purpose.
 	}
-	$post = $id ? get_post( $id ) : null;
-	if ( ! $post ) {
-		return array();
-	}
-	return array_values(
-		array_filter(
-			parse_blocks( $post->post_content ),
-			static function ( $b ) {
-				return ! empty( $b['blockName'] );
-			}
+	$existing = get_posts(
+		array(
+			'post_type'   => 'wp_navigation',
+			'post_status' => 'any',
+			'name'        => 'kdar-primary-menu',
+			'numberposts' => 1,
+			'fields'      => 'ids',
 		)
 	);
-}
-
-add_filter(
-	'render_block_data',
-	function ( $parsed ) {
-		if ( 'core/navigation' !== $parsed['blockName'] ) {
-			return $parsed;
-		}
-		$class = $parsed['attrs']['className'] ?? '';
-		if ( false === strpos( $class, 'kdar-menu-' ) ) {
-			return $parsed;
-		}
-		$blocks = kdar_primary_menu_blocks();
-		if ( ! $blocks ) {
-			return $parsed;
-		}
-		if ( false !== strpos( $class, 'kdar-menu-phone' ) ) {
-			// Phone overlay: product search first, then the shared menu.
-			$search = parse_blocks( '<!-- wp:search {"label":"Search products","showLabel":false,"placeholder":"Search products","buttonText":"Search","buttonUseIcon":true,"query":{"post_type":"product"},"namespace":"woocommerce/product-search","className":"kdar-nav-search"} /-->' );
-			array_unshift( $blocks, $search[0] );
-		}
-		$parsed['innerBlocks']  = $blocks;
-		$parsed['innerContent'] = array_fill( 0, count( $blocks ), null );
-		return $parsed;
+	if ( $existing ) {
+		update_option( 'kdar_primary_menu_created', 1 );
+		return;
 	}
+	$link    = static function ( $label, $url, $extra = array() ) {
+		return '<!-- wp:navigation-link ' . wp_json_encode(
+			array_merge(
+				array(
+					'label'          => $label,
+					'type'           => 'custom',
+					'url'            => $url,
+					'kind'           => 'custom',
+					'isTopLevelLink' => true,
+				),
+				$extra
+			),
+			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+		) . ' /-->';
+	};
+	$content = implode(
+		"
+
+",
+		array(
+			$link( 'New & notable', '/product-tag/new/' ),
+			$link( 'Perfumes', '/product-category/perfumes/' ),
+			$link( 'Cosmetics', '/product-category/cosmetics/' ),
+			$link( 'Gifts', '/product-category/gifts/' ),
+			$link( 'House of K.DAR', '/the-story-of-k-dar/' ),
+			// Shown only in the phone overlay (hidden on desktop by CSS).
+			$link( 'Account', '/my-account/', array( 'className' => 'kdar-nav-account' ) ),
+		)
+	);
+	$id      = wp_insert_post(
+		array(
+			'post_type'    => 'wp_navigation',
+			'post_status'  => 'publish',
+			'post_title'   => 'K.DAR primary menu',
+			'post_name'    => 'kdar-primary-menu',
+			'post_content' => $content,
+		)
+	);
+	if ( $id && ! is_wp_error( $id ) ) {
+		update_option( 'kdar_primary_menu_created', 1 );
+	}
+}
+add_action( 'after_switch_theme', 'kdar_create_primary_menu' );
+
+// Phone overlay: product search at the top, then the menu. Read-only: it only edits rendered HTML.
+add_filter(
+	'render_block',
+	function ( $content, $block ) {
+		if ( 'core/navigation' !== $block['blockName'] || false === strpos( $block['attrs']['className'] ?? '', 'kdar-menu-phone' ) ) {
+			return $content;
+		}
+		$search = render_block(
+			array(
+				'blockName'    => 'core/search',
+				'attrs'        => array(
+					'label'         => __( 'Search products', 'kdar' ),
+					'showLabel'     => false,
+					'placeholder'   => __( 'Search products', 'kdar' ),
+					'buttonText'    => __( 'Search', 'kdar' ),
+					'buttonUseIcon' => true,
+					'query'         => array( 'post_type' => 'product' ),
+					'namespace'     => 'woocommerce/product-search',
+					'className'     => 'kdar-nav-search',
+				),
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			)
+		);
+		return preg_replace( '#(<div[^>]*class="wp-block-navigation__responsive-container-content"[^>]*>)#', '$1' . $search, $content, 1 );
+	},
+	10,
+	2
 );

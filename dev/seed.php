@@ -127,6 +127,11 @@ function kdar_seed(): void {
 
 	kdar_seed_shipping();
 
+	// The header menu (a wp_navigation post). Created once; the theme front end only reads it.
+	if ( function_exists( 'kdar_create_primary_menu' ) ) {
+		kdar_create_primary_menu();
+	}
+
 	// Categories (perfumes and cosmetics top level).
 	$perfumes  = kdar_seed_term( 'Perfumes', 'perfumes', 'product_cat' );
 	$cosmetics = kdar_seed_term( 'Cosmetics', 'cosmetics', 'product_cat' );

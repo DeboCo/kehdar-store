@@ -185,3 +185,35 @@ test.describe('phone', () => {
     await expect(overlay.locator('.wp-block-search')).toBeVisible();
   });
 });
+
+test.describe('menu data', () => {
+  test('menu label is escaped once and both navs show the same items', async ({ page }) => {
+    await page.goto('/');
+    const html = await page.content();
+    expect(html).not.toContain('&amp;amp;');
+    for (const nav of ['nav.kdar-menu-desktop', 'nav.kdar-menu-phone']) {
+      const labels = await page.locator(`${nav} .wp-block-navigation-item__label`).allTextContents();
+      expect(labels, nav).toEqual(['New & notable', 'Perfumes', 'Cosmetics', 'Gifts', 'House of K.DAR', 'Account']);
+    }
+  });
+
+  test('loading the front end does not create navigation menus', async ({ page, browser, baseURL }) => {
+    // Log in as the Playground admin and count wp_navigation posts before and after anonymous page loads.
+    const ctx = await browser.newContext({ baseURL });
+    const api = ctx.request;
+    const login = await api.post('/wp-login.php', { form: { log: 'admin', pwd: 'password' }, maxRedirects: 0 });
+    expect([200, 302]).toContain(login.status());
+    const nonce = (await (await api.get('/wp-admin/admin-ajax.php?action=rest-nonce')).text()).trim();
+    const count = async () => {
+      const res = await api.get('/wp-json/wp/v2/navigation?per_page=100&status=publish,draft,private', { headers: { 'X-WP-Nonce': nonce } });
+      expect(res.status()).toBe(200);
+      return (await res.json()).length;
+    };
+    const before = await count();
+    expect(before).toBe(1);
+    await page.goto('/');
+    await page.goto('/');
+    expect(await count()).toBe(before);
+    await ctx.close();
+  });
+});
