@@ -10,7 +10,7 @@ add_action(
 	function () {
 		// filemtime() versions bust caches whenever a file changes.
 		wp_enqueue_style( 'kdar-style', get_stylesheet_uri(), array(), (string) filemtime( get_theme_file_path( 'style.css' ) ) );
-		foreach ( array( 'header', 'footer', 'banner' ) as $kdar_css ) {
+		foreach ( array( 'header', 'footer', 'banner', 'home' ) as $kdar_css ) {
 			wp_enqueue_style( 'kdar-' . $kdar_css, get_theme_file_uri( 'assets/css/' . $kdar_css . '.css' ), array( 'kdar-style' ), (string) filemtime( get_theme_file_path( 'assets/css/' . $kdar_css . '.css' ) ) );
 		}
 		// Absolute URL: a relative url() in a custom property would resolve against whichever stylesheet uses it.
@@ -150,19 +150,32 @@ add_filter(
 );
 
 /**
- * Page banner: add the brand pattern layer to the cover block (theme-controlled, decorative, never a logo).
- * CSS hides it when staff set a banner image.
+ * Cover blocks the theme dresses: the page banner, the hero and the photo/video slots.
+ * Each gets a decorative brand pattern layer (never a logo) right after the cover's own overlay; CSS hides the
+ * layer when staff set an image or video. Slots also get a small framed sign naming what belongs there.
  */
 add_filter(
 	'render_block_core/cover',
 	function ( $content, $block ) {
-		if ( false === strpos( $block['attrs']['className'] ?? '', 'kdar-banner' ) ) {
+		$class = $block['attrs']['className'] ?? '';
+		$art   = '';
+		if ( false !== strpos( $class, 'kdar-banner' ) ) {
+			$art = '<div class="kdar-banner__art" aria-hidden="true"></div>';
+		} elseif ( false !== strpos( $class, 'kdar-slot' ) ) {
+			$art = '<div class="kdar-slot__art" aria-hidden="true"></div>';
+			if ( false !== strpos( $class, 'kdar-slot--video' ) ) {
+				$art = '<div class="kdar-hero__art" aria-hidden="true"></div>' . '<p class="kdar-slot__sign">' . esc_html_x( 'Video goes here', 'media slot sign', 'kdar' ) . '</p>';
+			} elseif ( false !== strpos( $class, 'kdar-slot--photo' ) ) {
+				$art .= '<p class="kdar-slot__sign">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</p>';
+			}
+		}
+		if ( '' === $art ) {
 			return $content;
 		}
 		return preg_replace_callback(
 			'#(<span[^>]*class="wp-block-cover__background[^"]*"[^>]*></span>)#',
-			static function ( $m ) {
-				return $m[1] . '<div class="kdar-banner__art" aria-hidden="true"></div>';
+			static function ( $m ) use ( $art ) {
+				return $m[1] . $art;
 			},
 			$content,
 			1
@@ -170,4 +183,14 @@ add_filter(
 	},
 	10,
 	2
+);
+
+// New & notable carousel: dots and arrows are built from the product list, on the home page only.
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( is_front_page() ) {
+			wp_enqueue_script( 'kdar-carousel', get_theme_file_uri( 'assets/js/carousel.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/carousel.js' ) ), array( 'strategy' => 'defer' ) );
+		}
+	}
 );
