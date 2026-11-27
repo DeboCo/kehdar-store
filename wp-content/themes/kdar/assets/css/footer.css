@@ -37,6 +37,52 @@
 .kdar-btn-ink .wp-block-button__link:hover { background: var(--wp--preset--color--ink-soft); }
 :root[dir="rtl"] .kdar-btn-ink .wp-block-button__link { letter-spacing: 0; }
 
+.kdar-newsletter__cta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.kdar-newsletter__cta .wp-block-buttons { margin: 0; }
+.kdar-btn-ink .wp-block-button__link:not([href]) { cursor: default; }
+.kdar-social { display: flex; justify-content: flex-end; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
+.kdar-social p { margin: 0; margin-inline-end: 12px; }
+.kdar-social-links { gap: 6px; margin: 0; padding: 0; }
+.kdar-social-links.is-style-logos-only .wp-social-link a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; }
+.kdar-social-links .wp-social-link,
+.kdar-social-links .wp-social-link a { color: var(--wp--preset--color--ink) !important; background: none; }
+.kdar-social-links .wp-social-link a:hover { color: var(--wp--preset--color--accent) !important; }
+.kdar-social-links .wp-social-link svg { width: 18px; height: 18px; }
+
+.kdar-footer { margin-block: 0; }
+
+.kdar-newsletter {
+	display: grid;
+	grid-template-columns: minmax(0, 32rem) auto 1fr;
+	align-items: center;
+	gap: 32px;
+	padding-block: 28px;
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	border-block: 1px solid var(--wp--preset--color--line);
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+}
+.kdar-newsletter > * { margin: 0; }
+.kdar-newsletter__text { font-size: 13px; font-weight: 500; letter-spacing: 0.02em; }
+:root[dir="rtl"] .kdar-newsletter__text { letter-spacing: 0; }
+
+.kdar-btn-ink .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 28px;
+	border-radius: 0;
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--on-ink);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+}
+.kdar-btn-ink .wp-block-button__link:hover { background: var(--wp--preset--color--ink-soft); }
+:root[dir="rtl"] .kdar-btn-ink .wp-block-button__link { letter-spacing: 0; }
+
 .kdar-social { display: flex; justify-content: flex-end; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
 .kdar-social span { margin-inline-end: 12px; }
 .kdar-social a { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--wp--preset--color--ink); }

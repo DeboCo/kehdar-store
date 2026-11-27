@@ -5,8 +5,6 @@
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
-	display: grid;
-	align-items: center;
 	min-height: clamp(240px, 28vw, 380px);
 	margin-block: 0;
 	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
@@ -17,7 +15,7 @@
 .kdar-banner__art {
 	position: absolute;
 	inset: 0;
-	z-index: -1;
+	z-index: 0;
 	pointer-events: none;
 	--kdar-banner-fade: linear-gradient(to right, rgba(0, 0, 0, 0.12), #000 60%);
 	-webkit-mask-image: var(--kdar-banner-fade);
@@ -36,8 +34,11 @@
 	mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
 }
 
-.kdar-banner__copy { padding-block: 56px; }
-.kdar-banner__copy > * { max-width: 32rem; margin-block: 0; }
+.kdar-banner .wp-block-cover__inner-container { z-index: 1; width: 100%; padding-block: 56px; }
+.kdar-banner .wp-block-cover__inner-container > * { max-width: 32rem; margin-inline: 0; margin-block: 0; }
+/* A staff-set banner image replaces the brand pattern layer. */
+.kdar-banner:has(.wp-block-cover__image-background, .wp-block-cover__video-background) .kdar-banner__art { display: none; }
+.kdar-banner__intro, .kdar-newsletter__text { unicode-bidi: plaintext; }
 .kdar-banner h1 { margin-block-end: 14px; font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 600; color: inherit; }
 .kdar-banner p { font-size: 17px; }
 
@@ -54,5 +55,5 @@
 
 @media (max-width: 960px) {
 	.kdar-banner { min-height: 200px; }
-	.kdar-banner__copy { padding-block: 40px; }
+	.kdar-banner .wp-block-cover__inner-container { padding-block: 40px; }
 }

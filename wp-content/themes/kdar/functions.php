@@ -148,3 +148,26 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * Page banner: add the brand pattern layer to the cover block (theme-controlled, decorative, never a logo).
+ * CSS hides it when staff set a banner image.
+ */
+add_filter(
+	'render_block_core/cover',
+	function ( $content, $block ) {
+		if ( false === strpos( $block['attrs']['className'] ?? '', 'kdar-banner' ) ) {
+			return $content;
+		}
+		return preg_replace_callback(
+			'#(<span[^>]*class="wp-block-cover__background[^"]*"[^>]*></span>)#',
+			static function ( $m ) {
+				return $m[1] . '<div class="kdar-banner__art" aria-hidden="true"></div>';
+			},
+			$content,
+			1
+		);
+	},
+	10,
+	2
+);

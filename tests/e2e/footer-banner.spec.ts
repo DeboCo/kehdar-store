@@ -3,7 +3,10 @@ import { test, expect } from '@playwright/test';
 test('newsletter band has the #newsletter anchor on the home page', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#newsletter')).toHaveCount(1);
-  await expect(page.locator('#newsletter').getByRole('link', { name: /sign up/i }).or(page.locator('#newsletter .wp-block-button__link'))).toBeVisible();
+  // Sign up is not live yet: it is a visible button look with no link, next to the draft notice.
+  await expect(page.locator('#newsletter .wp-block-button__link')).toHaveText('Sign up');
+  await expect(page.locator('#newsletter .wp-block-button__link')).not.toHaveAttribute('href', /.+/);
+  await expect(page.locator('#newsletter').getByText('Draft for K.DAR to review')).toBeVisible();
   for (const name of ['Instagram', 'Facebook', 'X', 'TikTok']) {
     await expect(page.locator('#newsletter').getByRole('link', { name, exact: true })).toBeVisible();
   }
@@ -69,4 +72,23 @@ test('page banner renders with a decorative art layer holding no logo', async ({
   await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(banner.locator('.kdar-banner__art')).toHaveCount(1);
   await expect(banner.locator('.kdar-banner__art img, .kdar-banner__art svg')).toHaveCount(0);
+});
+
+test('banner has heading, intro and the pattern layer when no image is set', async ({ page }) => {
+  await page.goto('/');
+  const banner = page.locator('.kdar-banner');
+  await expect(banner.getByRole('heading', { level: 1 })).not.toBeEmpty();
+  await expect(banner.locator('.kdar-banner__intro')).not.toBeEmpty();
+  await expect(banner.locator('.wp-block-cover__image-background')).toHaveCount(0);
+  const art = banner.locator('.kdar-banner__art');
+  await expect(art).toHaveCount(1);
+  expect(await art.evaluate((el) => getComputedStyle(el, '::before').maskImage)).toContain('pattern-tile.svg');
+});
+
+test('page copy makes no invented claims', async ({ page }) => {
+  await page.goto('/');
+  const text = await page.locator('body').innerText();
+  expect(text).not.toContain('10%');
+  expect(text.toLowerCase()).not.toContain('made with care');
+  expect(text.toLowerCase()).not.toContain('early access');
 });
