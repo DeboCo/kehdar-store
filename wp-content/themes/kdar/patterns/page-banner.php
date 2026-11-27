@@ -11,8 +11,8 @@
  */
 
 ?>
-<!-- wp:cover {"dimRatio":0,"isDark":true,"minHeight":0,"contentPosition":"center left","className":"kdar-banner","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover is-light kdar-banner"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"level":1,"textColor":"on-ink","className":"kdar-banner__title"} -->
+<!-- wp:cover {"dimRatio":0,"minHeight":0,"contentPosition":"center left","className":"kdar-banner","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover has-custom-content-position is-position-center-left kdar-banner"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"level":1,"textColor":"on-ink","className":"kdar-banner__title"} -->
 <h1 class="wp-block-heading kdar-banner__title has-on-ink-color has-text-color"><?php echo esc_html_x( 'House of K.DAR', 'banner heading', 'kdar' ); ?></h1>
 <!-- /wp:heading -->
 

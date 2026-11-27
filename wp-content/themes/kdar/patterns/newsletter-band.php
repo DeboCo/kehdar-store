@@ -14,13 +14,13 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"kdar-newsletter__cta"} -->
-<div class="wp-block-group kdar-newsletter__cta"><!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"kdar-btn-ink"} -->
-<div class="wp-block-button kdar-btn-ink"><a class="wp-block-button__link wp-element-button"><?php echo esc_html_x( 'Sign up', 'newsletter button', 'kdar' ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
+<div class="wp-block-group kdar-newsletter__cta"><!-- wp:html -->
+<div class="wp-block-buttons"><div class="wp-block-button kdar-btn-ink"><button type="button" class="wp-block-button__link wp-element-button" aria-disabled="true" aria-describedby="kdar-newsletter-draft"><?php echo esc_html_x( 'Sign up', 'newsletter button', 'kdar' ); ?></button></div></div>
+<!-- /wp:html -->
 
-<!-- wp:pattern {"slug":"kdar/draft-notice"} /--></div>
+<!-- wp:paragraph {"anchor":"kdar-newsletter-draft","className":"kdar-draft-notice"} -->
+<p id="kdar-newsletter-draft" class="kdar-draft-notice"><?php echo esc_html_x( 'Draft for K.DAR to review', 'draft notice', 'kdar' ); ?></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"kdar-social"} -->

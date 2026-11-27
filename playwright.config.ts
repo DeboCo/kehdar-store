@@ -10,7 +10,7 @@ export default defineConfig({
     { name: 'ar', use: { baseURL: 'http://127.0.0.1:9401' } },
   ],
   webServer: [
-    { command: 'npm run dev:en', wait: { stdout: /Ready! WordPress is running/ }, timeout: 240_000, reuseExistingServer: true },
-    { command: 'npm run dev:ar', wait: { stdout: /Ready! WordPress is running/ }, timeout: 240_000, reuseExistingServer: true },
+    { command: 'npm run dev:en', wait: { stdout: /Ready! WordPress is running/ }, timeout: 540_000, reuseExistingServer: true },
+    { command: 'npm run dev:ar', wait: { stdout: /Ready! WordPress is running/ }, timeout: 540_000, reuseExistingServer: true },
   ],
 });

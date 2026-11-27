@@ -1,0 +1,50 @@
+import { test, expect } from '@playwright/test';
+
+// Every theme pattern must insert into the block editor without an "invalid content" warning.
+test('theme patterns insert into the editor as valid blocks', async ({ page }, info) => {
+  test.skip(info.project.name !== 'en', 'one project is enough');
+  test.setTimeout(240_000);
+  await page.goto('/wp-login.php');
+  await page.fill('#user_login', 'admin');
+  await page.fill('#user_pass', 'password');
+  await page.click('#wp-submit');
+  await page.goto('/wp-admin/post-new.php?post_type=page');
+  await page.waitForFunction(() => (window as any).wp?.data?.select('core/block-editor') && document.querySelector('.editor-visual-editor, .edit-post-visual-editor'), null, { timeout: 120_000 });
+  // Keep the welcome guide from covering the canvas.
+  await page.evaluate(() => {
+    const w = (window as any).wp;
+    w.data.dispatch('core/preferences')?.set('core/edit-post', 'welcomeGuide', false);
+    w.data.dispatch('core/preferences')?.set('core/edit-post', 'welcomeGuideTemplate', false);
+  });
+
+  // Patterns load through the REST API after the editor opens; wait until the theme's are listed.
+  await expect
+    .poll(() => page.evaluate(() => ((window as any).wp.data.select('core').getBlockPatterns() || []).some((p: any) => p.name === 'kdar/hero')), { timeout: 60_000 })
+    .toBe(true);
+
+  for (const slug of ['kdar/page-banner', 'kdar/hero', 'kdar/editorial-split', 'kdar/details-tiles']) {
+    const found = await page.evaluate(async (s) => {
+      const w = (window as any).wp;
+      const pattern = w.data.select('core').getBlockPatterns().find((p: any) => p.name === s);
+      if (!pattern) return false;
+      w.data.dispatch('core/block-editor').insertBlocks(w.blocks.parse(pattern.content));
+      return true;
+    }, slug);
+    expect(found, `pattern ${slug} is registered`).toBe(true);
+  }
+
+  // Nested pattern references resolve asynchronously; wait until none are left.
+  await expect
+    .poll(() => page.evaluate(() => {
+      const all = (bs: any[]): any[] => bs.flatMap((b) => [b, ...all(b.innerBlocks)]);
+      return all((window as any).wp.data.select('core/block-editor').getBlocks()).filter((b) => b.name === 'core/pattern').length;
+    }), { timeout: 30_000 })
+    .toBe(0);
+
+  const invalid = await page.evaluate(() => {
+    const all = (bs: any[]): any[] => bs.flatMap((b) => [b, ...all(b.innerBlocks)]);
+    return all((window as any).wp.data.select('core/block-editor').getBlocks()).filter((b) => !b.isValid).map((b) => b.name);
+  });
+  expect(invalid).toEqual([]);
+  await expect(page.locator('.block-editor-warning')).toHaveCount(0);
+});

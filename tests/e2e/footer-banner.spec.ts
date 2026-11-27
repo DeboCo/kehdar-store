@@ -6,6 +6,8 @@ test('newsletter band has the #newsletter anchor on the home page', async ({ pag
   // Sign up is not live yet: it is a visible button look with no link, next to the draft notice.
   await expect(page.locator('#newsletter .wp-block-button__link')).toHaveText('Sign up');
   await expect(page.locator('#newsletter .wp-block-button__link')).not.toHaveAttribute('href', /.+/);
+  await expect(page.locator('#newsletter button.wp-block-button__link')).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('#newsletter button.wp-block-button__link')).toHaveAccessibleDescription('Draft for K.DAR to review');
   await expect(page.locator('#newsletter').getByText('Draft for K.DAR to review')).toBeVisible();
   for (const name of ['Instagram', 'Facebook', 'X', 'TikTok']) {
     await expect(page.locator('#newsletter').getByRole('link', { name, exact: true })).toBeVisible();
@@ -66,7 +68,7 @@ for (const path of ['/', '/product-category/perfumes/']) {
 // The category page uses WooCommerce's own archive template, which gets the banner in the shop task;
 // until then the banner is checked where the theme's index template renders it.
 test('page banner renders with a decorative art layer holding no logo', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/sample-page/');
   const banner = page.locator('.kdar-banner');
   await expect(banner).toHaveCount(1);
   await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
@@ -75,7 +77,7 @@ test('page banner renders with a decorative art layer holding no logo', async ({
 });
 
 test('banner has heading, intro and the pattern layer when no image is set', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/sample-page/');
   const banner = page.locator('.kdar-banner');
   await expect(banner.getByRole('heading', { level: 1 })).not.toBeEmpty();
   await expect(banner.locator('.kdar-banner__intro')).not.toBeEmpty();
