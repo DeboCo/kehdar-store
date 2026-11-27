@@ -1,0 +1,17 @@
+# K.DAR store
+
+WordPress + WooCommerce store for K.DAR (perfumes and cosmetics, Egypt). Block theme: `wp-content/themes/kdar`.
+
+## Local sites (WordPress Playground, no PHP/Docker needed)
+
+- `npm run dev:en` serves the English site at http://127.0.0.1:9400
+- `npm run dev:ar` serves the Arabic (RTL) site at http://127.0.0.1:9401
+- `npm run dev:en:admin` is the English site with auto-login as admin (manual use only)
+
+First boot downloads WordPress and WooCommerce and takes 1 to 3 minutes. Wait for the line `Ready! WordPress is running`. Data is rebuilt from `dev/blueprint.*.json` and `dev/seed.php` on every start.
+
+## Tests
+
+`npm run test:e2e` starts both sites and runs the Playwright projects `en` and `ar` (about 5 minutes cold). Stop any manually started server on ports 9400/9401 first.
+
+Specs and the plan live in `docs/superpowers/`.

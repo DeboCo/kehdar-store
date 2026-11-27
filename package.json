@@ -1,0 +1,24 @@
+{
+  "name": "kehdar-store",
+  "version": "1.0.0",
+  "description": "K.DAR WordPress + WooCommerce store (block theme kdar)",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test:e2e": "playwright test",
+    "dev:en": "wp-playground-cli server --port=9400 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.en.json",
+    "dev:ar": "wp-playground-cli server --port=9401 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.ar.json",
+    "dev:en:admin": "wp-playground-cli server --port=9400 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.en.json --login"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.65",
+    "@wp-playground/cli": "3.1"
+  },
+  "private": true
+}
