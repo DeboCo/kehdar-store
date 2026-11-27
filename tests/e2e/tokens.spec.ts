@@ -40,8 +40,10 @@ test('body uses the brand font for the page direction', async ({ page }) => {
   await page.goto('/');
   const r = await page.evaluate(() => ({
     rtl: document.documentElement.dir === 'rtl',
+    lang: document.documentElement.lang,
     ff: getComputedStyle(document.body).fontFamily,
   }));
+  expect(r.rtl, `dir must be rtl exactly for ar (lang="${r.lang}")`).toBe(r.lang.startsWith('ar'));
   expect(r.ff).toContain(r.rtl ? 'IBM Plex Sans Arabic' : 'Montserrat');
 });
 

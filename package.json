@@ -6,6 +6,7 @@
     "doc": "docs"
   },
   "scripts": {
+    "pretest:e2e": "node dev/clean-playground-tmp.mjs",
     "test:e2e": "playwright test",
     "dev:en": "wp-playground-cli server --port=9400 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.en.json",
     "dev:ar": "wp-playground-cli server --port=9401 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.ar.json",
