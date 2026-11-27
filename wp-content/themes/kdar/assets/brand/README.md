@@ -14,3 +14,13 @@ The real K.DAR artwork (supplied 2026-11). Files are byte-for-byte copies of the
 | `illustration.svg` | `kdar-pattern-2-illustration.svg` | Line illustration for large banners. |
 
 Fonts in `../fonts/` (Montserrat 300-800, IBM Plex Sans Arabic 300-700) are placeholders until the new brand specifies otherwise.
+
+## Source PDFs
+
+| File | Source PDF |
+| --- | --- |
+| `logo.svg` | `kdar-logo-full-house-of-senses.pdf` |
+| `logo-light.svg` | `kdar-logo-light.pdf` |
+| `logo-mark.svg` | `kdar-logo-full-house-of-senses.pdf` (the mark part) |
+| `pattern-tile.svg` | `kdar-pattern-1-mark-repeat.pdf` |
+| `illustration.svg` | `kdar-pattern-2-illustration.pdf` |
