@@ -23,3 +23,13 @@ Bump the `Version` in `wp-content/themes/kdar/style.css` on each release (WordPr
 ## Editing the menu
 
 The header menu is one navigation menu named "K.DAR primary menu", created when the theme is activated. Edit it under Appearance > Editor > Navigation > "K.DAR primary menu"; the phone overlay and the desktop menu row both show it. Its "Account" item is hidden on desktop by design (the header already has an Account link there) and appears in the phone menu. Edit the existing K.DAR primary menu; don't publish a second menu — the header shows the newest published menu.
+
+## Depends on WooCommerce markup
+
+The theme dresses a few WooCommerce pieces by their markup or attributes. After a WooCommerce update, run `npx playwright test tests/e2e/buy.spec.ts` (it fails loudly if one of these changes):
+
+- Mini-cart drawer: printed from `wp_footer` with class `wc-block-mini-cart__drawer`; `inc/product.php` adds its `aria-label` there and `assets/js/cart.js` sets it again client-side (name read from `.wp-block-woocommerce-mini-cart-title-label-block`) and returns focus on close.
+- Button labels: block attributes `startShoppingButtonLabel` (mini-cart shopping button) and `cartButtonLabel` (mini-cart cart button), set in `inc/product.php` through `render_block_data`.
+- Add to cart with options block: `.wc-block-product-filter-chips__item[role=radio]` (chips) and `.single_add_to_cart_button.disabled`, used by `cart.js` for arrow keys and `aria-disabled`.
+- Cart item picture placeholder `img[src*="woocommerce-placeholder"]` (cart.css) and card picture link (`inc/shop.php`).
+- Store setting `woocommerce_checkout_phone_field` (set together with the company and address 2 options; see `dev/seed.php`).

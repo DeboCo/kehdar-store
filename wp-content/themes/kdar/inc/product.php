@@ -25,30 +25,29 @@ add_filter(
 );
 
 /**
- * Mini-cart wording: "Continue shopping" in the empty state and "View cart" beside "Checkout"
- * (WooCommerce's own defaults read "Return to shop" and "Cart").
- * The default is replaced after rendering, so the words stay translatable and an editor's own label is left alone.
+ * Mini-cart wording: "Continue shopping" in the empty state and "View cart" beside "Checkout".
+ * Set through the blocks' own label attributes (WooCommerce's defaults read "Return to shop" and "Cart"), so the words
+ * stay translatable; a label an editor typed in the Site Editor is left alone. tests/e2e/buy.spec.ts fails
+ * if WooCommerce stops honouring these attributes.
  */
 add_filter(
-	'render_block_woocommerce/mini-cart-shopping-button-block',
-	function ( $content ) {
-		return str_replace( '>' . esc_html__( 'Return to shop', 'woocommerce' ) . '<', '>' . esc_html_x( 'Continue shopping', 'mini-cart', 'kdar' ) . '<', $content );
-	}
-);
-add_filter(
-	'render_block_woocommerce/mini-cart-cart-button-block',
-	function ( $content ) {
-		return preg_replace(
-			'#(<div class="wc-block-components-button__text">\s*)' . preg_quote( esc_html__( 'Cart', 'woocommerce' ), '#' ) . '(\s*</div>)#',
-			'${1}' . esc_html_x( 'View cart', 'mini-cart', 'kdar' ) . '${2}',
-			$content,
-			1
+	'render_block_data',
+	function ( $parsed_block ) {
+		$labels = array(
+			'woocommerce/mini-cart-shopping-button-block' => array( 'startShoppingButtonLabel', _x( 'Continue shopping', 'mini-cart', 'kdar' ) ),
+			'woocommerce/mini-cart-cart-button-block'     => array( 'cartButtonLabel', _x( 'View cart', 'mini-cart', 'kdar' ) ),
 		);
+		$name   = $parsed_block['blockName'] ?? '';
+		if ( isset( $labels[ $name ] ) && empty( $parsed_block['attrs'][ $labels[ $name ][0] ] ) ) {
+			$parsed_block['attrs'][ $labels[ $name ][0] ] = $labels[ $name ][1];
+		}
+		return $parsed_block;
 	}
 );
 
 /**
  * The drawer is a dialog (WooCommerce sets the role, moves focus in and closes it on Escape); it also needs a name.
+ * This is the no-JavaScript baseline; assets/js/cart.js sets the same name again if it is ever lost.
  * WooCommerce prints the drawer from wp_footer (not as part of the mini-cart block's own output), so the footer
  * output at its priority is held for a moment and the dialog's tag gets an aria-label.
  * "Your cart" is WooCommerce's own title, so it reads the same in Arabic.

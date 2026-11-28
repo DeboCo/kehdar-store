@@ -42,11 +42,27 @@ test('variable product: choosing a size updates the price', async ({ page }) => 
   // The selector is labelled with the attribute name.
   const group = info.getByRole('radiogroup', { name: 'Size' });
   await expect(group).toBeVisible();
-  await group.getByRole('radio', { name: '100 ml' }).click();
+  // Nothing chosen yet: Add to cart cannot be used, and says so to assistive technology.
+  const add = info.locator('.single_add_to_cart_button, .wc-block-components-product-button__button').first();
+  await expect(add).toHaveAttribute('aria-disabled', 'true');
+  await expect(info.getByRole('spinbutton')).toHaveAccessibleName(/\S/);
+  const hundred = group.getByRole('radio', { name: '100 ml' });
+  await hundred.click();
+  await expect(hundred).toHaveAttribute('aria-checked', 'true');
+  await expect(group.getByRole('radio', { name: '50 ml' })).toHaveAttribute('aria-checked', 'false');
+  await expect(add).not.toHaveAttribute('aria-disabled', 'true');
   await expect(info.locator('.wc-block-components-product-price')).toContainText(/3[,٬]?950/);
   await expect(info.locator('.wc-block-components-product-price')).not.toContainText(/2[,٬]?850/);
   await group.getByRole('radio', { name: '50 ml' }).click();
   await expect(info.locator('.wc-block-components-product-price')).toContainText(/2[,٬]?850/);
+  // Arrow keys move the selection within the radiogroup (the 50 ml chip is first, 100 ml second, in both directions).
+  const fifty = group.getByRole('radio', { name: '50 ml' });
+  await fifty.focus();
+  await page.keyboard.press(((await page.locator('html').getAttribute('dir')) === 'rtl') ? 'ArrowLeft' : 'ArrowRight');
+  await expect(hundred).toHaveAttribute('aria-checked', 'true');
+  await expect(hundred).toBeFocused();
+  await page.keyboard.press(((await page.locator('html').getAttribute('dir')) === 'rtl') ? 'ArrowRight' : 'ArrowLeft');
+  await expect(fifty).toHaveAttribute('aria-checked', 'true');
 });
 
 test('product page layout: slot left, category, name, price, quantity, add to cart, accordion', async ({ page }) => {
@@ -101,7 +117,8 @@ test('add to cart opens the drawer with count 1', async ({ page }) => {
   await expect(d.getByRole('button', { name: /remove|إزالة|حذف/i })).toBeVisible();
   await expect(d.locator('.wc-block-mini-cart__footer-subtotal')).toContainText(/1[,٬]?200/);
   const checkout = d.getByRole('link', { name: /^(checkout|إتمام الطلب|الدفع)/i });
-  const view = d.getByRole('link', { name: /^(view cart|عرض السلة)/i });
+  // The theme sets this label through the block's own attribute: fail loudly if WooCommerce stops honouring it.
+  const view = d.getByRole('link', { name: 'View cart', exact: true });
   await expect(checkout).toHaveAttribute('href', /\/checkout\/?$/);
   await expect(view).toHaveAttribute('href', /\/cart\/?$/);
   // Escape closes and focus goes back to the button that was pressed (Add to cart).
@@ -175,17 +192,15 @@ test('guest can place a cash-on-delivery order', async ({ page }) => {
   await place.click();
   await page.waitForURL(/order-received/, { timeout: 90_000 });
   const main = page.locator('main');
-  await expect(main.locator('.wc-block-order-confirmation-summary')).toContainText(/Order #:?\s*\d+|رقم الطلب|#\s*\d+/i);
+  await expect(main.locator('.wc-block-order-confirmation-summary')).toContainText(/(Order #|رقم الطلب)\s*:?\s*\d+/);
   await expect(main.locator('.wc-block-order-confirmation-summary')).toContainText(/Cash on delivery|عند الاستلام/);
 });
 
 test('checkout offers only cash on delivery', async ({ page }) => {
   await addSimpleOnProductPage(page);
   await page.goto('/checkout/');
-  const methods = page.locator('main .wc-block-components-radio-control--highlight-checked, main .wc-block-checkout__payment-method .wc-block-components-radio-control__option');
   await expect(page.locator('main #radio-control-wc-payment-method-options-cod')).toBeVisible();
   await expect(page.locator('main .wc-block-checkout__payment-method .wc-block-components-radio-control__option')).toHaveCount(1);
-  void methods;
   await expect(page.locator('main').getByText(/paypal|bank transfer|cheque|credit card/i)).toHaveCount(0);
   // Egypt is the only country; the delivery line states the threshold.
   await expect(page.locator('main .kdar-delivery-note')).toContainText('EGP 1,500');

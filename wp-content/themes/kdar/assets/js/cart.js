@@ -1,15 +1,59 @@
-/* K.DAR mini-cart drawer: give focus back when it closes.
-   WooCommerce opens the drawer as a dialog, moves focus into it and closes it on Escape, but leaves focus
-   nowhere afterwards. The control that opened it (the cart button, or the Add to cart button that opened
-   it after adding) gets focus back, so keyboard and screen reader users keep their place. */
+/* K.DAR mini-cart drawer enhancements (every page).
+   1. Name: the drawer is a dialog, so it needs an accessible name. The server adds one; this sets it again whenever
+      the drawer appears, is re-rendered, or loses it (the name is read from WooCommerce's own "Your cart" title).
+   2. Focus: WooCommerce moves focus into the drawer and closes it on Escape, but leaves focus nowhere afterwards.
+      The control that opened it (the cart button, or the Add to cart button pressed) gets focus back.
+   The drawer may not exist yet when this script runs, so everything watches for it.
+   3. Product page: Add to cart says "disabled" to assistive technology (aria-disabled) while WooCommerce marks it
+      with a class only (no size or shade chosen yet), and the size/shade chips answer the arrow keys like a radio group. */
 ( function () {
 	var opener = null;
+	var bound = null;
+	var attrObserver = null;
 
-	function drawer() {
-		return document.querySelector( '.wc-block-mini-cart__drawer' );
-	}
 	function cartButton() {
 		return document.querySelector( '.wc-block-mini-cart__button' );
+	}
+
+	function ensureName( d ) {
+		if ( d.hasAttribute( 'aria-label' ) || d.hasAttribute( 'aria-labelledby' ) ) {
+			return;
+		}
+		var title = d.querySelector( '.wp-block-woocommerce-mini-cart-title-label-block' );
+		var text = title && title.textContent.trim();
+		if ( text ) {
+			d.setAttribute( 'aria-label', text );
+		}
+	}
+
+	function onDrawerChange( d ) {
+		ensureName( d );
+		if ( d.getAttribute( 'aria-hidden' ) !== 'true' ) {
+			return;
+		}
+		var a = document.activeElement;
+		if ( ! a || a === document.body || d.contains( a ) ) {
+			var target = opener && document.contains( opener ) ? opener : cartButton();
+			if ( target ) {
+				target.focus();
+			}
+		}
+	}
+
+	function bind() {
+		var d = document.querySelector( '.wc-block-mini-cart__drawer' );
+		if ( ! d || d === bound ) {
+			return;
+		}
+		bound = d;
+		ensureName( d );
+		if ( attrObserver ) {
+			attrObserver.disconnect();
+		}
+		attrObserver = new MutationObserver( function () {
+			onDrawerChange( d );
+		} );
+		attrObserver.observe( d, { attributes: true, attributeFilter: [ 'aria-hidden', 'aria-label', 'aria-labelledby', 'class', 'role' ] } );
 	}
 
 	document.addEventListener(
@@ -28,27 +72,48 @@
 		opener = a && a !== document.body && ! a.closest( '.wc-block-mini-cart__drawer' ) ? a : cartButton();
 	} );
 
-	function watch() {
-		var d = drawer();
-		if ( ! d ) {
+	function syncAddToCart() {
+		document.querySelectorAll( '.single_add_to_cart_button' ).forEach( function ( b ) {
+			var off = b.classList.contains( 'disabled' ) || b.disabled;
+			if ( off ) {
+				b.setAttribute( 'aria-disabled', 'true' );
+			} else {
+				b.removeAttribute( 'aria-disabled' );
+			}
+		} );
+	}
+
+	document.addEventListener( 'keydown', function ( e ) {
+		var chip = e.target.closest && e.target.closest( '.wc-block-product-filter-chips__item[role="radio"]' );
+		if ( ! chip || [ 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp' ].indexOf( e.key ) < 0 ) {
 			return;
 		}
-		new MutationObserver( function () {
-			if ( d.getAttribute( 'aria-hidden' ) !== 'true' ) {
-				return;
+		var chips = Array.prototype.filter.call(
+			chip.parentElement.querySelectorAll( '[role="radio"]' ),
+			function ( c ) {
+				return ! c.disabled && ! c.hidden && c.offsetParent !== null;
 			}
-			var a = document.activeElement;
-			if ( ! a || a === document.body || d.contains( a ) ) {
-				var target = opener && document.contains( opener ) ? opener : cartButton();
-				if ( target ) {
-					target.focus();
-				}
-			}
-		} ).observe( d, { attributes: true, attributeFilter: [ 'aria-hidden' ] } );
+		);
+		var rtl = getComputedStyle( chip ).direction === 'rtl';
+		var forward = e.key === 'ArrowDown' || e.key === ( rtl ? 'ArrowLeft' : 'ArrowRight' );
+		var next = chips[ ( chips.indexOf( chip ) + ( forward ? 1 : -1 ) + chips.length ) % chips.length ];
+		if ( next && next !== chip ) {
+			e.preventDefault();
+			next.focus();
+			next.click();
+		}
+	} );
+
+	function start() {
+		syncAddToCart();
+		new MutationObserver( syncAddToCart ).observe( document.body, { subtree: true, attributes: true, attributeFilter: [ 'class', 'disabled' ], childList: true } );
+		bind();
+		// The drawer can be added or replaced later (client render, router region).
+		new MutationObserver( bind ).observe( document.body, { childList: true, subtree: true } );
 	}
 	if ( document.readyState === 'loading' ) {
-		document.addEventListener( 'DOMContentLoaded', watch );
+		document.addEventListener( 'DOMContentLoaded', start );
 	} else {
-		watch();
+		start();
 	}
 } )();

@@ -20,7 +20,16 @@
 	color: var(--wp--preset--color--ink);
 	font-size: 13px;
 }
-.kdar-delivery-note .kdar-icon { flex: none; }
+/* The truck icon is drawn by CSS, so the paragraph stays plain text the block editor can round-trip. */
+.kdar-delivery-note::before {
+	content: "";
+	flex: none;
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6h11v10H2zM13 9h4l3 3v4h-7'/%3E%3Ccircle cx='6.5' cy='17.5' r='1.7'/%3E%3Ccircle cx='16.5' cy='17.5' r='1.7'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6h11v10H2zM13 9h4l3 3v4h-7'/%3E%3Ccircle cx='6.5' cy='17.5' r='1.7'/%3E%3Ccircle cx='16.5' cy='17.5' r='1.7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 
 /* The WooCommerce cart and checkout blocks, dressed in the theme: square, ink and paper. */
 .kdar-page .wc-block-components-product-name { color: var(--wp--preset--color--ink); font-weight: 600; text-decoration: none; }
