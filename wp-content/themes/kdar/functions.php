@@ -10,7 +10,7 @@ add_action(
 	function () {
 		// filemtime() versions bust caches whenever a file changes.
 		wp_enqueue_style( 'kdar-style', get_stylesheet_uri(), array(), (string) filemtime( get_theme_file_path( 'style.css' ) ) );
-		foreach ( array( 'header', 'footer', 'banner', 'home' ) as $kdar_css ) {
+		foreach ( array( 'header', 'footer', 'banner', 'home', 'shop' ) as $kdar_css ) {
 			wp_enqueue_style( 'kdar-' . $kdar_css, get_theme_file_uri( 'assets/css/' . $kdar_css . '.css' ), array( 'kdar-style' ), (string) filemtime( get_theme_file_path( 'assets/css/' . $kdar_css . '.css' ) ) );
 		}
 		// Absolute URL: a relative url() in a custom property would resolve against whichever stylesheet uses it.
@@ -161,6 +161,8 @@ add_filter(
 		$art   = '';
 		if ( false !== strpos( $class, 'kdar-banner' ) ) {
 			$art = '<div class="kdar-banner__art" aria-hidden="true"></div>';
+		} elseif ( false !== strpos( $class, 'kdar-next' ) ) {
+			$art = '<div class="kdar-next__art" aria-hidden="true"></div>';
 		} elseif ( false !== strpos( $class, 'kdar-slot' ) ) {
 			$art = '<div class="kdar-slot__art" aria-hidden="true"></div>';
 			if ( false !== strpos( $class, 'kdar-slot--video' ) ) {
@@ -189,8 +191,13 @@ add_filter(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
+		if ( is_front_page() || is_shop() || is_product_taxonomy() || is_search() ) {
+			wp_enqueue_script( 'kdar-shop', get_theme_file_uri( 'assets/js/shop.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/shop.js' ) ), array( 'strategy' => 'defer' ) );
+		}
 		if ( is_front_page() ) {
 			wp_enqueue_script( 'kdar-carousel', get_theme_file_uri( 'assets/js/carousel.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/carousel.js' ) ), array( 'strategy' => 'defer' ) );
 		}
 	}
 );
+
+require_once get_theme_file_path( 'inc/shop.php' );

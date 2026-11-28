@@ -1,0 +1,224 @@
+<?php
+/**
+ * Shop pieces: the filter bar markup and the product card details.
+ *
+ * @package kdar
+ */
+
+/**
+ * One dropdown filter: a core Details block (native open/close, keyboard and screen reader support)
+ * around a WooCommerce filter block.
+ *
+ * @param string $label Summary text.
+ * @param string $inner Filter block markup.
+ */
+function kdar_filter_dropdown( $label, $inner ) {
+	return '<!-- wp:details {"className":"kdar-filter"} -->' . "\n"
+		. '<details class="wp-block-details kdar-filter"><summary>' . esc_html( $label ) . '</summary>' . "\n"
+		. $inner . "\n"
+		. '</details>' . "\n"
+		. '<!-- /wp:details -->';
+}
+
+/** Checkbox list inside a WooCommerce filter block (the list display style). */
+function kdar_filter_list_markup() {
+	return '<!-- wp:woocommerce/product-filter-checkbox-list {"lock":{"remove":true}} -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filter-checkbox-list wc-block-product-filter-checkbox-list"></div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filter-checkbox-list -->';
+}
+
+/**
+ * Block markup for the filter bar: Gender, Price, Shade, Size, Category, then Sort.
+ *
+ * Block names (WooCommerce 11.3.1): woocommerce/product-filters (overlay off: the theme folds the
+ * bar into its own panel on phones), product-filter-attribute, product-filter-price (+ price-slider),
+ * product-filter-taxonomy (+ checkbox-list), product-filter-active (+ removable-chips, clear-button),
+ * woocommerce/product-results-count and woocommerce/catalog-sorting.
+ *
+ * Attribute ids come from the database (the seed and live stores number them differently); an
+ * attribute that does not exist is left out.
+ *
+ * @param bool $with_sort Whether to end the bar with the sort control (archives only: it reads the main query).
+ */
+function kdar_shop_filters_markup( $with_sort ) {
+	$bar_class = $with_sort ? 'kdar-filters' : 'kdar-filters kdar-filters--home';
+	$dropdowns = '';
+	$attribute = static function ( $slug ) {
+		$id = (int) wc_attribute_taxonomy_id_by_name( $slug );
+		if ( ! $id ) {
+			return '';
+		}
+		$obj = wc_get_attribute( $id );
+		return kdar_filter_dropdown(
+			$obj ? $obj->name : $slug,
+			'<!-- wp:woocommerce/product-filter-attribute {"attributeId":' . $id . '} -->' . "\n"
+			. '<div class="wp-block-woocommerce-product-filter-attribute">' . kdar_filter_list_markup() . '</div>' . "\n"
+			. '<!-- /wp:woocommerce/product-filter-attribute -->'
+		);
+	};
+
+	$dropdowns .= $attribute( 'gender' );
+	$dropdowns .= kdar_filter_dropdown(
+		__( 'Price', 'woocommerce' ),
+		'<!-- wp:woocommerce/product-filter-price -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filter-price">'
+		. '<!-- wp:woocommerce/product-filter-price-slider -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filter-price-slider wc-block-product-filter-price-slider"></div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filter-price-slider --></div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filter-price -->'
+	);
+	$dropdowns .= $attribute( 'shade' );
+	$dropdowns .= $attribute( 'size' );
+	$dropdowns .= kdar_filter_dropdown(
+		__( 'Category', 'woocommerce' ),
+		'<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"product_cat"} -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filter-taxonomy">' . kdar_filter_list_markup() . '</div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filter-taxonomy -->'
+	);
+
+	$sort = $with_sort ? '<!-- wp:woocommerce/catalog-sorting /-->' : '';
+
+	$title = esc_html_x( 'Filters', 'shop filter panel title', 'kdar' );
+	$done  = esc_html_x( 'Show results', 'shop filter panel button', 'kdar' );
+	$open  = esc_html_x( 'Filter', 'shop filter button', 'kdar' );
+	$close = esc_attr_x( 'Close filters', 'shop filter panel close', 'kdar' );
+	$clear = esc_html__( 'Clear all', 'woocommerce' );
+
+	$count = $with_sort ? '<!-- wp:woocommerce/product-results-count /-->' : '';
+
+	return '<!-- wp:woocommerce/product-filters {"overlayMode":"off","className":"' . $bar_class . '"} -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filters ' . $bar_class . '">'
+		. '<!-- wp:html -->' . "\n"
+		. '<button type="button" class="kdar-filters__toggle" aria-expanded="false" hidden>' . $open . '</button>' . "\n"
+		. '<!-- /wp:html -->' . "\n"
+		. '<!-- wp:group {"className":"kdar-filters__panel","layout":{"type":"default"}} -->' . "\n"
+		. '<div class="wp-block-group kdar-filters__panel">'
+		. '<!-- wp:html -->' . "\n"
+		. '<div class="kdar-filters__head"><p class="kdar-filters__title" id="kdar-filters-title">' . $title . '</p><button type="button" class="kdar-filters__close" aria-label="' . $close . '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' . "\n"
+		. '<!-- /wp:html -->' . "\n"
+		. $dropdowns . "\n"
+		. $sort . "\n"
+		. '<!-- wp:html -->' . "\n"
+		. '<button type="button" class="kdar-filters__done wp-element-button">' . $done . '</button>' . "\n"
+		. '<!-- /wp:html --></div>' . "\n"
+		. '<!-- /wp:group -->' . "\n"
+		. '<!-- wp:group {"className":"kdar-filters__status","layout":{"type":"default"}} -->' . "\n"
+		. '<div class="wp-block-group kdar-filters__status">' . $count . "\n"
+		. '<!-- wp:woocommerce/product-filter-active -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filter-active">'
+		. '<!-- wp:woocommerce/product-filter-removable-chips -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filter-removable-chips wc-block-product-filter-removable-chips"></div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filter-removable-chips -->' . "\n"
+		. '<!-- wp:woocommerce/product-filter-clear-button -->' . "\n"
+		. '<div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button">' . $clear . '</a></div></div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filter-clear-button --></div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filter-active --></div>' . "\n"
+		. '<!-- /wp:group --></div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filters -->';
+}
+
+/**
+ * Product cards: the brand placeholder in place of WooCommerce's grey picture, an attribute tag on the
+ * image slot, and a "Sold out" label instead of an add-to-cart or read-more link.
+ */
+add_filter(
+	'render_block_woocommerce/product-image',
+	function ( $content, $parsed_block, $block ) {
+		$post_id = $block->context['postId'] ?? 0;
+		$tag     = '';
+		if ( $post_id && taxonomy_exists( 'pa_gender' ) ) {
+			$terms = get_the_terms( $post_id, 'pa_gender' );
+			if ( $terms && ! is_wp_error( $terms ) ) {
+				$tag = '<span class="kdar-card__tag">' . esc_html( $terms[0]->name ) . '</span>';
+			}
+		}
+		if ( false !== strpos( $content, 'woocommerce-placeholder' ) ) {
+			$content = preg_replace( '#<img\b[^>]*>#', '<span class="kdar-slot__art" aria-hidden="true"></span><span class="kdar-slot__sign">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</span>', $content, 1 );
+			$content = preg_replace( '#class="([^"]*wc-block-components-product-image[^"]*)"#', 'class="$1 kdar-slot"', $content, 1 );
+		}
+		if ( '' !== $tag ) {
+			$content = preg_replace_callback(
+				'#(<div[^>]*class="[^"]*wc-block-components-product-image[^"]*"[^>]*>)#',
+				static function ( $m ) use ( $tag ) {
+					return $m[1] . $tag;
+				},
+				$content,
+				1
+			);
+		}
+		return $content;
+	},
+	10,
+	3
+);
+
+add_filter(
+	'render_block_woocommerce/product-button',
+	function ( $content, $parsed_block, $block ) {
+		$post_id = $block->context['postId'] ?? 0;
+		$product = $post_id ? wc_get_product( $post_id ) : null;
+		if ( ! $product || $product->is_in_stock() ) {
+			return $content;
+		}
+		return '<div class="wp-block-button wc-block-components-product-button kdar-soldout"><button type="button" class="wp-block-button__link wp-element-button" disabled aria-disabled="true">' . esc_html_x( 'Sold out', 'product card', 'kdar' ) . '</button></div>';
+	},
+	10,
+	3
+);
+
+// Search results always list the products found, with the filters, even when only one matches.
+add_filter( 'woocommerce_redirect_single_search_result', '__return_false' );
+
+/** The home page's shop collection query (one place: the collection and its filter bar must agree). */
+function kdar_home_shop_query() {
+	return array(
+		'perPage'                      => 12,
+		'pages'                        => 0,
+		'offset'                       => 0,
+		'postType'                     => 'product',
+		'order'                        => 'desc',
+		'orderBy'                      => 'date',
+		'search'                       => '',
+		'exclude'                      => array(),
+		'inherit'                      => false,
+		'taxQuery'                     => new stdClass(),
+		'isProductCollectionBlock'     => true,
+		'featured'                     => false,
+		'woocommerceOnSale'            => false,
+		'woocommerceStockStatus'       => array( 'instock', 'outofstock', 'onbackorder' ),
+		'woocommerceAttributes'        => array(),
+		'woocommerceHandPickedProducts' => array(),
+		'filterable'                   => true,
+		'relatedBy'                    => array(
+			'categories' => true,
+			'tags'       => true,
+		),
+	);
+}
+
+/**
+ * Filters read the query of the collection they filter. On archives that is the main query. On the home
+ * page the collection is a sibling, not an ancestor, so hand the filter bar the collection's query.
+ */
+add_filter(
+	'render_block_context',
+	function ( $context, $parsed_block ) {
+		if ( 'woocommerce/product-filters' === $parsed_block['blockName'] && false !== strpos( $parsed_block['attrs']['className'] ?? '', 'kdar-filters--home' ) ) {
+			$context['query']   = json_decode( wp_json_encode( kdar_home_shop_query() ), true );
+			$context['queryId'] = 2;
+		}
+		return $context;
+	},
+	10,
+	2
+);
+
+// Arabic shows the Egyptian pound as its Arabic abbreviation; English keeps "EGP".
+add_filter(
+	'woocommerce_currency_symbol',
+	function ( $symbol, $currency ) {
+		return ( 'EGP' === $currency && 0 === strpos( determine_locale(), 'ar' ) ) ? 'ج.م' : $symbol;
+	},
+	10,
+	2
+);

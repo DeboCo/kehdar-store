@@ -22,7 +22,7 @@ test('theme patterns insert into the editor as valid blocks', async ({ page }, i
     .poll(() => page.evaluate(() => ((window as any).wp.data.select('core').getBlockPatterns() || []).some((p: any) => p.name === 'kdar/hero')), { timeout: 60_000 })
     .toBe(true);
 
-  for (const slug of ['kdar/page-banner', 'kdar/hero', 'kdar/editorial-split', 'kdar/details-tiles']) {
+  for (const slug of ['kdar/page-banner', 'kdar/next-band', 'kdar/hero', 'kdar/editorial-split', 'kdar/details-tiles']) {
     const found = await page.evaluate(async (s) => {
       const w = (window as any).wp;
       const pattern = w.data.select('core').getBlockPatterns().find((p: any) => p.name === s);

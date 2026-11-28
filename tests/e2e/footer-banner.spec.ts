@@ -65,10 +65,9 @@ for (const path of ['/', '/product-category/perfumes/']) {
   }
 }
 
-// The category page uses WooCommerce's own archive template, which gets the banner in the shop task;
-// until then the banner is checked where the theme's index template renders it.
+// The banner sits on the shop, category and search templates.
 test('page banner renders with a decorative art layer holding no logo', async ({ page }) => {
-  await page.goto('/sample-page/');
+  await page.goto('/product-category/perfumes/');
   const banner = page.locator('.kdar-banner');
   await expect(banner).toHaveCount(1);
   await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
@@ -77,7 +76,7 @@ test('page banner renders with a decorative art layer holding no logo', async ({
 });
 
 test('banner has heading, intro and the pattern layer when no image is set', async ({ page }) => {
-  await page.goto('/sample-page/');
+  await page.goto('/product-category/perfumes/');
   const banner = page.locator('.kdar-banner');
   await expect(banner.getByRole('heading', { level: 1 })).not.toBeEmpty();
   await expect(banner.locator('.kdar-banner__intro')).not.toBeEmpty();
