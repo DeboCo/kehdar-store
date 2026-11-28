@@ -147,6 +147,9 @@ function kdar_seed_pattern( $slug ) {
  * Sets the text of a heading or paragraph block, keeping its tags and classes.
  */
 function kdar_seed_set_text( array &$block, $text ) {
+	if ( ! empty( $block['innerBlocks'] ) ) {
+		throw new RuntimeException( 'Seed: ' . $block['blockName'] . ' block has inner blocks; text can only be set on a leaf block' );
+	}
 	$html = preg_replace( '#(<(h[1-6]|p)\b[^>]*>).*(</\2>)#s', '${1}' . addcslashes( esc_html( $text ), '\\$' ) . '${3}', (string) $block['innerHTML'], 1, $n );
 	if ( 1 !== $n ) {
 		throw new RuntimeException( 'Seed: could not set the text of a ' . $block['blockName'] . ' block' );
@@ -199,16 +202,21 @@ function kdar_seed_content( $slug, array $texts ) {
 
 /**
  * Creates a content page. Non-destructive: an existing page is repaired only when it is empty (auto-draft) or is
- * WordPress's own untouched draft privacy page; a page with real content is never overwritten.
+ * WordPress's own draft privacy page and has never been edited; a page with real content is never overwritten.
  * Bodies are neutral placeholders: no facts about K.DAR are invented, and every page carries the draft notice.
  */
 function kdar_seed_page( $slug, $title, $content, $template = '' ) {
 	$existing = get_page_by_path( $slug, OBJECT, 'page' );
+	$write    = true;
 	if ( $existing ) {
-		$id         = (int) $existing->ID;
-		$wp_privacy = (int) get_option( 'wp_page_for_privacy_policy' ) === $id && 'draft' === $existing->post_status;
-		if ( '' === trim( $existing->post_content ) || 'auto-draft' === $existing->post_status || $wp_privacy ) {
+		$id = (int) $existing->ID;
+		// WordPress's own draft privacy page counts as untouched only while it has never been saved since creation.
+		$untouched_wp_draft = (int) get_option( 'wp_page_for_privacy_policy' ) === $id && 'draft' === $existing->post_status && $existing->post_modified_gmt === $existing->post_date_gmt;
+		$write              = '' === trim( $existing->post_content ) || 'auto-draft' === $existing->post_status || $untouched_wp_draft;
+		if ( $write ) {
 			$id = wp_update_post( array( 'ID' => $id, 'post_title' => $title, 'post_content' => $content, 'post_status' => 'publish' ), true );
+		} else {
+			error_log( 'Seed: left page "' . $slug . '" alone (it has content)' );
 		}
 	} else {
 		$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $content ), true );
@@ -216,7 +224,8 @@ function kdar_seed_page( $slug, $title, $content, $template = '' ) {
 	if ( is_wp_error( $id ) || ! $id ) {
 		throw new RuntimeException( 'Seed: could not save page ' . $slug . ( is_wp_error( $id ) ? ': ' . $id->get_error_message() : '' ) );
 	}
-	if ( $template && ! get_post_meta( $id, '_wp_page_template', true ) ) {
+	// The template is set only when the page was created or repaired here, never on a page that already had content.
+	if ( $write && $template ) {
 		update_post_meta( $id, '_wp_page_template', $template );
 	}
 	return (int) $id;
