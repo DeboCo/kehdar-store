@@ -3,13 +3,16 @@ Theme Name: K.DAR
 Author: K.DAR
 Description: Block theme for the K.DAR perfumes and cosmetics store (Egypt).
 Version: 0.1.0
-Requires at least: 6.8
-Tested up to: 6.9
+Requires at least: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: kdar
 */
+
+/* WordPress 7.0 is the real minimum: the shop filters need WooCommerce 11.3.1, whose plugin header says
+   "Requires at least: 7.0" (tested up to 7.1). The theme's own blocks (core/details, theme.json v3) need less. */
 
 :root[dir="rtl"] body {
 	font-family: var(--wp--preset--font-family--body-ar);

@@ -55,8 +55,8 @@
 }
 .kdar-shop-grid .wc-block-product-template { row-gap: 48px; column-gap: 24px; }
 .kdar-shop--archive .kdar-shop-grid { margin-top: 8px; }
-.kdar-shop--archive .wp-block-query-pagination { margin-top: 48px; }
-.kdar-shop--archive .wp-block-query-pagination a { color: var(--wp--preset--color--ink); }
+.kdar-shop-grid .wp-block-query-pagination { margin-top: 48px; }
+.kdar-shop-grid .wp-block-query-pagination a { color: var(--wp--preset--color--ink); }
 
 .kdar-shop__empty { padding-block: 56px; }
 .kdar-shop__empty > * { margin-block: 0 12px; }
@@ -97,8 +97,9 @@
 	width: 6px;
 	height: 6px;
 	margin-inline-start: 2px;
-	border-inline-end: 1.5px solid currentColor;
-	border-block-end: 1.5px solid currentColor;
+	/* Physical borders on purpose: the chevron points down when closed and up when open in both directions. */
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
 	transform: translateY(-2px) rotate(45deg);
 	transition: transform 0.2s;
 }
@@ -183,6 +184,7 @@
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
+	min-width: 44px;
 	padding: 4px 0;
 	border: 0;
 	background: none;
@@ -308,4 +310,19 @@
 	body:has(.kdar-filters.is-open) { overflow: hidden; }
 	.kdar-filters__status { padding-block: 12px 20px; }
 	.kdar-filters.is-enhanced .kdar-filters__status { margin-top: 12px; }
+}
+
+/* Finger-sized hit areas for the links on the new pages (pagination, card category), without changing the layout. */
+@media (max-width: 960px) {
+	.kdar-shop-grid .wp-block-query-pagination { gap: 0 4px; }
+	.kdar-shop-grid .wp-block-query-pagination a,
+	.kdar-shop-grid .wp-block-query-pagination .page-numbers {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		padding-inline: 8px;
+	}
+	.kdar-card__kind a { display: inline-block; min-width: 44px; padding: 16px 8px; margin: -16px -8px; }
 }

@@ -29,7 +29,9 @@ test('filter by shade narrows results and shows a chip', async ({ page }) => {
 });
 
 test('zero results state', async ({ page }) => {
-  // Shade Rose is only on the lipstick (Women); Gender Men is only on the simple perfume: together, nothing.
+  // Reached by URL on purpose: the filter UI hides options that cannot match the current selection (a correct
+  // WooCommerce behaviour), so no click path leads to an empty result; the URL is what the filters produce.
+  // Shade Rose is only on the lipstick (Women); Gender Men only on the simple perfume.
   await page.goto('/shop/?filter_shade=rose&query_type_shade=or&filter_gender=men&query_type_gender=or');
   await expect(cards(page)).toHaveCount(0);
   await expect(page.locator('.kdar-shop__empty')).toBeVisible();
@@ -122,10 +124,11 @@ test('phone filter button opens the panel', async ({ page }) => {
   await expect(panel).toHaveAttribute('role', 'dialog');
   await expect(panel).toHaveAttribute('aria-modal', 'true');
   await expect(panel.locator('.kdar-filters__close')).toBeFocused();
-  // Choosing a filter works inside the panel.
+  // Choosing a filter works inside the panel, and the panel stays open.
   await panel.locator('summary', { hasText: /^Shade$/ }).click();
   await panel.getByRole('checkbox', { name: 'Rose' }).check();
   await expect(cards(page)).toHaveCount(1);
+  await expect(panel).toBeVisible();
   // Escape closes and focus returns to the button.
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
@@ -136,11 +139,127 @@ test('phone filter button opens the panel', async ({ page }) => {
   await toggle.click();
   await panel.getByRole('button', { name: 'Show results' }).click();
   await expect(panel).toBeHidden();
-  // Controls are finger-sized.
-  await toggle.click();
-  for (const el of [panel.locator('.kdar-filters__close'), panel.locator('summary').first(), panel.locator('select.orderby')]) {
-    expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
+
+test('phone panel keeps focus inside: Tab and Shift+Tab wrap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/shop/');
+  await page.locator('.kdar-filters__toggle').click();
+  const panel = page.locator('.kdar-filters__panel');
+  const close = panel.locator('.kdar-filters__close');
+  const done = panel.locator('.kdar-filters__done');
+  await expect(close).toBeFocused();
+  const inside = () => page.evaluate(() => !!document.activeElement?.closest('.kdar-filters__panel'));
+  // Shift+Tab from Close wraps to the last control (Show results).
+  await page.keyboard.press('Shift+Tab');
+  await expect(done).toBeFocused();
+  // Tab from the last control wraps to Close.
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
+  // Walk through every control in both directions: focus never leaves the dialog.
+  const count = await panel.locator('summary, select, button').count();
+  for (let i = 0; i < count + 2; i++) {
+    await page.keyboard.press('Tab');
+    expect(await inside()).toBe(true);
   }
+  for (let i = 0; i < count + 2; i++) {
+    await page.keyboard.press('Shift+Tab');
+    expect(await inside()).toBe(true);
+  }
+});
+
+test('phone controls are finger-sized (44 x 44) with a filter applied', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/shop/?filter_shade=rose&query_type_shade=or');
+  await expect(cards(page)).toHaveCount(1);
+  const toggle = page.locator('.kdar-filters__toggle');
+  await toggle.click();
+  const panel = page.locator('.kdar-filters__panel');
+  // Open every dropdown so all their controls are on screen.
+  for (const sum of await panel.locator('summary').all()) {
+    if (await sum.isVisible()) await sum.click();
+  }
+  const small = async (root: ReturnType<Page['locator']>) =>
+    root.locator('button, summary, select, a, label, input').evaluateAll((els) => {
+      const out: string[] = [];
+      for (const el of els as HTMLElement[]) {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height || getComputedStyle(el).visibility === 'hidden') continue;
+        // A checkbox is operated through its label, which is its hit area.
+        const target = el.matches('input[type=checkbox]') && el.closest('label') ? (el.closest('label') as HTMLElement) : el;
+        const t = target.getBoundingClientRect();
+        if (t.width < 43.5 || t.height < 43.5) out.push(`${el.tagName.toLowerCase()}.${el.className} ${Math.round(t.width)}x${Math.round(t.height)}`);
+      }
+      return out;
+    });
+  expect(await small(panel)).toEqual([]);
+  // Chips and Clear all sit outside the panel.
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  const status = page.locator('.kdar-filters__status');
+  await expect(status.locator('.wc-block-product-filter-removable-chips__item')).toHaveCount(1);
+  await expect(status.getByRole('button', { name: 'Clear all' })).toBeVisible();
+  expect(await small(status)).toEqual([]);
+  expect(await small(toggle)).toEqual([]);
+  // The card's category link has a 44 x 44 hit area too.
+  expect(await small(cards(page).first().locator('.kdar-card__kind'))).toEqual([]);
+});
+
+test('pagination links are finger-sized on a phone', async ({ page }, info) => {
+  // The shop has six products and one page, so build a page whose grid shows two at a time.
+  const login = await page.request.post('/wp-login.php', { form: { log: 'admin', pwd: 'password', 'wp-submit': 'Log In' } });
+  expect(login.ok()).toBe(true);
+  await page.goto('/wp-admin/');
+  const nonce = await (await page.request.get('/wp-admin/admin-ajax.php?action=rest-nonce')).text();
+  const query =
+    '{"perPage":2,"pages":0,"offset":0,"postType":"product","order":"desc","orderBy":"date","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}}';
+  const content = `<!-- wp:woocommerce/product-collection {"queryId":9,"query":${query},"tagName":"div","displayLayout":{"type":"flex","columns":2,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"className":"kdar-shop-grid"} -->
+<div class="wp-block-woocommerce-product-collection kdar-shop-grid"><!-- wp:woocommerce/product-template -->
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+<!-- /wp:woocommerce/product-template -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination --></div>
+<!-- /wp:woocommerce/product-collection -->`;
+  const slug = `paging-test-${info.project.name}`;
+  const res = await page.request.post('/wp-json/wp/v2/pages', { headers: { 'X-WP-Nonce': nonce }, data: { title: 'Paging test', slug, status: 'publish', content } });
+  expect(res.ok(), await res.text()).toBe(true);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/${slug}/`);
+  const links = page.locator('.kdar-shop-grid .wp-block-query-pagination a');
+  await expect(links.first()).toBeVisible();
+  const sizes = await links.evaluateAll((els) =>
+    els.map((e) => {
+      const r = e.getBoundingClientRect();
+      return [Math.round(r.width), Math.round(r.height)];
+    }),
+  );
+  expect(sizes.length).toBeGreaterThan(0);
+  for (const [w, h] of sizes) {
+    expect(w).toBeGreaterThanOrEqual(44);
+    expect(h).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('disclosure chevron points down when closed and up when open, in both directions', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/shop/');
+  const sum = page.locator('.kdar-filter > summary').first();
+  const chev = () =>
+    sum.evaluate((el) => {
+      const s = getComputedStyle(el, '::after');
+      return { transform: s.transform, right: s.borderRightWidth, bottom: s.borderBottomWidth, left: s.borderLeftWidth, top: s.borderTopWidth };
+    });
+  // The same values on en and ar: a square with right and bottom borders turned 45 degrees is a down chevron.
+  const closed = await chev();
+  expect([closed.right, closed.bottom, closed.left, closed.top]).toEqual(['1px', '1px', '0px', '0px']) // Chrome renders 1.5px borders as 1px;
+  expect(closed.transform).toBe('matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, -2)');
+  await sum.click();
+  await expect(sum.locator('xpath=..')).toHaveAttribute('open', '');
+  // Poll through the 0.2 s transition.
+  await expect.poll(async () => (await chev()).transform).toBe('matrix(-0.707107, -0.707107, 0.707107, -0.707107, 0, 1)');
 });
 
 test('desktop dropdown opens one at a time and Escape closes it', async ({ page }, info) => {

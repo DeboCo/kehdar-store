@@ -133,7 +133,7 @@ add_filter(
 			}
 		}
 		if ( false !== strpos( $content, 'woocommerce-placeholder' ) ) {
-			$content = preg_replace( '#<img\b[^>]*>#', '<span class="kdar-slot__art" aria-hidden="true"></span><span class="kdar-slot__sign">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</span>', $content, 1 );
+			$content = preg_replace( '#<img\b[^>]*>#', '<span class="kdar-slot__art" aria-hidden="true"></span><span class="kdar-slot__sign" aria-hidden="true">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</span>', $content, 1 );
 			$content = preg_replace( '#class="([^"]*wc-block-components-product-image[^"]*)"#', 'class="$1 kdar-slot"', $content, 1 );
 		}
 		if ( '' !== $tag ) {
@@ -169,6 +169,11 @@ add_filter(
 // Search results always list the products found, with the filters, even when only one matches.
 add_filter( 'woocommerce_redirect_single_search_result', '__return_false' );
 
+/** Query id of the home page's shop collection (collection and filter bar must agree). */
+function kdar_home_shop_query_id() {
+	return 2;
+}
+
 /** The home page's shop collection query (one place: the collection and its filter bar must agree). */
 function kdar_home_shop_query() {
 	return array(
@@ -203,9 +208,15 @@ function kdar_home_shop_query() {
 add_filter(
 	'render_block_context',
 	function ( $context, $parsed_block ) {
-		if ( 'woocommerce/product-filters' === $parsed_block['blockName'] && false !== strpos( $parsed_block['attrs']['className'] ?? '', 'kdar-filters--home' ) ) {
+		if ( 'woocommerce/product-filters' !== ( $parsed_block['blockName'] ?? '' ) ) {
+			return $context;
+		}
+		// Match the class as a whole word, so a longer class name never triggers it by accident.
+		$classes = preg_split( '/\s+/', (string) ( $parsed_block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+		if ( in_array( 'kdar-filters--home', $classes, true ) ) {
+			// taxQuery is an object ({}) in the collection's own JSON; the context wants plain arrays.
 			$context['query']   = json_decode( wp_json_encode( kdar_home_shop_query() ), true );
-			$context['queryId'] = 2;
+			$context['queryId'] = kdar_home_shop_query_id();
 		}
 		return $context;
 	},
