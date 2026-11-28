@@ -11,7 +11,7 @@
 		if ( ! list || ! dots ) {
 			return;
 		}
-		var label = dots.getAttribute( 'data-label' ) || 'Go to slide %d';
+		var label = dots.getAttribute( 'data-label' ) || 'Page %d';
 		var rtl = getComputedStyle( list ).direction === 'rtl';
 		var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 		var buttons = [];

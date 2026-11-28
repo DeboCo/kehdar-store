@@ -10,7 +10,10 @@ function kdar_seed_term( $name, $slug, $taxonomy, $parent = 0 ) {
 		return (int) $existing->term_id;
 	}
 	$res = wp_insert_term( $name, $taxonomy, array( 'slug' => $slug, 'parent' => $parent ) );
-	return is_wp_error( $res ) ? 0 : (int) $res['term_id'];
+	if ( is_wp_error( $res ) ) {
+		throw new RuntimeException( sprintf( 'Seed: could not create %s "%s": %s', $taxonomy, $slug, $res->get_error_message() ) );
+	}
+	return (int) $res['term_id'];
 }
 
 function kdar_seed_attribute( $label, $slug, array $terms ) {
@@ -84,6 +87,26 @@ function kdar_seed_simple( $sku, $name, $price, $cat, $tags, $stock = 'instock' 
 	$p->save();
 }
 
+/**
+ * Adds a visible, non-variation attribute (e.g. Gender) to an existing seeded product. Idempotent.
+ * The shop filters need products carrying terms for every filter.
+ */
+function kdar_seed_add_attribute( $sku, $attr_slug, array $term_names ) {
+	$id = wc_get_product_id_by_sku( $sku );
+	if ( ! $id ) {
+		throw new RuntimeException( 'Seed: no product with SKU ' . $sku );
+	}
+	$p   = wc_get_product( $id );
+	$tax = wc_attribute_taxonomy_name( $attr_slug );
+	$all = $p->get_attributes();
+	if ( isset( $all[ $tax ] ) ) {
+		return;
+	}
+	$all[ $tax ] = kdar_seed_attr_object( $attr_slug, $term_names, false );
+	$p->set_attributes( $all );
+	$p->save();
+}
+
 function kdar_seed_shipping() {
 	foreach ( WC_Shipping_Zones::get_zones() as $z ) {
 		if ( 'Egypt' === $z['zone_name'] ) {
@@ -112,6 +135,9 @@ function kdar_seed(): void {
 	update_option( 'woocommerce_specific_allowed_countries', array( 'EG' ) );
 	update_option( 'woocommerce_ship_to_countries', '' );
 	update_option( 'woocommerce_currency', 'EGP' );
+	// Prices read "EGP 1,100": symbol before, a space, no decimals.
+	update_option( 'woocommerce_price_num_decimals', '0' );
+	update_option( 'woocommerce_currency_pos', 'left_space' );
 	update_option( 'woocommerce_enable_guest_checkout', 'yes' );
 	update_option( 'woocommerce_coming_soon', 'no' );
 	update_option( 'woocommerce_store_pages_only', 'no' );
@@ -155,4 +181,12 @@ function kdar_seed(): void {
 	kdar_seed_simple( 'KD-SAMPLE-CREAM', 'Sample cream', '900', $cosmetics, $tags );
 	kdar_seed_simple( 'KD-SAMPLE-SOLDOUT', 'Sample sold out', '750', $perfumes, $tags, 'outofstock' );
 	kdar_seed_simple( 'KD-SAMPLE-LONGNAME', $long_title, '1100', $cosmetics, $tags );
+
+	// Gender terms for the shop filters (Shade comes with the lipstick, Size with the variable perfume).
+	kdar_seed_add_attribute( 'KD-SAMPLE-PERFUME-VAR', 'gender', array( 'Women' ) );
+	kdar_seed_add_attribute( 'KD-SAMPLE-PERFUME', 'gender', array( 'Men' ) );
+	kdar_seed_add_attribute( 'KD-SAMPLE-SOLDOUT', 'gender', array( 'Unisex' ) );
+	kdar_seed_add_attribute( 'KD-SAMPLE-LIPSTICK', 'gender', array( 'Women' ) );
+	kdar_seed_add_attribute( 'KD-SAMPLE-CREAM', 'gender', array( 'Unisex' ) );
+	kdar_seed_add_attribute( 'KD-SAMPLE-LONGNAME', 'gender', array( 'Women' ) );
 }
