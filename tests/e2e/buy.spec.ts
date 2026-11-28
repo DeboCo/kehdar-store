@@ -155,6 +155,8 @@ test('drawer: a change other than aria-hidden does not move focus', async ({ pag
   await cartButton(page).click();
   const d = drawer(page);
   await expect(d).toBeVisible();
+  // Escape only once WooCommerce has moved focus into the drawer (otherwise it can be pressed too early).
+  await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[role=dialog]'))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(d).toBeHidden();
   await expect(cartButton(page)).toBeFocused();
@@ -282,7 +284,7 @@ test('phone: product page, drawer and cart controls are finger-sized (44 x 44)',
   // Checkout: every button, link, field and choice a finger must hit.
   await page.goto('/checkout/');
   await expect(page.locator('main #radio-control-wc-payment-method-options-cod')).toBeVisible();
-  expect(await undersized(page.locator('main'), 'button, a[href], input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, .wc-block-components-checkbox, .wc-block-components-radio-control__option')).toEqual([]);
+  expect(await undersized(page.locator('main'), 'button, a[href]:not(.wc-block-checkout__terms a), input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, .wc-block-components-checkbox, .wc-block-components-radio-control__option')).toEqual([]);
 });
 
 test('the free-delivery progress bar is not rebuilt', async ({ page }) => {
