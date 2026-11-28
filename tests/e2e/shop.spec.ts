@@ -226,20 +226,26 @@ test('pagination links are finger-sized on a phone', async ({ page }, info) => {
   const slug = `paging-test-${info.project.name}`;
   const res = await page.request.post('/wp-json/wp/v2/pages', { headers: { 'X-WP-Nonce': nonce }, data: { title: 'Paging test', slug, status: 'publish', content } });
   expect(res.ok(), await res.text()).toBe(true);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`/${slug}/`);
-  const links = page.locator('.kdar-shop-grid .wp-block-query-pagination a');
-  await expect(links.first()).toBeVisible();
-  const sizes = await links.evaluateAll((els) =>
-    els.map((e) => {
-      const r = e.getBoundingClientRect();
-      return [Math.round(r.width), Math.round(r.height)];
-    }),
-  );
-  expect(sizes.length).toBeGreaterThan(0);
-  for (const [w, h] of sizes) {
-    expect(w).toBeGreaterThanOrEqual(44);
-    expect(h).toBeGreaterThanOrEqual(44);
+  const pageId = (await res.json()).id;
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/${slug}/`);
+    const links = page.locator('.kdar-shop-grid .wp-block-query-pagination a');
+    await expect(links.first()).toBeVisible();
+    const sizes = await links.evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return [Math.round(r.width), Math.round(r.height)];
+      }),
+    );
+    expect(sizes.length).toBeGreaterThan(0);
+    for (const [w, h] of sizes) {
+      expect(w).toBeGreaterThanOrEqual(44);
+      expect(h).toBeGreaterThanOrEqual(44);
+    }
+  } finally {
+    // The test page never outlives the test.
+    await page.request.delete(`/wp-json/wp/v2/pages/${pageId}?force=true`, { headers: { 'X-WP-Nonce': nonce } });
   }
 });
 
@@ -254,7 +260,7 @@ test('disclosure chevron points down when closed and up when open, in both direc
     });
   // The same values on en and ar: a square with right and bottom borders turned 45 degrees is a down chevron.
   const closed = await chev();
-  expect([closed.right, closed.bottom, closed.left, closed.top]).toEqual(['1px', '1px', '0px', '0px']) // Chrome renders 1.5px borders as 1px;
+  expect([closed.right, closed.bottom, closed.left, closed.top]).toEqual(['1px', '1px', '0px', '0px']);
   expect(closed.transform).toBe('matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, -2)');
   await sum.click();
   await expect(sum.locator('xpath=..')).toHaveAttribute('open', '');
@@ -315,3 +321,33 @@ for (const width of [390, 768, 1440]) {
     expect(cols).toBe(width > 960 ? 4 : 2);
   });
 }
+
+test('every focusable link and button in a product card has an accessible name', async ({ page }) => {
+  await page.goto('/shop/');
+  await expect(cards(page)).toHaveCount(6);
+  for (const c of await cards(page).all()) {
+    // Links that are hidden from assistive technology and out of the tab order (tabindex -1) are not focusable.
+    const focusable = c.locator('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"])').filter({ visible: true });
+    const n = await focusable.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) await expect(focusable.nth(i)).toHaveAccessibleName(/\S/);
+    // The picture link is not a second stop in the tab order: the title names the product.
+    await expect(c.locator('.wc-block-components-product-image a')).toHaveAttribute('tabindex', '-1');
+    await expect(c.locator('.wc-block-components-product-image a')).toHaveAttribute('aria-hidden', 'true');
+  }
+});
+
+test('Clear all is a real button, reachable by Tab and operated with Enter, on a phone too', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/shop/?filter_shade=rose&query_type_shade=or');
+  await expect(cards(page)).toHaveCount(1);
+  const clear = page.locator('.kdar-filters__status').getByRole('button', { name: 'Clear all' });
+  await expect(clear).toBeVisible();
+  expect(await clear.evaluate((el) => el.tagName)).toBe('BUTTON');
+  // The chip's remove button comes first in the status row; Tab reaches Clear all next.
+  await page.locator('.kdar-filters__status .wc-block-product-filter-removable-chips__remove').focus();
+  await page.keyboard.press('Tab');
+  await expect(clear).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(cards(page)).toHaveCount(6);
+});

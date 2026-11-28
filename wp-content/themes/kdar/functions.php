@@ -10,7 +10,7 @@ add_action(
 	function () {
 		// filemtime() versions bust caches whenever a file changes.
 		wp_enqueue_style( 'kdar-style', get_stylesheet_uri(), array(), (string) filemtime( get_theme_file_path( 'style.css' ) ) );
-		foreach ( array( 'header', 'footer', 'banner', 'home', 'shop' ) as $kdar_css ) {
+		foreach ( array( 'header', 'footer', 'banner', 'home', 'shop', 'product', 'cart' ) as $kdar_css ) {
 			wp_enqueue_style( 'kdar-' . $kdar_css, get_theme_file_uri( 'assets/css/' . $kdar_css . '.css' ), array( 'kdar-style' ), (string) filemtime( get_theme_file_path( 'assets/css/' . $kdar_css . '.css' ) ) );
 		}
 		// Absolute URL: a relative url() in a custom property would resolve against whichever stylesheet uses it.
@@ -194,6 +194,8 @@ add_action(
 		if ( is_front_page() || is_shop() || is_product_taxonomy() || is_search() ) {
 			wp_enqueue_script( 'kdar-shop', get_theme_file_uri( 'assets/js/shop.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/shop.js' ) ), array( 'strategy' => 'defer' ) );
 		}
+		// Every page has the mini-cart drawer.
+		wp_enqueue_script( 'kdar-cart', get_theme_file_uri( 'assets/js/cart.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/cart.js' ) ), array( 'strategy' => 'defer' ) );
 		if ( is_front_page() ) {
 			wp_enqueue_script( 'kdar-carousel', get_theme_file_uri( 'assets/js/carousel.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/carousel.js' ) ), array( 'strategy' => 'defer' ) );
 		}
@@ -201,3 +203,4 @@ add_action(
 );
 
 require_once get_theme_file_path( 'inc/shop.php' );
+require_once get_theme_file_path( 'inc/product.php' );

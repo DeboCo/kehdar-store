@@ -110,7 +110,7 @@ function kdar_shop_filters_markup( $with_sort ) {
 		. '<div class="wp-block-woocommerce-product-filter-removable-chips wc-block-product-filter-removable-chips"></div>' . "\n"
 		. '<!-- /wp:woocommerce/product-filter-removable-chips -->' . "\n"
 		. '<!-- wp:woocommerce/product-filter-clear-button -->' . "\n"
-		. '<div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button">' . $clear . '</a></div></div>' . "\n"
+		. '<div class="wp-block-buttons"><div class="wp-block-button"><button type="button" class="wp-block-button__link wp-element-button">' . $clear . '</button></div></div>' . "\n"
 		. '<!-- /wp:woocommerce/product-filter-clear-button --></div>' . "\n"
 		. '<!-- /wp:woocommerce/product-filter-active --></div>' . "\n"
 		. '<!-- /wp:group --></div>' . "\n"
@@ -135,6 +135,15 @@ add_filter(
 		if ( false !== strpos( $content, 'woocommerce-placeholder' ) ) {
 			$content = preg_replace( '#<img\b[^>]*>#', '<span class="kdar-slot__art" aria-hidden="true"></span><span class="kdar-slot__sign" aria-hidden="true">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</span>', $content, 1 );
 			$content = preg_replace( '#class="([^"]*wc-block-components-product-image[^"]*)"#', 'class="$1 kdar-slot"', $content, 1 );
+		}
+		// The picture's link is a second tab stop to the same page as the title link, and a link around a
+		// placeholder has no name at all. The title link names the product, so the picture link steps aside.
+		$processor = new WP_HTML_Tag_Processor( $content );
+		if ( $processor->next_tag( 'a' ) ) {
+			$processor->set_attribute( 'aria-hidden', 'true' );
+			$processor->set_attribute( 'tabindex', '-1' );
+			$processor->remove_attribute( 'aria-label' );
+			$content = $processor->get_updated_html();
 		}
 		if ( '' !== $tag ) {
 			$content = preg_replace_callback(

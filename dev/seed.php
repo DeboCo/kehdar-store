@@ -26,8 +26,10 @@ function kdar_seed_attribute( $label, $slug, array $terms ) {
 	if ( ! taxonomy_exists( $tax ) ) {
 		register_taxonomy( $tax, array( 'product' ), array( 'hierarchical' => false, 'show_ui' => false, 'query_var' => true, 'rewrite' => false ) );
 	}
-	foreach ( $terms as $t ) {
-		kdar_seed_term( $t, sanitize_title( $t ), $tax );
+	// Terms keep the order given here ("50 ml" before "100 ml"), which the product page chips follow.
+	foreach ( $terms as $i => $t ) {
+		$term_id = kdar_seed_term( $t, sanitize_title( $t ), $tax );
+		update_term_meta( $term_id, 'order_' . $tax, $i );
 	}
 }
 
@@ -139,6 +141,11 @@ function kdar_seed(): void {
 	update_option( 'woocommerce_price_num_decimals', '0' );
 	update_option( 'woocommerce_currency_pos', 'left_space' );
 	update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+	// The checkout block asks every shopper for a phone number (delivery is by courier). All three field options are
+	// set together: if any is missing, WooCommerce re-reads the checkout block's attributes and resets the phone to optional.
+	update_option( 'woocommerce_checkout_phone_field', 'required' );
+	update_option( 'woocommerce_checkout_company_field', 'hidden' );
+	update_option( 'woocommerce_checkout_address_2_field', 'optional' );
 	update_option( 'woocommerce_coming_soon', 'no' );
 	update_option( 'woocommerce_store_pages_only', 'no' );
 	update_option( 'woocommerce_calc_taxes', 'no' );
