@@ -282,6 +282,7 @@ test('phone: product page, drawer and cart controls are finger-sized (44 x 44)',
   await expect(main.getByRole('spinbutton')).toBeVisible();
   expect(await undersized(main, 'button, a[href], input[type=number]')).toEqual([]);
   // Checkout: every button, link, field and choice a finger must hit.
+  // Inline links inside a sentence (the terms and privacy line) are exempt from the target-size rule (WCAG 2.5.8).
   await page.goto('/checkout/');
   await expect(page.locator('main #radio-control-wc-payment-method-options-cod')).toBeVisible();
   expect(await undersized(page.locator('main'), 'button, a[href]:not(.wc-block-checkout__terms a), input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, .wc-block-components-checkbox, .wc-block-components-radio-control__option')).toEqual([]);

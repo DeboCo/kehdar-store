@@ -93,6 +93,6 @@ test('phone: side list links are finger-sized (44 px)', async ({ page }) => {
 });
 
 test('a page without a banner keeps its title as the one h1', async ({ page }) => {
-  await page.goto('/sample-page/');
+  await page.goto('/my-account/');
   await expect(page.locator('main h1')).toHaveCount(1);
 });

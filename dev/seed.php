@@ -1,6 +1,7 @@
 <?php
 /**
- * Seed data for the local K.DAR sites. Idempotent: safe to run on every boot.
+ * Seed data for the local K.DAR sites. DEV ONLY: never run this on the live store.
+ * Idempotent: safe to run on every boot (existing products, and pages that have content, are left alone).
  * Run inside WordPress with WooCommerce active.
  */
 
@@ -142,24 +143,71 @@ function kdar_seed_pattern( $slug ) {
 	);
 }
 
-/** Replaces one known placeholder string exactly once; throws if the pattern no longer contains it. */
-function kdar_seed_swap( $content, $from, $to ) {
-	if ( 1 !== substr_count( $content, $from ) ) {
-		throw new RuntimeException( 'Seed: placeholder not found exactly once: ' . $from );
+/**
+ * Sets the text of a heading or paragraph block, keeping its tags and classes.
+ */
+function kdar_seed_set_text( array &$block, $text ) {
+	$html = preg_replace( '#(<(h[1-6]|p)\b[^>]*>).*(</\2>)#s', '${1}' . addcslashes( esc_html( $text ), '\\$' ) . '${3}', (string) $block['innerHTML'], 1, $n );
+	if ( 1 !== $n ) {
+		throw new RuntimeException( 'Seed: could not set the text of a ' . $block['blockName'] . ' block' );
 	}
-	return str_replace( $from, esc_html( $to ), $content );
+	$block['innerHTML']    = $html;
+	$block['innerContent'] = array( $html );
 }
 
 /**
- * Creates a content page (or completes WordPress's own draft of the same slug). Bodies are neutral placeholders:
- * no facts about K.DAR are invented here, and every page carries the draft notice from its pattern.
+ * Walks parsed blocks and sets text by the theme's own class names, not by the (translatable) English copy:
+ * 'title' and 'intro' go to .kdar-banner__title and .kdar-banner__intro, 'heading' and 'body' to the first
+ * heading and the first paragraph (not the draft notice) inside .kdar-help__body. $done records what was set.
  */
-function kdar_seed_page( $slug, $title, $intro, $content, $template = '' ) {
+function kdar_seed_fill( array $blocks, array $texts, array &$done, $in_body = false ) {
+	foreach ( $blocks as $i => $block ) {
+		$cls = (string) ( $block['attrs']['className'] ?? '' );
+		$key = '';
+		if ( false !== strpos( $cls, 'kdar-banner__title' ) ) {
+			$key = 'title';
+		} elseif ( false !== strpos( $cls, 'kdar-banner__intro' ) ) {
+			$key = 'intro';
+		} elseif ( $in_body && 'core/heading' === $block['blockName'] ) {
+			$key = 'heading';
+		} elseif ( $in_body && 'core/paragraph' === $block['blockName'] && false === strpos( $cls, 'kdar-draft-notice' ) ) {
+			$key = 'body';
+		}
+		if ( $key && isset( $texts[ $key ] ) && empty( $done[ $key ] ) ) {
+			kdar_seed_set_text( $block, $texts[ $key ] );
+			$done[ $key ] = true;
+		}
+		if ( $block['innerBlocks'] ) {
+			$block['innerBlocks'] = kdar_seed_fill( $block['innerBlocks'], $texts, $done, $in_body || false !== strpos( $cls, 'kdar-help__body' ) );
+		}
+		$blocks[ $i ] = $block;
+	}
+	return $blocks;
+}
+
+/** Fills a pattern's content with $texts and fails loudly if any of them found no block to go into. */
+function kdar_seed_content( $slug, array $texts ) {
+	$done   = array();
+	$blocks = kdar_seed_fill( parse_blocks( kdar_seed_pattern( $slug ) ), $texts, $done );
+	foreach ( array_keys( $texts ) as $key ) {
+		if ( empty( $done[ $key ] ) ) {
+			throw new RuntimeException( sprintf( 'Seed: pattern %s has no block for "%s" (class names changed?)', $slug, $key ) );
+		}
+	}
+	return serialize_blocks( $blocks );
+}
+
+/**
+ * Creates a content page. Non-destructive: an existing page is repaired only when it is empty (auto-draft) or is
+ * WordPress's own untouched draft privacy page; a page with real content is never overwritten.
+ * Bodies are neutral placeholders: no facts about K.DAR are invented, and every page carries the draft notice.
+ */
+function kdar_seed_page( $slug, $title, $content, $template = '' ) {
 	$existing = get_page_by_path( $slug, OBJECT, 'page' );
-	$id       = 0;
 	if ( $existing ) {
-		$id = (int) $existing->ID;
-		if ( 'publish' !== $existing->post_status || '' === trim( $existing->post_content ) || false === strpos( $existing->post_content, 'kdar-banner' ) ) {
+		$id         = (int) $existing->ID;
+		$wp_privacy = (int) get_option( 'wp_page_for_privacy_policy' ) === $id && 'draft' === $existing->post_status;
+		if ( '' === trim( $existing->post_content ) || 'auto-draft' === $existing->post_status || $wp_privacy ) {
 			$id = wp_update_post( array( 'ID' => $id, 'post_title' => $title, 'post_content' => $content, 'post_status' => 'publish' ), true );
 		}
 	} else {
@@ -168,17 +216,15 @@ function kdar_seed_page( $slug, $title, $intro, $content, $template = '' ) {
 	if ( is_wp_error( $id ) || ! $id ) {
 		throw new RuntimeException( 'Seed: could not save page ' . $slug . ( is_wp_error( $id ) ? ': ' . $id->get_error_message() : '' ) );
 	}
-	if ( $template ) {
+	if ( $template && ! get_post_meta( $id, '_wp_page_template', true ) ) {
 		update_post_meta( $id, '_wp_page_template', $template );
 	}
 	return (int) $id;
 }
 
 function kdar_seed_pages() {
-	$banner_title = 'House of K.DAR';
-	$banner_intro = 'Short introduction to this page.';
-	$help         = kdar_seed_pattern( 'kdar/help-page' );
-	$pages        = array(
+	$legal = 'This page is a placeholder awaiting the legal text from K.DAR.';
+	$pages = array(
 		'contact-us'           => array( 'Contact us', 'Ways to reach K.DAR will be added here.', 'Contact details', 'Contact details will be added here.' ),
 		'help-centre'          => array( 'Help centre', 'Answers to common questions will be added here.', 'Questions and answers', 'Questions and answers will be added here.' ),
 		'returns-policy'       => array( 'Returns policy', 'The returns policy will be added here.', 'Returns', 'The returns policy will be added here.' ),
@@ -186,22 +232,19 @@ function kdar_seed_pages() {
 		'online-benefits'      => array( 'Online benefits', 'The benefits of shopping online will be added here.', 'Online benefits', 'The benefits of shopping online will be added here.' ),
 		'store-locator'        => array( 'Store locator', 'Store locations will be added here.', 'Our stores', 'Store locations will be added here.' ),
 		'careers'              => array( 'Careers', 'Open roles will be added here.', 'Open roles', 'Open roles will be added here.' ),
-		'privacy-policy'       => array( 'Privacy policy', 'This page is a placeholder awaiting the legal text from K.DAR.', 'Privacy policy', 'This is a placeholder. The privacy policy will be supplied by K.DAR.' ),
-		'user-content-terms'   => array( 'User content terms', 'This page is a placeholder awaiting the legal text from K.DAR.', 'User content terms', 'This is a placeholder. The user content terms will be supplied by K.DAR.' ),
-		'cookies-policy'       => array( 'Cookies policy', 'This page is a placeholder awaiting the legal text from K.DAR.', 'Cookies policy', 'This is a placeholder. The cookies policy will be supplied by K.DAR.' ),
-		'terms-of-sale'        => array( 'Terms of sale', 'This page is a placeholder awaiting the legal text from K.DAR.', 'Terms of sale', 'This is a placeholder. The terms of sale will be supplied by K.DAR.' ),
+		'privacy-policy'       => array( 'Privacy policy', $legal, 'Privacy policy', 'This is a placeholder. The privacy policy will be supplied by K.DAR.' ),
+		'user-content-terms'   => array( 'User content terms', $legal, 'User content terms', 'This is a placeholder. The user content terms will be supplied by K.DAR.' ),
+		'cookies-policy'       => array( 'Cookies policy', $legal, 'Cookies policy', 'This is a placeholder. The cookies policy will be supplied by K.DAR.' ),
+		'terms-of-sale'        => array( 'Terms of sale', $legal, 'Terms of sale', 'This is a placeholder. The terms of sale will be supplied by K.DAR.' ),
 	);
 	foreach ( $pages as $slug => $p ) {
-		$c = kdar_seed_swap( $help, $banner_title, $p[0] );
-		$c = kdar_seed_swap( $c, $banner_intro, $p[1] );
-		$c = kdar_seed_swap( $c, 'Section heading', $p[2] );
-		$c = kdar_seed_swap( $c, 'The page text will be added here.', $p[3] );
-		kdar_seed_page( $slug, $p[0], $p[1], $c );
+		$c = kdar_seed_content( 'kdar/help-page', array( 'title' => $p[0], 'intro' => $p[1], 'heading' => $p[2], 'body' => $p[3] ) );
+		kdar_seed_page( $slug, $p[0], $c );
 	}
 
-	$house = kdar_seed_pattern( 'kdar/page-banner' ) . "\n\n" . kdar_seed_pattern( 'kdar/house-story' );
-	$house = kdar_seed_swap( $house, $banner_intro, 'An introduction to the House of K.DAR will be added here.' );
-	kdar_seed_page( 'the-story-of-k-dar', 'The story of K.DAR', '', $house, 'page-house' );
+	// The House page: banner (its title stays "House of K.DAR") then the story sections.
+	$banner = kdar_seed_content( 'kdar/page-banner', array( 'intro' => 'An introduction to the House of K.DAR will be added here.' ) );
+	kdar_seed_page( 'the-story-of-k-dar', 'The story of K.DAR', $banner . "\n\n" . kdar_seed_pattern( 'kdar/house-story' ), 'page-house' );
 }
 
 function kdar_seed(): void {
