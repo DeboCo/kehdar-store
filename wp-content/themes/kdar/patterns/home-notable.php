@@ -10,7 +10,11 @@
  */
 
 $kdar_new_tag = get_term_by( 'slug', 'new', 'product_tag' );
-$kdar_tax     = $kdar_new_tag ? '{"product_tag":[' . (int) $kdar_new_tag->term_id . ']}' : '{}';
+$kdar_tax     = $kdar_new_tag ? '{"product_tag":[' . (int) $kdar_new_tag->term_id . ']}' : '';
+// Without the "new" tag the section is left out: an empty tax query would list every product.
+if ( '' === $kdar_tax ) {
+	return;
+}
 ?>
 <!-- wp:group {"anchor":"notable","tagName":"section","className":"kdar-section kdar-notable"} -->
 <section id="notable" class="wp-block-group kdar-section kdar-notable"><!-- wp:heading {"textColor":"ink","className":"kdar-section__title"} -->
