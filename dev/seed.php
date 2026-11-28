@@ -125,6 +125,85 @@ function kdar_seed_shipping() {
 	update_option( 'woocommerce_flat_rate_' . $flat . '_settings', array( 'title' => 'Flat rate', 'tax_status' => 'none', 'cost' => '75' ) );
 }
 
+/**
+ * The content of a theme pattern with nested pattern references expanded. Fails loudly if it is missing.
+ */
+function kdar_seed_pattern( $slug ) {
+	$p = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
+	if ( ! $p || empty( $p['content'] ) ) {
+		throw new RuntimeException( 'Seed: pattern not found: ' . $slug );
+	}
+	return preg_replace_callback(
+		'#<!-- wp:pattern \{"slug":"([^"]+)"\} /-->#',
+		static function ( $m ) {
+			return kdar_seed_pattern( $m[1] );
+		},
+		$p['content']
+	);
+}
+
+/** Replaces one known placeholder string exactly once; throws if the pattern no longer contains it. */
+function kdar_seed_swap( $content, $from, $to ) {
+	if ( 1 !== substr_count( $content, $from ) ) {
+		throw new RuntimeException( 'Seed: placeholder not found exactly once: ' . $from );
+	}
+	return str_replace( $from, esc_html( $to ), $content );
+}
+
+/**
+ * Creates a content page (or completes WordPress's own draft of the same slug). Bodies are neutral placeholders:
+ * no facts about K.DAR are invented here, and every page carries the draft notice from its pattern.
+ */
+function kdar_seed_page( $slug, $title, $intro, $content, $template = '' ) {
+	$existing = get_page_by_path( $slug, OBJECT, 'page' );
+	$id       = 0;
+	if ( $existing ) {
+		$id = (int) $existing->ID;
+		if ( 'publish' !== $existing->post_status || '' === trim( $existing->post_content ) || false === strpos( $existing->post_content, 'kdar-banner' ) ) {
+			$id = wp_update_post( array( 'ID' => $id, 'post_title' => $title, 'post_content' => $content, 'post_status' => 'publish' ), true );
+		}
+	} else {
+		$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $content ), true );
+	}
+	if ( is_wp_error( $id ) || ! $id ) {
+		throw new RuntimeException( 'Seed: could not save page ' . $slug . ( is_wp_error( $id ) ? ': ' . $id->get_error_message() : '' ) );
+	}
+	if ( $template ) {
+		update_post_meta( $id, '_wp_page_template', $template );
+	}
+	return (int) $id;
+}
+
+function kdar_seed_pages() {
+	$banner_title = 'House of K.DAR';
+	$banner_intro = 'Short introduction to this page.';
+	$help         = kdar_seed_pattern( 'kdar/help-page' );
+	$pages        = array(
+		'contact-us'           => array( 'Contact us', 'Ways to reach K.DAR will be added here.', 'Contact details', 'Contact details will be added here.' ),
+		'help-centre'          => array( 'Help centre', 'Answers to common questions will be added here.', 'Questions and answers', 'Questions and answers will be added here.' ),
+		'returns-policy'       => array( 'Returns policy', 'The returns policy will be added here.', 'Returns', 'The returns policy will be added here.' ),
+		'delivery-information' => array( 'Delivery information', 'Delivery information will be added here.', 'Delivery', 'Delivery information will be added here.' ),
+		'online-benefits'      => array( 'Online benefits', 'The benefits of shopping online will be added here.', 'Online benefits', 'The benefits of shopping online will be added here.' ),
+		'store-locator'        => array( 'Store locator', 'Store locations will be added here.', 'Our stores', 'Store locations will be added here.' ),
+		'careers'              => array( 'Careers', 'Open roles will be added here.', 'Open roles', 'Open roles will be added here.' ),
+		'privacy-policy'       => array( 'Privacy policy', 'This page is a placeholder awaiting the legal text from K.DAR.', 'Privacy policy', 'This is a placeholder. The privacy policy will be supplied by K.DAR.' ),
+		'user-content-terms'   => array( 'User content terms', 'This page is a placeholder awaiting the legal text from K.DAR.', 'User content terms', 'This is a placeholder. The user content terms will be supplied by K.DAR.' ),
+		'cookies-policy'       => array( 'Cookies policy', 'This page is a placeholder awaiting the legal text from K.DAR.', 'Cookies policy', 'This is a placeholder. The cookies policy will be supplied by K.DAR.' ),
+		'terms-of-sale'        => array( 'Terms of sale', 'This page is a placeholder awaiting the legal text from K.DAR.', 'Terms of sale', 'This is a placeholder. The terms of sale will be supplied by K.DAR.' ),
+	);
+	foreach ( $pages as $slug => $p ) {
+		$c = kdar_seed_swap( $help, $banner_title, $p[0] );
+		$c = kdar_seed_swap( $c, $banner_intro, $p[1] );
+		$c = kdar_seed_swap( $c, 'Section heading', $p[2] );
+		$c = kdar_seed_swap( $c, 'The page text will be added here.', $p[3] );
+		kdar_seed_page( $slug, $p[0], $p[1], $c );
+	}
+
+	$house = kdar_seed_pattern( 'kdar/page-banner' ) . "\n\n" . kdar_seed_pattern( 'kdar/house-story' );
+	$house = kdar_seed_swap( $house, $banner_intro, 'An introduction to the House of K.DAR will be added here.' );
+	kdar_seed_page( 'the-story-of-k-dar', 'The story of K.DAR', '', $house, 'page-house' );
+}
+
 function kdar_seed(): void {
 	// Make sure WooCommerce tables and store pages exist.
 	if ( ! get_option( 'woocommerce_shop_page_id' ) ) {
@@ -196,4 +275,6 @@ function kdar_seed(): void {
 	kdar_seed_add_attribute( 'KD-SAMPLE-LIPSTICK', 'gender', array( 'Women' ) );
 	kdar_seed_add_attribute( 'KD-SAMPLE-CREAM', 'gender', array( 'Unisex' ) );
 	kdar_seed_add_attribute( 'KD-SAMPLE-LONGNAME', 'gender', array( 'Women' ) );
+
+	kdar_seed_pages();
 }

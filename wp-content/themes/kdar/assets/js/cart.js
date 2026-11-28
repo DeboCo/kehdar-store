@@ -26,9 +26,13 @@
 		}
 	}
 
-	function onDrawerChange( d ) {
+	function onDrawerChange( d, records ) {
 		ensureName( d );
-		if ( d.getAttribute( 'aria-hidden' ) !== 'true' ) {
+		// Focus goes back only when aria-hidden itself changed (the drawer closed), not for a class, role or label change.
+		var hiddenChanged = ( records || [] ).some( function ( r ) {
+			return r.attributeName === 'aria-hidden';
+		} );
+		if ( ! hiddenChanged || d.getAttribute( 'aria-hidden' ) !== 'true' ) {
 			return;
 		}
 		var a = document.activeElement;
@@ -50,8 +54,8 @@
 		if ( attrObserver ) {
 			attrObserver.disconnect();
 		}
-		attrObserver = new MutationObserver( function () {
-			onDrawerChange( d );
+		attrObserver = new MutationObserver( function ( records ) {
+			onDrawerChange( d, records );
 		} );
 		attrObserver.observe( d, { attributes: true, attributeFilter: [ 'aria-hidden', 'aria-label', 'aria-labelledby', 'class', 'role' ] } );
 	}
@@ -106,7 +110,12 @@
 
 	function start() {
 		syncAddToCart();
-		new MutationObserver( syncAddToCart ).observe( document.body, { subtree: true, attributes: true, attributeFilter: [ 'class', 'disabled' ], childList: true } );
+		// Only a product page has the Add to cart form; watch that form, not the whole page.
+		var button = document.querySelector( '.single_add_to_cart_button' );
+		var form = button && button.closest( 'form' );
+		if ( form ) {
+			new MutationObserver( syncAddToCart ).observe( form, { subtree: true, attributes: true, attributeFilter: [ 'class', 'disabled' ], childList: true } );
+		}
 		bind();
 		// The drawer can be added or replaced later (client render, router region).
 		new MutationObserver( bind ).observe( document.body, { childList: true, subtree: true } );

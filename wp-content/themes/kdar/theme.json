@@ -1,6 +1,13 @@
 {
   "$schema": "https://schemas.wp.org/trunk/theme.json",
   "version": 3,
+  "customTemplates": [
+    {
+      "name": "page-house",
+      "title": "House of K.DAR",
+      "postTypes": [ "page" ]
+    }
+  ],
   "settings": {
     "layout": {
       "contentSize": "720px",

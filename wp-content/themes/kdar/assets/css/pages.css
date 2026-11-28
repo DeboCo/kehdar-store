@@ -1,0 +1,83 @@
+/* K.DAR content pages: help pages (banner, side list, body) and the House of K.DAR page.
+   Logical properties so RTL mirrors by itself. Gold is decorative only. */
+
+.kdar-pagecontent {
+	--kdar-edge: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	margin-block: 0;
+}
+.kdar-pagecontent > * { margin-block: 0; }
+.kdar-pagecontent > .wp-block-post-content > * { margin-block: 0; }
+
+/* A page without a banner: the title, then plain text in a readable column. */
+.kdar-pagetitle { padding: clamp(24px, 3vw, 40px) var(--kdar-edge) 16px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.15; color: var(--wp--preset--color--ink); }
+.kdar-pagecontent > .wp-block-post-content > :where(p, h2, h3, h4, ul, ol, blockquote, table, figure) {
+	max-width: 44rem;
+	margin-inline: var(--kdar-edge);
+	margin-block-end: 20px;
+}
+.kdar-pagecontent > .wp-block-post-content > :last-child:not(.kdar-banner):not(.kdar-help):not(.kdar-split) { margin-block-end: clamp(48px, 6vw, 88px); }
+
+/* ---- Help pages ---- */
+.kdar-help {
+	display: grid;
+	grid-template-columns: 15rem minmax(0, 1fr);
+	gap: clamp(32px, 6vw, 96px);
+	align-items: start;
+	padding-block: clamp(32px, 4vw, 64px) clamp(48px, 6vw, 96px);
+	padding-inline: var(--kdar-edge);
+}
+.kdar-help > * { margin-block: 0; }
+.kdar-help__list {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.kdar-help__nav { position: sticky; top: 130px; }
+.kdar-help__list a {
+	display: block;
+	padding: 10px 14px;
+	border-inline-start: 2px solid var(--wp--preset--color--line);
+	color: var(--wp--preset--color--text);
+	font-size: 14px;
+	text-decoration: none;
+}
+.kdar-help__list a:hover { color: var(--wp--preset--color--ink); border-inline-start-color: var(--wp--preset--color--border); }
+.kdar-help__list a[aria-current="page"] { color: var(--wp--preset--color--ink); font-weight: 600; border-inline-start-color: var(--wp--preset--color--accent); }
+.kdar-help__list a:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+.kdar-help__body { max-width: 44rem; }
+.kdar-help__body > * { margin-block: 0 16px; }
+.kdar-help__body h2 { margin-block-end: 12px; font-size: 18px; font-weight: 600; color: var(--wp--preset--color--ink); }
+.kdar-help__body p { unicode-bidi: plaintext; }
+
+/* ---- House of K.DAR ---- */
+.kdar-house-block {
+	margin-block: 0;
+	padding-block: clamp(56px, 7vw, 104px);
+	padding-inline: var(--kdar-edge);
+	gap: clamp(32px, 6vw, 96px);
+	align-items: center;
+}
+.kdar-house-block__copy { max-width: 36rem; }
+.kdar-house-block__copy > * { margin-block: 0 16px; }
+.kdar-house-block__copy h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; }
+.kdar-house-block__copy p { unicode-bidi: plaintext; }
+/* The brand illustration, drawn as a background: decorative, so it has no text alternative. */
+.kdar-house-art {
+	width: 100%;
+	aspect-ratio: 841.89 / 553;
+	background: var(--wp--preset--color--surface) var(--kdar-illustration) center / 82% auto no-repeat;
+	border: 1px solid var(--wp--preset--color--line);
+}
+.kdar-house .kdar-split { border-top: 1px solid var(--wp--preset--color--line); }
+
+@media (max-width: 960px) {
+	.kdar-help { grid-template-columns: 1fr; gap: 24px; }
+	.kdar-help__nav { position: static; }
+	.kdar-help__list { display: flex; flex-wrap: wrap; gap: 8px; }
+	.kdar-help__list li { margin: 0; }
+	.kdar-help__list a { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--wp--preset--color--border); }
+	.kdar-help__list a[aria-current="page"] { border-color: var(--wp--preset--color--ink); }
+	.kdar-house-block { gap: 32px; }
+}

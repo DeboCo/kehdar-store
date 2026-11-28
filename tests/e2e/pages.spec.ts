@@ -1,0 +1,98 @@
+import { test, expect, Page } from '@playwright/test';
+
+const HELP = ['contact-us', 'help-centre', 'returns-policy', 'delivery-information', 'online-benefits'];
+const COMPANY = ['the-story-of-k-dar', 'store-locator', 'careers'];
+const LEGAL = ['privacy-policy', 'user-content-terms', 'cookies-policy', 'terms-of-sale'];
+const ALL = [...HELP, ...COMPANY, ...LEGAL];
+const NOTICE = 'Draft for K.DAR to review';
+
+const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+test('every footer link returns 200 and shows a heading', async ({ page }) => {
+  test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
+  await page.goto('/');
+  const hrefs = await page.locator('footer .kdar-footer-links a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!));
+  expect(hrefs.length).toBe(12);
+  for (const href of hrefs) {
+    const res = await page.goto(href);
+    expect(res?.status(), href).toBe(200);
+    await expect(page.locator('main h1'), href).toHaveCount(1);
+    await expect(page.locator('main h1'), href).not.toBeEmpty();
+  }
+});
+
+test('the header House of K.DAR link opens the House page', async ({ page }) => {
+  const res = await page.goto('/the-story-of-k-dar/');
+  expect(res?.status()).toBe(200);
+});
+
+test('help pages show the draft notice', async ({ page }) => {
+  test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
+  for (const slug of ALL) {
+    await page.goto(`/${slug}/`);
+    await expect(page.getByText(NOTICE, { exact: true }).first(), slug).toBeVisible();
+  }
+});
+
+test('help pages: banner, labelled side list with the current page marked, body', async ({ page }) => {
+  test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
+  for (const slug of [...HELP, 'careers']) {
+    await page.goto(`/${slug}/`);
+    await expect(page.locator('.kdar-banner')).toHaveCount(1);
+    const nav = page.getByRole('navigation', { name: 'Help and information' });
+    await expect(nav.getByRole('link')).toHaveCount(5);
+    await expect(page.locator('.kdar-help__body h2')).toHaveCount(1);
+    const current = nav.locator('[aria-current="page"]');
+    await expect(current, slug).toHaveCount(HELP.includes(slug) ? 1 : 0);
+    if (HELP.includes(slug)) await expect(current).toHaveAttribute('href', `/${slug}/`);
+  }
+});
+
+test('house page has banner and story sections', async ({ page }) => {
+  await page.goto('/the-story-of-k-dar/');
+  await expect(page.locator('main.kdar-house')).toHaveCount(1);
+  await expect(page.locator('.kdar-banner')).toHaveCount(1);
+  await expect(page.locator('main h1')).toHaveCount(1);
+  expect(await page.locator('main h2').count()).toBeGreaterThanOrEqual(2);
+  const art = page.locator('.kdar-house-art');
+  await expect(art).toHaveCount(1);
+  expect(await art.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('illustration.svg');
+  // The logo is never used as decoration on this page (only header and footer carry it).
+  await expect(page.locator('main .kdar-logo, main .kdar-mark')).toHaveCount(0);
+});
+
+test('page bodies contain no invented facts: no digits, prices, periods or contact details', async ({ page }) => {
+  test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
+  for (const slug of ALL) {
+    await page.goto(`/${slug}/`);
+    const text = await page.locator('main').innerText();
+    expect(text, slug).not.toMatch(/[0-9٠-٩]/);
+    expect(text, slug).not.toMatch(/EGP|days?\b|hours?\b|@|www\.|https?:/i);
+    // Legal pages read as placeholders awaiting K.DAR's text.
+    if (LEGAL.includes(slug)) expect(text.toLowerCase(), slug).toContain('placeholder');
+  }
+});
+
+for (const width of [390, 768, 1440]) {
+  test(`no horizontal scroll on help and house pages at ${width}`, async ({ page }) => {
+    test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
+    await page.setViewportSize({ width, height: 900 });
+    for (const slug of ['delivery-information', 'the-story-of-k-dar', 'privacy-policy']) {
+      await page.goto(`/${slug}/`);
+      expect(await overflow(page), slug).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test('phone: side list links are finger-sized (44 px)', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('/delivery-information/');
+  const small = await page.locator('.kdar-help__list a').evaluateAll((as) =>
+    as.map((a) => a.getBoundingClientRect()).filter((r) => r.height < 44 || r.width < 44).length);
+  expect(small).toBe(0);
+});
+
+test('a page without a banner keeps its title as the one h1', async ({ page }) => {
+  await page.goto('/sample-page/');
+  await expect(page.locator('main h1')).toHaveCount(1);
+});

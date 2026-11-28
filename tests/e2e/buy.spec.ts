@@ -150,6 +150,26 @@ test('empty mini-cart', async ({ page }) => {
   await expect(cartButton(page)).toBeFocused();
 });
 
+test('drawer: a change other than aria-hidden does not move focus', async ({ page }) => {
+  await page.goto('/');
+  await cartButton(page).click();
+  const d = drawer(page);
+  await expect(d).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(d).toBeHidden();
+  await expect(cartButton(page)).toBeFocused();
+  // Focus leaves the cart button, then the closed drawer's class, label and role change (not aria-hidden).
+  await page.evaluate(() => {
+    (document.activeElement as HTMLElement).blur();
+    const el = document.querySelector('.wc-block-mini-cart__drawer') as HTMLElement;
+    el.classList.add('kdar-test-touch');
+    el.setAttribute('aria-label', 'Changed');
+    el.setAttribute('role', 'dialog');
+  });
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+});
+
 test('cart page: line item, labelled quantity, remove, totals, delivery threshold', async ({ page }) => {
   await addSimpleOnProductPage(page);
   await page.goto('/cart/');
