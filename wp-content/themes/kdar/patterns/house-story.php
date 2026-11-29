@@ -9,7 +9,8 @@
  * Put the house banner pattern above it. There is no draft notice: this is the owner's own text.
  *
  * The words are the owner's and are kept exactly as supplied: the Arabic original (owner text) on an Arabic site,
- * the owner-approved English translation on every other site. They are deliberately not wrapped in translation
+ * the owner-approved English translation on every other site. Customer pages never mix languages, so the English site
+ * ends with the owner's English line and carries no Arabic; only the Arabic site has the Arabic tagline (lang/dir marked). They are deliberately not wrapped in translation
  * functions, so no translation file can reword them. Do not edit them without the owner's approval.
  *
  * @package kdar
@@ -46,7 +47,7 @@ $kdar_story = ( 0 === strpos( get_locale(), 'ar' ) )
 		),
 		'closing' => '25 Years in the Making. A New Chapter Begins.',
 		'arabic'  => 'دار لكل ما يشبهك.',
-		'gloss'   => '',
+		'tagline' => '',
 	)
 	: array(
 		'sections' => array(
@@ -77,8 +78,8 @@ $kdar_story = ( 0 === strpos( get_locale(), 'ar' ) )
 			),
 		),
 		'closing' => '25 Years in the Making. A New Chapter Begins.',
-		'arabic'  => 'دار لكل ما يشبهك.',
-		'gloss'   => '(A house for everything that reflects you.)',
+		'arabic'  => '',
+		'tagline' => 'KEHDAR — A House of Endless Possibilities.',
 	);
 
 $kdar_paras = static function ( array $paras ): string {
@@ -129,11 +130,7 @@ echo '<!-- wp:columns {"verticalAlignment":"center","className":"kdar-house-bloc
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"kdar-house-finale__line"} -->
-<p class="kdar-house-finale__line"><strong>KEHDAR — <span lang="ar" dir="rtl">' . esc_html( $kdar_story['arabic'] ) . '</span></strong></p>
-<!-- /wp:paragraph -->' . ( '' !== $kdar_story['gloss'] ? '
-
-<!-- wp:paragraph {"className":"kdar-house-finale__line"} -->
-<p class="kdar-house-finale__line"><em><span lang="en">' . esc_html( $kdar_story['gloss'] ) . '</span></em></p>
-<!-- /wp:paragraph -->' : '' ) . '</div>
+<p class="kdar-house-finale__line"><strong>' . ( '' !== $kdar_story['arabic'] ? 'KEHDAR — <span lang="ar" dir="rtl">' . esc_html( $kdar_story['arabic'] ) . '</span>' : esc_html( $kdar_story['tagline'] ) ) . '</strong></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 ';

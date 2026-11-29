@@ -10,6 +10,10 @@ const FILES = {
 };
 const HOUSE = '/the-story-of-k-dar/';
 const NOTICE = 'Draft for K.DAR to review';
+// Owner decision DW59: customer pages never mix languages. The English site ends with the owner's English line from
+// the new copy document (not the Arabic tagline of the story file); the Arabic site keeps the Arabic tagline.
+const EN_TAGLINE = 'KEHDAR — A House of Endless Possibilities.';
+const AR_BANNER = 'حكايتنا';
 
 type Story = { subtitle: string; sections: { heading: string; paras: string[] }[]; closing: string[] };
 
@@ -46,9 +50,9 @@ test('the House page shows the owner story word for word', async ({ page }, info
   const main = page.locator('main.kdar-house');
   await expect(main).toHaveCount(1);
 
-  // One h1: "Our Story" (the owner's English heading, kept on both sites) and the owner's English subtitle.
+  // One h1 ("Our Story"; "حكايتنا" on the Arabic site) and the owner's English subtitle, kept as written on both sites.
   await expect(main.locator('h1')).toHaveCount(1);
-  await expect(main.locator('h1')).toHaveText('Our Story');
+  await expect(main.locator('h1')).toHaveText(lang === 'ar' ? AR_BANNER : 'Our Story');
   await expect(main.locator('.kdar-banner__intro')).toHaveText(story.subtitle);
 
   // The three section headings, in order, exactly.
@@ -61,23 +65,22 @@ test('the House page shows the owner story word for word', async ({ page }, info
 
   // The closing lines.
   expect(paras).toContain(norm(story.closing[0]));
-  expect(paras).toContain(norm(story.closing[1]));
-  if (lang === 'en') expect(paras).toContain(norm(story.closing[2]));
+  expect(paras).toContain(norm(lang === 'en' ? EN_TAGLINE : story.closing[1]));
 });
 
-test('the closing lines carry their languages', async ({ page }, info) => {
+test('the closing lines carry their languages and never mix them', async ({ page }, info) => {
   const lang = info.project.name as 'en' | 'ar';
   const story = readStory(lang);
   await page.goto(HOUSE);
-  const closingAr = page.locator('main.kdar-house [lang="ar"][dir="rtl"]');
-  await expect(closingAr).toHaveCount(1);
-  expect(norm((await closingAr.locator('xpath=ancestor-or-self::p[1]').innerText()))).toBe(norm(story.closing[1]));
-  const gloss = page.locator('main.kdar-house [lang="en"]');
-  if (lang === 'en') {
-    await expect(gloss).toHaveCount(1);
-    expect(norm(await gloss.innerText())).toBe(norm(story.closing[2]));
+  const main = page.locator('main.kdar-house');
+  if (lang === 'ar') {
+    const tag = main.locator('[lang="ar"][dir="rtl"]');
+    await expect(tag).toHaveCount(1);
+    expect(norm(await tag.locator('xpath=ancestor-or-self::p[1]').innerText())).toBe(norm(story.closing[1]));
   } else {
-    await expect(gloss).toHaveCount(0);
+    // No Arabic anywhere in the English page body, and no language marks needed.
+    expect(await main.innerText()).not.toMatch(/[؀-ۿ]/);
+    await expect(main.locator('[lang]')).toHaveCount(0);
   }
 });
 
