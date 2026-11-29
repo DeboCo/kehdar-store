@@ -8,7 +8,9 @@ WordPress + WooCommerce store for K.DAR (perfumes and cosmetics, Egypt). Block t
 - `npm run dev:ar` serves the Arabic (RTL) site at http://127.0.0.1:9401
 - `npm run dev:en:admin` is the English site with auto-login as admin (manual use only)
 
-First boot downloads WordPress and WooCommerce and takes 1 to 3 minutes. Wait for the line `Ready! WordPress is running`. Data is rebuilt from `dev/blueprint.*.json` and `dev/seed.php` on every start.
+Run once (or after bumping versions): `node dev/fetch-cache.mjs` (downloads WooCommerce and the Arabic language files into the git-ignored `dev/cache/`, and WordPress 7.1.5 into Playground's own cache; the sites then boot without contacting wordpress.org).
+
+First boot downloads WordPress and takes 1 to 3 minutes. Wait for the line `Ready! WordPress is running`. Data is rebuilt from `dev/blueprint.*.json` and `dev/seed.php` on every start.
 
 ## Tests
 
