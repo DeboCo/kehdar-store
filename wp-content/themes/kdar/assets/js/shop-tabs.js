@@ -21,6 +21,8 @@
 	}
 	var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 	var current = null;
+	var locked = false;
+	var unlockTimer = 0;
 
 	// Where the bar sticks: below a pinned admin bar or a pinned site header, if there are any.
 	function pinnedBottom( el ) {
@@ -69,6 +71,9 @@
 
 	// The section in view is the last one whose top has passed a line a little below the bar.
 	function update() {
+		if ( locked ) {
+			return; // a jump is under way: the clicked tab stays current until the scroll ends
+		}
 		var line = bar.getBoundingClientRect().bottom + window.innerHeight * 0.25;
 		var found = items[ 0 ];
 		items.forEach( function ( i ) {
@@ -76,6 +81,10 @@
 				found = i;
 			}
 		} );
+		// At the very bottom the last section is current, however short it is.
+		if ( window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 ) {
+			found = items[ items.length - 1 ];
+		}
 		setCurrent( found );
 	}
 
@@ -111,6 +120,19 @@
 			return;
 		}
 		e.preventDefault();
+		// Hold the clicked tab until the scroll ends (scrollend, or a timeout where it is not supported).
+		locked = true;
+		window.clearTimeout( unlockTimer );
+		function unlock() {
+			window.clearTimeout( unlockTimer );
+			window.removeEventListener( 'scrollend', unlock );
+			locked = false;
+			update();
+		}
+		if ( 'onscrollend' in window ) {
+			window.addEventListener( 'scrollend', unlock );
+		}
+		unlockTimer = window.setTimeout( unlock, reduce.matches ? 100 : 1500 );
 		item.heading.scrollIntoView( { behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' } );
 		item.heading.setAttribute( 'tabindex', '-1' );
 		item.heading.focus( { preventScroll: true } );

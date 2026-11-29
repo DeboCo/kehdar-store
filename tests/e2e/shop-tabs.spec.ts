@@ -74,15 +74,34 @@ test('the active tab is ink with a gold underline, never gold text', async ({ pa
 
 test('clicking a tab scrolls the heading in below the bar and focuses it', async ({ page }) => {
   await page.goto('/shop/');
+  // Record every tab that is ever current: a jump must not step through the tabs in between.
+  await page.evaluate(() => {
+    (window as any).__seen = [];
+    new MutationObserver((ms) => ms.forEach((m) => { const t = m.target as HTMLElement; if (t.getAttribute('aria-current') === 'true') (window as any).__seen.push(t.getAttribute('href')); }))
+      .observe(document.querySelector('.kdar-tabs')!, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+  });
   await tab(page, 'gifts').click();
   await expect(heading(page, 'gifts')).toBeFocused();
-  await expect(tab(page, 'gifts')).toHaveAttribute('aria-current', 'true');
   // Smooth scrolling settles; then the heading is fully below the bar.
   await expect.poll(async () => {
     const [h, b] = [await rect(page, 'h2#cat-gifts'), await rect(page, '.kdar-tabs')];
     return h.top >= b.bottom - 1 && h.bottom <= (page.viewportSize()!.height);
   }, { timeout: 10_000 }).toBe(true);
+  await expect(tab(page, 'gifts')).toHaveAttribute('aria-current', 'true');
+  await expect(current(page)).toHaveCount(1);
+  expect(await page.evaluate(() => (window as any).__seen)).toEqual(['#cat-gifts']);
 });
+
+for (const vp of [{ width: 1440, height: 900 }, { width: 1440, height: 1600 }]) {
+  test(`at the very bottom of the page the last section is current (${vp.width}x${vp.height})`, async ({ page }) => {
+    await page.setViewportSize(vp);
+    await page.goto('/shop/');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(tab(page, 'gifts')).toHaveAttribute('aria-current', 'true');
+    await expect(current(page)).toHaveCount(1);
+  });
+}
+
 
 test.describe('reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -144,14 +163,27 @@ test('phone: tabs are at least 44 x 44, no horizontal page scroll, strip follows
   // Pinned on a phone too.
   await page.evaluate(() => window.scrollTo(0, 1800));
   await expect.poll(async () => Math.abs((await rect(page, '.kdar-tabs')).top)).toBeLessThanOrEqual(2);
-  // Whichever tab is active is inside the strip.
+});
+
+test('phone 320: the strip scrolls, and follows the active tab in the reading direction', async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/shop/');
+  const strip = '.kdar-tabs .wp-block-navigation__container';
+  // Force the overflow (Arabic labels are narrower and may fit even at 320 px).
+  await page.addStyleTag({ content: '.kdar-tabs .wp-block-navigation-item__content { min-width: 120px; }' });
+  const overflow = await page.locator(strip).evaluate((e) => e.scrollWidth - e.clientWidth);
+  expect(overflow, 'the three tabs must overflow the strip at 320 px for this test to mean anything').toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(await page.locator(strip).evaluate((e) => e.scrollLeft)).toBe(0);
   await jump(page, 'gifts');
-  const a = tab(page, 'gifts');
-  await expect(a).toHaveAttribute('aria-current', 'true');
+  await expect(tab(page, 'gifts')).toHaveAttribute('aria-current', 'true');
   await expect.poll(async () => {
-    const [t, s] = [await rect(page, '.kdar-tabs a[href="#cat-gifts"]'), await rect(page, '.kdar-tabs .wp-block-navigation__container')];
+    const [t, s] = [await rect(page, '.kdar-tabs a[href="#cat-gifts"]'), await rect(page, strip)];
     return t.left >= s.left - 1 && t.right <= s.right + 1;
   }).toBe(true);
+  const left = await page.locator(strip).evaluate((e) => e.scrollLeft);
+  if (info.project.name === 'ar') expect(left).toBeLessThan(0);
+  else expect(left).toBeGreaterThan(0);
 });
 
 test('the tabs work as plain links without JavaScript', async ({ browser }) => {
@@ -162,4 +194,30 @@ test('the tabs work as plain links without JavaScript', async ({ browser }) => {
   await tab(page, 'gifts').click();
   await expect(page).toHaveURL(/#cat-gifts$/);
   await ctx.close();
+});
+
+// Last on purpose: it unpublishes the gift for a moment.
+test('a category with no products has no tab and no section', async ({ page }) => {
+  test.setTimeout(240_000); // saving a product is slow on Playground
+  const login = await page.request.post('/wp-login.php', { form: { log: 'admin', pwd: 'password', 'wp-submit': 'Log In' } });
+  expect(login.ok()).toBe(true);
+  await page.goto('/wp-admin/');
+  const nonce = await (await page.request.get('/wp-admin/admin-ajax.php?action=rest-nonce')).text();
+  const headers = { 'X-WP-Nonce': nonce };
+  const found = await (await page.request.get('/wp-json/wp/v2/product?search=gift&status=publish', { headers })).json();
+  expect(found.length).toBe(1);
+  const id = found[0].id;
+  try {
+    const res = await page.request.post(`/wp-json/wp/v2/product/${id}`, { headers, data: { status: 'draft' }, timeout: 120_000 });
+    expect(res.ok(), await res.text()).toBe(true);
+    await page.goto('/shop/');
+    await expect(bar(page).locator('a')).toHaveCount(2);
+    await expect(tab(page, 'gifts')).toHaveCount(0);
+    await expect(heading(page, 'gifts')).toHaveCount(0);
+    await expect(page.locator('.kdar-cat-section')).toHaveCount(2);
+  } finally {
+    await page.request.post(`/wp-json/wp/v2/product/${id}`, { headers, data: { status: 'publish' }, timeout: 120_000 });
+  }
+  await page.goto('/shop/');
+  await expect(tab(page, 'gifts')).toHaveCount(1);
 });
