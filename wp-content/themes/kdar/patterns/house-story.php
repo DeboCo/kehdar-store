@@ -56,7 +56,7 @@ $kdar_story = ( 0 === strpos( get_locale(), 'ar' ) )
 				array(
 					'Our story did not begin with the opening of KEHDAR. It began twenty-five years ago, when our journey into the world of fragrance set out, driven by passion, knowledge and a belief in the value of this industry.',
 					'Over the years, this journey grew through working with manufacturers, distributors and brand owners, and through building relationships founded on quality, trust and accumulated experience.',
-					'The fragrance industry became part of our family's history, part of our identity, and part of our vision for the future.',
+					'The fragrance industry became part of our family\'s history, part of our identity, and part of our vision for the future.',
 				),
 			),
 			array(
