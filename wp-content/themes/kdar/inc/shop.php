@@ -28,6 +28,22 @@ function kdar_filter_list_markup() {
 }
 
 /**
+ * The Clear all button, as the block editor saves it: WooCommerce's clear-button block wraps a core Buttons
+ * block holding one Button (the front end turns the link into a real button). Only the label is the theme's.
+ * The product-filters wrapper in kdar_shop_filters_markup() carries the classes the editor saves for it too
+ * (overlay off adds is-filter-drawer-disabled); with anything else the editor reports these blocks as invalid.
+ *
+ * @param string $label Button text (already escaped).
+ */
+function kdar_filter_clear_button_markup( $label ) {
+	return '<!-- wp:buttons {"layout":{"type":"flex","verticalAlignment":"stretched"}} -->' . "\n"
+		. '<div class="wp-block-buttons"><!-- wp:button {"className":"wc-block-product-filter-clear-button is-style-outline","style":{"border":{"width":"1px"},"typography":{"textDecoration":"none"},"outline":"none","fontSize":"medium","spacing":{"padding":{"left":"8px","right":"8px","top":"5px","bottom":"5px"}}}} -->' . "\n"
+		. '<div class="wp-block-button wc-block-product-filter-clear-button is-style-outline"><a class="wp-block-button__link wp-element-button" style="border-width:1px;padding-top:5px;padding-right:8px;padding-bottom:5px;padding-left:8px;text-decoration:none">' . $label . '</a></div>' . "\n"
+		. '<!-- /wp:button --></div>' . "\n"
+		. '<!-- /wp:buttons -->';
+}
+
+/**
  * Block markup for the filter bar: Gender, Price, Shade, Size, Category, then Sort.
  *
  * Block names (WooCommerce 11.3.1): woocommerce/product-filters (overlay off: the theme folds the
@@ -87,7 +103,7 @@ function kdar_shop_filters_markup( $with_sort ) {
 	$count = $with_sort ? '<!-- wp:woocommerce/product-results-count /-->' : '';
 
 	return '<!-- wp:woocommerce/product-filters {"overlayMode":"off","className":"' . $bar_class . '"} -->' . "\n"
-		. '<div class="wp-block-woocommerce-product-filters ' . $bar_class . '">'
+		. '<div class="wp-block-woocommerce-product-filters wc-block-product-filters is-filter-drawer-disabled ' . $bar_class . '">'
 		. '<!-- wp:html -->' . "\n"
 		. '<button type="button" class="kdar-filters__toggle" aria-expanded="false" hidden>' . $open . '</button>' . "\n"
 		. '<!-- /wp:html -->' . "\n"
@@ -110,7 +126,7 @@ function kdar_shop_filters_markup( $with_sort ) {
 		. '<div class="wp-block-woocommerce-product-filter-removable-chips wc-block-product-filter-removable-chips"></div>' . "\n"
 		. '<!-- /wp:woocommerce/product-filter-removable-chips -->' . "\n"
 		. '<!-- wp:woocommerce/product-filter-clear-button -->' . "\n"
-		. '<div class="wp-block-buttons"><div class="wp-block-button"><button type="button" class="wp-block-button__link wp-element-button">' . $clear . '</button></div></div>' . "\n"
+		. kdar_filter_clear_button_markup( $clear ) . "\n"
 		. '<!-- /wp:woocommerce/product-filter-clear-button --></div>' . "\n"
 		. '<!-- /wp:woocommerce/product-filter-active --></div>' . "\n"
 		. '<!-- /wp:group --></div>' . "\n"
