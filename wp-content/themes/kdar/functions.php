@@ -19,7 +19,7 @@ add_action(
 );
 
 /**
- * Header controls read "Account" and "Cart" with an icon, as in the design.
+ * Header controls read "Account" and "Bag" with an icon, as in the design.
  * WooCommerce's account block says "Login" when logged out, and its cart button has no text.
  */
 add_filter(
@@ -30,7 +30,7 @@ add_filter(
 			return preg_replace( '#(<span class="label">).*?(</span>)#s', '$1' . esc_html__( 'Account', 'woocommerce' ) . '$2', $content, 1 );
 		}
 		if ( 'woocommerce/mini-cart' === $block['blockName'] ) {
-			$label = '<span class="kdar-cart-label">' . esc_html__( 'Cart', 'woocommerce' ) . '</span>';
+			$label = '<span class="kdar-cart-label">' . kdar_e( 'Bag', 'الحقيبة' ) . '</span>';
 			return preg_replace( '#(wc-block-mini-cart__quantity-badge.*?</span>\s*</span>)#s', '$1' . $label, $content, 1 );
 		}
 		return $content;
@@ -121,10 +121,10 @@ add_filter(
 			array(
 				'blockName'    => 'core/search',
 				'attrs'        => array(
-					'label'         => __( 'Search products', 'kdar' ),
+					'label'         => kdar_t( 'Search products', 'ابحث عن منتج' ),
 					'showLabel'     => false,
-					'placeholder'   => __( 'Search products', 'kdar' ),
-					'buttonText'    => __( 'Search', 'kdar' ),
+					'placeholder'   => kdar_t( 'Search products', 'ابحث عن منتج' ),
+					'buttonText'    => __( 'Search' ),
 					'buttonUseIcon' => true,
 					'query'         => array( 'post_type' => 'product' ),
 					'namespace'     => 'woocommerce/product-search',
@@ -150,7 +150,7 @@ add_filter(
 );
 
 /**
- * Cover blocks the theme dresses: the page banner, the hero and the photo/video slots.
+ * Cover blocks the theme dresses: the page banner, the collection tiles, the hero and the photo/video slots.
  * Each gets a decorative brand pattern layer (never a logo) right after the cover's own overlay; CSS hides the
  * layer when staff set an image or video. Slots also get a small framed sign naming what belongs there.
  */
@@ -161,6 +161,8 @@ add_filter(
 		$art   = '';
 		if ( false !== strpos( $class, 'kdar-banner' ) ) {
 			$art = '<div class="kdar-banner__art" aria-hidden="true"></div>';
+		} elseif ( false !== strpos( $class, 'kdar-tile' ) ) {
+			$art = '<div class="kdar-tile__art" aria-hidden="true"></div>';
 		} elseif ( false !== strpos( $class, 'kdar-next' ) ) {
 			$art = '<div class="kdar-next__art" aria-hidden="true"></div>';
 		} elseif ( false !== strpos( $class, 'kdar-slot' ) ) {
@@ -244,6 +246,7 @@ add_action(
 	}
 );
 
+require_once get_theme_file_path( 'inc/copy.php' );
 require_once get_theme_file_path( 'inc/shop.php' );
 require_once get_theme_file_path( 'inc/product.php' );
 require_once get_theme_file_path( 'inc/pages.php' );
