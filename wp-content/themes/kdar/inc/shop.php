@@ -44,7 +44,7 @@ function kdar_filter_clear_button_markup( $label ) {
 }
 
 /**
- * Block markup for the filter bar: Gender, Price, Shade, Size, Category, then Sort.
+ * Block markup for the filter bar: Category, Fragrance Family, Occasion, Size, Price, then Sort (owner copy document).
  *
  * Block names (WooCommerce 11.3.1): woocommerce/product-filters (overlay off: the theme folds the
  * bar into its own panel on phones), product-filter-attribute, product-filter-price (+ price-slider),
@@ -73,23 +73,29 @@ function kdar_shop_filters_markup( $with_sort ) {
 		);
 	};
 
-	$dropdowns .= $attribute( 'gender' );
-	$dropdowns .= kdar_filter_dropdown(
-		__( 'Price', 'woocommerce' ),
-		'<!-- wp:woocommerce/product-filter-price -->' . "\n"
-		. '<div class="wp-block-woocommerce-product-filter-price">'
-		. '<!-- wp:woocommerce/product-filter-price-slider -->' . "\n"
-		. '<div class="wp-block-woocommerce-product-filter-price-slider wc-block-product-filter-price-slider"></div>' . "\n"
-		. '<!-- /wp:woocommerce/product-filter-price-slider --></div>' . "\n"
-		. '<!-- /wp:woocommerce/product-filter-price -->'
-	);
-	$dropdowns .= $attribute( 'shade' );
-	$dropdowns .= $attribute( 'size' );
 	$dropdowns .= kdar_filter_dropdown(
 		__( 'Category', 'woocommerce' ),
-		'<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"product_cat"} -->' . "\n"
-		. '<div class="wp-block-woocommerce-product-filter-taxonomy">' . kdar_filter_list_markup() . '</div>' . "\n"
+		'<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"product_cat"} -->' . "
+"
+		. '<div class="wp-block-woocommerce-product-filter-taxonomy">' . kdar_filter_list_markup() . '</div>' . "
+"
 		. '<!-- /wp:woocommerce/product-filter-taxonomy -->'
+	);
+	$dropdowns .= $attribute( 'fragrance-family' );
+	$dropdowns .= $attribute( 'occasion' );
+	$dropdowns .= $attribute( 'size' );
+	$dropdowns .= kdar_filter_dropdown(
+		__( 'Price', 'woocommerce' ),
+		'<!-- wp:woocommerce/product-filter-price -->' . "
+"
+		. '<div class="wp-block-woocommerce-product-filter-price">'
+		. '<!-- wp:woocommerce/product-filter-price-slider -->' . "
+"
+		. '<div class="wp-block-woocommerce-product-filter-price-slider wc-block-product-filter-price-slider"></div>' . "
+"
+		. '<!-- /wp:woocommerce/product-filter-price-slider --></div>' . "
+"
+		. '<!-- /wp:woocommerce/product-filter-price -->'
 	);
 
 	$sort = $with_sort ? '<!-- wp:woocommerce/catalog-sorting /-->' : '';
@@ -134,7 +140,7 @@ function kdar_shop_filters_markup( $with_sort ) {
 }
 
 /**
- * Product cards: the brand placeholder in place of WooCommerce's grey picture, an attribute tag on the
+ * Product cards: the brand placeholder in place of WooCommerce's grey picture, a fragrance-family tag on the
  * image slot, and a "Sold out" label instead of an add-to-cart or read-more link.
  */
 add_filter(
@@ -142,8 +148,8 @@ add_filter(
 	function ( $content, $parsed_block, $block ) {
 		$post_id = $block->context['postId'] ?? 0;
 		$tag     = '';
-		if ( $post_id && taxonomy_exists( 'pa_gender' ) ) {
-			$terms = get_the_terms( $post_id, 'pa_gender' );
+		if ( $post_id && taxonomy_exists( 'pa_fragrance-family' ) ) {
+			$terms = get_the_terms( $post_id, 'pa_fragrance-family' );
 			if ( $terms && ! is_wp_error( $terms ) ) {
 				$tag = '<span class="kdar-card__tag">' . esc_html( $terms[0]->name ) . '</span>';
 			}

@@ -1,8 +1,9 @@
 import { test, expect, Page } from '@playwright/test';
 
-// /shop/ is a sectioned page: banner, a sticky category tab bar, then Perfumes, Cosmetics and Gifts sections.
-// The seed has 3 perfumes, 3 cosmetics and 1 gift.
-const SEED: Record<string, number> = { perfumes: 3, cosmetics: 3, gifts: 1 };
+// /shop/ is a sectioned page: banner, a sticky category tab bar, then one section per collection (owner copy document): Perfumes, Body Mists, Body Lotions, Personalized Beauty.
+// The seed has 3 perfumes, 2 body mists, 1 body lotion and 1 personalized beauty product.
+const SEED: Record<string, number> = { perfumes: 3, 'body-mists': 2, 'body-lotions': 1, 'personalized-beauty': 1 };
+const ORDER = Object.keys(SEED);
 
 const bar = (page: Page) => page.locator('nav[aria-label="Product categories"]');
 const tab = (page: Page, slug: string) => bar(page).locator(`a[href="#cat-${slug}"]`);
@@ -19,11 +20,12 @@ test('/shop/ has the tab bar and one section per category, in order', async ({ p
   await page.goto('/shop/');
   const nav = bar(page);
   await expect(nav).toHaveCount(1);
-  await expect(nav.locator('a')).toHaveCount(3);
+  await expect(nav.locator('a')).toHaveCount(4);
   const hrefs = await nav.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-  expect(hrefs).toEqual(['#cat-perfumes', '#cat-cosmetics', '#cat-gifts']);
+  expect(hrefs).toEqual(ORDER.map((slug) => `#cat-${slug}`));
   const labels = (await nav.locator('a').allInnerTexts()).map((t) => t.trim());
-  if (test.info().project.name === 'en') expect(labels).toEqual(['Perfumes', 'Cosmetics', 'Gifts']);
+  if (test.info().project.name === 'en') expect(labels).toEqual(['Perfumes', 'Body Mists', 'Body Lotions', 'Personalized Beauty']);
+  else expect(labels).toEqual(['العطور', 'معطرات الجسم', 'لوشن الجسم', 'العناية المخصصة']);
   const names = await page.locator('.kdar-cat-section h2').allInnerTexts();
   expect(names.map((t) => t.trim())).toEqual(labels);
   for (const [slug, n] of Object.entries(SEED)) {
@@ -49,23 +51,23 @@ test('/shop/ has no filter bar, count or sort; category pages still do', async (
 test('the tab for the section in view is marked, and follows scrolling', async ({ page }) => {
   await page.goto('/shop/');
   await expect(current(page)).toHaveCount(1);
-  await jump(page, 'cosmetics');
+  await jump(page, 'body-mists');
   await expect(current(page)).toHaveCount(1);
-  await expect(tab(page, 'cosmetics')).toHaveAttribute('aria-current', 'true');
+  await expect(tab(page, 'body-mists')).toHaveAttribute('aria-current', 'true');
   await expect(tab(page, 'perfumes')).not.toHaveAttribute('aria-current', /.*/);
-  await expect(tab(page, 'gifts')).not.toHaveAttribute('aria-current', /.*/);
+  await expect(tab(page, 'personalized-beauty')).not.toHaveAttribute('aria-current', /.*/);
   await jump(page, 'perfumes');
   await expect(tab(page, 'perfumes')).toHaveAttribute('aria-current', 'true');
   await expect(current(page)).toHaveCount(1);
-  await jump(page, 'gifts');
-  await expect(tab(page, 'gifts')).toHaveAttribute('aria-current', 'true');
+  await jump(page, 'personalized-beauty');
+  await expect(tab(page, 'personalized-beauty')).toHaveAttribute('aria-current', 'true');
   await expect(current(page)).toHaveCount(1);
 });
 
 test('the active tab is ink with a gold underline, never gold text', async ({ page }) => {
   await page.goto('/shop/');
-  await jump(page, 'cosmetics');
-  const a = tab(page, 'cosmetics');
+  await jump(page, 'body-mists');
+  const a = tab(page, 'body-mists');
   await expect(a).toHaveAttribute('aria-current', 'true');
   // Poll through the 0.2 s colour transition.
   await expect.poll(() => a.evaluate((e) => getComputedStyle(e).color)).toBe('rgb(35, 31, 32)');
@@ -80,16 +82,16 @@ test('clicking a tab scrolls the heading in below the bar and focuses it', async
     new MutationObserver((ms) => ms.forEach((m) => { const t = m.target as HTMLElement; if (t.getAttribute('aria-current') === 'true') (window as any).__seen.push(t.getAttribute('href')); }))
       .observe(document.querySelector('.kdar-tabs')!, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
   });
-  await tab(page, 'gifts').click();
-  await expect(heading(page, 'gifts')).toBeFocused();
+  await tab(page, 'personalized-beauty').click();
+  await expect(heading(page, 'personalized-beauty')).toBeFocused();
   // Smooth scrolling settles; then the heading is fully below the bar.
   await expect.poll(async () => {
-    const [h, b] = [await rect(page, 'h2#cat-gifts'), await rect(page, '.kdar-tabs')];
+    const [h, b] = [await rect(page, 'h2#cat-personalized-beauty'), await rect(page, '.kdar-tabs')];
     return h.top >= b.bottom - 1 && h.bottom <= (page.viewportSize()!.height);
   }, { timeout: 10_000 }).toBe(true);
-  await expect(tab(page, 'gifts')).toHaveAttribute('aria-current', 'true');
+  await expect(tab(page, 'personalized-beauty')).toHaveAttribute('aria-current', 'true');
   await expect(current(page)).toHaveCount(1);
-  expect(await page.evaluate(() => (window as any).__seen)).toEqual(['#cat-gifts']);
+  expect(await page.evaluate(() => (window as any).__seen)).toEqual(['#cat-personalized-beauty']);
 });
 
 for (const vp of [{ width: 1440, height: 900 }, { width: 1440, height: 1600 }]) {
@@ -99,7 +101,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1440, height: 1600 }]) 
     // The page must really scroll, or this test would pass without the bottom rule doing anything.
     expect(await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 50)).toBe(true);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(tab(page, 'gifts')).toHaveAttribute('aria-current', 'true');
+    await expect(tab(page, 'personalized-beauty')).toHaveAttribute('aria-current', 'true');
     await expect(current(page)).toHaveCount(1);
   });
 }
@@ -112,9 +114,9 @@ test('on a page that does not scroll, the first tab is current and a click keeps
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)).toBe(true);
   await expect(tab(page, 'perfumes')).toHaveAttribute('aria-current', 'true');
   await expect(current(page)).toHaveCount(1);
-  await tab(page, 'cosmetics').click();
+  await tab(page, 'body-mists').click();
   await page.waitForTimeout(3300); // longer than the click lock's safety net
-  await expect(tab(page, 'cosmetics')).toHaveAttribute('aria-current', 'true');
+  await expect(tab(page, 'body-mists')).toHaveAttribute('aria-current', 'true');
   await expect(current(page)).toHaveCount(1);
 });
 
@@ -122,13 +124,13 @@ test.describe('reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
   test('the jump is instant', async ({ page }) => {
     await page.goto('/shop/');
-    await tab(page, 'cosmetics').click();
+    await tab(page, 'body-mists').click();
     // No animation: the heading is already in place on the next frame.
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-    const [h, b] = [await rect(page, 'h2#cat-cosmetics'), await rect(page, '.kdar-tabs')];
+    const [h, b] = [await rect(page, 'h2#cat-body-mists'), await rect(page, '.kdar-tabs')];
     expect(h.top).toBeGreaterThanOrEqual(b.bottom - 1);
     expect(h.top).toBeLessThan(b.bottom + 60);
-    await expect(heading(page, 'cosmetics')).toBeFocused();
+    await expect(heading(page, 'body-mists')).toBeFocused();
   });
 });
 
@@ -150,9 +152,9 @@ test('the bar stays pinned directly under the header and never covers it', async
 });
 
 test('the headings are not hidden under the bar when reached by a hash link', async ({ page }) => {
-  await page.goto('/shop/#cat-cosmetics');
+  await page.goto('/shop/#cat-body-mists');
   await expect.poll(async () => {
-    const [h, b] = [await rect(page, 'h2#cat-cosmetics'), await rect(page, '.kdar-tabs')];
+    const [h, b] = [await rect(page, 'h2#cat-body-mists'), await rect(page, '.kdar-tabs')];
     return h.top >= b.bottom;
   }).toBe(true);
 });
@@ -190,10 +192,10 @@ test('phone 320: the strip scrolls, and follows the active tab in the reading di
   expect(overflow, 'the three tabs must overflow the strip at 320 px for this test to mean anything').toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(await page.locator(strip).evaluate((e) => e.scrollLeft)).toBe(0);
-  await jump(page, 'gifts');
-  await expect(tab(page, 'gifts')).toHaveAttribute('aria-current', 'true');
+  await jump(page, 'personalized-beauty');
+  await expect(tab(page, 'personalized-beauty')).toHaveAttribute('aria-current', 'true');
   await expect.poll(async () => {
-    const [t, s] = [await rect(page, '.kdar-tabs a[href="#cat-gifts"]'), await rect(page, strip)];
+    const [t, s] = [await rect(page, '.kdar-tabs a[href="#cat-personalized-beauty"]'), await rect(page, strip)];
     return t.left >= s.left - 1 && t.right <= s.right + 1;
   }).toBe(true);
   const left = await page.locator(strip).evaluate((e) => e.scrollLeft);
@@ -205,9 +207,9 @@ test('the tabs work as plain links without JavaScript', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL });
   const page = await ctx.newPage();
   await page.goto('/shop/');
-  await expect(bar(page).locator('a')).toHaveCount(3);
-  await tab(page, 'gifts').click();
-  await expect(page).toHaveURL(/#cat-gifts$/);
+  await expect(bar(page).locator('a')).toHaveCount(4);
+  await tab(page, 'personalized-beauty').click();
+  await expect(page).toHaveURL(/#cat-personalized-beauty$/);
   await ctx.close();
 });
 
@@ -220,21 +222,21 @@ test('a category with no products has no tab and no section', async ({ page }) =
   await page.goto('/wp-admin/');
   const nonce = await (await page.request.get('/wp-admin/admin-ajax.php?action=rest-nonce')).text();
   const headers = { 'X-WP-Nonce': nonce };
-  const found = await (await page.request.get('/wp-json/wp/v2/product?search=gift&status=publish', { headers })).json();
+  const found = await (await page.request.get('/wp-json/wp/v2/product?search=personalized&status=publish', { headers })).json();
   expect(found.length).toBe(1);
   const id = found[0].id;
   try {
     const res = await page.request.post(`/wp-json/wp/v2/product/${id}`, { headers, data: { status: 'draft' }, timeout: 120_000 });
     expect(res.ok(), await res.text()).toBe(true);
     await page.goto('/shop/');
-    await expect(bar(page).locator('a')).toHaveCount(2);
-    await expect(tab(page, 'gifts')).toHaveCount(0);
-    await expect(heading(page, 'gifts')).toHaveCount(0);
-    await expect(page.locator('.kdar-cat-section')).toHaveCount(2);
+    await expect(bar(page).locator('a')).toHaveCount(3);
+    await expect(tab(page, 'personalized-beauty')).toHaveCount(0);
+    await expect(heading(page, 'personalized-beauty')).toHaveCount(0);
+    await expect(page.locator('.kdar-cat-section')).toHaveCount(3);
   } finally {
     const restore = await page.request.post(`/wp-json/wp/v2/product/${id}`, { headers, data: { status: 'publish' }, timeout: 120_000 });
     expect(restore.ok(), 'the gift must be published again').toBeTruthy();
   }
   await page.goto('/shop/');
-  await expect(tab(page, 'gifts')).toHaveCount(1);
+  await expect(tab(page, 'personalized-beauty')).toHaveCount(1);
 });

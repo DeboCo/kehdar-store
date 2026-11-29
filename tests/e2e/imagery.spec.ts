@@ -1,6 +1,6 @@
 import { test, expect, Page } from '@playwright/test';
 
-// The chosen mood imagery (task 8b): hero, category/house banners, story, tiles and the Gifts next band.
+// The chosen mood imagery (task 8b): hero, the Perfumes banner, house banner, story and tiles. The other collections use the pattern banner.
 
 const HOUSE = '/the-story-of-k-dar/';
 const IMG = 'img.wp-block-cover__image-background';
@@ -30,15 +30,15 @@ test('home hero shows the hero image', async ({ page }) => {
 });
 
 test('category banners use their own images', async ({ page }) => {
-  for (const [slug, file] of [['perfumes', 'banner-perfumes'], ['cosmetics', 'banner-cosmetics'], ['gifts', 'banner-gifts']]) {
+  for (const [slug, file] of [['perfumes', 'banner-perfumes']]) {
     await page.goto(`/product-category/${slug}/`);
     const img = bannerImg(page);
     await expect(img, slug).toHaveCount(1);
     await expectServed(page, await img.getAttribute('src'), `assets/images/${file}.webp`);
     await expect(page.locator('.kdar-banner__art')).toBeHidden();
   }
-  // Any other category, and the shop, keep the pattern layer.
-  for (const path of ['/product-category/uncategorized/', '/shop/']) {
+  // The other collections, and the shop, keep the pattern layer.
+  for (const path of ['/product-category/body-mists/', '/product-category/body-lotions/', '/product-category/personalized-beauty/', '/shop/']) {
     await page.goto(path);
     await expect(page.locator('.kdar-banner')).toHaveCount(1);
     await expect(bannerImg(page)).toHaveCount(0);
@@ -66,18 +66,10 @@ test('home story and the four tiles show their images, in order', async ({ page 
   await expect(page.locator('.kdar-details .kdar-slot__sign:visible')).toHaveCount(0);
 });
 
-test('gift images have descriptive alt text', async ({ page }) => {
-  await page.goto('/product-category/gifts/');
-  await expect(bannerImg(page)).toHaveAttribute('alt', 'K.SCENT gift box, open, with two perfume bottles');
-  await page.goto('/product-category/cosmetics/');
-  await expect(page.locator(`.kdar-next ${IMG}`)).toHaveAttribute('alt', 'K.SCENT gift box, closed');
-});
-
 test('mood images are decorative (alt="")', async ({ page }) => {
   const cases: Array<[string, string]> = [
     ['/', `.kdar-hero ${IMG}, .kdar-split ${IMG}, .kdar-details__media ${IMG}`],
     ['/product-category/perfumes/', `.kdar-banner ${IMG}`],
-    ['/product-category/cosmetics/', `.kdar-banner ${IMG}`],
     [HOUSE, `.kdar-banner ${IMG}`],
   ];
   for (const [path, sel] of cases) {
@@ -88,24 +80,18 @@ test('mood images are decorative (alt="")', async ({ page }) => {
   }
 });
 
-test('next band to Gifts shows the closed box', async ({ page }) => {
-  await page.goto('/product-category/cosmetics/');
+test('the next band is pattern-only, with no image, and leads to the next collection', async ({ page }) => {
+  await page.goto('/product-category/body-lotions/');
   const next = page.locator('.kdar-next');
-  await expect(next.getByRole('link')).toHaveAttribute('href', /\/product-category\/gifts\/$/);
-  await expectServed(page, await next.locator(IMG).getAttribute('src'), 'assets/images/next-gifts.webp');
-  await expect(next.locator('.kdar-next__art')).toBeHidden();
-  // The band that leads to another category keeps the pattern layer and no image.
-  await page.goto('/product-category/perfumes/');
-  await expect(page.locator('.kdar-next img')).toHaveCount(0);
-  await expect(page.locator('.kdar-next__art')).toBeVisible();
+  await expect(next.getByRole('link')).toHaveAttribute('href', /\/product-category\/personalized-beauty\/$/);
+  await expect(next.locator('img')).toHaveCount(0);
+  await expect(next.locator('.kdar-next__art')).toBeVisible();
 });
 
 test('light images carry the dim overlay', async ({ page }) => {
   const checks: Array<[string, string, number]> = [
     ['/', '.kdar-hero', 0.4],
     ['/product-category/perfumes/', '.kdar-banner', 0.4],
-    ['/product-category/cosmetics/', '.kdar-banner', 0.6],
-    ['/product-category/gifts/', '.kdar-banner', 0.6],
     [HOUSE, '.kdar-banner', 0.6],
   ];
   for (const [path, sel, min] of checks) {
@@ -128,22 +114,18 @@ test('below-the-fold images are lazy; hero and banner images are not, and have f
   expect(await below.count()).toBe(5);
   for (const l of await below.evaluateAll((els) => els.map((e) => e.getAttribute('loading')))) expect(l).toBe('lazy');
 
-  for (const path of ['/product-category/gifts/', HOUSE]) {
+  for (const path of ['/product-category/perfumes/', HOUSE]) {
     await page.goto(path);
     const b = bannerImg(page);
     await expect(b, path).toHaveAttribute('fetchpriority', 'high');
     expect(await b.getAttribute('loading')).not.toBe('lazy');
   }
-  await page.goto('/product-category/cosmetics/');
-  const next = page.locator(`.kdar-next ${IMG}`);
-  await expect(next).toHaveAttribute('loading', 'lazy');
-  await expect(next).not.toHaveAttribute('fetchpriority', 'high');
 });
 
 for (const width of [390, 768, 1440]) {
   test(`no horizontal scroll at ${width}px on the pages with imagery`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/product-category/perfumes/', '/product-category/cosmetics/', '/product-category/gifts/', HOUSE]) {
+    for (const path of ['/', '/product-category/perfumes/', '/product-category/body-mists/', '/product-category/personalized-beauty/', HOUSE]) {
       await page.goto(path);
       await page.waitForLoadState('load');
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

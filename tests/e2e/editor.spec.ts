@@ -22,7 +22,7 @@ test('theme patterns insert into the editor as valid blocks', async ({ page }, i
     .poll(() => page.evaluate(() => ((window as any).wp.data.select('core').getBlockPatterns() || []).some((p: any) => p.name === 'kdar/hero')), { timeout: 60_000 })
     .toBe(true);
 
-  for (const slug of ['kdar/page-banner', 'kdar/next-band', 'kdar/hero', 'kdar/editorial-split', 'kdar/details-tiles', 'kdar/delivery-note', 'kdar/product-accordion', 'kdar/help-page', 'kdar/house-story', 'kdar/house-banner', 'kdar/category-banner-perfumes', 'kdar/category-banner-cosmetics', 'kdar/category-banner-gifts']) {
+  for (const slug of ['kdar/page-banner', 'kdar/next-band', 'kdar/hero', 'kdar/editorial-split', 'kdar/details-tiles', 'kdar/delivery-note', 'kdar/product-accordion', 'kdar/help-page', 'kdar/house-story', 'kdar/house-banner', 'kdar/category-banner-perfumes', 'kdar/category-banner', 'kdar/teaser-find-your-scent', 'kdar/teaser-personalized-beauty']) {
     const found = await page.evaluate(async (s) => {
       const w = (window as any).wp;
       const pattern = w.data.select('core').getBlockPatterns().find((p: any) => p.name === s);
@@ -57,7 +57,7 @@ test('new templates open in the site editor with valid blocks', async ({ page },
   await page.fill('#user_login', 'admin');
   await page.fill('#user_pass', 'password');
   await page.click('#wp-submit');
-  for (const slug of ['single-product', 'page-cart', 'page-checkout', 'order-confirmation', 'page', 'page-house', 'archive-product', 'taxonomy-product_cat', 'taxonomy-product_cat-perfumes', 'taxonomy-product_cat-cosmetics', 'taxonomy-product_cat-gifts', 'front-page']) {
+  for (const slug of ['single-product', 'page-cart', 'page-checkout', 'order-confirmation', 'page', 'page-house', 'archive-product', 'taxonomy-product_cat', 'taxonomy-product_cat-perfumes', 'front-page']) {
     await page.goto(`/wp-admin/site-editor.php?postType=wp_template&postId=${encodeURIComponent('kdar//' + slug)}&canvas=edit`);
     await page.waitForFunction((s) => {
       const w = (window as any).wp;

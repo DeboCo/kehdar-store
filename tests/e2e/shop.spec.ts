@@ -6,6 +6,10 @@ const expect = baseExpect.configure({ timeout: 20_000 });
 // Every product with the filter bar: /shop/ is sectioned by category and has no filters, so the filter tests use the search listing.
 const LISTING = '/?s=&post_type=product';
 const cards = (page: Page) => page.locator('.kdar-shop-grid .wc-block-product');
+// Filter names and terms are store data in the site's language (owner copy document): Occasion "Evening" is only on the variable perfume.
+const isAr = () => test.info().project.name === 'ar';
+const OCC = () => (isAr() ? 'المناسبة' : 'Occasion');
+const EVENING = () => (isAr() ? 'مسائي' : 'Evening');
 const card = (page: Page, name: string) => cards(page).filter({ has: page.getByRole('heading', { name }) });
 
 async function openFilter(page: Page, label: string) {
@@ -14,16 +18,16 @@ async function openFilter(page: Page, label: string) {
   return d;
 }
 
-test('filter by shade narrows results and shows a chip', async ({ page }) => {
+test('filter by occasion narrows results and shows a chip', async ({ page }) => {
   await page.goto(LISTING);
   await expect(cards(page)).toHaveCount(7);
-  const shade = await openFilter(page, 'Shade');
-  await shade.getByRole('checkbox', { name: 'Rose' }).check();
+  const occasion = await openFilter(page, OCC());
+  await occasion.getByRole('checkbox', { name: EVENING() }).check();
   await expect(cards(page)).toHaveCount(1);
-  await expect(card(page, 'Sample lipstick')).toBeVisible();
+  await expect(card(page, 'Sample perfume variable')).toBeVisible();
   const chips = page.locator('.wc-block-product-filter-removable-chips__item');
   await expect(chips).toHaveCount(1);
-  await expect(chips.first()).toContainText('Rose');
+  await expect(chips.first()).toContainText(EVENING());
   await page.keyboard.press('Escape'); // close the open dropdown, which can sit over the status row
   await page.getByRole('button', { name: 'Clear all' }).click();
   await expect(cards(page)).toHaveCount(7);
@@ -33,8 +37,8 @@ test('filter by shade narrows results and shows a chip', async ({ page }) => {
 test('zero results state', async ({ page }) => {
   // Reached by URL on purpose: the filter UI hides options that cannot match the current selection (a correct
   // WooCommerce behaviour), so no click path leads to an empty result; the URL is what the filters produce.
-  // Shade Rose is only on the lipstick (Women); Gender Men only on the simple perfume.
-  await page.goto('/?s=&post_type=product&filter_shade=rose&query_type_shade=or&filter_gender=men&query_type_gender=or');
+  // Occasion Evening is only on the variable perfume (Floral); Fragrance Family Woody only on the simple perfume (Day).
+  await page.goto('/?s=&post_type=product&filter_occasion=evening&query_type_occasion=or&filter_fragrance-family=woody&query_type_fragrance-family=or');
   await expect(cards(page)).toHaveCount(0);
   await expect(page.locator('.kdar-shop__empty')).toBeVisible();
   await expect(page.locator('.kdar-shop__empty h2')).not.toBeEmpty();
@@ -82,21 +86,21 @@ test('product images are brand placeholders, not the WooCommerce grey picture', 
 test('cards show tag, type line, name, price and button', async ({ page }) => {
   await page.goto(LISTING);
   const c = card(page, 'Sample perfume simple');
-  await expect(c.locator('.kdar-card__tag')).toHaveText(/Men|رجال/);
+  await expect(c.locator('.kdar-card__tag')).toHaveText(/Woody|خشبي/);
   await expect(c.locator('.kdar-card__kind')).not.toBeEmpty();
   await expect(c.locator('.wc-block-components-product-price')).toBeVisible();
 });
 
-// Gender, Shade and Size are store attribute names (English as entered); Price and Category are WooCommerce's, translated.
-const labelsFor = (ar: boolean) => ({ price: ar ? 'السعر' : 'Price', category: ar ? 'التصنيف' : 'Category' });
+// Fragrance Family, Occasion and Size are store attribute names (the site's language); Price and Category are WooCommerce's, translated.
+const labelsFor = (ar: boolean) => ({ price: ar ? 'السعر' : 'Price', category: ar ? 'التصنيف' : 'Category', family: ar ? 'العائلة العطرية' : 'Fragrance Family', occasion: ar ? 'المناسبة' : 'Occasion', size: ar ? 'الحجم' : 'Size' });
 
-test('filter bar order is Gender, Price, Shade, Size, Category, Sort', async ({ page }, info) => {
+test('filter bar order is Category, Fragrance Family, Occasion, Size, Price, Sort', async ({ page }, info) => {
   const L = labelsFor(info.project.name === 'ar');
   await page.goto(LISTING);
   const labels = await page
     .locator('.kdar-filters__panel > .kdar-filter > summary, .kdar-filters__panel .woocommerce-ordering select')
     .evaluateAll((els) => els.map((e) => (e.tagName === 'SUMMARY' ? e.textContent!.trim() : 'Sort')));
-  expect(labels).toEqual(['Gender', L.price, 'Shade', 'Size', L.category, 'Sort']);
+  expect(labels).toEqual([L.category, L.family, L.occasion, L.size, L.price, 'Sort']);
 });
 
 test('home shop has the same filter bar and it filters', async ({ page }, info) => {
@@ -104,10 +108,10 @@ test('home shop has the same filter bar and it filters', async ({ page }, info) 
   await page.goto('/');
   const bar = page.locator('#shop .kdar-filters');
   await expect(bar).toHaveCount(1);
-  expect(await bar.locator('.kdar-filter > summary').allTextContents()).toEqual(['Gender', L.price, 'Shade', 'Size', L.category]);
+  expect(await bar.locator('.kdar-filter > summary').allTextContents()).toEqual([L.category, L.family, L.occasion, L.size, L.price]);
   await expect(page.locator('#shop .wc-block-product')).toHaveCount(7);
-  await bar.locator('.kdar-filter', { has: page.locator('summary', { hasText: /^Shade$/ }) }).locator('summary').click();
-  await bar.getByRole('checkbox', { name: 'Rose' }).check();
+  await bar.locator('.kdar-filter', { has: page.locator('summary', { hasText: new RegExp(`^${L.occasion}$`) }) }).locator('summary').click();
+  await bar.getByRole('checkbox', { name: EVENING() }).check();
   await expect(page.locator('#shop .wc-block-product')).toHaveCount(1);
 });
 
@@ -127,8 +131,8 @@ test('phone filter button opens the panel', async ({ page }) => {
   await expect(panel).toHaveAttribute('aria-modal', 'true');
   await expect(panel.locator('.kdar-filters__close')).toBeFocused();
   // Choosing a filter works inside the panel, and the panel stays open.
-  await panel.locator('summary', { hasText: /^Shade$/ }).click();
-  await panel.getByRole('checkbox', { name: 'Rose' }).check();
+  await panel.locator('summary', { hasText: new RegExp(`^${OCC()}$`) }).click();
+  await panel.getByRole('checkbox', { name: EVENING() }).check();
   await expect(cards(page)).toHaveCount(1);
   await expect(panel).toBeVisible();
   // Escape closes and focus returns to the button.
@@ -172,7 +176,7 @@ test('phone panel keeps focus inside: Tab and Shift+Tab wrap', async ({ page }) 
 
 test('phone controls are finger-sized (44 x 44) with a filter applied', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?s=&post_type=product&filter_shade=rose&query_type_shade=or');
+  await page.goto('/?s=&post_type=product&filter_occasion=evening&query_type_occasion=or');
   await expect(cards(page)).toHaveCount(1);
   const toggle = page.locator('.kdar-filters__toggle');
   await toggle.click();
@@ -275,20 +279,20 @@ test('desktop dropdown opens one at a time and Escape closes it', async ({ page 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(LISTING);
   await expect(page.locator('.kdar-filters__toggle')).toBeHidden();
-  const gender = await openFilter(page, 'Gender');
-  await expect(gender).toHaveAttribute('open', '');
+  const first = await openFilter(page, L.category);
+  await expect(first).toHaveAttribute('open', '');
   await openFilter(page, L.price);
-  await expect(gender).not.toHaveAttribute('open', '');
+  await expect(first).not.toHaveAttribute('open', '');
   await page.keyboard.press('Escape');
   await expect(page.locator('.kdar-filter[open]')).toHaveCount(0);
   await expect(page.locator('.kdar-filter summary', { hasText: new RegExp(`^${L.price}$`) })).toBeFocused();
 });
 
-test('search "lipstick" finds Sample lipstick', async ({ page }) => {
-  await page.goto('/?s=lipstick&post_type=product');
+test('search "mist" finds Sample body mist', async ({ page }) => {
+  await page.goto('/?s=mist&post_type=product');
   await expect(page.locator('.kdar-banner')).toHaveCount(1);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(/lipstick/i);
-  await expect(card(page, 'Sample lipstick')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/mist/i);
+  await expect(card(page, 'Sample body mist')).toBeVisible();
   await expect(cards(page)).toHaveCount(1);
 });
 
@@ -301,10 +305,10 @@ test('shop, category and search pages carry the banner; categories end with the 
   const next = page.locator('.kdar-next');
   await expect(next).toHaveCount(1);
   await expect(next.getByText('Next in the house')).toBeVisible();
-  await expect(next.getByRole('link')).toHaveAttribute('href', /\/product-category\/cosmetics\/$/);
+  await expect(next.getByRole('link')).toHaveAttribute('href', /\/product-category\/body-mists\/$/);
   await expect(page.locator('.kdar-next__art')).toHaveCount(1);
-  await page.goto('/product-category/cosmetics/');
-  await expect(page.locator('.kdar-next').getByRole('link')).toHaveAttribute('href', /\/product-category\/gifts\/$/);
+  await page.goto('/product-category/personalized-beauty/');
+  await expect(page.locator('.kdar-next').getByRole('link')).toHaveAttribute('href', /\/product-category\/perfumes\/$/); // the last wraps to the first
 });
 
 test('other pages no longer carry the interim banner', async ({ page }) => {
@@ -341,7 +345,7 @@ test('every focusable link and button in a product card has an accessible name',
 
 test('Clear all is a real button, reachable by Tab and operated with Enter, on a phone too', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?s=&post_type=product&filter_shade=rose&query_type_shade=or');
+  await page.goto('/?s=&post_type=product&filter_occasion=evening&query_type_occasion=or');
   await expect(cards(page)).toHaveCount(1);
   const clear = page.locator('.kdar-filters__status').getByRole('button', { name: 'Clear all' });
   await expect(clear).toBeVisible();
