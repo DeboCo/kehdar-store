@@ -16,6 +16,6 @@ $kdar_lang_label = is_rtl() ? 'English' : 'العربية';
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"kdar-store-locator"} -->
-<p class="kdar-store-locator"><a href="<?php echo esc_url( home_url( '/store-locator/' ) ); ?>"><?php echo esc_html_x( 'Store locator', 'utility bar link', 'kdar' ); ?></a></p>
+<p class="kdar-store-locator"><a href="<?php echo esc_url( home_url( '/visit-us/' ) ); ?>"><?php echo kdar_e( 'Visit Us', 'زرنا' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
