@@ -44,7 +44,7 @@ function kdar_filter_clear_button_markup( $label ) {
 }
 
 /**
- * Block markup for the filter bar: Gender, Price, Shade, Size, Category, then Sort.
+ * Block markup for the filter bar: Category, Fragrance Family, Occasion, Size, Price, then Sort.
  *
  * Block names (WooCommerce 11.3.1): woocommerce/product-filters (overlay off: the theme folds the
  * bar into its own panel on phones), product-filter-attribute, product-filter-price (+ price-slider),
@@ -64,18 +64,27 @@ function kdar_shop_filters_markup( $with_sort ) {
 		if ( ! $id ) {
 			return '';
 		}
-		$obj = wc_get_attribute( $id );
+		$obj    = wc_get_attribute( $id );
+		$labels = kdar_filter_labels();
 		return kdar_filter_dropdown(
-			$obj ? $obj->name : $slug,
+			isset( $labels[ $slug ] ) ? kdar_t( $labels[ $slug ][0], $labels[ $slug ][1] ) : ( $obj ? $obj->name : $slug ),
 			'<!-- wp:woocommerce/product-filter-attribute {"attributeId":' . $id . '} -->' . "\n"
 			. '<div class="wp-block-woocommerce-product-filter-attribute">' . kdar_filter_list_markup() . '</div>' . "\n"
 			. '<!-- /wp:woocommerce/product-filter-attribute -->'
 		);
 	};
 
-	$dropdowns .= $attribute( 'gender' );
 	$dropdowns .= kdar_filter_dropdown(
-		__( 'Price', 'woocommerce' ),
+		kdar_t( 'Category', 'الفئة' ),
+		'<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"product_cat"} -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filter-taxonomy">' . kdar_filter_list_markup() . '</div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filter-taxonomy -->'
+	);
+	$dropdowns .= $attribute( 'fragrance-family' );
+	$dropdowns .= $attribute( 'occasion' );
+	$dropdowns .= $attribute( 'size' );
+	$dropdowns .= kdar_filter_dropdown(
+		kdar_t( 'Price', 'السعر' ),
 		'<!-- wp:woocommerce/product-filter-price -->' . "\n"
 		. '<div class="wp-block-woocommerce-product-filter-price">'
 		. '<!-- wp:woocommerce/product-filter-price-slider -->' . "\n"
@@ -83,17 +92,10 @@ function kdar_shop_filters_markup( $with_sort ) {
 		. '<!-- /wp:woocommerce/product-filter-price-slider --></div>' . "\n"
 		. '<!-- /wp:woocommerce/product-filter-price -->'
 	);
-	$dropdowns .= $attribute( 'shade' );
-	$dropdowns .= $attribute( 'size' );
-	$dropdowns .= kdar_filter_dropdown(
-		__( 'Category', 'woocommerce' ),
-		'<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"product_cat"} -->' . "\n"
-		. '<div class="wp-block-woocommerce-product-filter-taxonomy">' . kdar_filter_list_markup() . '</div>' . "\n"
-		. '<!-- /wp:woocommerce/product-filter-taxonomy -->'
-	);
 
 	$sort = $with_sort ? '<!-- wp:woocommerce/catalog-sorting /-->' : '';
 
+	// No wording in the document for these panel controls: English from the theme, Arabic from the document's own words where it has them.
 	$title = esc_html_x( 'Filters', 'shop filter panel title', 'kdar' );
 	$done  = esc_html_x( 'Show results', 'shop filter panel button', 'kdar' );
 	$open  = esc_html_x( 'Filter', 'shop filter button', 'kdar' );
@@ -135,7 +137,7 @@ function kdar_shop_filters_markup( $with_sort ) {
 
 /**
  * Product cards: the brand placeholder in place of WooCommerce's grey picture, an attribute tag on the
- * image slot, and a "Sold out" label instead of an add-to-cart or read-more link.
+ * image slot, and an "Out of Stock" label instead of an add-to-cart or read-more link.
  */
 add_filter(
 	'render_block_woocommerce/product-image',
@@ -185,7 +187,7 @@ add_filter(
 		if ( ! $product || $product->is_in_stock() ) {
 			return $content;
 		}
-		return '<div class="wp-block-button wc-block-components-product-button kdar-soldout"><button type="button" class="wp-block-button__link wp-element-button" disabled aria-disabled="true">' . esc_html_x( 'Sold out', 'product card', 'kdar' ) . '</button></div>';
+		return '<div class="wp-block-button wc-block-components-product-button kdar-soldout"><button type="button" class="wp-block-button__link wp-element-button" disabled aria-disabled="true">' . kdar_e( 'Out of Stock', 'غير متوفر' ) . '</button></div>';
 	},
 	10,
 	3
