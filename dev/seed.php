@@ -256,6 +256,38 @@ function kdar_seed_pages() {
 	kdar_seed_page( 'the-story-of-k-dar', 'The story of K.DAR', $banner . "\n\n" . kdar_seed_pattern( 'kdar/house-story' ), 'page-house' );
 }
 
+/**
+ * The house categories (created and ordered by the theme's kdar_ensure_categories()) and one neutral sample product
+ * in each of the new ones, with the attributes the shop filters read. Non-destructive and safe to run again; it is
+ * also what dev/live-add-categories.php runs on the live store, where it adds only what is missing.
+ */
+function kdar_seed_category_samples(): void {
+	kdar_ensure_categories();
+	kdar_seed_attribute( 'Gender', 'gender', array( 'Women', 'Men', 'Unisex' ) );
+	$cat = static function ( $slug ) {
+		$term = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( ! $term ) {
+			throw new RuntimeException( 'Seed: no category ' . $slug );
+		}
+		return (int) $term->term_id;
+	};
+	$new = array( kdar_seed_term( 'New', 'new', 'product_tag' ) );
+	// Prices are placeholders (EGP). One product carries the "new" tag, so the New & notable carousel gains one.
+	$samples = array(
+		array( 'KD-SAMPLE-CREATION', 'Sample creation', '1800', 'creations', $new, 'Unisex' ),
+		array( 'KD-SAMPLE-INSPIRED', 'Sample inspired fragrance', '950', 'inspired-fragrances', array(), 'Women' ),
+		array( 'KD-SAMPLE-SPLASH', 'Sample body splash', '350', 'body-splash', array(), 'Women' ),
+		array( 'KD-SAMPLE-LOTION', 'Sample body lotion', '450', 'body-luxuries', array(), 'Unisex' ),
+		array( 'KD-SAMPLE-HOME', 'Sample home fragrance', '700', 'home', array(), '' ),
+	);
+	foreach ( $samples as $s ) {
+		kdar_seed_simple( $s[0], $s[1], $s[2], $cat( $s[3] ), $s[4] );
+		if ( $s[5] ) {
+			kdar_seed_add_attribute( $s[0], 'gender', array( $s[5] ) );
+		}
+	}
+}
+
 function kdar_seed(): void {
 	// Make sure WooCommerce tables and store pages exist.
 	if ( ! get_option( 'woocommerce_shop_page_id' ) ) {
@@ -296,7 +328,8 @@ function kdar_seed(): void {
 		kdar_create_primary_menu();
 	}
 
-	// Categories (perfumes and cosmetics top level).
+	// Categories: all eight, in house order (the theme owns the list).
+	kdar_ensure_categories();
 	$perfumes  = kdar_seed_term( 'Perfumes', 'perfumes', 'product_cat' );
 	$cosmetics = kdar_seed_term( 'Cosmetics', 'cosmetics', 'product_cat' );
 	$gifts     = kdar_seed_term( 'Gifts', 'gifts', 'product_cat' );
@@ -329,6 +362,8 @@ function kdar_seed(): void {
 	kdar_seed_add_attribute( 'KD-SAMPLE-LIPSTICK', 'gender', array( 'Women' ) );
 	kdar_seed_add_attribute( 'KD-SAMPLE-CREAM', 'gender', array( 'Unisex' ) );
 	kdar_seed_add_attribute( 'KD-SAMPLE-LONGNAME', 'gender', array( 'Women' ) );
+
+	kdar_seed_category_samples();
 
 	kdar_seed_pages();
 }

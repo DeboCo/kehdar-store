@@ -5,22 +5,14 @@
  * Categories: banner
  *
  * A band that ends a category page and leads to another category. The copy and link are editable.
- * On a category page it points at the next top-level category (wrapping round); elsewhere, at the first.
+ * On a category page it points at the next top-level category in house order (wrapping round); elsewhere, at the first.
  * When it points at Gifts it shows the closed K.SCENT gift box (assets/images/next-gifts.webp).
  *
  * @package kdar
  */
 
-$kdar_terms = get_terms(
-	array(
-		'taxonomy'   => 'product_cat',
-		'parent'     => 0,
-		'hide_empty' => false,
-		'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
-		'orderby'    => 'term_id',
-	)
-);
-if ( is_wp_error( $kdar_terms ) || ! $kdar_terms ) {
+$kdar_terms = kdar_ordered_categories();
+if ( ! $kdar_terms ) {
 	return;
 }
 $kdar_current = is_tax( 'product_cat' ) ? get_queried_object_id() : 0;
