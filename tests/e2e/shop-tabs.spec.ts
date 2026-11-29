@@ -108,7 +108,10 @@ test('on a page that does not scroll, the first tab is current and a click keeps
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/shop/');
   // A window taller than the whole page: nothing scrolls.
-  await page.setViewportSize({ width: 1440, height: 6000 });
+  // Sized from the page itself, so it does not depend on how tall the page happens to be.
+  const full = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: 1440, height: full + 300 });
+  await page.waitForTimeout(500);
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)).toBe(true);
   await expect(tab(page, 'perfumes')).toHaveAttribute('aria-current', 'true');
   await expect(current(page)).toHaveCount(1);

@@ -7,6 +7,7 @@
     { "step": "installPlugin", "pluginData": { "resource": "vfs", "path": "/kehdar-dev/cache/woocommerce.11.3.1.zip" }, "options": { "activate": true } },
     { "step": "activateTheme", "themeFolderName": "kdar" },
     { "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/", "blogname": "K.DAR" } },
+    { "step": "runPHP", "code": "<?php @mkdir('/wordpress/wp-content/mu-plugins', 0777, true); copy('/kehdar-dev/dev-store-notice.php', '/wordpress/wp-content/mu-plugins/kdar-dev-store-notice.php');" },
     { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/kehdar-dev/seed.php'; kdar_seed(); flush_rewrite_rules();" }
   ]
 }
