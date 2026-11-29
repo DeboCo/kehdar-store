@@ -38,7 +38,7 @@
 .kdar-banner .wp-block-cover__inner-container > * { max-width: 32rem; margin-inline: 0; margin-block: 0; }
 /* A staff-set banner image replaces the brand pattern layer. */
 .kdar-banner:has(.wp-block-cover__image-background, .wp-block-cover__video-background) .kdar-banner__art { display: none; }
-.kdar-banner__intro, .kdar-newsletter__text { unicode-bidi: plaintext; }
+.kdar-banner__intro { unicode-bidi: plaintext; }
 .kdar-banner h1 { margin-block-end: 14px; font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 600; color: inherit; }
 .kdar-banner p { font-size: 17px; }
 
