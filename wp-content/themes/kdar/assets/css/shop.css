@@ -211,6 +211,10 @@
 	color: var(--wp--preset--color--ink);
 	border-top: 1px solid var(--wp--preset--color--border);
 }
+/* With a photo (the closed gift box) the pattern layer steps aside and the copy goes light on the dimmed image. */
+.kdar-next:has(.wp-block-cover__image-background) { color: var(--wp--preset--color--on-ink); border-top-color: transparent; }
+.kdar-next:has(.wp-block-cover__image-background) .kdar-next__art { display: none; }
+.kdar-next .wp-block-cover__image-background { z-index: 0; }
 .kdar-next__art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .kdar-next__art::before {
 	content: "";

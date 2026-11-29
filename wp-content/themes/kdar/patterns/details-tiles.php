@@ -18,8 +18,8 @@
 <!-- wp:columns {"className":"kdar-details__grid"} -->
 <div class="wp-block-columns kdar-details__grid"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"kdar-details__tile","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
-<div class="wp-block-group kdar-details__tile"><!-- wp:cover {"dimRatio":0,"minHeight":0,"className":"kdar-slot kdar-slot--photo kdar-details__media","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover kdar-slot kdar-slot--photo kdar-details__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"></div></div>
+<div class="wp-block-group kdar-details__tile"><!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/tile-glass.webp' ) ); ?>","alt":"","dimRatio":0,"minHeight":0,"className":"kdar-slot kdar-slot--photo kdar-details__media","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover kdar-slot kdar-slot--photo kdar-details__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/tile-glass.webp' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"></div></div>
 <!-- /wp:cover -->
 
 <!-- wp:heading {"textAlign":"center","level":3,"textColor":"ink"} -->
@@ -34,8 +34,8 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"kdar-details__tile","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
-<div class="wp-block-group kdar-details__tile"><!-- wp:cover {"dimRatio":0,"minHeight":0,"className":"kdar-slot kdar-slot--photo kdar-details__media","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover kdar-slot kdar-slot--photo kdar-details__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"></div></div>
+<div class="wp-block-group kdar-details__tile"><!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/tile-gold.webp' ) ); ?>","alt":"","dimRatio":0,"minHeight":0,"className":"kdar-slot kdar-slot--photo kdar-details__media","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover kdar-slot kdar-slot--photo kdar-details__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/tile-gold.webp' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"></div></div>
 <!-- /wp:cover -->
 
 <!-- wp:heading {"textAlign":"center","level":3,"textColor":"ink"} -->
@@ -50,8 +50,8 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"kdar-details__tile","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
-<div class="wp-block-group kdar-details__tile"><!-- wp:cover {"dimRatio":0,"minHeight":0,"className":"kdar-slot kdar-slot--photo kdar-details__media","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover kdar-slot kdar-slot--photo kdar-details__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"></div></div>
+<div class="wp-block-group kdar-details__tile"><!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/tile-paper.webp' ) ); ?>","alt":"","dimRatio":0,"minHeight":0,"className":"kdar-slot kdar-slot--photo kdar-details__media","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover kdar-slot kdar-slot--photo kdar-details__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/tile-paper.webp' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"></div></div>
 <!-- /wp:cover -->
 
 <!-- wp:heading {"textAlign":"center","level":3,"textColor":"ink"} -->
@@ -66,8 +66,8 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"kdar-details__tile","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
-<div class="wp-block-group kdar-details__tile"><!-- wp:cover {"dimRatio":0,"minHeight":0,"className":"kdar-slot kdar-slot--photo kdar-details__media","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover kdar-slot kdar-slot--photo kdar-details__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"></div></div>
+<div class="wp-block-group kdar-details__tile"><!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/tile-petals.webp' ) ); ?>","alt":"","dimRatio":0,"minHeight":0,"className":"kdar-slot kdar-slot--photo kdar-details__media","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover kdar-slot kdar-slot--photo kdar-details__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/tile-petals.webp' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"></div></div>
 <!-- /wp:cover -->
 
 <!-- wp:heading {"textAlign":"center","level":3,"textColor":"ink"} -->

@@ -4,16 +4,16 @@
  * Slug: kdar/hero
  * Categories: banner
  *
- * A cover block: staff set a background image or video, the heading, the text and the two buttons in the
- * editor. With no media the theme shows the ink surface, the brand pattern layer and a "Video goes here" sign
+ * A cover block with the campaign image (assets/images/hero.webp; staff replace it, or set a film, in the
+ * editor). With no media the theme shows the ink surface, the brand pattern layer and a "Video goes here" sign
  * (added in functions.php; the layer is decorative and never holds a logo).
  *
  * @package kdar
  */
 
 ?>
-<!-- wp:cover {"overlayColor":"ink","dimRatio":40,"minHeight":0,"contentPosition":"center left","className":"kdar-hero kdar-slot kdar-slot--video","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover has-custom-content-position is-position-center-left kdar-hero kdar-slot kdar-slot--video"><span aria-hidden="true" class="wp-block-cover__background has-ink-background-color has-background-dim-40 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"textAlign":"center","level":1,"textColor":"on-ink","className":"kdar-hero__title"} -->
+<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/hero.webp' ) ); ?>","alt":"","overlayColor":"ink","dimRatio":40,"minHeight":0,"contentPosition":"center left","className":"kdar-hero kdar-slot kdar-slot--video","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover has-custom-content-position is-position-center-left kdar-hero kdar-slot kdar-slot--video"><span aria-hidden="true" class="wp-block-cover__background has-ink-background-color has-background-dim-40 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/hero.webp' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:heading {"textAlign":"center","level":1,"textColor":"on-ink","className":"kdar-hero__title"} -->
 <h1 class="wp-block-heading has-text-align-center kdar-hero__title has-on-ink-color has-text-color"><?php echo esc_html_x( 'Welcome to the House of K.DAR', 'hero heading', 'kdar' ); ?></h1>
 <!-- /wp:heading -->
 

@@ -9,10 +9,10 @@ test('hero buttons link correctly', async ({ page }) => {
   await expect(hero.getByRole('link', { name: 'Our story', exact: true })).toHaveAttribute('href', /\/the-story-of-k-dar\/$/);
 });
 
-test('hero shows the media slot sign and the brand pattern, never a logo', async ({ page }) => {
+test('hero keeps the brand pattern layer (hidden behind its image), never a logo', async ({ page }) => {
   await page.goto('/');
   const hero = page.locator('.kdar-hero');
-  await expect(hero.getByText('Video goes here')).toBeVisible();
+  await expect(hero.getByText('Video goes here')).toBeHidden();
   await expect(hero.locator('.kdar-hero__art')).toHaveCount(1);
   await expect(hero.locator('.kdar-hero__art img, .kdar-hero__art svg, .kdar-logo, .kdar-mark')).toHaveCount(0);
   const text = (await hero.innerText()).toLowerCase();
@@ -36,10 +36,10 @@ test('#shop anchor exists and lists products', async ({ page }) => {
   await expect(shop.locator('.wc-block-product').first()).toBeVisible();
 });
 
-test('editorial split and details tiles carry placeholders and the draft notice', async ({ page }) => {
+test('editorial split and details tiles carry their images and the draft notice', async ({ page }) => {
   await page.goto('/');
   const split = page.locator('.kdar-split').first();
-  await expect(split.getByText('Photo goes here')).toBeVisible();
+  await expect(split.getByText('Photo goes here')).toBeHidden();
   await expect(split.getByText('Draft for K.DAR to review')).toBeVisible();
   const tiles = page.locator('.kdar-details');
   await expect(tiles.locator('.kdar-details__tile')).toHaveCount(4);

@@ -38,7 +38,7 @@ test('payment row shows only cash on delivery', async ({ page }) => {
   for (const bad of ['visa', 'mastercard', 'meeza', 'fawry', 'valu']) expect(text).not.toContain(bad);
 });
 
-for (const path of ['/', '/product-category/perfumes/']) {
+for (const path of ['/', '/shop/']) {
   for (const width of [390, 768, 1440]) {
     test(`logo is never faded: ${path} at ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -67,7 +67,7 @@ for (const path of ['/', '/product-category/perfumes/']) {
 
 // The banner sits on the shop, category and search templates.
 test('page banner renders with a decorative art layer holding no logo', async ({ page }) => {
-  await page.goto('/product-category/perfumes/');
+  await page.goto('/shop/');
   const banner = page.locator('.kdar-banner');
   await expect(banner).toHaveCount(1);
   await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
@@ -76,7 +76,7 @@ test('page banner renders with a decorative art layer holding no logo', async ({
 });
 
 test('banner has heading, intro and the pattern layer when no image is set', async ({ page }) => {
-  await page.goto('/product-category/perfumes/');
+  await page.goto('/product-category/uncategorized/');
   const banner = page.locator('.kdar-banner');
   await expect(banner.getByRole('heading', { level: 1 })).not.toBeEmpty();
   await expect(banner.locator('.kdar-banner__intro')).not.toBeEmpty();

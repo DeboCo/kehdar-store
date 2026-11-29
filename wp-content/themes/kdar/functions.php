@@ -187,6 +187,45 @@ add_filter(
 	2
 );
 
+/**
+ * Cover images the theme ships: the first hero or banner on a page is the largest paint, so it loads at once
+ * with high priority; every other cover image is lazy. Width and height come from the file so the layout
+ * does not shift. A cover image staff upload gets WordPress's own handling and is left alone.
+ */
+add_filter(
+	'render_block_core/cover',
+	function ( $content, $block ) {
+		static $lcp_done = false;
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		$lcp   = (bool) preg_match( '/\bkdar-(hero|banner)\b/', $class );
+		return preg_replace_callback(
+			'#<img\b[^>]*wp-block-cover__image-background[^>]*>#',
+			static function ( $m ) use ( &$lcp_done, $lcp ) {
+				$tag = $m[0];
+				if ( ! preg_match( '#\ssrc="' . preg_quote( get_theme_file_uri( 'assets/images/' ), '#' ) . '([^"?]+)"#', $tag, $f ) ) {
+					return $tag;
+				}
+				$file = get_theme_file_path( 'assets/images/' . basename( $f[1] ) );
+				$size = is_readable( $file ) ? getimagesize( $file ) : false;
+				$attr = '';
+				if ( $size && false === strpos( $tag, ' width=' ) ) {
+					$attr .= ' width="' . (int) $size[0] . '" height="' . (int) $size[1] . '"';
+				}
+				if ( $lcp && ! $lcp_done ) {
+					$lcp_done = true;
+					$attr    .= ' loading="eager" fetchpriority="high" decoding="async"';
+				} else {
+					$attr .= ' loading="lazy" decoding="async"';
+				}
+				return preg_replace( '#\s*/?>$#', $attr . ' />', $tag );
+			},
+			$content
+		);
+	},
+	20,
+	2
+);
+
 // New & notable carousel: dots and arrows are built from the product list, on the home page only.
 add_action(
 	'wp_enqueue_scripts',
