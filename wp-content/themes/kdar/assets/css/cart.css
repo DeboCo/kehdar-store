@@ -233,3 +233,38 @@
 	.kdar-page .wc-block-components-checkbox label { display: inline-flex; align-items: center; min-height: 44px; }
 	.kdar-page .wc-block-components-radio-control__option { min-height: 44px; }
 }
+
+/* Store notice: WooCommerce's bar shown while the store is closed. Brand ink and paper, with a thin gold
+   line on top as decoration only; the text and the Dismiss link are paper on ink (AA). Logical properties
+   keep it right in RTL. */
+body .woocommerce-store-notice,
+body p.demo_store {
+	background: var(--wp--preset--color--ink, #231f20);
+	color: var(--wp--preset--color--paper, #faf9f8);
+	border-block-start: 2px solid var(--wp--preset--color--accent, #8a7045);
+	box-shadow: none;
+	padding-block: 8px;
+	padding-inline: 16px;
+	font-size: 14px;
+	line-height: 1.5;
+	text-align: center;
+}
+body .woocommerce-store-notice a,
+body .woocommerce-store-notice .woocommerce-store-notice__dismiss-link {
+	color: var(--wp--preset--color--paper, #faf9f8);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+body .woocommerce-store-notice .woocommerce-store-notice__dismiss-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-block-size: 44px;
+	min-inline-size: 44px;
+	padding-inline: 12px;
+	margin-inline-start: 8px;
+}
+body .woocommerce-store-notice a:focus-visible {
+	outline: 2px solid var(--wp--preset--color--paper, #faf9f8);
+	outline-offset: 2px;
+}

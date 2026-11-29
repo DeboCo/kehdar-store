@@ -14,13 +14,21 @@ First boot downloads WordPress and takes 1 to 3 minutes. Wait for the line `Read
 
 ## Tests
 
-`npm run test:e2e` starts both sites and runs the Playwright projects `en` and `ar` (about 5 minutes cold). Stop any manually started server on ports 9400/9401 first.
+`npm run test:e2e` runs the Playwright projects `en` and `ar` one after the other, each in its own process with only its own site started (`npm run test:e2e:en`, `npm run test:e2e:ar` run one; they can also run side by side). Why: in one long process holding both Playground sites, the Arabic site once began answering HTTP 500 on archive pages; a fresh process per site was clean every time. Before starting, `dev/run-e2e.mjs` checks that at least 4 GB is free where Playground writes its temporary sites. Stop any manually started server on ports 9400/9401 first.
+
+`node dev/fetch-cache.mjs` pins every download by sha256 and fails loudly on a mismatch. Note that it writes one file outside the repo: WordPress 7.1.5 goes to `~/.wordpress-playground/custom-<hash>.zip` (Playground's own cache).
 
 Specs and the plan live in `docs/superpowers/`.
 
 ## Releasing
 
 Bump the `Version` in `wp-content/themes/kdar/style.css` on each release (WordPress caches theme patterns by version on live sites; the local Playground sites run in development mode so they do not).
+
+## Deploying to kehdar.com
+
+`dev/deploy-theme.sh [ref] [--dry-run]` (ref defaults to `HEAD`; refuses to run with uncommitted changes). It sends `git archive <ref>:wp-content/themes/kdar` over SSH (host alias `kehdar-hostinger`) into `.kdar-incoming`, swaps it in as `kdar` keeping the old one as `kdar.prev`, writes `kdar/.deployed-commit`, clears the caches and smoke-tests `/`, `/shop/` and `/product-category/perfumes/` (fails on a missing marker or "Fatal error"). To roll back, swap `kdar` and `kdar.prev` back.
+
+WordPress caches theme patterns keyed by the theme Version in `style.css`, and only the local dev sites run in development mode. A new or changed pattern can therefore render nothing on the live site until caches are cleared. The script runs `wp transient delete --all && wp cache flush` after every swap; if you deploy by any other route, do the same or bump `Version`.
 
 ## Editing the menu
 

@@ -194,7 +194,6 @@ async function fillGuestCheckout(page: Page) {
   await main.locator('#shipping-last_name').fill('Buyer');
   await main.locator('#shipping-address_1').fill('1 Test Street');
   await main.locator('#shipping-city').fill('Nasr City');
-  await main.locator('#shipping-postcode').fill('11765');
   await main.locator('#shipping-phone').fill('01012345678');
 }
 

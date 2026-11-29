@@ -74,6 +74,14 @@
 		if ( locked ) {
 			return; // a jump is under way: the clicked tab stays current until the scroll ends
 		}
+		var doc = document.documentElement;
+		if ( doc.scrollHeight <= window.innerHeight + 2 ) {
+			// Nothing scrolls, so scrolling cannot say which section is "in view": the first until a tab is clicked.
+			if ( ! current ) {
+				setCurrent( items[ 0 ] );
+			}
+			return;
+		}
 		var line = bar.getBoundingClientRect().bottom + window.innerHeight * 0.25;
 		var found = items[ 0 ];
 		items.forEach( function ( i ) {
@@ -81,13 +89,15 @@
 				found = i;
 			}
 		} );
-		// At the very bottom the last section is current, however short it is.
-		if ( window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 ) {
+		// At the very bottom the last section is current, however short it is. Only on a page that scrolls (a page
+		// that does not is handled above).
+		if ( window.innerHeight + window.scrollY >= doc.scrollHeight - 2 ) {
 			found = items[ items.length - 1 ];
 		}
 		setCurrent( found );
 	}
 
+	// Fallback for scroll events that do not fire (some embedded views); the scroll listener below is the main path.
 	if ( 'IntersectionObserver' in window ) {
 		var io = new IntersectionObserver( update, { threshold: [ 0, 0.1, 0.25, 0.5, 0.75, 1 ] } );
 		items.forEach( function ( i ) {
@@ -112,6 +122,49 @@
 		measure();
 		update();
 	} );
+	// The bar's offset also changes when the header or the bar itself changes size (menu wrapping, fonts loading).
+	if ( 'ResizeObserver' in window ) {
+		var ro = new ResizeObserver( function () {
+			measure();
+		} );
+		ro.observe( bar );
+		var header = document.querySelector( 'header.wp-block-template-part' );
+		if ( header ) {
+			ro.observe( header );
+		}
+	}
+
+	// Ends the hold on the clicked tab. Hoisted so listeners never pile up across clicks.
+	function unlock() {
+		window.clearTimeout( unlockTimer );
+		locked = false;
+		update();
+	}
+	if ( 'onscrollend' in window ) {
+		window.addEventListener( 'scrollend', function () {
+			if ( locked ) {
+				unlock();
+			}
+		} );
+	}
+	// Without scrollend: unlock when the scroll position has been the same for 150 ms (or after 3 s at most).
+	function waitSettled() {
+		var last = window.scrollY;
+		var still = 0;
+		var started = Date.now();
+		( function poll() {
+			if ( ! locked ) {
+				return;
+			}
+			still = window.scrollY === last ? still + 1 : 0;
+			last = window.scrollY;
+			if ( still >= 9 || Date.now() - started > 3000 ) {
+				unlock();
+				return;
+			}
+			unlockTimer = window.setTimeout( poll, 16 );
+		}() );
+	}
 
 	bar.addEventListener( 'click', function ( e ) {
 		var a = e.target.closest ? e.target.closest( 'a[href^="#cat-"]' ) : null;
@@ -120,19 +173,15 @@
 			return;
 		}
 		e.preventDefault();
-		// Hold the clicked tab until the scroll ends (scrollend, or a timeout where it is not supported).
+		// Hold the clicked tab until the scroll ends: on scrollend, or, where that is not supported, once the
+		// scroll position has stopped changing.
 		locked = true;
 		window.clearTimeout( unlockTimer );
-		function unlock() {
-			window.clearTimeout( unlockTimer );
-			window.removeEventListener( 'scrollend', unlock );
-			locked = false;
-			update();
-		}
 		if ( 'onscrollend' in window ) {
-			window.addEventListener( 'scrollend', unlock );
+			unlockTimer = window.setTimeout( unlock, 3000 ); // safety net
+		} else {
+			waitSettled();
 		}
-		unlockTimer = window.setTimeout( unlock, reduce.matches ? 100 : 1500 );
 		item.heading.scrollIntoView( { behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' } );
 		item.heading.setAttribute( 'tabindex', '-1' );
 		item.heading.focus( { preventScroll: true } );

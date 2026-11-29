@@ -39,7 +39,7 @@ $kdar_img   = 'gifts' === $kdar_next->slug ? esc_url( get_theme_file_uri( 'asset
 $kdar_alt   = esc_attr_x( 'K.SCENT gift box, closed', 'next band image alt', 'kdar' );
 $kdar_color = $kdar_img ? 'on-ink' : 'ink';
 if ( $kdar_img ) {
-	$kdar_attrs = '{"url":"' . $kdar_img . '","alt":"' . $kdar_alt . '","overlayColor":"ink","dimRatio":50,';
+	$kdar_attrs = '{"url":' . wp_json_encode( $kdar_img, JSON_UNESCAPED_SLASHES ) . ',"alt":' . wp_json_encode( html_entity_decode( $kdar_alt, ENT_QUOTES ), JSON_UNESCAPED_UNICODE ) . ',"overlayColor":"ink","dimRatio":50,';
 	$kdar_dim   = '<span aria-hidden="true" class="wp-block-cover__background has-ink-background-color has-background-dim-50 has-background-dim"></span><img class="wp-block-cover__image-background" alt="' . $kdar_alt . '" src="' . $kdar_img . '" data-object-fit="cover"/>';
 } else {
 	$kdar_attrs = '{"dimRatio":0,';

@@ -389,7 +389,7 @@
 }
 
 /* The heading is never hidden under the bar, whether reached by tab, hash link or keyboard. */
-.kdar-cat-section__title { scroll-margin-top: calc(var(--kdar-tabs-top, 0px) + var(--kdar-tabs-h, 56px) + 24px); }
+.kdar-cat-section__title { scroll-margin-top: calc(var(--kdar-tabs-top, 0px) + var(--kdar-tabs-h, 54px) + 24px); }
 .kdar-cat-section__title:focus { outline: none; }
 .kdar-cat-section__title:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 4px; }
 .kdar-cat-section__more { margin-top: 32px !important; text-align: center; }

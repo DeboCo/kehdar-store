@@ -7,11 +7,13 @@
   },
   "scripts": {
     "pretest:e2e": "node dev/clean-playground-tmp.mjs",
-    "test:e2e": "playwright test",
+    "test:e2e": "node dev/run-e2e.mjs all",
     "posttest:e2e": "node dev/clean-playground-tmp.mjs",
     "dev:en": "wp-playground-cli server --wp=https://wordpress.org/wordpress-7.1.5.zip --port=9400 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.en.json",
     "dev:ar": "wp-playground-cli server --wp=https://wordpress.org/wordpress-7.1.5.zip --port=9401 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.ar.json",
-    "dev:en:admin": "wp-playground-cli server --wp=https://wordpress.org/wordpress-7.1.5.zip --port=9400 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.en.json --login"
+    "dev:en:admin": "wp-playground-cli server --wp=https://wordpress.org/wordpress-7.1.5.zip --port=9400 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.en.json --login",
+    "test:e2e:en": "node dev/run-e2e.mjs en",
+    "test:e2e:ar": "node dev/run-e2e.mjs ar"
   },
   "keywords": [],
   "author": "",

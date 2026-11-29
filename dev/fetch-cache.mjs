@@ -12,15 +12,19 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'cache');
 const wpUrl = 'https://wordpress.org/wordpress-7.1.5.zip';
 const wpCache = path.join(os.homedir(), '.wordpress-playground', 'custom-' + crypto.createHash('sha1').update(wpUrl).digest('hex').slice(0, 8) + '.zip');
 
+// NOTE: the first file is written OUTSIDE this repo, to ~/.wordpress-playground/ (Playground's own cache).
+// Each file is pinned by sha256 (the hashes of the files that passed the suite). A download whose hash differs is
+// rejected, not written. After a deliberate version bump, update the pin here.
 const files = [
-  [wpCache, wpUrl],
-  ['woocommerce.11.3.1.zip', 'https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip'],
-  ['wp-core-ar-7.1.5.zip', 'https://downloads.wordpress.org/translation/core/7.1.5/ar.zip'],
-  ['woocommerce-ar-11.3.1.zip', 'https://downloads.wordpress.org/translation/plugin/woocommerce/11.3.1/ar.zip'],
+  [wpCache, wpUrl, 'cd44160a3fcce179fe170331132fcfc05e84e2f9284e2aad38df2aea6edaeab1'],
+  ['woocommerce.11.3.1.zip', 'https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip', '1502600c738840f7f9ebfa2f11e1aaff087221a5fc5a2006c51be2d874ae2a09'],
+  ['wp-core-ar-7.1.5.zip', 'https://downloads.wordpress.org/translation/core/7.1.5/ar.zip', '75e1da0669ada0b18080e32be3b926021fa11d8b70ed9177d7273ae82c92628e'],
+  ['woocommerce-ar-11.3.1.zip', 'https://downloads.wordpress.org/translation/plugin/woocommerce/11.3.1/ar.zip', 'b397a51b0316b168f8c4b83e61c96d7e306698c532a40786a1d43feee0343a95'],
 ];
+const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
 fs.mkdirSync(dir, { recursive: true });
-for (const [name, url] of files) {
+for (const [name, url, pin] of files) {
   const dest = path.isAbsolute(name) ? name : path.join(dir, name);
   if (path.isAbsolute(name)) fs.mkdirSync(path.dirname(dest), { recursive: true });
   let ok = false;
@@ -30,6 +34,7 @@ for (const [name, url] of files) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const buf = Buffer.from(await res.arrayBuffer());
       if (buf.length < 1000 || buf.subarray(0, 2).toString() !== 'PK') throw new Error('not a zip');
+      if (sha256(buf) !== pin) throw new Error(`sha256 ${sha256(buf)} does not match the pin ${pin}`);
       fs.writeFileSync(dest, buf);
       console.log(`${path.basename(name)}: ${buf.length} bytes`);
       ok = true;
@@ -43,3 +48,19 @@ for (const [name, url] of files) {
     process.exitCode = 1;
   }
 }
+
+// Post-check: every file is present and matches its pin, and the WordPress zip sits exactly where Playground looks
+// for the URL in package.json (a wrong name or version there means Playground would download WordPress again).
+const pkg = fs.readFileSync(path.join(path.dirname(dir), '..', 'package.json'), 'utf8');
+if (!pkg.includes('--wp=' + wpUrl)) {
+  console.error(`package.json does not boot WordPress from ${wpUrl}; the cached zip would not be used`);
+  process.exitCode = 1;
+}
+for (const [name, , pin] of files) {
+  const dest = path.isAbsolute(name) ? name : path.join(dir, name);
+  if (!fs.existsSync(dest) || sha256(fs.readFileSync(dest)) !== pin) {
+    console.error(`POST-CHECK FAILED: ${dest} is missing or does not match its sha256 pin`);
+    process.exitCode = 1;
+  }
+}
+if (!process.exitCode) console.log('post-check ok: all files match their pins; Playground will pick up ' + wpCache);

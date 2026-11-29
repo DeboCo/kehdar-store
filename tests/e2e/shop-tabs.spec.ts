@@ -96,12 +96,27 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1440, height: 1600 }]) 
   test(`at the very bottom of the page the last section is current (${vp.width}x${vp.height})`, async ({ page }) => {
     await page.setViewportSize(vp);
     await page.goto('/shop/');
+    // The page must really scroll, or this test would pass without the bottom rule doing anything.
+    expect(await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 50)).toBe(true);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(tab(page, 'gifts')).toHaveAttribute('aria-current', 'true');
     await expect(current(page)).toHaveCount(1);
   });
 }
 
+test('on a page that does not scroll, the first tab is current and a click keeps the clicked tab current', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/shop/');
+  // A window taller than the whole page: nothing scrolls.
+  await page.setViewportSize({ width: 1440, height: 6000 });
+  expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)).toBe(true);
+  await expect(tab(page, 'perfumes')).toHaveAttribute('aria-current', 'true');
+  await expect(current(page)).toHaveCount(1);
+  await tab(page, 'cosmetics').click();
+  await page.waitForTimeout(3300); // longer than the click lock's safety net
+  await expect(tab(page, 'cosmetics')).toHaveAttribute('aria-current', 'true');
+  await expect(current(page)).toHaveCount(1);
+});
 
 test.describe('reduced motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -196,9 +211,10 @@ test('the tabs work as plain links without JavaScript', async ({ browser }) => {
   await ctx.close();
 });
 
-// Last on purpose: it unpublishes the gift for a moment.
+// Last on purpose: it unpublishes the gift for a moment. The en and ar projects run on separate Playground
+// sites (separate databases), and each project runs its specs one at a time, so this cannot race another spec or project.
 test('a category with no products has no tab and no section', async ({ page }) => {
-  test.setTimeout(240_000); // saving a product is slow on Playground
+  test.setTimeout(360_000); // saving a product is slow on Playground: two saves at up to 120 s each, plus the rest
   const login = await page.request.post('/wp-login.php', { form: { log: 'admin', pwd: 'password', 'wp-submit': 'Log In' } });
   expect(login.ok()).toBe(true);
   await page.goto('/wp-admin/');
@@ -216,7 +232,8 @@ test('a category with no products has no tab and no section', async ({ page }) =
     await expect(heading(page, 'gifts')).toHaveCount(0);
     await expect(page.locator('.kdar-cat-section')).toHaveCount(2);
   } finally {
-    await page.request.post(`/wp-json/wp/v2/product/${id}`, { headers, data: { status: 'publish' }, timeout: 120_000 });
+    const restore = await page.request.post(`/wp-json/wp/v2/product/${id}`, { headers, data: { status: 'publish' }, timeout: 120_000 });
+    expect(restore.ok(), 'the gift must be published again').toBeTruthy();
   }
   await page.goto('/shop/');
   await expect(tab(page, 'gifts')).toHaveCount(1);
