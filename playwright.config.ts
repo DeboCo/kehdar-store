@@ -1,16 +1,23 @@
 import { defineConfig } from '@playwright/test';
 
+const EN = process.env.KDAR_PORT_EN || '9400';
+const AR = process.env.KDAR_PORT_AR || '9401';
+
+// With --project=en (or ar) only that site is started, so the two languages can run as parallel processes.
+const only = process.argv.filter((a) => a.startsWith('--project=')).map((a) => a.slice(10));
+const want = (lang: string) => only.length === 0 || only.includes(lang);
+
 export default defineConfig({
   testDir: './tests/e2e',
   timeout: 60_000,
   workers: 1,
   reporter: 'list',
   projects: [
-    { name: 'en', use: { baseURL: 'http://127.0.0.1:9400' } },
-    { name: 'ar', use: { baseURL: 'http://127.0.0.1:9401' } },
+    { name: 'en', use: { baseURL: `http://127.0.0.1:${EN}` } },
+    { name: 'ar', use: { baseURL: `http://127.0.0.1:${AR}` } },
   ],
   webServer: [
-    { command: 'npm run dev:en', wait: { stdout: /Ready! WordPress is running/ }, timeout: 540_000, reuseExistingServer: true },
-    { command: 'npm run dev:ar', wait: { stdout: /Ready! WordPress is running/ }, timeout: 540_000, reuseExistingServer: true },
+    ...(want('en') ? [{ command: 'npm run dev:en', wait: { stdout: /Ready! WordPress is running/ }, timeout: 540_000, reuseExistingServer: true }] : []),
+    ...(want('ar') ? [{ command: 'npm run dev:ar', wait: { stdout: /Ready! WordPress is running/ }, timeout: 540_000, reuseExistingServer: true }] : []),
   ],
 });

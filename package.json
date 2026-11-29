@@ -9,9 +9,9 @@
     "pretest:e2e": "node dev/clean-playground-tmp.mjs",
     "test:e2e": "playwright test",
     "posttest:e2e": "node dev/clean-playground-tmp.mjs",
-    "dev:en": "wp-playground-cli server --wp=https://wordpress.org/wordpress-7.1.5.zip --port=9400 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.en.json",
-    "dev:ar": "wp-playground-cli server --wp=https://wordpress.org/wordpress-7.1.5.zip --port=9401 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.ar.json",
-    "dev:en:admin": "wp-playground-cli server --wp=https://wordpress.org/wordpress-7.1.5.zip --port=9400 --mount=./wp-content/themes/kdar:/wordpress/wp-content/themes/kdar --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.en.json --login"
+    "dev:en": "node dev/serve.mjs en",
+    "dev:ar": "node dev/serve.mjs ar",
+    "dev:en:admin": "node dev/serve.mjs en --login"
   },
   "keywords": [],
   "author": "",
