@@ -197,6 +197,8 @@
 	text-underline-offset: 4px;
 	cursor: pointer;
 }
+/* The clear button carries the block editor's inline padding and border; the theme's quiet link look wins. */
+.kdar-filters__status .wp-block-button__link { padding: 4px 0 !important; border-width: 0 !important; background: none !important; }
 .kdar-filters__status .wp-block-button__link:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
 
 /* ---- Next in the house ---- */
@@ -330,3 +332,77 @@
 	}
 	.kdar-card__kind a { display: inline-block; min-width: 44px; padding: 16px 8px; margin: -16px -8px; }
 }
+
+/* ---- Shop page: sticky category tab bar and category sections ----
+   The bar sticks to the top of the viewport (or under whatever shop-tabs.js reports as pinned above it: a sticky
+   header, the admin bar). Without JavaScript the tabs are plain in-page links. Gold is an underline only. */
+.kdar-tabs {
+	position: sticky;
+	top: var(--kdar-tabs-top, 0px);
+	z-index: 20;
+	margin-block: 0;
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	background: var(--wp--preset--color--paper);
+	border-block: 1px solid var(--wp--preset--color--line);
+}
+.kdar-tabs .wp-block-navigation { display: block; font-size: 14px; }
+.kdar-tabs .wp-block-navigation__container {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: safe center;
+	gap: 0 16px;
+	margin: 0;
+	padding: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+	overscroll-behavior-x: contain;
+}
+.kdar-tabs .wp-block-navigation__container::-webkit-scrollbar { display: none; }
+.kdar-tabs .wp-block-navigation-item { flex: none; }
+.kdar-tabs .wp-block-navigation-item__content {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 52px;
+	padding: 0 14px;
+	box-shadow: inset 0 -2px 0 transparent;
+	color: var(--wp--preset--color--text);
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	transition: box-shadow 0.2s ease, color 0.2s ease;
+}
+:root[dir="rtl"] .kdar-tabs .wp-block-navigation-item__content { letter-spacing: 0; }
+.kdar-tabs .wp-block-navigation-item__content:hover { color: var(--wp--preset--color--ink); }
+.kdar-tabs .wp-block-navigation-item__content[aria-current="true"] {
+	color: var(--wp--preset--color--ink);
+	font-weight: 600;
+	box-shadow: inset 0 -2px 0 var(--wp--preset--color--accent);
+}
+.kdar-tabs .wp-block-navigation-item__content:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) {
+	.kdar-tabs .wp-block-navigation-item__content { transition: none; }
+}
+@media (max-width: 960px) {
+	.kdar-tabs .wp-block-navigation__container { justify-content: flex-start; }
+}
+
+/* The heading is never hidden under the bar, whether reached by tab, hash link or keyboard. */
+.kdar-cat-section__title { scroll-margin-top: calc(var(--kdar-tabs-top, 0px) + var(--kdar-tabs-h, 56px) + 24px); }
+.kdar-cat-section__title:focus { outline: none; }
+.kdar-cat-section__title:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 4px; }
+.kdar-cat-section__more { margin-top: 32px !important; text-align: center; }
+.kdar-cat-section__more a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--ink);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-decoration: underline;
+	text-underline-offset: 6px;
+}
+:root[dir="rtl"] .kdar-cat-section__more a { letter-spacing: 0; }
+.kdar-cat-section__more a:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }

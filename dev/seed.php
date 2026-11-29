@@ -299,7 +299,7 @@ function kdar_seed(): void {
 	// Categories (perfumes and cosmetics top level).
 	$perfumes  = kdar_seed_term( 'Perfumes', 'perfumes', 'product_cat' );
 	$cosmetics = kdar_seed_term( 'Cosmetics', 'cosmetics', 'product_cat' );
-	kdar_seed_term( 'Gifts', 'gifts', 'product_cat' );
+	$gifts     = kdar_seed_term( 'Gifts', 'gifts', 'product_cat' );
 
 	// Attributes.
 	kdar_seed_attribute( 'Size', 'size', array( '50 ml', '100 ml' ) );
@@ -319,6 +319,8 @@ function kdar_seed(): void {
 	kdar_seed_simple( 'KD-SAMPLE-CREAM', 'Sample cream', '900', $cosmetics, $tags );
 	kdar_seed_simple( 'KD-SAMPLE-SOLDOUT', 'Sample sold out', '750', $perfumes, $tags, 'outofstock' );
 	kdar_seed_simple( 'KD-SAMPLE-LONGNAME', $long_title, '1100', $cosmetics, $tags );
+	// One gift, so the shop's Gifts section has something in it. No "new" tag: the New & notable carousel keeps its six.
+	kdar_seed_simple( 'KD-SAMPLE-GIFT', 'Sample gift set', '1500', $gifts, array() );
 
 	// Gender terms for the shop filters (Shade comes with the lipstick, Size with the variable perfume).
 	kdar_seed_add_attribute( 'KD-SAMPLE-PERFUME-VAR', 'gender', array( 'Women' ) );

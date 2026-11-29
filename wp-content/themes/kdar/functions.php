@@ -233,6 +233,9 @@ add_action(
 		if ( is_front_page() || is_shop() || is_product_taxonomy() || is_search() ) {
 			wp_enqueue_script( 'kdar-shop', get_theme_file_uri( 'assets/js/shop.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/shop.js' ) ), array( 'strategy' => 'defer' ) );
 		}
+		if ( is_shop() ) {
+			wp_enqueue_script( 'kdar-shop-tabs', get_theme_file_uri( 'assets/js/shop-tabs.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/shop-tabs.js' ) ), array( 'strategy' => 'defer' ) );
+		}
 		// Every page has the mini-cart drawer.
 		wp_enqueue_script( 'kdar-cart', get_theme_file_uri( 'assets/js/cart.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/cart.js' ) ), array( 'strategy' => 'defer' ) );
 		if ( is_front_page() ) {

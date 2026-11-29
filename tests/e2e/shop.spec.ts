@@ -3,6 +3,8 @@ import { test, expect as baseExpect, Page } from '@playwright/test';
 // Playground's PHP is slow: a filter change takes a few seconds to come back.
 const expect = baseExpect.configure({ timeout: 20_000 });
 
+// Every product with the filter bar: /shop/ is sectioned by category and has no filters, so the filter tests use the search listing.
+const LISTING = '/?s=&post_type=product';
 const cards = (page: Page) => page.locator('.kdar-shop-grid .wc-block-product');
 const card = (page: Page, name: string) => cards(page).filter({ has: page.getByRole('heading', { name }) });
 
@@ -13,8 +15,8 @@ async function openFilter(page: Page, label: string) {
 }
 
 test('filter by shade narrows results and shows a chip', async ({ page }) => {
-  await page.goto('/shop/');
-  await expect(cards(page)).toHaveCount(6);
+  await page.goto(LISTING);
+  await expect(cards(page)).toHaveCount(7);
   const shade = await openFilter(page, 'Shade');
   await shade.getByRole('checkbox', { name: 'Rose' }).check();
   await expect(cards(page)).toHaveCount(1);
@@ -24,7 +26,7 @@ test('filter by shade narrows results and shows a chip', async ({ page }) => {
   await expect(chips.first()).toContainText('Rose');
   await page.keyboard.press('Escape'); // close the open dropdown, which can sit over the status row
   await page.getByRole('button', { name: 'Clear all' }).click();
-  await expect(cards(page)).toHaveCount(6);
+  await expect(cards(page)).toHaveCount(7);
   await expect(chips).toHaveCount(0);
 });
 
@@ -32,7 +34,7 @@ test('zero results state', async ({ page }) => {
   // Reached by URL on purpose: the filter UI hides options that cannot match the current selection (a correct
   // WooCommerce behaviour), so no click path leads to an empty result; the URL is what the filters produce.
   // Shade Rose is only on the lipstick (Women); Gender Men only on the simple perfume.
-  await page.goto('/shop/?filter_shade=rose&query_type_shade=or&filter_gender=men&query_type_gender=or');
+  await page.goto('/?s=&post_type=product&filter_shade=rose&query_type_shade=or&filter_gender=men&query_type_gender=or');
   await expect(cards(page)).toHaveCount(0);
   await expect(page.locator('.kdar-shop__empty')).toBeVisible();
   await expect(page.locator('.kdar-shop__empty h2')).not.toBeEmpty();
@@ -40,13 +42,13 @@ test('zero results state', async ({ page }) => {
   const clear = page.getByRole('button', { name: 'Clear all' });
   await expect(clear).toBeVisible();
   await clear.click();
-  await expect(cards(page)).toHaveCount(6);
+  await expect(cards(page)).toHaveCount(7);
   await expect(page.locator('.kdar-shop__empty')).toHaveCount(0);
 });
 
 test('card buttons follow stock and type', async ({ page }) => {
-  await page.goto('/shop/');
-  await expect(cards(page)).toHaveCount(6);
+  await page.goto(LISTING);
+  await expect(cards(page)).toHaveCount(7);
   await expect(card(page, 'Sample perfume simple').getByRole('button', { name: /add to cart|إضافة/i })).toBeVisible();
   await expect(card(page, 'Sample perfume variable').getByRole('link').filter({ hasText: /select options|تحديد أحد الخيارات/i })).toBeVisible();
   const sold = card(page, 'Sample sold out');
@@ -56,7 +58,7 @@ test('card buttons follow stock and type', async ({ page }) => {
 });
 
 test('prices show EGP', async ({ page }, info) => {
-  await page.goto('/shop/');
+  await page.goto(LISTING);
   const price = (await cards(page).first().locator('.wc-block-components-product-price').innerText()).trim();
   if (info.project.name === 'ar') expect(price).toContain('ج.م');
   else {
@@ -66,8 +68,8 @@ test('prices show EGP', async ({ page }, info) => {
 });
 
 test('product images are brand placeholders, not the WooCommerce grey picture', async ({ page }) => {
-  await page.goto('/shop/');
-  await expect(cards(page)).toHaveCount(6);
+  await page.goto(LISTING);
+  await expect(cards(page)).toHaveCount(7);
   await expect(page.locator('.kdar-shop-grid img.woocommerce-placeholder, .kdar-shop-grid img[src*="placeholder"]')).toHaveCount(0);
   const first = cards(page).first().locator('.wc-block-components-product-image');
   await expect(first.locator('.kdar-slot__sign')).toBeVisible();
@@ -78,7 +80,7 @@ test('product images are brand placeholders, not the WooCommerce grey picture', 
 });
 
 test('cards show tag, type line, name, price and button', async ({ page }) => {
-  await page.goto('/shop/');
+  await page.goto(LISTING);
   const c = card(page, 'Sample perfume simple');
   await expect(c.locator('.kdar-card__tag')).toHaveText(/Men|رجال/);
   await expect(c.locator('.kdar-card__kind')).not.toBeEmpty();
@@ -90,7 +92,7 @@ const labelsFor = (ar: boolean) => ({ price: ar ? 'السعر' : 'Price', catego
 
 test('filter bar order is Gender, Price, Shade, Size, Category, Sort', async ({ page }, info) => {
   const L = labelsFor(info.project.name === 'ar');
-  await page.goto('/shop/');
+  await page.goto(LISTING);
   const labels = await page
     .locator('.kdar-filters__panel > .kdar-filter > summary, .kdar-filters__panel .woocommerce-ordering select')
     .evaluateAll((els) => els.map((e) => (e.tagName === 'SUMMARY' ? e.textContent!.trim() : 'Sort')));
@@ -103,7 +105,7 @@ test('home shop has the same filter bar and it filters', async ({ page }, info) 
   const bar = page.locator('#shop .kdar-filters');
   await expect(bar).toHaveCount(1);
   expect(await bar.locator('.kdar-filter > summary').allTextContents()).toEqual(['Gender', L.price, 'Shade', 'Size', L.category]);
-  await expect(page.locator('#shop .wc-block-product')).toHaveCount(6);
+  await expect(page.locator('#shop .wc-block-product')).toHaveCount(7);
   await bar.locator('.kdar-filter', { has: page.locator('summary', { hasText: /^Shade$/ }) }).locator('summary').click();
   await bar.getByRole('checkbox', { name: 'Rose' }).check();
   await expect(page.locator('#shop .wc-block-product')).toHaveCount(1);
@@ -111,7 +113,7 @@ test('home shop has the same filter bar and it filters', async ({ page }, info) 
 
 test('phone filter button opens the panel', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/shop/');
+  await page.goto(LISTING);
   const toggle = page.locator('.kdar-filters__toggle');
   const panel = page.locator('.kdar-filters__panel');
   await expect(toggle).toBeVisible();
@@ -143,7 +145,7 @@ test('phone filter button opens the panel', async ({ page }) => {
 
 test('phone panel keeps focus inside: Tab and Shift+Tab wrap', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/shop/');
+  await page.goto(LISTING);
   await page.locator('.kdar-filters__toggle').click();
   const panel = page.locator('.kdar-filters__panel');
   const close = panel.locator('.kdar-filters__close');
@@ -170,7 +172,7 @@ test('phone panel keeps focus inside: Tab and Shift+Tab wrap', async ({ page }) 
 
 test('phone controls are finger-sized (44 x 44) with a filter applied', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/shop/?filter_shade=rose&query_type_shade=or');
+  await page.goto('/?s=&post_type=product&filter_shade=rose&query_type_shade=or');
   await expect(cards(page)).toHaveCount(1);
   const toggle = page.locator('.kdar-filters__toggle');
   await toggle.click();
@@ -251,7 +253,7 @@ test('pagination links are finger-sized on a phone', async ({ page }, info) => {
 
 test('disclosure chevron points down when closed and up when open, in both directions', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/shop/');
+  await page.goto(LISTING);
   const sum = page.locator('.kdar-filter > summary').first();
   const chev = () =>
     sum.evaluate((el) => {
@@ -271,7 +273,7 @@ test('disclosure chevron points down when closed and up when open, in both direc
 test('desktop dropdown opens one at a time and Escape closes it', async ({ page }, info) => {
   const L = labelsFor(info.project.name === 'ar');
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/shop/');
+  await page.goto(LISTING);
   await expect(page.locator('.kdar-filters__toggle')).toBeHidden();
   const gender = await openFilter(page, 'Gender');
   await expect(gender).toHaveAttribute('open', '');
@@ -314,7 +316,7 @@ for (const width of [390, 768, 1440]) {
   test(`shop has no horizontal scroll at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/shop/');
-    await expect(cards(page)).toHaveCount(6);
+    await expect(cards(page)).toHaveCount(7);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(0);
     const cols = await page.evaluate(() => getComputedStyle(document.querySelector('.kdar-shop-grid .wc-block-product-template')!).gridTemplateColumns.split(' ').length);
@@ -324,7 +326,7 @@ for (const width of [390, 768, 1440]) {
 
 test('every focusable link and button in a product card has an accessible name', async ({ page }) => {
   await page.goto('/shop/');
-  await expect(cards(page)).toHaveCount(6);
+  await expect(cards(page)).toHaveCount(7);
   for (const c of await cards(page).all()) {
     // Links that are hidden from assistive technology and out of the tab order (tabindex -1) are not focusable.
     const focusable = c.locator('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"])').filter({ visible: true });
@@ -339,7 +341,7 @@ test('every focusable link and button in a product card has an accessible name',
 
 test('Clear all is a real button, reachable by Tab and operated with Enter, on a phone too', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/shop/?filter_shade=rose&query_type_shade=or');
+  await page.goto('/?s=&post_type=product&filter_shade=rose&query_type_shade=or');
   await expect(cards(page)).toHaveCount(1);
   const clear = page.locator('.kdar-filters__status').getByRole('button', { name: 'Clear all' });
   await expect(clear).toBeVisible();
@@ -349,5 +351,5 @@ test('Clear all is a real button, reachable by Tab and operated with Enter, on a
   await page.keyboard.press('Tab');
   await expect(clear).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(cards(page)).toHaveCount(6);
+  await expect(cards(page)).toHaveCount(7);
 });

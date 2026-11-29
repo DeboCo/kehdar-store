@@ -15,7 +15,7 @@ test('ar site is right-to-left', async ({ page }, info) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 });
 
-test('seed: shop lists the six sample products', async ({ page }) => {
+test('seed: shop lists the seven sample products', async ({ page }) => {
   await page.goto('/shop/');
-  await expect(page.locator('li.wc-block-product, li.product')).toHaveCount(6);
+  await expect(page.locator('li.wc-block-product, li.product')).toHaveCount(7);
 });
