@@ -1,0 +1,63 @@
+/* Skeleton loading: a calm shimmer that holds the final size of whatever is still on its way.
+   Ink at low opacity on paper, a 1.4 s sweep; reduced motion gets the same shape, still.
+   Applied by assets/js/skeleton.js (images until they load, the product grid while filters re-render,
+   the mini-cart and the product details while they load). Content that is already there is never hidden. */
+
+:root { --kdar-skel-base: rgba(35, 31, 32, 0.06); --kdar-skel-sweep: rgba(255, 255, 255, 0.6); }
+
+@keyframes kdar-shimmer { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes kdar-skel-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kdar-img-in { from { opacity: 0; } to { opacity: 1; } }
+
+.kdar-skeleton,
+.kdar-skeleton-block {
+	background-color: var(--kdar-skel-base);
+	background-image: linear-gradient(100deg, transparent 25%, var(--kdar-skel-sweep) 50%, transparent 75%);
+	background-size: 220% 100%;
+	background-repeat: no-repeat;
+	animation: kdar-shimmer 1.4s ease-in-out infinite;
+}
+/* An image still loading hides its alt text and any broken-image icon. */
+img.kdar-skeleton { color: transparent; }
+/* When it arrives, it fades in over 200 ms. */
+.kdar-img-in { animation: kdar-img-in 0.2s ease-out both; }
+
+/* ---- product grid while the filters, sort or pages re-render ---- */
+.kdar-shop-grid .wc-block-product > * { transition: opacity 0.2s ease 0.15s; }
+.kdar-shop-grid[aria-busy="true"] .wc-block-product { position: relative; }
+.kdar-shop-grid[aria-busy="true"] .wc-block-product > * { opacity: 0; pointer-events: none; }
+.kdar-shop-grid[aria-busy="true"] .wc-block-product::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background-color: var(--kdar-skel-base);
+	background-image: linear-gradient(100deg, transparent 25%, var(--kdar-skel-sweep) 50%, transparent 75%);
+	background-size: 220% 100%;
+	background-repeat: no-repeat;
+	animation: kdar-skel-in 0.2s ease 0.15s both, kdar-shimmer 1.4s ease-in-out infinite;
+}
+
+/* ---- mini-cart drawer and product details while they load ---- */
+.kdar-loading-block { position: relative; min-height: 120px; }
+.kdar-loading-block > * { visibility: hidden; }
+.kdar-loading-block::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--kdar-skel-base);
+	background-image: linear-gradient(100deg, transparent 25%, var(--kdar-skel-sweep) 50%, transparent 75%);
+	background-size: 220% 100%;
+	background-repeat: no-repeat;
+	animation: kdar-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kdar-skeleton,
+	.kdar-skeleton-block,
+	.kdar-shop-grid[aria-busy="true"] .wc-block-product::after,
+	.kdar-loading-block::after { animation: none; background-image: none; }
+	.kdar-img-in { animation: none; }
+	.kdar-shop-grid .wc-block-product > * { transition: none; }
+}
