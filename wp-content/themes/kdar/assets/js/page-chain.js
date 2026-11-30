@@ -88,7 +88,7 @@
 		var list = document.querySelectorAll( sel );
 		for ( var i = 0; i < list.length; i++ ) {
 			var el = list[ i ];
-			if ( el.getClientRects().length && getComputedStyle( el ).visibility !== 'hidden' ) {
+			if ( ! el.closest( '[aria-hidden="true"]' ) && el.getClientRects().length && getComputedStyle( el ).visibility !== 'hidden' ) {
 				return true;
 			}
 		}
