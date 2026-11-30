@@ -5,28 +5,14 @@
  * Inserter: no
  *
  * The shop page: a sticky category tab bar, then one section per category (heading, product grid and a
- * "View all" link). A category with no products leaves out both its tab and its section. Category ids
+ * "View all" link). Categories follow the house order; a category with no products leaves out both its tab and its section. Category ids
  * come from the database (the seed and live stores number them differently).
  *
  * @package kdar
  */
 
-$kdar_sections = array();
-foreach ( array( 'perfumes', 'cosmetics', 'gifts' ) as $kdar_slug ) {
-	$kdar_term = get_term_by( 'slug', $kdar_slug, 'product_cat' );
-	// Ask for a product, not the term's stored count: WooCommerce refreshes that count later.
-	if ( $kdar_term && ! is_wp_error( $kdar_term ) && wc_get_products(
-		array(
-			'status'     => 'publish',
-			'visibility' => 'catalog',
-			'category'   => array( $kdar_slug ),
-			'limit'      => 1,
-			'return'     => 'ids',
-		)
-	) ) {
-		$kdar_sections[] = $kdar_term;
-	}
-}
+// Every category with a product, in house order (see kdar_ordered_categories()).
+$kdar_sections = kdar_ordered_categories( true );
 
 if ( ! $kdar_sections ) {
 	// No category to section by: fall back to the plain listing.

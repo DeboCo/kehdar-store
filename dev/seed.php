@@ -28,8 +28,10 @@ function kdar_seed_attribute( $label, $slug, array $terms ) {
 		register_taxonomy( $tax, array( 'product' ), array( 'hierarchical' => false, 'show_ui' => false, 'query_var' => true, 'rewrite' => false ) );
 	}
 	// Terms keep the order given here ("50 ml" before "100 ml"), which the product page chips follow.
+	// A term is "English" or array( "English", "Arabic" ): the slug always comes from the English, the name from the site language.
 	foreach ( $terms as $i => $t ) {
-		$term_id = kdar_seed_term( $t, sanitize_title( $t ), $tax );
+		$en      = is_array( $t ) ? $t[0] : $t;
+		$term_id = kdar_seed_term( is_array( $t ) && kdar_is_ar() ? $t[1] : $en, sanitize_title( $en ), $tax );
 		update_term_meta( $term_id, 'order_' . $tax, $i );
 	}
 }
@@ -231,30 +233,182 @@ function kdar_seed_page( $slug, $title, $content, $template = '' ) {
 	return (int) $id;
 }
 
-function kdar_seed_pages() {
-	$legal = 'This page is a placeholder awaiting the legal text from K.DAR.';
-	$pages = array(
-		'contact-us'           => array( 'Contact us', 'Ways to reach K.DAR will be added here.', 'Contact details', 'Contact details will be added here.' ),
-		'help-centre'          => array( 'Help centre', 'Answers to common questions will be added here.', 'Questions and answers', 'Questions and answers will be added here.' ),
-		'returns-policy'       => array( 'Returns policy', 'The returns policy will be added here.', 'Returns', 'The returns policy will be added here.' ),
-		'delivery-information' => array( 'Delivery information', 'Delivery information will be added here.', 'Delivery', 'Delivery information will be added here.' ),
-		'online-benefits'      => array( 'Online benefits', 'The benefits of shopping online will be added here.', 'Online benefits', 'The benefits of shopping online will be added here.' ),
-		'store-locator'        => array( 'Store locator', 'Store locations will be added here.', 'Our stores', 'Store locations will be added here.' ),
-		'careers'              => array( 'Careers', 'Open roles will be added here.', 'Open roles', 'Open roles will be added here.' ),
-		'privacy-policy'       => array( 'Privacy policy', $legal, 'Privacy policy', 'This is a placeholder. The privacy policy will be supplied by K.DAR.' ),
-		'user-content-terms'   => array( 'User content terms', $legal, 'User content terms', 'This is a placeholder. The user content terms will be supplied by K.DAR.' ),
-		'cookies-policy'       => array( 'Cookies policy', $legal, 'Cookies policy', 'This is a placeholder. The cookies policy will be supplied by K.DAR.' ),
-		'terms-of-sale'        => array( 'Terms of sale', $legal, 'Terms of sale', 'This is a placeholder. The terms of sale will be supplied by K.DAR.' ),
+/**
+ * The footer pages, per the owner's copy document (titles in both languages). Bodies stay neutral placeholders
+ * with the draft notice: contact details and policy texts come from K.DAR's management. The Visit Us introduction
+ * is the document's own VISIT US text. Returns slug => array( title, intro, heading, body ) for the site language.
+ */
+function kdar_seed_footer_page_defs() {
+	$t      = 'kdar_by_locale';
+	$legal  = $t( 'This page is a placeholder awaiting the legal text from K.DAR.', 'هذه الصفحة نص مبدئي بانتظار النص القانوني من K.DAR.' );
+	$later  = $t( 'The page text will be added here.', 'سيُضاف نص هذه الصفحة هنا.' );
+	$titles = array(
+		'contact-us'        => array( 'Contact Us', 'تواصل معنا' ),
+		'visit-us'          => array( 'Visit Us', 'زرنا' ),
+		'faqs'              => array( 'FAQs', 'الأسئلة الشائعة' ),
+		'shipping-delivery' => array( 'Shipping & Delivery', 'الشحن والتوصيل' ),
+		'returns-exchanges' => array( 'Returns & Exchanges', 'الاسترجاع والاستبدال' ),
+		'privacy-policy'    => array( 'Privacy Policy', 'سياسة الخصوصية' ),
+		'terms-conditions'  => array( 'Terms & Conditions', 'الشروط والأحكام' ),
 	);
-	foreach ( $pages as $slug => $p ) {
+	$defs   = array();
+	foreach ( $titles as $slug => $tt ) {
+		$title         = $t( $tt[0], $tt[1] );
+		$policy        = in_array( $slug, array( 'privacy-policy', 'terms-conditions' ), true );
+		$defs[ $slug ] = array( $title, $policy ? $legal : $later, $title, $later );
+	}
+	$defs['visit-us'][1] = $t( 'Experience KEHDAR in person. Explore our products and discover what suits you with help from our team.', 'عِش تجربة KEHDAR عن قرب. استكشف منتجاتنا واكتشف ما يناسبك بمساعدة فريقنا.' );
+	return $defs;
+}
+
+/** The old placeholder text of each footer page (by its new slug), to tell a page nobody edited from one staff wrote. */
+function kdar_seed_old_page_markers() {
+	return array(
+		'contact-us'        => 'Ways to reach K.DAR will be added here.',
+		'faqs'              => 'Answers to common questions will be added here.',
+		'returns-exchanges' => 'The returns policy will be added here.',
+		'shipping-delivery' => 'Delivery information will be added here.',
+		'visit-us'          => 'Store locations will be added here.',
+		'privacy-policy'    => 'This is a placeholder. The privacy policy will be supplied by K.DAR.',
+		'terms-conditions'  => 'This is a placeholder. The terms of sale will be supplied by K.DAR.',
+	);
+}
+
+/** The footer pages, the two teaser pages and the story page's banner. Non-destructive (see kdar_seed_page()). */
+function kdar_seed_pages() {
+	foreach ( kdar_seed_footer_page_defs() as $slug => $p ) {
 		$c = kdar_seed_content( 'kdar/help-page', array( 'title' => $p[0], 'intro' => $p[1], 'heading' => $p[2], 'body' => $p[3] ) );
 		kdar_seed_page( $slug, $p[0], $c );
 	}
+
+	// The two teaser pages: the owner's copy and "Coming soon", no button.
+	kdar_seed_page( 'find-your-scent', kdar_by_locale( 'Find Your Scent', 'اكتشف عطرك' ), kdar_seed_pattern( 'kdar/teaser-find-your-scent' ) );
+	kdar_seed_page( 'personalized-beauty', kdar_by_locale( 'Personalized Beauty', 'عناية بتفاصيلك' ), kdar_seed_pattern( 'kdar/teaser-personalized-beauty' ) );
 
 	// The House page: the owner's "Our Story" (banner, then the story in the site's language, no draft notice).
 	kdar_seed_page( 'the-story-of-k-dar', 'The story of K.DAR', kdar_seed_pattern( 'kdar/house-banner' ) . "
 
 " . kdar_seed_pattern( 'kdar/house-story' ), 'page-house' );
+}
+
+/**
+ * The sample products, by SKU: name, collection, fragrance family, occasion. One place for the dev seed and for the
+ * live migration, which renames and re-assigns the earlier samples (old name in the last column) to fit the four
+ * collections. Prices and stock are placeholders, as before.
+ */
+function kdar_seed_sample_defs() {
+	$long_title = ( 0 === strpos( get_locale(), 'ar' ) )
+		? 'منتج تجريبي باسم طويل جداً يمتد على عدة أسطر لاختبار بطاقة المنتج'
+		: 'Sample long name that wraps across several lines to test the product card layout';
+	return array(
+		'KD-SAMPLE-PERFUME-VAR' => array( 'Sample perfume variable', 'perfumes', 'Floral', 'Evening', '' ),
+		'KD-SAMPLE-PERFUME'     => array( 'Sample perfume simple', 'perfumes', 'Woody', 'Day', '' ),
+		'KD-SAMPLE-SOLDOUT'     => array( 'Sample sold out', 'perfumes', 'Fresh', 'Special occasion', '' ),
+		'KD-SAMPLE-LIPSTICK'    => array( 'Sample body mist', 'body-mists', 'Fresh', 'Day', 'Sample lipstick' ),
+		'KD-SAMPLE-LONGNAME'    => array( $long_title, 'body-mists', 'Floral', 'Day', $long_title ),
+		'KD-SAMPLE-CREAM'       => array( 'Sample body lotion', 'body-lotions', 'Floral', 'Day', 'Sample cream' ),
+		'KD-SAMPLE-GIFT'        => array( 'Sample personalized beauty', 'personalized-beauty', 'Oriental', 'Special occasion', 'Sample gift set' ),
+	);
+}
+
+/**
+ * Moves the earlier sample products to the new collections: a sample that still has its old default name is renamed,
+ * and the four that were Cosmetics or Gifts get their new collection. Products staff renamed keep their name.
+ * Returns the number of products changed. Idempotent; used by the live migration.
+ */
+function kdar_seed_migrate_samples() {
+	$changed = 0;
+	foreach ( kdar_seed_sample_defs() as $sku => $d ) {
+		$id = wc_get_product_id_by_sku( $sku );
+		if ( ! $id || '' === $d[4] ) {
+			continue;
+		}
+		$p    = wc_get_product( $id );
+		$term = get_term_by( 'slug', $d[1], 'product_cat' );
+		if ( ! $term ) {
+			throw new RuntimeException( 'Migrate: no collection ' . $d[1] );
+		}
+		$dirty = false;
+		if ( $p->get_name() === $d[4] && $d[0] !== $d[4] ) {
+			$p->set_name( $d[0] );
+			$dirty = true;
+		}
+		if ( array( (int) $term->term_id ) !== array_map( 'intval', $p->get_category_ids() ) ) {
+			$p->set_category_ids( array( (int) $term->term_id ) );
+			$dirty = true;
+		}
+		if ( $dirty ) {
+			$p->save();
+			++$changed;
+		}
+	}
+	return $changed;
+}
+
+/**
+ * The four collections (created and ordered by the theme's kdar_ensure_categories()), the filter attributes and
+ * the sample products with their fragrance family and occasion. Non-destructive and safe to run again.
+ */
+function kdar_seed_collections(): void {
+	kdar_ensure_categories();
+	$cat = static function ( $slug ) {
+		$term = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( ! $term ) {
+			throw new RuntimeException( 'Seed: no category ' . $slug );
+		}
+		return (int) $term->term_id;
+	};
+
+	// Filter attributes (owner copy document): Fragrance Family, Occasion, Size. Shade stays for the variable sample.
+	kdar_seed_attribute( kdar_by_locale( 'Size', 'الحجم' ), 'size', array( '50 ml', '100 ml' ) );
+	kdar_seed_attribute( 'Shade', 'shade', array( 'Rose', 'Nude', 'Red' ) );
+	kdar_seed_attribute(
+		kdar_by_locale( 'Fragrance Family', 'العائلة العطرية' ),
+		'fragrance-family',
+		array( array( 'Floral', 'زهري' ), array( 'Woody', 'خشبي' ), array( 'Oriental', 'شرقي' ), array( 'Fresh', 'منعش' ) )
+	);
+	kdar_seed_attribute(
+		kdar_by_locale( 'Occasion', 'المناسبة' ),
+		'occasion',
+		array( array( 'Day', 'نهاري' ), array( 'Evening', 'مسائي' ), array( 'Special occasion', 'مناسبة خاصة' ) )
+	);
+
+	$tags = array( kdar_seed_term( 'New', 'new', 'product_tag' ) );
+	$defs = kdar_seed_sample_defs();
+	$c    = static function ( $sku ) use ( $defs, $cat ) {
+		return $cat( $defs[ $sku ][1] );
+	};
+	kdar_seed_variable( 'KD-SAMPLE-PERFUME-VAR', $defs['KD-SAMPLE-PERFUME-VAR'][0], $c( 'KD-SAMPLE-PERFUME-VAR' ), $tags, 'size', array( '50 ml', '100 ml' ), array( '2850', '3950' ) );
+	kdar_seed_simple( 'KD-SAMPLE-PERFUME', $defs['KD-SAMPLE-PERFUME'][0], '1200', $c( 'KD-SAMPLE-PERFUME' ), $tags );
+	kdar_seed_variable( 'KD-SAMPLE-LIPSTICK', $defs['KD-SAMPLE-LIPSTICK'][0], $c( 'KD-SAMPLE-LIPSTICK' ), $tags, 'shade', array( 'Rose', 'Nude', 'Red' ), array( '650', '650', '650' ) );
+	kdar_seed_simple( 'KD-SAMPLE-CREAM', $defs['KD-SAMPLE-CREAM'][0], '900', $c( 'KD-SAMPLE-CREAM' ), $tags );
+	kdar_seed_simple( 'KD-SAMPLE-SOLDOUT', $defs['KD-SAMPLE-SOLDOUT'][0], '750', $c( 'KD-SAMPLE-SOLDOUT' ), $tags, 'outofstock' );
+	kdar_seed_simple( 'KD-SAMPLE-LONGNAME', $defs['KD-SAMPLE-LONGNAME'][0], '1100', $c( 'KD-SAMPLE-LONGNAME' ), $tags );
+	// No "new" tag on this one: the New & notable carousel keeps its six.
+	kdar_seed_simple( 'KD-SAMPLE-GIFT', $defs['KD-SAMPLE-GIFT'][0], '1500', $c( 'KD-SAMPLE-GIFT' ), array() );
+
+	foreach ( $defs as $sku => $d ) {
+		kdar_seed_add_attribute( $sku, 'fragrance-family', array( $d[2] ) );
+		kdar_seed_add_attribute( $sku, 'occasion', array( $d[3] ) );
+	}
+	// A size on two simple products, so the Size filter has more than the variable perfume.
+	kdar_seed_add_attribute( 'KD-SAMPLE-PERFUME', 'size', array( '100 ml' ) );
+	kdar_seed_add_attribute( 'KD-SAMPLE-CREAM', 'size', array( '100 ml' ) );
+}
+
+/**
+ * The header menu. On the Arabic site the theme-activation step runs before the language is set, so the menu it made
+ * has English labels: this (dev only) makes it again in Arabic.
+ */
+function kdar_seed_menu() {
+	if ( kdar_is_ar() ) {
+		$posts = get_posts( array( 'post_type' => 'wp_navigation', 'post_status' => 'any', 'name' => 'kdar-primary-menu', 'numberposts' => 1 ) );
+		if ( $posts && false === strpos( $posts[0]->post_content, 'الرئيسية' ) ) {
+			wp_delete_post( $posts[0]->ID, true );
+			delete_option( 'kdar_primary_menu_created' );
+		}
+	}
+	kdar_create_primary_menu();
 }
 
 function kdar_seed(): void {
@@ -293,43 +447,10 @@ function kdar_seed(): void {
 	kdar_seed_shipping();
 
 	// The header menu (a wp_navigation post). Created once; the theme front end only reads it.
-	if ( function_exists( 'kdar_create_primary_menu' ) ) {
-		kdar_create_primary_menu();
-	}
+	kdar_seed_menu();
 
-	// Categories (perfumes and cosmetics top level).
-	$perfumes  = kdar_seed_term( 'Perfumes', 'perfumes', 'product_cat' );
-	$cosmetics = kdar_seed_term( 'Cosmetics', 'cosmetics', 'product_cat' );
-	$gifts     = kdar_seed_term( 'Gifts', 'gifts', 'product_cat' );
-
-	// Attributes.
-	kdar_seed_attribute( 'Size', 'size', array( '50 ml', '100 ml' ) );
-	kdar_seed_attribute( 'Shade', 'shade', array( 'Rose', 'Nude', 'Red' ) );
-	kdar_seed_attribute( 'Gender', 'gender', array( 'Women', 'Men', 'Unisex' ) );
-	kdar_seed_attribute( 'Skin type', 'skin-type', array( 'Dry', 'Oily', 'All' ) );
-
-	$tags = array( kdar_seed_term( 'New', 'new', 'product_tag' ) );
-
-	$long_title = ( 0 === strpos( get_locale(), 'ar' ) )
-		? 'منتج تجريبي باسم طويل جداً يمتد على عدة أسطر لاختبار بطاقة المنتج'
-		: 'Sample long name that wraps across several lines to test the product card layout';
-
-	kdar_seed_variable( 'KD-SAMPLE-PERFUME-VAR', 'Sample perfume variable', $perfumes, $tags, 'size', array( '50 ml', '100 ml' ), array( '2850', '3950' ) );
-	kdar_seed_simple( 'KD-SAMPLE-PERFUME', 'Sample perfume simple', '1200', $perfumes, $tags );
-	kdar_seed_variable( 'KD-SAMPLE-LIPSTICK', 'Sample lipstick', $cosmetics, $tags, 'shade', array( 'Rose', 'Nude', 'Red' ), array( '650', '650', '650' ) );
-	kdar_seed_simple( 'KD-SAMPLE-CREAM', 'Sample cream', '900', $cosmetics, $tags );
-	kdar_seed_simple( 'KD-SAMPLE-SOLDOUT', 'Sample sold out', '750', $perfumes, $tags, 'outofstock' );
-	kdar_seed_simple( 'KD-SAMPLE-LONGNAME', $long_title, '1100', $cosmetics, $tags );
-	// One gift, so the shop's Gifts section has something in it. No "new" tag: the New & notable carousel keeps its six.
-	kdar_seed_simple( 'KD-SAMPLE-GIFT', 'Sample gift set', '1500', $gifts, array() );
-
-	// Gender terms for the shop filters (Shade comes with the lipstick, Size with the variable perfume).
-	kdar_seed_add_attribute( 'KD-SAMPLE-PERFUME-VAR', 'gender', array( 'Women' ) );
-	kdar_seed_add_attribute( 'KD-SAMPLE-PERFUME', 'gender', array( 'Men' ) );
-	kdar_seed_add_attribute( 'KD-SAMPLE-SOLDOUT', 'gender', array( 'Unisex' ) );
-	kdar_seed_add_attribute( 'KD-SAMPLE-LIPSTICK', 'gender', array( 'Women' ) );
-	kdar_seed_add_attribute( 'KD-SAMPLE-CREAM', 'gender', array( 'Unisex' ) );
-	kdar_seed_add_attribute( 'KD-SAMPLE-LONGNAME', 'gender', array( 'Women' ) );
+	// Collections, filter attributes and sample products (the products come before the pages that may link to them).
+	kdar_seed_collections();
 
 	kdar_seed_pages();
 }

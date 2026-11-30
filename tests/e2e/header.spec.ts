@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+// The primary menu (owner copy document), in the site's language.
+const MENU = {
+  en: ['Home', 'Shop', 'Find Your Scent', 'Personalized Beauty', 'Our Story'],
+  ar: ['الرئيسية', 'تسوّق', 'اكتشف عطرك', 'عناية بتفاصيلك', 'حكايتنا'],
+};
+
 const centreX = async (loc: import('@playwright/test').Locator) => {
   const b = await loc.boundingBox();
   if (!b) throw new Error('element has no box');
@@ -79,11 +85,11 @@ test.describe('desktop', () => {
     expect(seq[5].y).toBeGreaterThan(seq[4].y);
   });
 
-  test('menu links go to category pages', async ({ page }) => {
+  test('menu links go to the shop', async ({ page }, info) => {
     await page.goto('/');
-    await page.locator('nav.kdar-menu-desktop').getByRole('link', { name: 'Perfumes' }).click();
-    await expect(page).toHaveURL(/\/product-category\/perfumes\/?$/);
-    const res = await page.goto('/product-category/perfumes/');
+    await page.locator('nav.kdar-menu-desktop').getByRole('link', { name: MENU[info.project.name as 'en' | 'ar'][1], exact: true }).click();
+    await expect(page).toHaveURL(/\/shop\/?$/);
+    const res = await page.goto('/shop/');
     expect(res?.status()).toBe(200);
   });
 });
@@ -101,10 +107,10 @@ for (const width of [390, 768, 1440]) {
 
 test.describe('tablet', () => {
   test.use({ viewport: { width: 768, height: 900 } });
-  test('tablet 768: menu button replaces the menu row', async ({ page }) => {
+  test('tablet 768: menu button replaces the menu row', async ({ page }, info) => {
     await page.goto('/');
     await expect(page.locator('nav.kdar-menu-phone .wp-block-navigation__responsive-container-open')).toBeVisible();
-    await expect(page.locator('nav.kdar-menu-desktop').getByRole('link', { name: 'Perfumes' })).toBeHidden();
+    await expect(page.locator('nav.kdar-menu-desktop').getByRole('link', { name: MENU[info.project.name as 'en' | 'ar'][1], exact: true })).toBeHidden();
     await expect(page.locator('.kdar-header .kdar-mark')).toBeVisible();
   });
 });
@@ -148,9 +154,8 @@ test.describe('phone', () => {
 
     await menuBtn.click();
     const overlay = page.locator('nav.kdar-menu-phone .wp-block-navigation__responsive-container.is-menu-open');
-    await expect(overlay.getByRole('link', { name: 'Account' })).toBeVisible();
     const open = await measure('.kdar-menu .is-menu-open a, .kdar-menu .is-menu-open button');
-    expect(open.count).toBeGreaterThanOrEqual(8); // close, search button, 5 links, account
+    expect(open.count).toBeGreaterThanOrEqual(7); // close, search button, 5 links
     expect(open.out).toEqual([]);
   });
 
@@ -175,25 +180,25 @@ test.describe('phone', () => {
     expect(xs).toEqual(sorted);
   });
 
-  test('phone: one promo line and menu opens with search first', async ({ page }) => {
+  test('phone: one promo line and menu opens with search first', async ({ page }, info) => {
     await page.goto('/');
     const promos = page.locator('.kdar-promo p:visible');
     await expect(promos).toHaveCount(1);
     await page.locator('.kdar-menu .wp-block-navigation__responsive-container-open').click();
     const overlay = page.locator('.kdar-menu .wp-block-navigation__responsive-container.is-menu-open');
-    await expect(overlay.getByRole('link', { name: 'Perfumes' })).toBeVisible();
+    for (const label of MENU[info.project.name as 'en' | 'ar']) await expect(overlay.getByRole('link', { name: label, exact: true })).toBeVisible();
     await expect(overlay.locator('.wp-block-search')).toBeVisible();
   });
 });
 
 test.describe('menu data', () => {
-  test('menu label is escaped once and both navs show the same items', async ({ page }) => {
+  test('menu label is escaped once and both navs show the same items', async ({ page }, info) => {
     await page.goto('/');
     const html = await page.content();
     expect(html).not.toContain('&amp;amp;');
     for (const nav of ['nav.kdar-menu-desktop', 'nav.kdar-menu-phone']) {
       const labels = await page.locator(`${nav} .wp-block-navigation-item__label`).allTextContents();
-      expect(labels, nav).toEqual(['New & notable', 'Perfumes', 'Cosmetics', 'Gifts', 'House of K.DAR', 'Account']);
+      expect(labels, nav).toEqual(MENU[info.project.name as 'en' | 'ar']);
     }
   });
 

@@ -3,10 +3,10 @@ import { defineConfig } from '@playwright/test';
 const EN = process.env.KDAR_PORT_EN || '9400';
 const AR = process.env.KDAR_PORT_AR || '9401';
 
-// With --project=en (or ar), or KDAR_SITE=en|ar (set by dev/run-e2e.mjs), only that site is started, so the two languages can run as parallel processes.
+// With --project=en (or ar), or KDAR_SITE=en|ar (set by dev/run-e2e.mjs), only that site is started (KDAR_NO_SERVER=1 starts none: the sites are already running), so the two languages can run as parallel processes.
 const only = process.argv.filter((a) => a.startsWith('--project=')).map((a) => a.slice(10));
 const want = (lang: string) =>
-  (only.length === 0 || only.includes(lang)) && (!process.env.KDAR_SITE || process.env.KDAR_SITE === lang);
+  !process.env.KDAR_NO_SERVER && (only.length === 0 || only.includes(lang)) && (!process.env.KDAR_SITE || process.env.KDAR_SITE === lang);
 
 export default defineConfig({
   testDir: './tests/e2e',

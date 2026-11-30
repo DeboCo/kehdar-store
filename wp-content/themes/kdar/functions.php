@@ -66,33 +66,15 @@ function kdar_create_primary_menu() {
 		update_option( 'kdar_primary_menu_created', 1 );
 		return;
 	}
-	$link    = static function ( $label, $url, $extra = array() ) {
-		return '<!-- wp:navigation-link ' . wp_json_encode(
-			array_merge(
-				array(
-					'label'          => $label,
-					'type'           => 'custom',
-					'url'            => $url,
-					'kind'           => 'custom',
-					'isTopLevelLink' => true,
-				),
-				$extra
-			),
-			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-		) . ' /-->';
-	};
 	$content = implode(
 		"
 
 ",
-		array(
-			$link( 'New & notable', '/product-tag/new/' ),
-			$link( 'Perfumes', '/product-category/perfumes/' ),
-			$link( 'Cosmetics', '/product-category/cosmetics/' ),
-			$link( 'Gifts', '/product-category/gifts/' ),
-			$link( 'House of K.DAR', '/the-story-of-k-dar/' ),
-			// Shown only in the phone overlay (hidden on desktop by CSS).
-			$link( 'Account', '/my-account/', array( 'className' => 'kdar-nav-account' ) ),
+		array_map(
+			static function ( $item ) {
+				return kdar_nav_link_markup( $item[0], $item[1], $item[2] );
+			},
+			kdar_primary_menu_items()
 		)
 	);
 	$id      = wp_insert_post(
@@ -244,6 +226,7 @@ add_action(
 	}
 );
 
+require_once get_theme_file_path( 'inc/categories.php' );
 require_once get_theme_file_path( 'inc/shop.php' );
 require_once get_theme_file_path( 'inc/product.php' );
 require_once get_theme_file_path( 'inc/pages.php' );
