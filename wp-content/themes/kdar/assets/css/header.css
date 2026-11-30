@@ -124,7 +124,7 @@ nav.kdar-menu-phone { display: none; }
 	.kdar-menu .is-menu-open .wp-block-navigation__responsive-container-content { padding-inline: var(--wp--preset--spacing--gutter); }
 	/* Phones show menu button, mark and cart only; Account moves into the menu overlay. */
 	.kdar-header .wp-block-woocommerce-customer-account { display: none; }
-	nav.kdar-menu .is-menu-open .wp-block-navigation-item.kdar-nav-account { display: block; }
+	nav.kdar-menu .is-menu-open .wp-block-navigation-item.kdar-nav-account { display: flex; }
 	.kdar-header .wp-block-search__button { min-width: 44px; min-height: 44px; }
 	.kdar-cart-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 	.kdar-promo { padding-block: 10px; }
