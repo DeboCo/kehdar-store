@@ -88,3 +88,14 @@ add_action(
 	},
 	11
 );
+
+/**
+ * WooCommerce wraps the size/shade chooser in role="list", but what it holds are radio groups, not list items
+ * (axe aria-required-children). The wrapper is a plain container, so the role is dropped.
+ */
+add_filter(
+	'render_block_woocommerce/add-to-cart-with-options-variation-selector',
+	function ( $content ) {
+		return preg_replace( '#(<div\b[^>]*?)\s+role="list"#', '$1', $content, 1 );
+	}
+);

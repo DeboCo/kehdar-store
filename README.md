@@ -30,6 +30,8 @@ Bump the `Version` in `wp-content/themes/kdar/style.css` on each release (WordPr
 
 WordPress caches theme patterns keyed by the theme Version in `style.css`, and only the local dev sites run in development mode. A new or changed pattern can therefore render nothing on the live site until caches are cleared. The script runs `wp transient delete --all && wp cache flush` after every swap; if you deploy by any other route, do the same or bump `Version`.
 
+After every deploy, also purge Hostinger's CDN and server cache (hPanel > Websites > kehdar.com > Cache Manager > Clear, or the Hostinger API `hosting_cache_clear` with scope all); otherwise pages stay cached for up to 7 days. The script prints this reminder at the end.
+
 ## Editing the menu
 
 The header menu is one navigation menu named "K.DAR primary menu", created when the theme is activated. Edit it under Appearance > Editor > Navigation > "K.DAR primary menu"; the phone overlay and the desktop menu row both show it. Its "Account" item is hidden on desktop by design (the header already has an Account link there) and appears in the phone menu. Edit the existing K.DAR primary menu; don't publish a second menu — the header shows the newest published menu.

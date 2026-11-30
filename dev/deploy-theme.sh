@@ -65,3 +65,4 @@ if [ "$fail" = 1 ]; then
   exit 1
 fi
 echo "Deployed $(git rev-parse --short "$COMMIT"); smoke test passed."
+echo "REMINDER: purge Hostinger's cache now (hPanel > Websites > kehdar.com > Cache Manager > Clear, or the Hostinger API hosting_cache_clear with scope all). Pages are otherwise cached for up to 7 days."

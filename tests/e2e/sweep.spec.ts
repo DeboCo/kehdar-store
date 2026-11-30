@@ -6,7 +6,8 @@ const expect = baseExpect.configure({ timeout: 25_000 });
 
 const SIMPLE = '/product/sample-perfume-simple/';
 const ADD = /add to cart|إضافة إلى/i;
-const ROUTES = [
+// KDAR_ROUTES=/a/,/b/ narrows a run to those routes (for quick local runs); unset runs them all.
+const ALL_ROUTES = [
   '/',
   '/shop/',
   '/product-category/perfumes/',
@@ -19,6 +20,7 @@ const ROUTES = [
   '/the-story-of-k-dar/',
   '/?s=&post_type=product',
 ];
+const ROUTES = process.env.KDAR_ROUTES ? process.env.KDAR_ROUTES.split(',') : ALL_ROUTES;
 
 // Cart and checkout are only meaningful with something in the basket.
 async function fillCart(page: Page) {

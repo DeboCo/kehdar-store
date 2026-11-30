@@ -243,6 +243,7 @@ body p.demo_store {
 	color: var(--wp--preset--color--paper, #faf9f8);
 	border-block-start: 2px solid var(--wp--preset--color--accent, #8a7045);
 	box-shadow: none;
+	box-sizing: border-box;
 	padding-block: 8px;
 	padding-inline: 16px;
 	font-size: 14px;
@@ -267,4 +268,17 @@ body .woocommerce-store-notice .woocommerce-store-notice__dismiss-link {
 body .woocommerce-store-notice a:focus-visible {
 	outline: 2px solid var(--wp--preset--color--paper, #faf9f8);
 	outline-offset: 2px;
+}
+
+/* A closed mini-cart drawer is aria-hidden, but its buttons and links stayed focusable (axe aria-hidden-focus).
+   Hidden visibility takes them out of the tab order and the accessibility tree together; it applies the moment
+   the drawer closes, after a short delay so the closing animation can finish. Reduced motion: no delay. */
+.wc-block-mini-cart__drawer[aria-hidden="true"] {
+	visibility: hidden;
+	transition: visibility 0s linear 0.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+	.wc-block-mini-cart__drawer[aria-hidden="true"] {
+		transition: none;
+	}
 }
