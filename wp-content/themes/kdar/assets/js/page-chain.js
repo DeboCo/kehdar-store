@@ -95,7 +95,7 @@
 		return false;
 	}
 	function blocked() {
-		if ( shown( 'dialog[open], [role="dialog"][aria-modal="true"]:not(.wp-block-navigation__responsive-dialog):not([aria-hidden="true"]), .wc-block-components-drawer__screen-overlay, .wc-block-mini-cart__drawer:not([aria-hidden="true"])' ) ) {
+		if ( shown( 'dialog[open], [role="dialog"][aria-modal="true"]:not(.wp-block-navigation__responsive-dialog):not([aria-hidden="true"]), .wc-block-components-drawer__screen-overlay:not([aria-hidden="true"]), .wc-block-mini-cart__drawer:not([aria-hidden="true"])' ) ) {
 			return true;
 		}
 		if ( document.documentElement.classList.contains( 'has-modal-open' ) ) {
