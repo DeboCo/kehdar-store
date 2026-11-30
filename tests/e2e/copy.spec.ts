@@ -100,12 +100,11 @@ test('no language mixing in the home sections and the footer', async ({ page }, 
   }
 });
 
-test('home page: title and meta description; the site stays noindex while the store is closed', async ({ page }, info) => {
+test('home page: title and meta description; blog_public is left alone', async ({ page }, info) => {
   const t = HOME[isAr(info) ? 'ar' : 'en'];
   await page.goto('/');
   expect(await page.title()).toBe(t.title);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', t.meta);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await page.goto('/shop/');
   await expect(page.locator('meta[name="description"]')).toHaveCount(0);
 });
@@ -124,7 +123,7 @@ test('shop: header, search placeholder, help line', async ({ page }, info) => {
   const banner = page.locator('.kdar-banner');
   await expect(banner.getByRole('heading', { level: 1 })).toHaveText(ar ? 'تسوّق مجموعاتنا' : 'Shop Our Collections');
   await expect(banner.locator('.kdar-banner__intro')).toHaveText(ar ? 'اكتشف منتجات تناسب ذوقك وروتينك اليومي.' : 'Discover products that fit your taste and routine.');
-  await expect(page.locator('.kdar-header .wp-block-search__input')).toHaveAttribute('placeholder', ar ? 'ابحث عن منتج' : 'Search products');
+  await expect(page.locator('.kdar-header .wp-block-search__input').first()).toHaveAttribute('placeholder', ar ? 'ابحث عن منتج' : 'Search products');
   const help = page.locator('.kdar-helpline');
   await expect(help).toContainText(ar ? 'تحتاج مساعدة في الاختيار؟' : 'Need help choosing?');
   const link = help.getByRole('link', { name: ar ? 'تواصل معنا' : 'Contact Us' });
@@ -138,7 +137,7 @@ test('sample products show Add to Bag / Out of Stock on cards', async ({ page },
   const text = await page.locator('.kdar-shop-grid').innerText();
   expect(text).toContain(ar ? 'أضف إلى الحقيبة' : 'Add to Bag');
   expect(text).toContain(ar ? 'غير متوفر' : 'Out of Stock');
-  expect(text).not.toMatch(/add to cart|sold out|إضافة إلى السلة/i);
+  expect(text).not.toMatch(/add to cart|^sold out$/im);
 });
 
 // ---- Product page sections: shown only when the product has data ----

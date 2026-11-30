@@ -61,6 +61,7 @@ add_filter(
 		if ( null === $map ) {
 			$map = array(
 				'Add to cart'  => array( 'Add to Bag', 'أضف إلى الحقيبة' ),
+				'Add to cart: “%s”' => array( 'Add to Bag: “%s”', 'أضف إلى الحقيبة: “%s”' ),
 				'View cart'    => array( 'View Bag', 'عرض الحقيبة' ),
 				'Related products' => array( 'You May Also Like', 'قد يعجبك أيضًا' ),
 				'In stock'     => array( 'In Stock', 'متوفر' ),
@@ -205,5 +206,32 @@ add_filter(
 			$parsed_block['attrs']['buttonText']  = __( 'Search' );
 		}
 		return $parsed_block;
+	}
+);
+
+/**
+ * The empty cart page: WooCommerce saves the empty state's words in the cart page itself (at install), so they
+ * are swapped as the block is shown: the heading reads the document's empty-bag line and the button
+ * "Explore Our Collections". Nothing else in the block is touched.
+ */
+add_filter(
+	'render_block_woocommerce/empty-cart-block',
+	function ( $content ) {
+		$content = preg_replace_callback(
+			'#(<h[1-4][^>]*>)(.*?)(</h[1-4]>)#s',
+			static function ( $m ) {
+				return $m[1] . kdar_e( 'Your bag is waiting for something you love.', 'حقيبتك في انتظار ما تحب.' ) . $m[3];
+			},
+			$content,
+			1
+		);
+		return preg_replace_callback(
+			'#(<a[^>]*wp-block-button__link[^>]*>)(.*?)(</a>)#s',
+			static function ( $m ) {
+				return $m[1] . kdar_e( 'Explore Our Collections', 'استكشف مجموعاتنا' ) . $m[3];
+			},
+			$content,
+			1
+		);
 	}
 );
