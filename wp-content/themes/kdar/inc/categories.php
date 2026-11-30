@@ -251,7 +251,10 @@ function kdar_sync_primary_menu() {
 			if ( 'core/navigation-link' !== $b['blockName'] ) {
 				continue;
 			}
-			$same_url   = $norm( $b['attrs']['url'] ?? '' ) === $norm( $url );
+			// Exact addresses only: a staff item with no address or "#" never matches, and Home ("/") matches only a link to the site root.
+			$theirs     = trim( (string) ( $b['attrs']['url'] ?? '' ) );
+			$same_url   = '' !== $theirs && '#' !== $theirs && $norm( $theirs ) === $norm( $url )
+				&& ( '' !== $norm( $url ) || untrailingslashit( $theirs ) === untrailingslashit( home_url() ) || '/' === $theirs );
 			$same_label = 0 === strcasecmp( $plain( $b ), $label );
 			if ( $same_url || $same_label ) {
 				return $i;

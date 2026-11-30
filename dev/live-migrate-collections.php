@@ -19,6 +19,9 @@
  *  6. Converts the primary menu: removes the items the theme itself made earlier (New & notable, Perfumes, Cosmetics,
  *     Gifts, Account), relabels House of K.DAR to Our Story, adds Home, Shop, Find Your Scent, Personalized Beauty.
  *     Links staff added are left alone.
+ * Live already has the seven KD-SAMPLE-* products (checked), so no new product is created; the sample step only
+ * renames and moves them. The old pages online-benefits, careers, user-content-terms and cookies-policy are not touched:
+ * they stay published but unlinked once the footer is updated.
  * Everything is reported at the end. Does not touch orders, customers, settings or any other content.
  */
 require_once __DIR__ . '/seed.php';

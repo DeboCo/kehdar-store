@@ -34,7 +34,14 @@ if ( is_tax( 'product_cat' ) ) {
 	$kdar_here = 'tag:' . get_queried_object_id();
 }
 // Anywhere else (or on the last page) the band points at the first collection; the last collection points at the Shop.
-$kdar_next = $kdar_chain[ count( $kdar_chain ) > 2 ? 1 : 0 ];
+$kdar_first = 0;
+foreach ( $kdar_chain as $kdar_i => $kdar_item ) {
+	if ( 0 === strpos( $kdar_item['key'], 'cat:' ) ) {
+		$kdar_first = $kdar_i;
+		break;
+	}
+}
+$kdar_next = $kdar_chain[ $kdar_first ];
 foreach ( $kdar_chain as $kdar_i => $kdar_item ) {
 	if ( $kdar_item['key'] === $kdar_here && isset( $kdar_chain[ $kdar_i + 1 ] ) ) {
 		$kdar_next = $kdar_chain[ $kdar_i + 1 ];
