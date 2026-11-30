@@ -251,9 +251,10 @@ function kdar_seed_pages() {
 		kdar_seed_page( $slug, $p[0], $c );
 	}
 
-	// The House page: banner (its title stays "House of K.DAR") then the story sections.
-	$banner = kdar_seed_content( 'kdar/house-banner', array( 'intro' => 'An introduction to the House of K.DAR will be added here.' ) );
-	kdar_seed_page( 'the-story-of-k-dar', 'The story of K.DAR', $banner . "\n\n" . kdar_seed_pattern( 'kdar/house-story' ), 'page-house' );
+	// The House page: the owner's "Our Story" (banner, then the story in the site's language, no draft notice).
+	kdar_seed_page( 'the-story-of-k-dar', 'The story of K.DAR', kdar_seed_pattern( 'kdar/house-banner' ) . "
+
+" . kdar_seed_pattern( 'kdar/house-story' ), 'page-house' );
 }
 
 function kdar_seed(): void {
