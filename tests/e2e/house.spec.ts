@@ -101,3 +101,36 @@ for (const width of [390, 768, 1440]) {
     expect(await overflow(page)).toBeLessThanOrEqual(0);
   });
 }
+
+// The Arabic story (with its inline lang/dir span) must also be valid in the block editor. editor.spec.ts runs on the
+// English site only, so this checks the Arabic pattern text on the Arabic site.
+test('the Arabic house story is editor-valid', async ({ page }, info) => {
+  test.skip(info.project.name !== 'ar', 'the Arabic text only exists on the Arabic site');
+  test.setTimeout(240_000);
+  await page.goto('/wp-login.php');
+  await page.fill('#user_login', 'admin');
+  await page.fill('#user_pass', 'password');
+  await page.click('#wp-submit');
+  await page.goto('/wp-admin/post-new.php?post_type=page');
+  await page.waitForFunction(() => (window as any).wp?.data?.select('core/block-editor') && document.querySelector('.editor-visual-editor, .edit-post-visual-editor'), null, { timeout: 120_000 });
+  await expect
+    .poll(() => page.evaluate(() => ((window as any).wp.data.select('core').getBlockPatterns() || []).some((p: any) => p.name === 'kdar/house-story')), { timeout: 60_000 })
+    .toBe(true);
+  const text = await page.evaluate(() => {
+    const w = (window as any);
+    for (const s of ['kdar/house-banner', 'kdar/house-story']) {
+      const p = w.wp.data.select('core').getBlockPatterns().find((x: any) => x.name === s);
+      w.wp.data.dispatch('core/block-editor').insertBlocks(w.wp.blocks.parse(p.content));
+    }
+    return '';
+  });
+  void text;
+  const result = await page.evaluate(() => {
+    const all = (bs: any[]): any[] => bs.flatMap((b) => [b, ...all(b.innerBlocks)]);
+    const blocks = all((window as any).wp.data.select('core/block-editor').getBlocks());
+    return { invalid: blocks.filter((b) => !b.isValid).map((b) => b.name), arabicSpan: blocks.some((b) => /lang="ar" dir="rtl"/.test(b.attributes?.content ?? '')) };
+  });
+  expect(result.invalid).toEqual([]);
+  expect(result.arabicSpan).toBe(true);
+  await expect(page.locator('.block-editor-warning')).toHaveCount(0);
+});
