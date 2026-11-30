@@ -15,7 +15,7 @@ async function toEnd(page: Page) {
   await expect(band(page).locator('a[href]')).toBeVisible();
   await expect(page.locator('.kdar-next__progress')).toHaveCount(1); // page-chain.js is running
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect.poll(() => band(page).evaluate((e) => { return e.getBoundingClientRect().bottom > 40; })).toBe(true);
+  await expect.poll(() => page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2)).toBe(true);
   await page.mouse.move(400, 300);
   await sleep(450); // rest at the end: the next input is a fresh gesture
 }
@@ -194,7 +194,7 @@ test('touch: dragging up past the end and holding opens the next page; a quick d
     await page.goto(START);
     await expect(page.locator('.kdar-next__progress')).toHaveCount(1);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(() => band(page).evaluate((e) => { return e.getBoundingClientRect().bottom > 40; })).toBe(true);
+    await expect.poll(() => page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2)).toBe(true);
     const cdp = await ctx.newCDPSession(page);
     const touch = (type: string, y: number) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 200, y }] });
     // A quick drag: well past the distance, but released at once.

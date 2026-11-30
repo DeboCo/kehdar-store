@@ -84,8 +84,18 @@
 	}
 
 	/* ---- guards ---- */
+	function shown( sel ) {
+		var list = document.querySelectorAll( sel );
+		for ( var i = 0; i < list.length; i++ ) {
+			var el = list[ i ];
+			if ( el.getClientRects().length && getComputedStyle( el ).visibility !== 'hidden' ) {
+				return true;
+			}
+		}
+		return false;
+	}
 	function blocked() {
-		if ( document.querySelector( 'dialog[open], [aria-modal="true"]:not([aria-hidden="true"]), .wc-block-components-drawer__screen-overlay, .wc-block-mini-cart__drawer:not([aria-hidden="true"])' ) ) {
+		if ( shown( 'dialog[open], [aria-modal="true"]:not([aria-hidden="true"]), .wc-block-components-drawer__screen-overlay, .wc-block-mini-cart__drawer:not([aria-hidden="true"])' ) ) {
 			return true;
 		}
 		if ( document.documentElement.classList.contains( 'has-modal-open' ) ) {
@@ -102,8 +112,9 @@
 		if ( window.scrollY + window.innerHeight < doc.scrollHeight - 2 ) {
 			return false;
 		}
-		// The band is above the footer; it only has to be on screen (not scrolled away behind a tall footer).
-		return band.getBoundingClientRect().bottom > 40;
+		// The very end of the page counts (the footer sits below the band and can be taller than a phone screen);
+		// the progress line is fixed to the screen edge so it is seen wherever the band is.
+		return true;
 	}
 
 	function typing( t ) {
