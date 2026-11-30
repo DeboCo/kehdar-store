@@ -248,3 +248,5 @@ require_once get_theme_file_path( 'inc/shop.php' );
 require_once get_theme_file_path( 'inc/product.php' );
 require_once get_theme_file_path( 'inc/pages.php' );
 require_once get_theme_file_path( 'inc/checkout.php' );
+
+require_once get_theme_file_path( 'inc/motion.php' );
