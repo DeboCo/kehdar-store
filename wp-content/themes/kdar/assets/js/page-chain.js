@@ -1,6 +1,6 @@
 /* K.DAR page-to-page scrolling through the collections (collection pages only).
 
-   When the "next in the house" band (.kdar-next) is fully in view at the very end of the page and the visitor
+   When the "next in the house" band (.kdar-next) is in view at the very end of the page (the footer may sit below it) and the visitor
    keeps scrolling down on purpose, a line fills along the band; when it completes the next page opens. The
    destination is the band's own link, so the order of the collections stays in one place (the band).
 
@@ -48,7 +48,7 @@
 	var bar = document.createElement( 'span' );
 	bar.className = 'kdar-next__progress';
 	bar.setAttribute( 'aria-hidden', 'true' );
-	band.appendChild( bar );
+	document.body.appendChild( bar ); // fixed to the viewport edge: the footer may sit under the band
 
 	var lastInput = 0; // time of the latest wheel/key input of any kind
 	var session = null; // { src, start, last }
@@ -102,8 +102,8 @@
 		if ( window.scrollY + window.innerHeight < doc.scrollHeight - 2 ) {
 			return false;
 		}
-		var r = band.getBoundingClientRect();
-		return r.top >= -1 && r.bottom <= window.innerHeight + 1;
+		// The band is above the footer; it only has to be on screen (not scrolled away behind a tall footer).
+		return band.getBoundingClientRect().bottom > 40;
 	}
 
 	function typing( t ) {
@@ -112,8 +112,10 @@
 
 	/* ---- progress drawing ---- */
 	function paint( p ) {
-		band.style.setProperty( '--kdar-chain', String( Math.max( 0, Math.min( 1, p ) ) ) );
-		band.classList.toggle( 'is-chaining', p > 0.001 );
+		var v = String( Math.max( 0, Math.min( 1, p ) ) );
+		band.style.setProperty( '--kdar-chain', v );
+		document.documentElement.style.setProperty( '--kdar-chain', v );
+		document.documentElement.classList.toggle( 'kdar-is-chaining', p > 0.001 );
 	}
 
 	function reset() {
@@ -121,7 +123,7 @@
 		touch = null;
 		cancelAnimationFrame( raf );
 		raf = 0;
-		band.classList.add( 'is-chain-reset' );
+		document.documentElement.classList.add( 'kdar-chain-reset' );
 		paint( 0 );
 	}
 
@@ -185,7 +187,7 @@
 		if ( ! armed || going ) {
 			return;
 		}
-		band.classList.remove( 'is-chain-reset' );
+		document.documentElement.classList.remove( 'kdar-chain-reset' );
 		session = { src: src, start: now, last: now, events: 1 };
 		if ( ! raf ) {
 			raf = requestAnimationFrame( tick );
@@ -269,7 +271,7 @@
 				touch.y0 = y;
 				touch.y = y;
 				touch.start = performance.now();
-				band.classList.remove( 'is-chain-reset' );
+				document.documentElement.classList.remove( 'kdar-chain-reset' );
 				if ( ! raf ) {
 					raf = requestAnimationFrame( tick );
 				}

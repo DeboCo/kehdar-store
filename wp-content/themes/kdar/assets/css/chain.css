@@ -4,10 +4,10 @@
       beneath it eases out and the next one rises in. It runs only for a chain step (see inc/motion.php). */
 
 .kdar-next__progress {
-	position: absolute;
+	position: fixed;
 	inset-inline: 0;
 	bottom: 0;
-	z-index: 3;
+	z-index: 99999;
 	height: 4px;
 	pointer-events: none;
 	background: var(--wp--preset--color--accent);
@@ -16,11 +16,9 @@
 	opacity: 0;
 }
 :root[dir="rtl"] .kdar-next__progress { transform-origin: right center; }
-.kdar-next.is-chaining .kdar-next__progress { opacity: 1; }
+.kdar-is-chaining .kdar-next__progress { opacity: 1; }
 /* Letting go eases back; it never snaps. */
-.kdar-next.is-chain-reset .kdar-next__progress { transition: transform 0.35s ease, opacity 0.35s ease; }
-/* On the photo band the accent line sits on the dark image: keep it light. */
-.kdar-next:has(.wp-block-cover__image-background) .kdar-next__progress { background: var(--wp--preset--color--on-ink); }
+.kdar-chain-reset .kdar-next__progress { transition: transform 0.35s ease, opacity 0.35s ease; }
 
 @media (prefers-reduced-motion: no-preference) {
 	@view-transition { navigation: auto; }
