@@ -1,7 +1,7 @@
 import { test, expect as baseExpect, Page } from '@playwright/test';
 
 // Playground's PHP is slow: a filter change takes a few seconds to come back.
-const expect = baseExpect.configure({ timeout: 20_000 });
+const expect = baseExpect.configure({ timeout: 45_000 });
 
 // Every product with the filter bar: /shop/ is sectioned by category and has no filters, so the filter tests use the search listing.
 const LISTING = '/?s=&post_type=product';
@@ -176,7 +176,7 @@ test('phone panel keeps focus inside: Tab and Shift+Tab wrap', async ({ page }) 
 
 test('phone controls are finger-sized (44 x 44) with a filter applied', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?s=&post_type=product&filter_occasion=evening&query_type_occasion=or');
+  await page.goto('/?s=&post_type=product&filter_fragrance-family=oriental&query_type_fragrance-family=or');
   await expect(cards(page)).toHaveCount(1);
   const toggle = page.locator('.kdar-filters__toggle');
   await toggle.click();
@@ -212,6 +212,7 @@ test('phone controls are finger-sized (44 x 44) with a filter applied', async ({
 });
 
 test('pagination links are finger-sized on a phone', async ({ page }, info) => {
+  test.setTimeout(240_000); // admin REST calls are slow on Playground
   // The shop has six products and one page, so build a page whose grid shows two at a time.
   const login = await page.request.post('/wp-login.php', { form: { log: 'admin', pwd: 'password', 'wp-submit': 'Log In' } });
   expect(login.ok()).toBe(true);
@@ -345,7 +346,7 @@ test('every focusable link and button in a product card has an accessible name',
 
 test('Clear all is a real button, reachable by Tab and operated with Enter, on a phone too', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?s=&post_type=product&filter_occasion=evening&query_type_occasion=or');
+  await page.goto('/?s=&post_type=product&filter_fragrance-family=oriental&query_type_fragrance-family=or');
   await expect(cards(page)).toHaveCount(1);
   const clear = page.locator('.kdar-filters__status').getByRole('button', { name: 'Clear all' });
   await expect(clear).toBeVisible();
