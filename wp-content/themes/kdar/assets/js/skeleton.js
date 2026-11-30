@@ -105,4 +105,19 @@
 			}
 		}
 	} ).observe( document.documentElement, { childList: true, subtree: true } );
+
+	/* ---- mini-cart drawer: a skeleton until its contents have rendered (it fills in after the drawer opens) ---- */
+	function syncCart() {
+		document.querySelectorAll( '.wc-block-mini-cart__drawer .wp-block-woocommerce-mini-cart-contents' ).forEach( function ( c ) {
+			var empty = c.textContent.trim() === '';
+			c.classList.toggle( 'kdar-loading-block', empty );
+			if ( empty ) {
+				c.setAttribute( 'aria-busy', 'true' );
+			} else {
+				c.removeAttribute( 'aria-busy' );
+			}
+		} );
+	}
+	new MutationObserver( syncCart ).observe( document.documentElement, { childList: true, subtree: true, characterData: true } );
+	syncCart();
 } )();
