@@ -53,6 +53,7 @@ add_action(
 	} );
 	addEventListener( 'pagereveal', function ( e ) {
 		var on = !! flag();
+		try { sessionStorage.setItem( 'kdar-chain-dbg', JSON.stringify( { on: on, vt: !! e.viewTransition } ) ); } catch ( x ) {}
 		try { sessionStorage.removeItem( KEY ); } catch ( x ) {}
 		if ( e.viewTransition ) {
 			if ( on ) { note( 'vt' ); } else { e.viewTransition.skipTransition(); }

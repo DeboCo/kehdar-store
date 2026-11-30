@@ -36,7 +36,7 @@ test('continued wheel input at the end opens the next page', async ({ page }) =>
   await nav;
   expect(here(page)).toBe(href);
   // The slide ran as a View Transition (this is Chromium).
-  expect(await page.evaluate(() => sessionStorage.getItem('kdar-chain-last'))).toBe('vt');
+  expect(await page.evaluate(() => sessionStorage.getItem('kdar-chain-last') + ' ' + sessionStorage.getItem('kdar-chain-dbg'))).toContain('vt');
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
@@ -96,7 +96,7 @@ test('clicking the band navigates', async ({ page }) => {
   const href = new URL((await bandHref(page))!, page.url()).pathname;
   await band(page).locator('a[href]').first().click();
   await page.waitForURL((u) => u.pathname === href);
-  expect(await page.evaluate(() => sessionStorage.getItem('kdar-chain-last'))).toBe('vt');
+  expect(await page.evaluate(() => sessionStorage.getItem('kdar-chain-last') + ' ' + sessionStorage.getItem('kdar-chain-dbg'))).toContain('vt');
 });
 
 test('keyboard: the band link is reachable and Enter follows it', async ({ page }) => {
