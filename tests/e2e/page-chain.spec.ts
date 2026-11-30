@@ -214,3 +214,20 @@ test('touch: dragging up past the end and holding opens the next page; a quick d
     await ctx.close();
   }
 });
+
+// Screenshot sequence for the task report; runs only with KDAR_SHOTS=<folder>.
+test('capture: the chain in three frames', async ({ page }) => {
+  test.skip(!process.env.KDAR_SHOTS, 'only when KDAR_SHOTS is set');
+  const dir = process.env.KDAR_SHOTS!;
+  await toEnd(page);
+  const go = wheelFor(page, 4000);
+  await expect.poll(() => progress(page), { timeout: 5000 }).toBeGreaterThan(0.5);
+  await page.screenshot({ path: `${dir}/task-13-chain-1.png` });
+  const t0 = Date.now();
+  while (here(page) === START && Date.now() - t0 < 4000) { await sleep(40); }
+  await page.screenshot({ path: `${dir}/task-13-chain-2.png` }).catch(() => {});
+  await go.catch(() => {});
+  await page.waitForLoadState('load');
+  await sleep(900);
+  await page.screenshot({ path: `${dir}/task-13-chain-3.png` });
+});
