@@ -123,6 +123,7 @@ test('an open dialog or the open mini-cart blocks the gesture', async ({ page })
   await page.evaluate(() => {
     const d = document.createElement('div');
     d.id = 'fake-dialog';
+    d.style.cssText = 'position:fixed;inset:0;pointer-events:none';
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-modal', 'true');
     document.body.appendChild(d);
