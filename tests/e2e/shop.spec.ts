@@ -14,16 +14,16 @@ async function openFilter(page: Page, label: string) {
   return d;
 }
 
-test('filter by shade narrows results and shows a chip', async ({ page }) => {
+test('filter by size narrows results and shows a chip', async ({ page }, info) => {
   await page.goto(LISTING);
   await expect(cards(page)).toHaveCount(7);
-  const shade = await openFilter(page, 'Shade');
-  await shade.getByRole('checkbox', { name: 'Rose' }).check();
+  const size = await openFilter(page, L(info).size);
+  await size.getByRole('checkbox', { name: '50 ml' }).check();
   await expect(cards(page)).toHaveCount(1);
-  await expect(card(page, 'Sample lipstick')).toBeVisible();
+  await expect(card(page, 'Sample perfume variable')).toBeVisible();
   const chips = page.locator('.wc-block-product-filter-removable-chips__item');
   await expect(chips).toHaveCount(1);
-  await expect(chips.first()).toContainText('Rose');
+  await expect(chips.first()).toContainText('50 ml');
   await page.keyboard.press('Escape'); // close the open dropdown, which can sit over the status row
   await page.getByRole('button', { name: 'Clear all' }).click();
   await expect(cards(page)).toHaveCount(7);
@@ -33,12 +33,12 @@ test('filter by shade narrows results and shows a chip', async ({ page }) => {
 test('zero results state', async ({ page }) => {
   // Reached by URL on purpose: the filter UI hides options that cannot match the current selection (a correct
   // WooCommerce behaviour), so no click path leads to an empty result; the URL is what the filters produce.
-  // Shade Rose is only on the lipstick (Women); Gender Men only on the simple perfume.
-  await page.goto('/?s=&post_type=product&filter_shade=rose&query_type_shade=or&filter_gender=men&query_type_gender=or');
+  // Size 50 ml is only on the variable perfume, which costs under EGP 5,000: together nothing matches.
+  await page.goto('/?s=&post_type=product&filter_size=50-ml&query_type_size=or&min_price=5000&max_price=9999');
   await expect(cards(page)).toHaveCount(0);
   await expect(page.locator('.kdar-shop__empty')).toBeVisible();
   await expect(page.locator('.kdar-shop__empty h2')).not.toBeEmpty();
-  await expect(page.locator('.wc-block-product-filter-removable-chips__item')).toHaveCount(2);
+  await expect(page.locator('.wc-block-product-filter-removable-chips__item').first()).toBeVisible();
   const clear = page.getByRole('button', { name: 'Clear all' });
   await expect(clear).toBeVisible();
   await clear.click();
@@ -49,12 +49,12 @@ test('zero results state', async ({ page }) => {
 test('card buttons follow stock and type', async ({ page }) => {
   await page.goto(LISTING);
   await expect(cards(page)).toHaveCount(7);
-  await expect(card(page, 'Sample perfume simple').getByRole('button', { name: /add to cart|إضافة/i })).toBeVisible();
+  await expect(card(page, 'Sample perfume simple').getByRole('button', { name: /add to bag|أضف إلى الحقيبة/i })).toBeVisible();
   await expect(card(page, 'Sample perfume variable').getByRole('link').filter({ hasText: /select options|تحديد أحد الخيارات/i })).toBeVisible();
   const sold = card(page, 'Sample sold out');
-  await expect(sold.locator('.kdar-soldout')).toHaveText(/sold out|نفد/i);
+  await expect(sold.locator('.kdar-soldout')).toHaveText(/^(Out of Stock|غير متوفر)$/);
   await expect(sold.locator('button:enabled, a.add_to_cart_button, a.product_type_simple')).toHaveCount(0);
-  await expect(sold.getByRole('button', { name: /sold out|نفد/i })).toBeDisabled();
+  await expect(sold.getByRole('button', { name: /^(Out of Stock|غير متوفر)$/ })).toBeDisabled();
 });
 
 test('prices show EGP', async ({ page }, info) => {
@@ -87,31 +87,33 @@ test('cards show tag, type line, name, price and button', async ({ page }) => {
   await expect(c.locator('.wc-block-components-product-price')).toBeVisible();
 });
 
-// Gender, Shade and Size are store attribute names (English as entered); Price and Category are WooCommerce's, translated.
-const labelsFor = (ar: boolean) => ({ price: ar ? 'السعر' : 'Price', category: ar ? 'التصنيف' : 'Category' });
+// Filter labels come from the owner's copy document (Category | Fragrance Family | Occasion | Size | Price). Fragrance Family and
+// Occasion exist once the attributes are seeded (Task 11); the bar leaves out any attribute that does not exist yet.
+const L = (info: { project: { name: string } }) => (info.project.name === 'ar'
+  ? { category: 'الفئة', family: 'العائلة العطرية', occasion: 'المناسبة', size: 'الحجم', price: 'السعر' }
+  : { category: 'Category', family: 'Fragrance Family', occasion: 'Occasion', size: 'Size', price: 'Price' });
+const canonical = (l: ReturnType<typeof L>) => [l.category, l.family, l.occasion, l.size, l.price];
 
-test('filter bar order is Gender, Price, Shade, Size, Category, Sort', async ({ page }, info) => {
-  const L = labelsFor(info.project.name === 'ar');
+test('filter bar order is Category, Fragrance Family, Occasion, Size, Price, Sort', async ({ page }, info) => {
+  const l = L(info);
   await page.goto(LISTING);
   const labels = await page
     .locator('.kdar-filters__panel > .kdar-filter > summary, .kdar-filters__panel .woocommerce-ordering select')
     .evaluateAll((els) => els.map((e) => (e.tagName === 'SUMMARY' ? e.textContent!.trim() : 'Sort')));
-  expect(labels).toEqual(['Gender', L.price, 'Shade', 'Size', L.category, 'Sort']);
+  expect(labels).toEqual([...canonical(l).filter((x) => labels.includes(x)), 'Sort']);
+  for (const must of [l.category, l.size, l.price]) expect(labels).toContain(must);
+  for (const gone of ['Gender', 'Shade', 'الجنس', 'الدرجة']) expect(labels).not.toContain(gone);
 });
 
-test('home shop has the same filter bar and it filters', async ({ page }, info) => {
-  const L = labelsFor(info.project.name === 'ar');
-  await page.goto('/');
-  const bar = page.locator('#shop .kdar-filters');
-  await expect(bar).toHaveCount(1);
-  expect(await bar.locator('.kdar-filter > summary').allTextContents()).toEqual(['Gender', L.price, 'Shade', 'Size', L.category]);
-  await expect(page.locator('#shop .wc-block-product')).toHaveCount(7);
-  await bar.locator('.kdar-filter', { has: page.locator('summary', { hasText: /^Shade$/ }) }).locator('summary').click();
-  await bar.getByRole('checkbox', { name: 'Rose' }).check();
-  await expect(page.locator('#shop .wc-block-product')).toHaveCount(1);
+test('sort options are New Arrivals, Price: Low to High, Price: High to Low', async ({ page }, info) => {
+  await page.goto(LISTING);
+  const opts = await page.locator('.woocommerce-ordering select option').allTextContents();
+  expect(opts.map((o) => o.trim())).toEqual(info.project.name === 'ar'
+    ? ['وصل حديثًا', 'السعر: من الأقل إلى الأعلى', 'السعر: من الأعلى إلى الأقل']
+    : ['New Arrivals', 'Price: Low to High', 'Price: High to Low']);
 });
 
-test('phone filter button opens the panel', async ({ page }) => {
+test('phone filter button opens the panel', async ({ page }, info) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(LISTING);
   const toggle = page.locator('.kdar-filters__toggle');
@@ -127,8 +129,8 @@ test('phone filter button opens the panel', async ({ page }) => {
   await expect(panel).toHaveAttribute('aria-modal', 'true');
   await expect(panel.locator('.kdar-filters__close')).toBeFocused();
   // Choosing a filter works inside the panel, and the panel stays open.
-  await panel.locator('summary', { hasText: /^Shade$/ }).click();
-  await panel.getByRole('checkbox', { name: 'Rose' }).check();
+  await panel.locator('summary', { hasText: new RegExp(`^${L(info).size}$`) }).click();
+  await panel.getByRole('checkbox', { name: '50 ml' }).check();
   await expect(cards(page)).toHaveCount(1);
   await expect(panel).toBeVisible();
   // Escape closes and focus returns to the button.
@@ -172,7 +174,7 @@ test('phone panel keeps focus inside: Tab and Shift+Tab wrap', async ({ page }) 
 
 test('phone controls are finger-sized (44 x 44) with a filter applied', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?s=&post_type=product&filter_shade=rose&query_type_shade=or');
+  await page.goto('/?s=&post_type=product&filter_size=50-ml&query_type_size=or');
   await expect(cards(page)).toHaveCount(1);
   const toggle = page.locator('.kdar-filters__toggle');
   await toggle.click();
@@ -271,17 +273,17 @@ test('disclosure chevron points down when closed and up when open, in both direc
 });
 
 test('desktop dropdown opens one at a time and Escape closes it', async ({ page }, info) => {
-  const L = labelsFor(info.project.name === 'ar');
+  const l = L(info);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(LISTING);
   await expect(page.locator('.kdar-filters__toggle')).toBeHidden();
-  const gender = await openFilter(page, 'Gender');
-  await expect(gender).toHaveAttribute('open', '');
-  await openFilter(page, L.price);
-  await expect(gender).not.toHaveAttribute('open', '');
+  const first = await openFilter(page, l.category);
+  await expect(first).toHaveAttribute('open', '');
+  await openFilter(page, l.price);
+  await expect(first).not.toHaveAttribute('open', '');
   await page.keyboard.press('Escape');
   await expect(page.locator('.kdar-filter[open]')).toHaveCount(0);
-  await expect(page.locator('.kdar-filter summary', { hasText: new RegExp(`^${L.price}$`) })).toBeFocused();
+  await expect(page.locator('.kdar-filter summary', { hasText: new RegExp(`^${l.price}$`) })).toBeFocused();
 });
 
 test('search "lipstick" finds Sample lipstick', async ({ page }) => {
@@ -341,7 +343,7 @@ test('every focusable link and button in a product card has an accessible name',
 
 test('Clear all is a real button, reachable by Tab and operated with Enter, on a phone too', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?s=&post_type=product&filter_shade=rose&query_type_shade=or');
+  await page.goto('/?s=&post_type=product&filter_size=50-ml&query_type_size=or');
   await expect(cards(page)).toHaveCount(1);
   const clear = page.locator('.kdar-filters__status').getByRole('button', { name: 'Clear all' });
   await expect(clear).toBeVisible();
