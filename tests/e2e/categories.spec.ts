@@ -3,6 +3,9 @@ import { test, expect, Page } from '@playwright/test';
 // Collections, the primary menu and the teaser pages, as in the owner's copy document (KEHDAR_Ecommerce_Website_Copy_AR_EN_v1.0).
 // English site: English only. Arabic site: Arabic only.
 
+// Several page loads per test on the slow local Playground sites.
+test.setTimeout(240_000);
+
 type Lang = 'en' | 'ar';
 const lang = () => test.info().project.name as Lang;
 
@@ -109,13 +112,22 @@ test.describe('collections', () => {
     await expect(page.locator('.kdar-cat-section')).toHaveCount(4);
   });
 
-  test('the next band follows the house order and the last wraps to the first', async ({ page }) => {
-    for (let i = 0; i < COLLECTIONS.length; i++) {
-      const next = COLLECTIONS[(i + 1) % COLLECTIONS.length];
-      await page.goto(`/product-category/${COLLECTIONS[i].slug}/`);
-      const link = page.locator('.kdar-next').getByRole('link');
-      await expect(link, COLLECTIONS[i].slug).toHaveAttribute('href', new RegExp(`/product-category/${next.slug}/$`));
-      await expect(link).toHaveText(label(next));
+  test('the next band follows the chain: New & notable, the collections, then the Shop', async ({ page }) => {
+    const chain = [
+      { path: '/product-tag/new/', href: /\/product-category\/perfumes\/$/, text: label(COLLECTIONS[0]) },
+      ...COLLECTIONS.map((c, i) => ({
+        path: `/product-category/${c.slug}/`,
+        href: i < COLLECTIONS.length - 1 ? new RegExp(`/product-category/${COLLECTIONS[i + 1].slug}/$`) : /\/shop\/$/,
+        text: i < COLLECTIONS.length - 1 ? label(COLLECTIONS[i + 1]) : lang() === 'ar' ? 'تسوّق' : 'Shop',
+      })),
+    ];
+    for (const step of chain) {
+      const res = await page.goto(step.path);
+      expect(res?.status(), step.path).toBe(200);
+      const link = page.locator('.kdar-next a[href]');
+      await expect(link, step.path).toHaveCount(1);
+      await expect(link, step.path).toHaveAttribute('href', step.href);
+      await expect(link, step.path).toHaveText(step.text);
     }
   });
 });

@@ -308,7 +308,7 @@ test('shop, category and search pages carry the banner; categories end with the 
   await expect(next.getByRole('link')).toHaveAttribute('href', /\/product-category\/body-mists\/$/);
   await expect(page.locator('.kdar-next__art')).toHaveCount(1);
   await page.goto('/product-category/personalized-beauty/');
-  await expect(page.locator('.kdar-next').getByRole('link')).toHaveAttribute('href', /\/product-category\/perfumes\/$/); // the last wraps to the first
+  await expect(page.locator('.kdar-next').getByRole('link')).toHaveAttribute('href', /\/shop\/$/); // the chain ends at the Shop
 });
 
 test('other pages no longer carry the interim banner', async ({ page }) => {

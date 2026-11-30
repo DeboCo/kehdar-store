@@ -13,9 +13,10 @@ export default defineConfig({
     { name: 'en', use: { baseURL: `http://127.0.0.1:${portEn}` } },
     { name: 'ar', use: { baseURL: `http://127.0.0.1:${portAr}` } },
   ],
-  // KDAR_SITE=en|ar (set by dev/run-e2e.mjs) starts only that site; unset starts both.
+  // KDAR_SITE=en|ar (set by dev/run-e2e.mjs) starts only that site; unset starts both. KDAR_NO_SERVER=1 starts none
+  // (the sites are already running, e.g. node dev/serve.mjs en).
   webServer: [
     { command: 'npm run dev:en', wait: { stdout: /Ready! WordPress is running/ }, timeout: 540_000, reuseExistingServer: true },
     { command: 'npm run dev:ar', wait: { stdout: /Ready! WordPress is running/ }, timeout: 540_000, reuseExistingServer: true },
-  ].filter((_, i) => !process.env.KDAR_SITE || process.env.KDAR_SITE === ['en', 'ar'][i]),
+  ].filter((_, i) => !process.env.KDAR_NO_SERVER && (!process.env.KDAR_SITE || process.env.KDAR_SITE === ['en', 'ar'][i])),
 });

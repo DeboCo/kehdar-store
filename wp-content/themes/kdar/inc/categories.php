@@ -63,8 +63,12 @@ function kdar_category_intro( $slug ) {
 add_filter(
 	'get_term',
 	function ( $term, $taxonomy ) {
-		if ( 'product_cat' === $taxonomy && $term instanceof WP_Term && kdar_is_ar() && ! is_admin() && ! wp_is_serving_rest_request() ) {
-			$term->name = kdar_category_label( $term->slug, $term->name );
+		if ( $term instanceof WP_Term && ! is_admin() && ! wp_is_serving_rest_request() ) {
+			if ( 'product_cat' === $taxonomy && kdar_is_ar() ) {
+				$term->name = kdar_category_label( $term->slug, $term->name );
+			} elseif ( 'product_tag' === $taxonomy && 'new' === $term->slug ) {
+				$term->name = kdar_by_locale( 'New & notable', 'وصل حديثًا' ); // the "new" tag's page is titled like its menu entry used to be
+			}
 		}
 		return $term;
 	},

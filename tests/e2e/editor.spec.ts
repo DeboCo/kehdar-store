@@ -57,7 +57,7 @@ test('new templates open in the site editor with valid blocks', async ({ page },
   await page.fill('#user_login', 'admin');
   await page.fill('#user_pass', 'password');
   await page.click('#wp-submit');
-  for (const slug of ['single-product', 'page-cart', 'page-checkout', 'order-confirmation', 'page', 'page-house', 'archive-product', 'taxonomy-product_cat', 'taxonomy-product_cat-perfumes', 'front-page']) {
+  for (const slug of ['single-product', 'page-cart', 'page-checkout', 'order-confirmation', 'page', 'page-house', 'archive-product', 'taxonomy-product_cat', 'taxonomy-product_cat-perfumes', 'taxonomy-product_tag', 'front-page']) {
     await page.goto(`/wp-admin/site-editor.php?postType=wp_template&postId=${encodeURIComponent('kdar//' + slug)}&canvas=edit`);
     await page.waitForFunction((s) => {
       const w = (window as any).wp;
