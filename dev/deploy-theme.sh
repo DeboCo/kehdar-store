@@ -46,7 +46,9 @@ ssh "$HOST" "set -e; cd $THEMES; rm -rf kdar.prev; if [ -d kdar ]; then mv kdar 
 
 # 3. WordPress caches theme patterns per theme Version, so a changed pattern can render nothing until the
 #    caches are cleared (or the Version in style.css is bumped). Clear them every time.
-ssh "$HOST" "cd $SITE && wp transient delete --all && wp cache flush"
+# The theme's pattern list is a *site* transient (wp_theme_files_patterns-*): --network clears it, so a newly added
+# pattern file is registered (found 2026-12-01 when patterns/collection-row.php rendered nothing until it was cleared).
+ssh "$HOST" "cd $SITE && wp transient delete --all && wp transient delete --all --network && wp cache flush"
 
 # 4. Smoke test: each page must answer 200, contain its marker, and not contain a PHP fatal error.
 fail=0
