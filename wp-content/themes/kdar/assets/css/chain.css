@@ -1,0 +1,34 @@
+/* Page-to-page scrolling through the collections (assets/js/page-chain.js).
+   1. The progress line that fills along the bottom of the "next in the house" band.
+   2. The cross-document View Transition between two collection pages: the header stays put, the page
+      beneath it eases out and the next one rises in. It runs only for a chain step (see inc/motion.php). */
+
+.kdar-next__progress {
+	position: fixed;
+	inset-inline: 0;
+	bottom: 0;
+	z-index: 99999;
+	height: 4px;
+	pointer-events: none;
+	background: var(--wp--preset--color--accent);
+	transform: scaleX(var(--kdar-chain, 0));
+	transform-origin: left center;
+	opacity: 0;
+}
+:root[dir="rtl"] .kdar-next__progress { transform-origin: right center; }
+.kdar-is-chaining .kdar-next__progress { opacity: 1; }
+/* Letting go eases back; it never snaps. */
+.kdar-chain-reset .kdar-next__progress { transition: transform 0.35s ease, opacity 0.35s ease; }
+
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition { navigation: auto; }
+
+	body > .wp-site-blocks > header { view-transition-name: kdar-header; }
+	::view-transition-group(kdar-header) { animation-duration: 0s; }
+
+	::view-transition-old(root) { animation: kdar-chain-out 0.32s cubic-bezier(0.4, 0, 1, 1) both; }
+	::view-transition-new(root) { animation: kdar-chain-in 0.5s cubic-bezier(0, 0, 0.2, 1) 0.12s both; }
+	::view-transition-group(root) { animation-duration: 0.9s; }
+}
+@keyframes kdar-chain-out { to { opacity: 0; transform: translateY(-28px); } }
+@keyframes kdar-chain-in { from { opacity: 0; transform: translateY(36px); } }
