@@ -13,7 +13,9 @@
     "dev:ar": "node dev/serve.mjs ar",
     "dev:en:admin": "node dev/serve.mjs en --login",
     "test:e2e:en": "node dev/run-e2e.mjs en",
-    "test:e2e:ar": "node dev/run-e2e.mjs ar"
+    "test:e2e:ar": "node dev/run-e2e.mjs ar",
+    "test:e2e:scent": "node dev/run-e2e.mjs scent",
+    "dev:scent": "node dev/serve.mjs scent"
   },
   "keywords": [],
   "author": "",

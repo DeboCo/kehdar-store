@@ -233,3 +233,10 @@ require_once get_theme_file_path( 'inc/pages.php' );
 require_once get_theme_file_path( 'inc/checkout.php' );
 
 require_once get_theme_file_path( 'inc/motion.php' );
+
+// Find Your Scent (K.INTELLIGENCE): storage, matching, REST and ratings.
+foreach ( array( 'schema', 'engine', 'rest', 'ratings' ) as $kdar_scent_part ) {
+	if ( file_exists( get_theme_file_path( "inc/scent/$kdar_scent_part.php" ) ) ) {
+		require_once get_theme_file_path( "inc/scent/$kdar_scent_part.php" );
+	}
+}

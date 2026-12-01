@@ -7,8 +7,8 @@ import { spawnSync, execSync } from 'node:child_process';
 import os from 'node:os';
 
 const [, , which = 'all', ...rest] = process.argv;
-if (!['en', 'ar', 'all'].includes(which)) {
-  console.error('usage: node dev/run-e2e.mjs en|ar|all [playwright args]');
+if (!['en', 'ar', 'scent', 'all'].includes(which)) {
+  console.error('usage: node dev/run-e2e.mjs en|ar|scent|all [playwright args]');
   process.exit(2);
 }
 
@@ -27,7 +27,7 @@ if (free < 4) {
 }
 
 let code = 0;
-for (const site of which === 'all' ? ['en', 'ar'] : [which]) {
+for (const site of which === 'all' ? ['en', 'ar', 'scent'] : [which]) {
   const r = spawnSync('npx', ['playwright', 'test', `--project=${site}`, ...rest], {
     stdio: 'inherit',
     shell: true,

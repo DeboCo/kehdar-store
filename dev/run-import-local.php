@@ -23,3 +23,6 @@ if ( ! class_exists( 'WP_CLI' ) ) {
 }
 $args = array( '/kehdar-dev/data/kscent-products.json' );
 require '/kehdar-dev/import-kscent-products.php';
+// Find Your Scent matching profiles for the same products.
+$args = array( '/kehdar-dev/data/kscent-profiles.json' );
+require '/kehdar-dev/import-kscent-profiles.php';
