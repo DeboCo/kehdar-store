@@ -136,20 +136,13 @@ function kdar_shop_filters_markup( $with_sort ) {
 }
 
 /**
- * Product cards: the brand placeholder in place of WooCommerce's grey picture, a fragrance-family tag on the
- * image slot, and an "Out of Stock" label instead of an add-to-cart or read-more link.
+ * Product cards: the brand placeholder in place of WooCommerce's grey picture (no tag on the picture: owner,
+ * 2026-12-01), and an "Out of Stock" label instead of an add-to-cart or read-more link.
  */
 add_filter(
 	'render_block_woocommerce/product-image',
 	function ( $content, $parsed_block, $block ) {
 		$post_id = $block->context['postId'] ?? 0;
-		$tag     = '';
-		if ( $post_id && taxonomy_exists( 'pa_fragrance-family' ) ) {
-			$terms = get_the_terms( $post_id, 'pa_fragrance-family' );
-			if ( $terms && ! is_wp_error( $terms ) ) {
-				$tag = '<span class="kdar-card__tag">' . esc_html( $terms[0]->name ) . '</span>';
-			}
-		}
 		if ( false !== strpos( $content, 'woocommerce-placeholder' ) ) {
 			$content = preg_replace( '#<img\b[^>]*>#', '<span class="kdar-slot__art" aria-hidden="true"></span><span class="kdar-slot__sign" aria-hidden="true">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</span>', $content, 1 );
 			$content = preg_replace( '#class="([^"]*wc-block-components-product-image[^"]*)"#', 'class="$1 kdar-slot"', $content, 1 );
@@ -162,16 +155,6 @@ add_filter(
 			$processor->set_attribute( 'tabindex', '-1' );
 			$processor->remove_attribute( 'aria-label' );
 			$content = $processor->get_updated_html();
-		}
-		if ( '' !== $tag ) {
-			$content = preg_replace_callback(
-				'#(<div[^>]*class="[^"]*wc-block-components-product-image[^"]*"[^>]*>)#',
-				static function ( $m ) use ( $tag ) {
-					return $m[1] . $tag;
-				},
-				$content,
-				1
-			);
 		}
 		return $content;
 	},

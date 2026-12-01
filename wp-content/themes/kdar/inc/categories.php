@@ -29,7 +29,6 @@ function kdar_category_list() {
 		'perfumes'            => array( 'Perfumes', 'العطور' ),
 		'body-mists'          => array( 'Body Mists', 'معطرات الجسم' ),
 		'body-lotions'        => array( 'Body Lotions', 'لوشن الجسم' ),
-		'personalized-beauty' => array( 'Personalized Beauty', 'العناية المخصصة' ),
 	);
 }
 
@@ -331,6 +330,11 @@ add_action(
 		}
 		if ( in_array( $path, array( 'product-category/cosmetics', 'product-category/gifts' ), true ) && is_404() ) {
 			wp_safe_redirect( home_url( '/shop/' ), 301 );
+			exit;
+		}
+		// Personalized Beauty is a service page now, not a collection (owner, 2026-12-01).
+		if ( 'product-category/personalized-beauty' === $path && is_404() ) {
+			wp_safe_redirect( home_url( '/personalized-beauty/' ), 301 );
 			exit;
 		}
 	}

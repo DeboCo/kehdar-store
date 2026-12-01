@@ -83,10 +83,10 @@ test('product images are brand placeholders, not the WooCommerce grey picture', 
   expect(await first.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(238, 235, 229)');
 });
 
-test('cards show tag, type line, name, price and button', async ({ page }) => {
+test('cards show type line, name, price and button, and no tag on the photo', async ({ page }) => {
   await page.goto(LISTING);
   const c = card(page, 'Sample perfume simple');
-  await expect(c.locator('.kdar-card__tag')).toHaveText(/Woody|خشبي/);
+  await expect(page.locator('.kdar-card__tag')).toHaveCount(0); // owner, 2026-12-01
   await expect(c.locator('.kdar-card__kind')).not.toBeEmpty();
   await expect(c.locator('.wc-block-components-product-price')).toBeVisible();
 });
@@ -311,7 +311,7 @@ test('only Perfumes carries a banner (DW63); categories end with the next band',
   await expect(next.getByText('Next in the house')).toBeVisible();
   await expect(next.getByRole('link')).toHaveAttribute('href', /\/product-category\/body-mists\/$/);
   await expect(page.locator('.kdar-next__art')).toHaveCount(1);
-  await page.goto('/product-category/personalized-beauty/');
+  await page.goto('/product-category/body-lotions/');
   await expect(page.locator('.kdar-next').getByRole('link')).toHaveAttribute('href', /\/shop\/$/); // the chain ends at the Shop
 });
 

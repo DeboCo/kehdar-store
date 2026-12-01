@@ -16,7 +16,7 @@ const HOME = {
     shop: 'Shop Now',
     find: 'Find Your Scent',
     explore: 'Explore Our World',
-    tiles: ['Perfumes', 'Body Mists', 'Body Lotions', 'Personalized Beauty'],
+    tiles: ['Perfumes', 'Body Mists', 'Body Lotions'],
     featured: 'Discover Our Creations',
     featuredLink: 'Explore the Collection',
     ksentTitle: 'Our Creations. Your Expression.',
@@ -38,7 +38,7 @@ const HOME = {
     shop: 'تسوّق الآن',
     find: 'اكتشف عطرك',
     explore: 'اكتشف عالم الدار',
-    tiles: ['العطور', 'معطرات الجسم', 'لوشن الجسم', 'العناية المخصصة'],
+    tiles: ['العطور', 'معطرات الجسم', 'لوشن الجسم'],
     featured: 'اكتشف إبداعاتنا',
     featuredLink: 'استكشف المجموعة',
     ksentTitle: 'إبداعاتنا، بتفاصيل تشبهك.',
@@ -55,7 +55,7 @@ const HOME = {
     meta: 'تسوّق عطور ومنتجات العناية من KEHDAR، واكتشف تجربة العناية المخصصة والعطر الذي يناسب ذوقك.',
   },
 };
-const SLUGS = ['perfumes', 'body-mists', 'body-lotions', 'personalized-beauty'];
+const SLUGS = ['perfumes', 'body-mists', 'body-lotions'];
 const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
 
 test('home page: every document string, in the right order and language', async ({ page }, info) => {
@@ -78,8 +78,8 @@ test('home page links go to the contract URLs', async ({ page }, info) => {
   expect(await path(page.locator('.kdar-hero').getByRole('link', { name: t.shop, exact: true }))).toBe('/shop/');
   expect(await path(page.locator('.kdar-hero').getByRole('link', { name: t.find, exact: true }))).toBe('/find-your-scent/');
   const tiles = page.locator('#collections .kdar-tile__title a');
-  await expect(tiles).toHaveCount(4);
-  for (let i = 0; i < 4; i++) {
+  await expect(tiles).toHaveCount(SLUGS.length);
+  for (let i = 0; i < SLUGS.length; i++) {
     await expect(tiles.nth(i)).toHaveText(t.tiles[i]);
     expect(await path(tiles.nth(i))).toBe(`/product-category/${SLUGS[i]}/`);
   }

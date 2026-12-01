@@ -307,7 +307,7 @@ function kdar_seed_sample_defs() {
 		'KD-SAMPLE-LIPSTICK'    => array( 'Sample body mist', 'body-mists', 'Fresh', 'Day', 'Sample lipstick' ),
 		'KD-SAMPLE-LONGNAME'    => array( $long_title, 'body-mists', 'Floral', 'Day', $long_title ),
 		'KD-SAMPLE-CREAM'       => array( 'Sample body lotion', 'body-lotions', 'Floral', 'Day', 'Sample cream' ),
-		'KD-SAMPLE-GIFT'        => array( 'Sample personalized beauty', 'personalized-beauty', 'Oriental', 'Special occasion', 'Sample gift set' ),
+		'KD-SAMPLE-GIFT'        => array( 'Sample rich body lotion', 'body-lotions', 'Oriental', 'Special occasion', 'Sample gift set' ),
 	);
 }
 

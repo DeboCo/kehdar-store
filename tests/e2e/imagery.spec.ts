@@ -38,7 +38,7 @@ test('category banners use their own images', async ({ page }) => {
     await expect(page.locator('.kdar-banner__art')).toBeHidden();
   }
   // The other collections, and the shop, have no banner (DW63: pattern-only banners are not shown).
-  for (const path of ['/product-category/body-mists/', '/product-category/body-lotions/', '/product-category/personalized-beauty/', '/shop/']) {
+  for (const path of ['/product-category/body-mists/', '/product-category/body-lotions/', '/shop/']) {
     await page.goto(path);
     await expect(page.locator('.kdar-banner'), path).toHaveCount(0);
   }
@@ -58,9 +58,9 @@ test('home K.SCENT intro shows the closed box; the perfumes tile shows its banne
   await expectServed(page, await box.getAttribute('src'), 'assets/images/next-gifts.webp');
   await expect(page.locator('.kdar-ksent').getByText('Photo goes here')).toBeHidden();
   const tiles = page.locator('.kdar-tile');
-  await expect(tiles).toHaveCount(4);
+  await expect(tiles).toHaveCount(3); // Perfumes, Body Mists, Body Lotions (Personalized Beauty is a service page)
   await expectServed(page, await tiles.nth(0).locator(IMG).getAttribute('src'), 'assets/images/banner-perfumes.webp');
-  for (const i of [1, 2, 3]) {
+  for (const i of [1, 2]) {
     await expect(tiles.nth(i).locator(IMG)).toHaveCount(0);
     await expect(tiles.nth(i).locator('.kdar-tile__art')).toHaveCount(1);
   }
@@ -81,9 +81,9 @@ test('mood images are decorative (alt="")', async ({ page }) => {
 });
 
 test('the next band is pattern-only, with no image, and leads to the next collection', async ({ page }) => {
-  await page.goto('/product-category/body-lotions/');
+  await page.goto('/product-category/body-mists/');
   const next = page.locator('.kdar-next');
-  await expect(next.getByRole('link')).toHaveAttribute('href', /\/product-category\/personalized-beauty\/$/);
+  await expect(next.getByRole('link')).toHaveAttribute('href', /\/product-category\/body-lotions\/$/);
   await expect(next.locator('img')).toHaveCount(0);
   await expect(next.locator('.kdar-next__art')).toBeVisible();
 });
@@ -125,7 +125,7 @@ test('below-the-fold images are lazy; hero and banner images are not, and have f
 for (const width of [390, 768, 1440]) {
   test(`no horizontal scroll at ${width}px on the pages with imagery`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/product-category/perfumes/', '/product-category/body-mists/', '/product-category/personalized-beauty/', HOUSE]) {
+    for (const path of ['/', '/product-category/perfumes/', '/product-category/body-mists/', '/product-category/body-lotions/', HOUSE]) {
       await page.goto(path);
       await page.waitForLoadState('load');
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

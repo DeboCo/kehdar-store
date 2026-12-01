@@ -12,15 +12,15 @@ test('the menu has no Shop dropdown', async ({ page }) => {
 
 test('Shop and every collection page start with the collection buttons, the current one marked', async ({ page }, info) => {
   const labels = isAr(info.project.name)
-    ? ['الكل', 'العطور', 'معطرات الجسم', 'لوشن الجسم', 'العناية المخصصة']
-    : ['All', 'Perfumes', 'Body Mists', 'Body Lotions', 'Personalized Beauty'];
-  const paths = ['/shop/', '/product-category/perfumes/', '/product-category/body-mists/', '/product-category/body-lotions/', '/product-category/personalized-beauty/'];
+    ? ['الكل', 'العطور', 'معطرات الجسم', 'لوشن الجسم']
+    : ['All', 'Perfumes', 'Body Mists', 'Body Lotions'];
+  const paths = ['/shop/', '/product-category/perfumes/', '/product-category/body-mists/', '/product-category/body-lotions/'];
   for (const [i, path] of paths.entries()) {
     await page.goto(path);
-    const links = page.locator('nav.kdar-collections a');
+    const links = page.locator('nav.kdar-colrow a');
     expect((await links.allTextContents()).map((t) => t.trim()), path).toEqual(labels);
     expect(await links.evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname)), path).toEqual(paths);
-    await expect(page.locator('nav.kdar-collections a[aria-current="page"]'), path).toHaveText(labels[i]);
+    await expect(page.locator('nav.kdar-colrow a[aria-current="page"]'), path).toHaveText(labels[i]);
   }
 });
 
@@ -50,4 +50,17 @@ test('Perfumes keeps its photo banner with the line to Find Your Scent', async (
   const cta = banner.locator('.kdar-banner__cta');
   await expect(cta).toContainText(isAr(info.project.name) ? 'مش عارف تختار عطرك؟' : 'Not sure which fragrance to choose?');
   await expect(cta.getByRole('link', { name: isAr(info.project.name) ? 'اكتشف عطرك' : 'Find Your Scent' })).toHaveAttribute('href', '/find-your-scent/');
+});
+
+test('Body Mists and Body Lotions lead to Personalized Beauty; Perfumes and Shop do not', async ({ page }, info) => {
+  for (const path of ['/product-category/body-mists/', '/product-category/body-lotions/']) {
+    await page.goto(path);
+    const cta = page.locator('.kdar-colcta');
+    await expect(cta, path).toContainText(isAr(info.project.name) ? 'عناية بتفاصيلك.' : 'Beauty, made around you.');
+    await expect(cta.getByRole('link', { name: isAr(info.project.name) ? 'اكتشف المزيد' : 'Discover More' }), path).toHaveAttribute('href', /\/personalized-beauty\/$/);
+  }
+  for (const path of ['/product-category/perfumes/', '/shop/']) {
+    await page.goto(path);
+    await expect(page.locator('.kdar-colcta'), path).toHaveCount(0);
+  }
 });

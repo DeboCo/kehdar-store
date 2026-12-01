@@ -189,7 +189,7 @@
 .kdar-section__more a { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
 
 /* ---- Explore our world: four collection tiles ---- */
-.kdar-collections__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.kdar-collections__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .kdar-collections__grid > * { margin: 0; }
 .kdar-tile.kdar-tile {
 	position: relative;
@@ -263,7 +263,7 @@
 	.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: calc((100% - 32px) / 2); }
 	.kdar-shop-grid .wc-block-product-template.wc-block-product-template { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.kdar-hero { min-height: 480px; }
-	.kdar-collections__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+	.kdar-collections__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 @media (max-width: 600px) {
 	.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: 78%; gap: 16px; }

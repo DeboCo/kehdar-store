@@ -22,9 +22,9 @@ foreach ( kdar_ordered_categories() as $kdar_term ) {
 }
 ?>
 <!-- wp:html -->
-<nav class="kdar-collections" aria-label="<?php echo esc_attr( kdar_by_locale( 'Collections', 'المجموعات' ) ); ?>"><ul class="kdar-collections__list">
+<nav class="kdar-colrow" aria-label="<?php echo esc_attr( kdar_by_locale( 'Collections', 'المجموعات' ) ); ?>"><ul class="kdar-colrow__list">
 <?php foreach ( $kdar_items as $kdar_item ) : ?>
-<li><a class="kdar-collections__link" href="<?php echo esc_url( $kdar_item[1] ); ?>"<?php echo $kdar_item[2] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $kdar_item[0] ); ?></a></li>
+<li><a class="kdar-colrow__link" href="<?php echo esc_url( $kdar_item[1] ); ?>"<?php echo $kdar_item[2] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $kdar_item[0] ); ?></a></li>
 <?php endforeach; ?>
 </ul></nav>
 <!-- /wp:html -->

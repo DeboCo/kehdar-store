@@ -413,15 +413,15 @@
 
 /* Collection buttons at the top of the Shop and collection pages (patterns/collection-row.php). The page being
    viewed is filled ink; the others are outlined. Phones: the row scrolls sideways instead of wrapping. */
-.kdar-collections {
+.kdar-colrow {
 	margin-block: 0;
 	padding-block: clamp(24px, 3vw, 40px) 0;
 	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
 }
 /* The listing below the buttons needs less top space than when it opened the page. */
-.kdar-collections + .wp-block-woocommerce-store-notices + .kdar-shop--archive,
-.kdar-collections ~ .kdar-shop--archive { padding-block-start: 16px; }
-.kdar-collections__list {
+.kdar-colrow + .wp-block-woocommerce-store-notices + .kdar-shop--archive,
+.kdar-colrow ~ .kdar-shop--archive { padding-block-start: 16px; }
+.kdar-colrow__list {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
@@ -429,7 +429,7 @@
 	padding: 0;
 	list-style: none;
 }
-.kdar-collections__link {
+.kdar-colrow__link {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
@@ -441,19 +441,39 @@
 	text-decoration: none;
 	white-space: nowrap;
 }
-.kdar-collections__link:hover { border-color: var(--wp--preset--color--ink); }
-.kdar-collections__link[aria-current="page"] {
+.kdar-colrow__link:hover { border-color: var(--wp--preset--color--ink); }
+.kdar-colrow__link[aria-current="page"] {
 	background: var(--wp--preset--color--ink);
 	border-color: var(--wp--preset--color--ink);
 	color: var(--wp--preset--color--on-ink);
 }
-.kdar-collections__link:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+.kdar-colrow__link:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }
 @media (max-width: 960px) {
-	.kdar-collections__list {
+	.kdar-colrow__list {
 		flex-wrap: nowrap;
 		overflow-x: auto;
 		scrollbar-width: none;
 		padding-block-end: 2px;
 	}
-	.kdar-collections__list::-webkit-scrollbar { display: none; }
+	.kdar-colrow__list::-webkit-scrollbar { display: none; }
 }
+
+/* Body Mists / Body Lotions: the line to Personalized Beauty above the collection buttons (patterns/collection-cta.php). */
+.kdar-colcta {
+	margin-block: 0;
+	padding-block: clamp(24px, 3vw, 40px) 0;
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	font-size: 15px;
+	color: var(--wp--preset--color--ink);
+}
+.kdar-colcta a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-inline-start: 6px;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.kdar-colcta + .kdar-colrow { padding-block-start: 4px; }

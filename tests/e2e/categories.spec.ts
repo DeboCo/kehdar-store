@@ -13,7 +13,6 @@ const COLLECTIONS: Array<{ slug: string; en: string; ar: string; introEn: string
   { slug: 'perfumes', en: 'Perfumes', ar: 'العطور', introEn: 'Find a fragrance for every mood, moment and occasion.', introAr: 'اكتشف عطرًا لكل مزاج ولحظة ومناسبة.' },
   { slug: 'body-mists', en: 'Body Mists', ar: 'معطرات الجسم', introEn: 'A light touch of fragrance for your everyday routine.', introAr: 'لمسة عطرية خفيفة ترافق تفاصيل يومك.' },
   { slug: 'body-lotions', en: 'Body Lotions', ar: 'لوشن الجسم', introEn: 'Add a touch of fragrance and care to your daily routine.', introAr: 'أضف لمسة من العطر والعناية إلى روتينك اليومي.' },
-  { slug: 'personalized-beauty', en: 'Personalized Beauty', ar: 'العناية المخصصة', introEn: 'Explore personalized options for shampoo, shower gel, body lotion, lip oil and serum, with guidance from our specialist team. Choose from available formulations and preferences.', introAr: 'اكتشف خيارات تخصيص الشامبو، وشاور جل، ولوشن الجسم، وزيت الشفاه، والسيروم، بمساعدة فريقنا المتخصص، ضمن التركيبات والخيارات المتاحة.' },
 ];
 const label = (c: (typeof COLLECTIONS)[number]) => c[lang()];
 
@@ -142,7 +141,10 @@ test.describe('teaser pages', () => {
       slug: 'personalized-beauty',
       title: { en: 'Personalized Beauty', ar: 'عناية بتفاصيلك' },
       heading: { en: 'Beauty, Made Around You.', ar: 'عناية بتفاصيلك.' },
-      copy: { en: COLLECTIONS[3].introEn, ar: COLLECTIONS[3].introAr },
+      copy: {
+        en: 'Explore personalized options for shampoo, shower gel, body lotion, lip oil and serum, with guidance from our specialist team. Choose from available formulations and preferences.',
+        ar: 'اكتشف خيارات تخصيص الشامبو، وشاور جل، ولوشن الجسم، وزيت الشفاه، والسيروم، بمساعدة فريقنا المتخصص، ضمن التركيبات والخيارات المتاحة.',
+      },
     },
   ];
   for (const t of TEASERS) {
@@ -160,10 +162,12 @@ test.describe('teaser pages', () => {
     });
   }
 
-  test('Personalized Beauty links to its collection, which has products', async ({ page }) => {
+  test('Personalized Beauty is a service page, not a collection: no collection link; the old address forwards', async ({ page }) => {
     await page.goto('/personalized-beauty/');
-    const link = page.locator('.kdar-teaser__link a');
-    await expect(link).toHaveAttribute('href', /\/product-category\/personalized-beauty\/$/);
+    await expect(page.locator('.kdar-teaser__link')).toHaveCount(0);
+    await page.goto('/product-category/personalized-beauty/');
+    await expect(page).toHaveURL(/\/personalized-beauty\/$/);
+    await expect(page).not.toHaveURL(/product-category/);
   });
 });
 

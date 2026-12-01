@@ -4,7 +4,7 @@
  * Slug: kdar/home-collections
  * Inserter: no
  *
- * Four collection tiles that lead to the collection pages. Perfumes has its own picture (assets/images/banner-perfumes.webp);
+ * Three collection tiles that lead to the collection pages. Perfumes has its own picture (assets/images/banner-perfumes.webp);
  * the others show the brand pattern until imagery is chosen (the theme adds the pattern layer, see functions.php).
  *
  * @package kdar
@@ -14,7 +14,6 @@ $kdar_tiles = array(
 	array( 'perfumes', kdar_t( 'Perfumes', 'العطور' ), 'banner-perfumes.webp' ),
 	array( 'body-mists', kdar_t( 'Body Mists', 'معطرات الجسم' ), '' ),
 	array( 'body-lotions', kdar_t( 'Body Lotions', 'لوشن الجسم' ), '' ),
-	array( 'personalized-beauty', kdar_t( 'Personalized Beauty', 'العناية المخصصة' ), '' ),
 );
 ?>
 <!-- wp:group {"anchor":"collections","tagName":"section","className":"kdar-section kdar-collections"} -->

@@ -12,7 +12,7 @@ const ALL_ROUTES = [
   '/shop/',
   '/product-category/perfumes/',
   '/product-category/body-mists/',
-  '/product-category/personalized-beauty/',
+  '/product-category/body-lotions/',
   '/product/sample-perfume-variable/',
   '/cart/',
   '/checkout/',
