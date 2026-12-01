@@ -1,0 +1,394 @@
+{
+ "version": "1.0.0",
+ "quick": [
+  "Q-0002",
+  "Q-0001",
+  "Q-0015",
+  "Q-0017",
+  "Q-0016"
+ ],
+ "deep": [
+  "Q-0004",
+  "Q-0019",
+  "Q-0009",
+  "Q-0010",
+  "Q-0011",
+  "Q-0012",
+  "Q-0013",
+  "Q-0024",
+  "Q-0022",
+  "Q-0023",
+  "Q-0039"
+ ],
+ "questions": {
+  "Q-0002": {
+   "type": "single_choice",
+   "en": "What are you shopping for today?",
+   "ar": "إيه الهدف من الترشيح النهارده؟",
+   "options": [
+    {
+     "id": "A-00005",
+     "value": "DAILY",
+     "en": "Daily use",
+     "ar": "استخدام يومي"
+    },
+    {
+     "id": "A-00006",
+     "value": "WORK",
+     "en": "Work or university",
+     "ar": "شغل أو جامعة"
+    },
+    {
+     "id": "A-00007",
+     "value": "DATE",
+     "en": "Date or evening out",
+     "ar": "دِيت أو خروجة"
+    },
+    {
+     "id": "A-00008",
+     "value": "EVENT",
+     "en": "Event or wedding",
+     "ar": "مناسبة أو فرح"
+    },
+    {
+     "id": "A-00009",
+     "value": "GIFT",
+     "en": "Gift",
+     "ar": "هدية"
+    },
+    {
+     "id": "A-00010",
+     "value": "DISCOVERY",
+     "en": "Discover something new",
+     "ar": "اكتشاف حاجة جديدة"
+    }
+   ]
+  },
+  "Q-0001": {
+   "type": "single_choice",
+   "en": "How experienced are you with fragrances?",
+   "ar": "قد إيه بتستخدم العطور؟",
+   "options": [
+    {
+     "id": "A-00001",
+     "value": "BEGINNER",
+     "en": "Beginner",
+     "ar": "أول مرة أركز في العطور"
+    },
+    {
+     "id": "A-00002",
+     "value": "CASUAL",
+     "en": "Casual user",
+     "ar": "بستخدمها أحيانًا"
+    },
+    {
+     "id": "A-00003",
+     "value": "ENTHUSIAST",
+     "en": "Fragrance enthusiast",
+     "ar": "بحب العطور جدًا"
+    },
+    {
+     "id": "A-00004",
+     "value": "COLLECTOR",
+     "en": "Collector",
+     "ar": "هاوي أو مجمع عطور"
+    }
+   ]
+  },
+  "Q-0015": {
+   "type": "slider",
+   "en": "How intense should the fragrance feel?",
+   "ar": "تحب الطابع قوي ولا هادي؟",
+   "ends": {
+    "en": [
+     "Light",
+     "Strong"
+    ],
+    "ar": [
+     "خفيف",
+     "واضح"
+    ]
+   }
+  },
+  "Q-0017": {
+   "type": "multiple_choice",
+   "en": "What weather will you usually wear it in?",
+   "ar": "الجو المعتاد وقت الاستخدام؟",
+   "max": 2,
+   "options": [
+    {
+     "id": "A-00030",
+     "value": "HOT",
+     "en": "Hot",
+     "ar": "حر"
+    },
+    {
+     "id": "A-00031",
+     "value": "HUMID",
+     "en": "Humid",
+     "ar": "رطوبة"
+    },
+    {
+     "id": "A-00032",
+     "value": "MILD",
+     "en": "Mild",
+     "ar": "معتدل"
+    },
+    {
+     "id": "A-00033",
+     "value": "COLD",
+     "en": "Cold",
+     "ar": "برد"
+    },
+    {
+     "id": "A-00034",
+     "value": "RAINY",
+     "en": "Rainy",
+     "ar": "مطر"
+    },
+    {
+     "id": "A-00035",
+     "value": "INDOOR_AC",
+     "en": "Indoor AC",
+     "ar": "تكييف"
+    }
+   ]
+  },
+  "Q-0016": {
+   "type": "multiple_choice",
+   "en": "Which seasons will you use it most?",
+   "ar": "هتستخدمه أكتر في أنهي موسم؟",
+   "max": 2,
+   "options": [
+    {
+     "id": "A-00025",
+     "value": "SPRING",
+     "en": "Spring",
+     "ar": "ربيع"
+    },
+    {
+     "id": "A-00026",
+     "value": "SUMMER",
+     "en": "Summer",
+     "ar": "صيف"
+    },
+    {
+     "id": "A-00027",
+     "value": "AUTUMN",
+     "en": "Autumn",
+     "ar": "خريف"
+    },
+    {
+     "id": "A-00028",
+     "value": "WINTER",
+     "en": "Winter",
+     "ar": "شتاء"
+    },
+    {
+     "id": "A-00029",
+     "value": "ALL_YEAR",
+     "en": "All year",
+     "ar": "طول السنة"
+    }
+   ]
+  },
+  "Q-0004": {
+   "type": "single_choice",
+   "en": "Where do you spend most of your day?",
+   "ar": "بتقضي أغلب يومك فين؟",
+   "options": [
+    {
+     "id": "A-00011",
+     "value": "OFFICE",
+     "en": "Office or indoor",
+     "ar": "مكتب أو مكان مغلق"
+    },
+    {
+     "id": "A-00012",
+     "value": "UNIVERSITY",
+     "en": "University",
+     "ar": "جامعة"
+    },
+    {
+     "id": "A-00013",
+     "value": "OUTDOOR",
+     "en": "Mostly outdoor",
+     "ar": "خارج أغلب الوقت"
+    },
+    {
+     "id": "A-00014",
+     "value": "CAR",
+     "en": "Mostly in the car",
+     "ar": "في العربية كتير"
+    },
+    {
+     "id": "A-00015",
+     "value": "MIXED",
+     "en": "Mixed",
+     "ar": "مختلط"
+    }
+   ]
+  },
+  "Q-0019": {
+   "type": "multiple_choice",
+   "en": "When will you usually wear it?",
+   "ar": "هتستخدمه غالبًا إمتى؟",
+   "max": 2,
+   "options": [
+    {
+     "id": "A-00036",
+     "value": "MORNING",
+     "en": "Morning",
+     "ar": "صباح"
+    },
+    {
+     "id": "A-00037",
+     "value": "DAY",
+     "en": "Day",
+     "ar": "نهار"
+    },
+    {
+     "id": "A-00038",
+     "value": "AFTERNOON",
+     "en": "Afternoon",
+     "ar": "بعد الظهر"
+    },
+    {
+     "id": "A-00039",
+     "value": "EVENING",
+     "en": "Evening",
+     "ar": "مساء"
+    },
+    {
+     "id": "A-00040",
+     "value": "NIGHT",
+     "en": "Night",
+     "ar": "ليل"
+    },
+    {
+     "id": "A-00041",
+     "value": "ALL_DAY",
+     "en": "All day",
+     "ar": "طول اليوم"
+    }
+   ]
+  },
+  "Q-0009": {
+   "type": "slider",
+   "en": "How fresh should it feel?",
+   "ar": "تحب الانتعاش بدرجة كام؟",
+   "ends": {
+    "en": [
+     "Less",
+     "More"
+    ],
+    "ar": [
+     "أقل",
+     "أعلى"
+    ]
+   }
+  },
+  "Q-0010": {
+   "type": "slider",
+   "en": "How sweet should it feel?",
+   "ar": "تحب الحلاوة بدرجة كام؟",
+   "ends": {
+    "en": [
+     "Less",
+     "More"
+    ],
+    "ar": [
+     "أقل",
+     "أعلى"
+    ]
+   }
+  },
+  "Q-0011": {
+   "type": "slider",
+   "en": "How warm should it feel?",
+   "ar": "تحب الطابع الدافئ بدرجة كام؟",
+   "ends": {
+    "en": [
+     "Less",
+     "More"
+    ],
+    "ar": [
+     "أقل",
+     "أعلى"
+    ]
+   }
+  },
+  "Q-0012": {
+   "type": "slider",
+   "en": "How dark should it feel?",
+   "ar": "تحب الطابع الغامق بدرجة كام؟",
+   "ends": {
+    "en": [
+     "Less",
+     "More"
+    ],
+    "ar": [
+     "أقل",
+     "أعلى"
+    ]
+   }
+  },
+  "Q-0013": {
+   "type": "slider",
+   "en": "How elegant should it feel?",
+   "ar": "تحب الإحساس الأنيق بدرجة كام؟",
+   "ends": {
+    "en": [
+     "Less",
+     "More"
+    ],
+    "ar": [
+     "أقل",
+     "أعلى"
+    ]
+   }
+  },
+  "Q-0024": {
+   "type": "autocomplete",
+   "en": "Add fragrances you already like.",
+   "ar": "اكتب عطور عجبتك قبل كده"
+  },
+  "Q-0022": {
+   "type": "autocomplete",
+   "en": "Are there specific notes you enjoy?",
+   "ar": "في روائح محددة بتحبها؟",
+   "max": 3
+  },
+  "Q-0023": {
+   "type": "autocomplete",
+   "en": "Which notes do you never want?",
+   "ar": "إيه الروائح اللي مش عايزها نهائي؟",
+   "max": 3
+  },
+  "Q-0039": {
+   "type": "single_choice",
+   "en": "Do you prefer safe or distinctive choices?",
+   "ar": "تفضل اختيار آمن ولا مميز؟",
+   "options": [
+    {
+     "id": "A-00048",
+     "value": "SAFE",
+     "en": "Safe",
+     "ar": "آمن وسهل الإعجاب"
+    },
+    {
+     "id": "A-00049",
+     "value": "BALANCED",
+     "en": "Balanced",
+     "ar": "متوازن"
+    },
+    {
+     "id": "A-00050",
+     "value": "UNIQUE",
+     "en": "Unique",
+     "ar": "مميز وغير تقليدي"
+    }
+   ]
+  }
+ }
+}

@@ -105,3 +105,118 @@ print(f"families ({len(fams)}): {', '.join(fams)}")
 print(f"occasions ({len(occs)}): {', '.join(occs)}")
 print(f"without notes: {sum(not (p['top'] or p['heart'] or p['base']) for p in products)}; without family: {sum(not p['family'] for p in products)}; without occasion: {sum(not p['occasion'] for p in products)}")
 print("missing:", {k: (sorted(v) if isinstance(v, set) else v) for k, v in missing.items()})
+
+# ---------------------------------------------------------------------------------------------------------------
+# Find Your Scent (plan docs/superpowers/plans/2026-12-01-find-your-scent.md, Task 1): the matching profiles for the
+# same 150 products, and the question definitions. Evidence is kept as yes/no flags only; no source URLs leave here.
+AXES = ["freshness", "sweetness", "warmth", "darkness", "elegance", "romance", "professional", "intensity",
+        "versatility", "uniqueness", "mass_appeal", "spring_fit", "summer_fit", "autumn_fit", "winter_fit",
+        "high_heat_fit", "humid_fit", "cold_fit", "day_fit", "night_fit"]
+
+
+def https(urls):
+    return any(isinstance(u, str) and u.startswith("https://") for u in (urls or []))
+
+
+def write_profiles():
+    skus = {p["sku"] for p in products}
+    ctx_rows = {r["product_id"]: r for r in jsonl("model_recommendation_context_evidence.jsonl")}
+    axis_ev = {}
+    for r in jsonl("model_axis_evidence_index.jsonl"):
+        if https(r.get("source_urls")):
+            axis_ev.setdefault(r["product_id"], set()).add(r["axis"])
+    note_ev = {r["product_id"]: r for r in jsonl("note_evidence.jsonl")}
+    profiles, problems = [], []
+    for sku in sorted(skus):
+        fp = fingerprints.get(sku)
+        if not fp:
+            problems.append(f"{sku}: no fingerprint")
+            continue
+        missing_axes = [a for a in AXES if not isinstance(fp.get(a), (int, float))]
+        if missing_axes:
+            problems.append(f"{sku}: axes {missing_axes}")
+            continue
+        supported, evidenced = set(), set()
+        for code, ctx in (ctx_rows.get(sku, {}).get("contexts") or {}).items():
+            if ctx.get("state") != "DRAFT_CONTEXT_SUPPORTED":
+                continue
+            supported.add(code)
+            if any(e.get("signal_state") in ("AFFIRMATIVE", "RECORDED_TAG") and https(e.get("source_urls")) for e in ctx.get("evidence") or []):
+                evidenced.add(code)
+        ne = note_ev.get(sku) or {}
+        fam = labels.get(fp.get("primary_family_id")) or ("", "")
+        acc = labels.get(fp.get("primary_accord_id")) or ("", "")
+        profiles.append({
+            "sku": sku,
+            "axes": {a: int(round(fp[a])) for a in AXES},
+            "notes": {"top": fp.get("top_note_ids") or [], "heart": fp.get("heart_note_ids") or [], "base": fp.get("base_note_ids") or []},
+            "family_en": fam[0], "family_ar": fam[1], "accord_en": acc[0], "accord_ar": acc[1],
+            "contexts": sorted(supported),
+            "evidence": {
+                "axes": sorted(axis_ev.get(sku, set()) & set(AXES)),
+                "contexts": sorted(evidenced),
+                "notes": ne.get("publication_status") == "PUBLISHED" and https([ne.get("source_url")]),
+            },
+        })
+    note_labels = {}
+    for r in jsonl("model_note_display_ar.jsonl"):
+        note_labels[r["note_id"]] = {"en": r["english_name"], "ar": r.get("display_name_ar") or r["english_name"], "aliases_ar": r.get("search_aliases_ar") or []}
+    if problems or len(profiles) != len(skus):
+        sys.exit("profiles incomplete: " + "; ".join(problems))
+    io.open(os.path.join("dev", "data", "kscent-profiles.json"), "w", encoding="utf-8", newline="\n").write(
+        json.dumps({"source": "K_Scent_Mohannad_Handoff v2.309", "profiles": profiles, "note_labels": note_labels}, ensure_ascii=False, indent=1) + "\n")
+    print(f"profiles: {len(profiles)} (with evidenced axes: {sum(bool(p['evidence']['axes']) for p in profiles)}, "
+          f"evidenced contexts: {sum(bool(p['evidence']['contexts']) for p in profiles)}, note evidence: {sum(p['evidence']['notes'] for p in profiles)}); note labels: {len(note_labels)}")
+
+
+QUICK = ["Q-0002", "Q-0001", "Q-0015", "Q-0017", "Q-0016"]
+DEEP = ["Q-0004", "Q-0019", "Q-0009", "Q-0010", "Q-0011", "Q-0012", "Q-0013", "Q-0024", "Q-0022", "Q-0023", "Q-0039"]
+SLIDERS = {"Q-0015", "Q-0009", "Q-0010", "Q-0011", "Q-0012", "Q-0013"}
+MULTIPLE = {"Q-0017": 2, "Q-0016": 2, "Q-0019": 2, "Q-0022": 3, "Q-0023": 3}
+
+
+def write_questions():
+    src = json.load(io.open(os.path.join(root, "backend", "questionnaire_source.json"), encoding="utf-8"))
+    out = {"version": src.get("source_revision", "1.0.0"), "quick": QUICK, "deep": DEEP, "questions": {}}
+    problems = []
+    for qid in QUICK + DEEP:
+        q = src["questions"].get(qid)
+        if not q:
+            problems.append(f"{qid}: missing")
+            continue
+        if qid in SLIDERS:
+            kind = "slider"
+        elif q["type"] == "autocomplete":
+            kind = "autocomplete"
+        elif qid in MULTIPLE:
+            kind = "multiple_choice"
+        else:
+            kind = "single_choice"
+        item = {"type": kind, "en": q.get("english", "").strip(), "ar": q.get("prompt", "").strip()}
+        if qid in MULTIPLE:
+            item["max"] = MULTIPLE[qid]
+        if kind == "slider":
+            # Prototype labels (Arabic); the English ends are agent wording for owner confirmation.
+            item["ends"] = {"en": ["Light", "Strong"] if qid == "Q-0015" else ["Less", "More"],
+                            "ar": ["خفيف", "واضح"] if qid == "Q-0015" else ["أقل", "أعلى"]}
+        if kind in ("single_choice", "multiple_choice"):
+            item["options"] = [{"id": o["id"], "value": o["value"], "en": (o.get("english") or "").strip(), "ar": (o.get("label") or "").strip()}
+                               for o in q.get("options") or [] if o.get("active", True)]
+            if not item["options"]:
+                problems.append(f"{qid}: no options")
+            for o in item["options"]:
+                if not o["en"] or not o["ar"]:
+                    problems.append(f"{qid}/{o['id']}: missing label")
+        if not item["en"] or not item["ar"]:
+            problems.append(f"{qid}: missing text")
+        out["questions"][qid] = item
+    if problems:
+        sys.exit("questions incomplete: " + "; ".join(problems))
+    path = os.path.join("wp-content", "themes", "kdar", "inc", "scent")
+    os.makedirs(path, exist_ok=True)
+    io.open(os.path.join(path, "questions.json"), "w", encoding="utf-8", newline="\n").write(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+    print(f"questions: {len(out['questions'])} (quick {len(QUICK)}, deep {len(DEEP)}); missing: none")
+
+
+write_profiles()
+write_questions()
