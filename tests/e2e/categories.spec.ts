@@ -79,7 +79,7 @@ test.describe('primary menu', () => {
   test('every menu address answers 200', async ({ page }) => {
     await page.goto('/');
     const hrefs = await page.locator('nav.kdar-menu-desktop .wp-block-navigation-item__content').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
-    expect(hrefs).toHaveLength(10); // five top-level items plus the Shop dropdown's five (DW63)
+    expect(hrefs).toHaveLength(5);
     for (const href of hrefs) expect((await page.goto(href))?.status(), href).toBe(200);
   });
 });

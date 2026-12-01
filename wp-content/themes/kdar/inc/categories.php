@@ -197,28 +197,6 @@ function kdar_nav_link_markup( $label, $url, $extra = array() ) {
 }
 
 /**
- * The Shop item as a dropdown (owner decision 2026-12-01): the four collections in house order, then "All products"
- * (the /shop/ grid). Clicking "Shop" itself still opens /shop/.
- */
-function kdar_shop_submenu_markup( $label ) {
-	$children = array();
-	foreach ( kdar_category_list() as $slug => $names ) {
-		$children[] = kdar_nav_link_markup( kdar_by_locale( $names[0], $names[1] ), '/product-category/' . $slug . '/', array( 'isTopLevelLink' => false ) );
-	}
-	$children[] = kdar_nav_link_markup( kdar_by_locale( 'All products', 'كل المنتجات' ), '/shop/', array( 'isTopLevelLink' => false ) );
-	$attrs = wp_json_encode(
-		array(
-			'label' => $label,
-			'type'  => 'custom',
-			'url'   => '/shop/',
-			'kind'  => 'custom',
-		),
-		JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-	);
-	return '<!-- wp:navigation-submenu ' . $attrs . ' -->' . "\n" . implode( "\n", $children ) . "\n" . '<!-- /wp:navigation-submenu -->';
-}
-
-/**
  * Brings the primary menu to the current item list without touching what staff made:
  *  1. removes the items an earlier theme version created (kdar_legacy_menu_items(), matched by address);
  *  2. relabels the story page's item from the theme's old "House of K.DAR" to its new label, only if still unchanged;
@@ -292,17 +270,17 @@ function kdar_sync_primary_menu() {
 			$anchor = $at;
 			continue;
 		}
-		$new = parse_blocks( '/shop/' === $url ? kdar_shop_submenu_markup( $label ) : kdar_nav_link_markup( $label, $url, $extra ) );
+		$new = parse_blocks( kdar_nav_link_markup( $label, $url, $extra ) );
 		array_splice( $blocks, $anchor + 1, 0, array( $new[0] ) );
 		++$anchor;
 		++$changes;
 	}
 
-	// 4. The Shop item becomes the collections dropdown, once: only while it is still a plain link (staff may have
-	//    edited the dropdown since; it is then left alone). Its label stays as it is.
+	// 4. The Shop dropdown of 2026-12-01 is replaced by the collection buttons on the shop pages: a Shop dropdown
+	//    becomes a plain Shop link again (same label). Collections live on the pages (patterns/collection-row.php).
 	foreach ( $blocks as $i => $b ) {
-		if ( 'core/navigation-link' === $b['blockName'] && 'shop' === $norm( $b['attrs']['url'] ?? '' ) ) {
-			$new          = parse_blocks( kdar_shop_submenu_markup( (string) ( $b['attrs']['label'] ?? kdar_by_locale( 'Shop', 'تسوّق' ) ) ) );
+		if ( 'core/navigation-submenu' === $b['blockName'] && 'shop' === $norm( $b['attrs']['url'] ?? '' ) ) {
+			$new          = parse_blocks( kdar_nav_link_markup( (string) ( $b['attrs']['label'] ?? kdar_by_locale( 'Shop', 'تسوّق' ) ), '/shop/' ) );
 			$blocks[ $i ] = $new[0];
 			++$changes;
 			break;

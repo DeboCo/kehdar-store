@@ -72,7 +72,7 @@ function kdar_create_primary_menu() {
 ",
 		array_map(
 			static function ( $item ) {
-				return '/shop/' === $item[1] ? kdar_shop_submenu_markup( $item[0] ) : kdar_nav_link_markup( $item[0], $item[1], $item[2] );
+				return kdar_nav_link_markup( $item[0], $item[1], $item[2] );
 			},
 			kdar_primary_menu_items()
 		)

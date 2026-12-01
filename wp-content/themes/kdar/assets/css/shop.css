@@ -410,3 +410,50 @@
 /* The price range's min/max boxes are finger-sized (44 px) like every other control in the filter panel. */
 .kdar-filter .wc-block-product-filter-price-slider input.min,
 .kdar-filter .wc-block-product-filter-price-slider input.max { min-height: 44px; box-sizing: border-box; }
+
+/* Collection buttons at the top of the Shop and collection pages (patterns/collection-row.php). The page being
+   viewed is filled ink; the others are outlined. Phones: the row scrolls sideways instead of wrapping. */
+.kdar-collections {
+	margin-block: 0;
+	padding-block: clamp(24px, 3vw, 40px) 0;
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+}
+/* The listing below the buttons needs less top space than when it opened the page. */
+.kdar-collections + .wp-block-woocommerce-store-notices + .kdar-shop--archive,
+.kdar-collections ~ .kdar-shop--archive { padding-block-start: 16px; }
+.kdar-collections__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.kdar-collections__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding-inline: 18px;
+	border: 1px solid var(--wp--preset--color--border);
+	color: var(--wp--preset--color--ink);
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.kdar-collections__link:hover { border-color: var(--wp--preset--color--ink); }
+.kdar-collections__link[aria-current="page"] {
+	background: var(--wp--preset--color--ink);
+	border-color: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--on-ink);
+}
+.kdar-collections__link:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+@media (max-width: 960px) {
+	.kdar-collections__list {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+		padding-block-end: 2px;
+	}
+	.kdar-collections__list::-webkit-scrollbar { display: none; }
+}

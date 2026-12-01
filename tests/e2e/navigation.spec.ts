@@ -1,27 +1,30 @@
 import { test, expect } from '@playwright/test';
 
-// Owner decisions 2026-12-01: a Shop dropdown with the collections; /shop/ is one grid with the filter bar; pattern
-// banners are gone (each page keeps an h1 for screen readers); Perfumes keeps its photo banner with the copy
-// document's line leading to Find Your Scent.
+// Owner decisions 2026-12-01: collection buttons at the top of the Shop and collection pages (no Shop dropdown);
+// /shop/ is one grid with the filter bar; pattern banners are gone (each page keeps an h1 for screen readers);
+// Perfumes keeps its photo banner with the copy document's line leading to Find Your Scent.
 const isAr = (name: string) => name === 'ar';
 
-test('Shop dropdown lists the four collections, then All products', async ({ page }, info) => {
+test('the menu has no Shop dropdown', async ({ page }) => {
   await page.goto('/');
-  const sub = page.locator('nav.kdar-menu-desktop .wp-block-navigation-submenu').first();
-  await expect(sub.locator('> .wp-block-navigation-item__content')).toHaveText(isAr(info.project.name) ? 'تسوّق' : 'Shop');
-  const links = sub.locator('.wp-block-navigation__submenu-container a');
-  expect((await links.allTextContents()).map((t) => t.trim())).toEqual(
-    isAr(info.project.name)
-      ? ['العطور', 'معطرات الجسم', 'لوشن الجسم', 'العناية المخصصة', 'كل المنتجات']
-      : ['Perfumes', 'Body Mists', 'Body Lotions', 'Personalized Beauty', 'All products'],
-  );
-  const hrefs = await links.evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
-  expect(hrefs).toEqual(['/product-category/perfumes/', '/product-category/body-mists/', '/product-category/body-lotions/', '/product-category/personalized-beauty/', '/shop/']);
-  await sub.hover();
-  await expect(links.first()).toBeVisible();
+  await expect(page.locator('.wp-block-navigation-submenu')).toHaveCount(0);
 });
 
-test('/shop/ is one product grid with the filter bar, no banner and no collection buttons', async ({ page }) => {
+test('Shop and every collection page start with the collection buttons, the current one marked', async ({ page }, info) => {
+  const labels = isAr(info.project.name)
+    ? ['الكل', 'العطور', 'معطرات الجسم', 'لوشن الجسم', 'العناية المخصصة']
+    : ['All', 'Perfumes', 'Body Mists', 'Body Lotions', 'Personalized Beauty'];
+  const paths = ['/shop/', '/product-category/perfumes/', '/product-category/body-mists/', '/product-category/body-lotions/', '/product-category/personalized-beauty/'];
+  for (const [i, path] of paths.entries()) {
+    await page.goto(path);
+    const links = page.locator('nav.kdar-collections a');
+    expect((await links.allTextContents()).map((t) => t.trim()), path).toEqual(labels);
+    expect(await links.evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname)), path).toEqual(paths);
+    await expect(page.locator('nav.kdar-collections a[aria-current="page"]'), path).toHaveText(labels[i]);
+  }
+});
+
+test('/shop/ is one product grid with the filter bar, no banner and no old section tabs', async ({ page }) => {
   await page.goto('/shop/');
   await expect(page.locator('.kdar-banner')).toHaveCount(0);
   await expect(page.locator('h1')).toHaveCount(1);

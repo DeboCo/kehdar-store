@@ -130,23 +130,3 @@ nav.kdar-menu-phone { display: none; }
 	.kdar-promo { padding-block: 10px; }
 	.kdar-promo .kdar-promo-item + .kdar-promo-item { display: none; }
 }
-
-/* Shop dropdown (collections). Desktop: a plain list under "Shop". Phone menu: the collections sit tight under
-   "Shop", smaller and muted, so they read as part of Shop and not as separate menu items. */
-nav.kdar-menu-desktop .wp-block-navigation__submenu-container {
-	border: 1px solid var(--wp--preset--color--line);
-	background: var(--wp--preset--color--paper);
-	padding-block: 6px;
-}
-@media (max-width: 960px) {
-	.kdar-menu .is-menu-open .wp-block-navigation__submenu-container {
-		padding: 0 !important;
-		margin-block-end: 8px;
-		gap: 0 !important;
-	}
-	.kdar-menu .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-		min-height: 44px;
-		font-size: 14px;
-		color: var(--wp--preset--color--muted);
-	}
-}
