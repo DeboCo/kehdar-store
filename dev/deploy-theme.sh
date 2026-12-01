@@ -62,6 +62,7 @@ check() {
 check /                              'class="wp-site-blocks"'
 check /shop/                         'kdar-filters'
 check /product-category/perfumes/    'kdar-filters'
+check /find-your-scent/              'kdar-scent'
 if [ "$fail" = 1 ]; then
   echo "Smoke test failed. Previous theme is in $THEMES/kdar.prev (swap the names back to roll back)." >&2
   exit 1
