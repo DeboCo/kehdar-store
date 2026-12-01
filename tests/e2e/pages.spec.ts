@@ -34,11 +34,12 @@ test('help pages show the draft notice', async ({ page }) => {
   }
 });
 
-test('help pages: banner, labelled side list with the current page marked, body', async ({ page }) => {
+test('help pages: no banner (DW63), labelled side list with the current page marked, body', async ({ page }) => {
   test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
   for (const slug of [...HELP, 'privacy-policy']) {
     await page.goto(`/${slug}/`);
-    await expect(page.locator('.kdar-banner')).toHaveCount(1);
+    await expect(page.locator('.kdar-banner')).toHaveCount(0);
+    await expect(page.locator('h1')).toHaveCount(1);
     const nav = page.getByRole('navigation', { name: 'Help and information' });
     await expect(nav.getByRole('link')).toHaveCount(5);
     await expect(page.locator('.kdar-help__body h2')).toHaveCount(1);

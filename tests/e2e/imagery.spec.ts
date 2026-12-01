@@ -37,12 +37,10 @@ test('category banners use their own images', async ({ page }) => {
     await expectServed(page, await img.getAttribute('src'), `assets/images/${file}.webp`);
     await expect(page.locator('.kdar-banner__art')).toBeHidden();
   }
-  // The other collections, and the shop, keep the pattern layer.
+  // The other collections, and the shop, have no banner (DW63: pattern-only banners are not shown).
   for (const path of ['/product-category/body-mists/', '/product-category/body-lotions/', '/product-category/personalized-beauty/', '/shop/']) {
     await page.goto(path);
-    await expect(page.locator('.kdar-banner')).toHaveCount(1);
-    await expect(bannerImg(page)).toHaveCount(0);
-    await expect(page.locator('.kdar-banner__art')).toBeVisible();
+    await expect(page.locator('.kdar-banner'), path).toHaveCount(0);
   }
 });
 

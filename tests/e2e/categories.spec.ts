@@ -41,7 +41,7 @@ test.describe('primary menu', () => {
     await page.goto('/');
     for (const nav of ['nav.kdar-menu-desktop', 'nav.kdar-menu-phone']) {
       // The phone menu adds Account (ruling R37); it is checked separately below.
-      const items = page.locator(`${nav} li:not(.kdar-nav-account) > .wp-block-navigation-item__content`);
+      const items = page.locator(`${nav} .wp-block-navigation__container > li:not(.kdar-nav-account) > .wp-block-navigation-item__content`);
       expect(await items.locator('.wp-block-navigation-item__label').allTextContents(), nav).toEqual(MENU[lang()].map((m) => m.text));
       const hrefs = await items.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
       MENU[lang()].forEach((m, i) => expect(hrefs[i], `${nav} ${m.text}`).toMatch(m.href));
@@ -56,7 +56,7 @@ test.describe('primary menu', () => {
     test(`desktop menu fits on one row at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/');
-      const links = page.locator('nav.kdar-menu-desktop .wp-block-navigation-item__content');
+      const links = page.locator('nav.kdar-menu-desktop .wp-block-navigation__container > li > .wp-block-navigation-item__content'); // top level; the Shop dropdown holds the collections
       await expect(links).toHaveCount(5);
       const boxes = await links.evaluateAll((as) => as.map((a) => { const r = a.getBoundingClientRect(); return { top: Math.round(r.top), left: r.left, right: r.right, h: r.height }; }));
       expect(new Set(boxes.map((b) => b.top)).size, 'all items on one row').toBe(1);
@@ -72,27 +72,28 @@ test.describe('primary menu', () => {
       await page.goto('/');
       await page.locator('.kdar-menu .wp-block-navigation__responsive-container-open').click();
       const overlay = page.locator('.kdar-menu .wp-block-navigation__responsive-container.is-menu-open');
-      for (const m of MENU[lang()]) await expect(overlay.getByRole('link', { name: m.text, exact: true })).toBeVisible();
+      for (const m of MENU[lang()]) await expect(overlay.locator('.wp-block-navigation__container > li > a', { hasText: m.text })).toBeVisible();
     });
   });
 
   test('every menu address answers 200', async ({ page }) => {
     await page.goto('/');
     const hrefs = await page.locator('nav.kdar-menu-desktop .wp-block-navigation-item__content').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
-    expect(hrefs).toHaveLength(5);
+    expect(hrefs).toHaveLength(10); // five top-level items plus the Shop dropdown's five (DW63)
     for (const href of hrefs) expect((await page.goto(href))?.status(), href).toBe(200);
   });
 });
 
 test.describe('collections', () => {
   for (const c of COLLECTIONS) {
-    test(`/product-category/${c.slug}/ has its banner, its line from the document and a product`, async ({ page }) => {
+    test(`/product-category/${c.slug}/ has its heading and a product (photo banner on Perfumes only)`, async ({ page }) => {
       const res = await page.goto(`/product-category/${c.slug}/`);
       expect(res?.status()).toBe(200);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(label(c));
+      // Owner decision DW63: only the Perfumes photo banner stays, with its line from the document.
       const banner = page.locator('.kdar-banner');
-      await expect(banner).toHaveCount(1);
-      await expect(banner.getByRole('heading', { level: 1 })).toHaveText(label(c));
-      await expect(banner.locator('.kdar-banner__intro')).toHaveText(lang() === 'ar' ? c.introAr : c.introEn);
+      await expect(banner).toHaveCount(c.slug === 'perfumes' ? 1 : 0);
+      if (c.slug === 'perfumes') await expect(banner.locator('.kdar-banner__intro')).toHaveText(lang() === 'ar' ? c.introAr : c.introEn);
       expect(await cards(page).count()).toBeGreaterThanOrEqual(1);
     });
   }
@@ -104,14 +105,10 @@ test.describe('collections', () => {
     }
   });
 
-  test('/shop/ has four tabs and four sections, in order', async ({ page }) => {
+  test('/shop/ is one grid of every product (no collection tabs, DW63)', async ({ page }) => {
     await page.goto('/shop/');
-    const tabs = page.locator('nav[aria-label="Product categories"] a');
-    await expect(tabs).toHaveCount(4);
-    expect(await tabs.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(COLLECTIONS.map((c) => `#cat-${c.slug}`));
-    expect((await tabs.allInnerTexts()).map((t) => t.trim())).toEqual(COLLECTIONS.map(label));
-    expect((await page.locator('.kdar-cat-section h2').allInnerTexts()).map((t) => t.trim())).toEqual(COLLECTIONS.map(label));
-    await expect(page.locator('.kdar-cat-section')).toHaveCount(4);
+    await expect(page.locator('.kdar-cat-section, .kdar-cat-tabs')).toHaveCount(0);
+    await expect(cards(page)).toHaveCount(7);
   });
 
   test('the next band follows the chain: New & notable, the collections, then the Shop', async ({ page }) => {

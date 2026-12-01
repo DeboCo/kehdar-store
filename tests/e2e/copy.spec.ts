@@ -120,9 +120,9 @@ test('no offer strip unless staff set a message', async ({ page }) => {
 test('shop: header, search placeholder, help line', async ({ page }, info) => {
   const ar = isAr(info);
   await page.goto('/shop/');
-  const banner = page.locator('.kdar-banner');
-  await expect(banner.getByRole('heading', { level: 1 })).toHaveText(ar ? 'تسوّق مجموعاتنا' : 'Shop Our Collections');
-  await expect(banner.locator('.kdar-banner__intro')).toHaveText(ar ? 'اكتشف منتجات تناسب ذوقك وروتينك اليومي.' : 'Discover products that fit your taste and routine.');
+  // The shop banner is not shown (DW63); its heading stays for screen readers.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(ar ? 'تسوّق مجموعاتنا' : 'Shop Our Collections');
+  await expect(page.locator('.kdar-banner')).toHaveCount(0);
   await expect(page.locator('.kdar-header .wp-block-search__input').first()).toHaveAttribute('placeholder', ar ? 'ابحث عن منتج' : 'Search products');
   const help = page.locator('.kdar-helpline');
   await expect(help).toContainText(ar ? 'تحتاج مساعدة في الاختيار؟' : 'Need help choosing?');

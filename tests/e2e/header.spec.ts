@@ -183,7 +183,7 @@ test.describe('phone', () => {
     await page.goto('/');
     await page.locator('.kdar-menu .wp-block-navigation__responsive-container-open').click();
     const overlay = page.locator('.kdar-menu .wp-block-navigation__responsive-container.is-menu-open');
-    for (const label of MENU[info.project.name as 'en' | 'ar']) await expect(overlay.getByRole('link', { name: label, exact: true })).toBeVisible();
+    for (const label of MENU[info.project.name as 'en' | 'ar']) await expect(overlay.locator('.wp-block-navigation__container > li > a', { hasText: label })).toBeVisible();
     await expect(overlay.locator('.wp-block-search')).toBeVisible();
   });
 });
@@ -194,7 +194,7 @@ test.describe('menu data', () => {
     const html = await page.content();
     expect(html).not.toContain('&amp;amp;');
     for (const nav of ['nav.kdar-menu-desktop', 'nav.kdar-menu-phone']) {
-      const labels = await page.locator(`${nav} .wp-block-navigation-item__label`).allTextContents();
+      const labels = await page.locator(`${nav} .wp-block-navigation__container > li > .wp-block-navigation-item__content .wp-block-navigation-item__label`).allTextContents(); // top level
       const account = info.project.name === 'ar' ? 'حسابي' : 'Account'; // phone menu only (ruling R37)
       expect(labels, nav).toEqual(nav.includes('phone') ? [...MENU[info.project.name as 'en' | 'ar'], account] : MENU[info.project.name as 'en' | 'ar']);
     }

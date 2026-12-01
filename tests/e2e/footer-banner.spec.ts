@@ -55,25 +55,14 @@ for (const path of ['/', '/shop/']) {
   }
 }
 
-// The banner sits on the shop, category and search templates.
-test('page banner renders with a decorative art layer holding no logo', async ({ page }) => {
-  await page.goto('/shop/');
-  const banner = page.locator('.kdar-banner');
-  await expect(banner).toHaveCount(1);
-  await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(banner.locator('.kdar-banner__art')).toHaveCount(1);
-  await expect(banner.locator('.kdar-banner__art img, .kdar-banner__art svg')).toHaveCount(0);
-});
-
-test('banner has heading and the pattern layer, and no invented intro, when no image is set', async ({ page }) => {
-  await page.goto('/product-category/uncategorized/');
-  const banner = page.locator('.kdar-banner');
-  await expect(banner.getByRole('heading', { level: 1 })).not.toBeEmpty();
-  await expect(banner.locator('.kdar-banner__intro')).toHaveCount(0); // the document has no line for this page
-  await expect(banner.locator('.wp-block-cover__image-background')).toHaveCount(0);
-  const art = banner.locator('.kdar-banner__art');
-  await expect(art).toHaveCount(1);
-  expect(await art.evaluate((el) => getComputedStyle(el, '::before').maskImage)).toContain('pattern-tile.svg');
+// Owner decision DW63: a banner made of the brand pattern alone is not shown; the page keeps its h1 for screen readers.
+test('pattern-only banners are not shown; the page keeps one screen-reader h1', async ({ page }) => {
+  for (const path of ['/shop/', '/product-category/uncategorized/']) {
+    await page.goto(path);
+    await expect(page.locator('.kdar-banner'), path).toHaveCount(0);
+    await expect(page.locator('h1.kdar-sr-only'), path).toHaveCount(1);
+    await expect(page.locator('h1.kdar-sr-only'), path).not.toBeEmpty();
+  }
 });
 
 test('page copy makes no invented claims', async ({ page }) => {

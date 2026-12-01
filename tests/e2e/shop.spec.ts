@@ -294,15 +294,15 @@ test('desktop dropdown opens one at a time and Escape closes it', async ({ page 
 
 test('search "mist" finds Sample body mist', async ({ page }) => {
   await page.goto('/?s=mist&post_type=product');
-  await expect(page.locator('.kdar-banner')).toHaveCount(1);
+  await expect(page.locator('.kdar-banner')).toHaveCount(0); // DW63
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/mist/i);
   await expect(card(page, 'Sample body mist')).toBeVisible();
   await expect(cards(page)).toHaveCount(1);
 });
 
-test('shop, category and search pages carry the banner; categories end with the next band', async ({ page }) => {
+test('only Perfumes carries a banner (DW63); categories end with the next band', async ({ page }) => {
   await page.goto('/shop/');
-  await expect(page.locator('.kdar-banner')).toHaveCount(1);
+  await expect(page.locator('.kdar-banner')).toHaveCount(0);
   await expect(page.locator('.kdar-next')).toHaveCount(0);
   await page.goto('/product-category/perfumes/');
   await expect(page.locator('.kdar-banner').getByRole('heading', { level: 1 })).toHaveText(/Perfumes|عطور/);
