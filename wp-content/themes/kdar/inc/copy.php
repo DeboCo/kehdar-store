@@ -254,7 +254,7 @@ add_filter(
 	'render_block_woocommerce/empty-cart-block',
 	function ( $content ) {
 		$content = preg_replace_callback(
-			'#(<h[1-4][^>]*>)(.*?)(</h[1-4]>)#s',
+			'#(<h[1-4]\b[^>]*>)(.*?)(</h[1-4]>)#s',
 			static function ( $m ) {
 				return $m[1] . kdar_e( 'Your bag is waiting for something you love.', 'حقيبتك في انتظار ما تحب.' ) . $m[3];
 			},
@@ -262,7 +262,7 @@ add_filter(
 			1
 		);
 		return preg_replace_callback(
-			'#(<a[^>]*wp-block-button__link[^>]*>)(.*?)(</a>)#s',
+			'#(<a\b[^>]*wp-block-button__link[^>]*>)(.*?)(</a>)#s',
 			static function ( $m ) {
 				return $m[1] . kdar_e( 'Explore Our Collections', 'استكشف مجموعاتنا' ) . $m[3];
 			},

@@ -34,7 +34,7 @@ add_filter(
 		foreach ( kdar_help_links() as $slug => $label ) {
 			$items .= '<li><a href="/' . esc_attr( $slug ) . '/">' . esc_html( $label ) . '</a></li>';
 		}
-		$content = preg_replace( '#(<ul[^>]*kdar-help__list[^>]*>).*?(</ul>)#s', '$1' . $items . '$2', $content, 1 );
+		$content = preg_replace( '#(<ul\b[^>]*kdar-help__list[^>]*>).*?(</ul>)#s', '$1' . $items . '$2', $content, 1 );
 		$here = '';
 		if ( is_singular() ) {
 			$here = untrailingslashit( (string) wp_parse_url( (string) get_permalink( get_queried_object_id() ), PHP_URL_PATH ) );
