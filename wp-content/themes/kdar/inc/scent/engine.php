@@ -441,7 +441,7 @@ function kdar_scent_card( $sku, array $prefs, $lang ) {
 		'name'       => '' !== $name ? $name : $product->get_name(),
 		'url'        => get_permalink( $product->get_id() ),
 		'price_html' => $product->get_price_html(),
-		'image_html' => $product->get_image( 'woocommerce_thumbnail' ),
+		'image_html' => $product->get_image_id() ? $product->get_image( 'woocommerce_thumbnail' ) : '', // no photo yet: the page shows the brand pattern
 		'notes'      => $notes,
 		'reason'     => $reason,
 		'reason_key' => $key,

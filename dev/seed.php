@@ -281,8 +281,8 @@ function kdar_seed_pages() {
 		kdar_seed_page( $slug, $p[0], $c );
 	}
 
-	// The two teaser pages: the owner's copy and "Coming soon", no button.
-	kdar_seed_page( 'find-your-scent', kdar_by_locale( 'Find Your Scent', 'اكتشف عطرك' ), kdar_seed_pattern( 'kdar/teaser-find-your-scent' ) );
+	// Find Your Scent (the advisor) and the Personalized Beauty teaser (the owner's copy and "Coming soon").
+	kdar_seed_page( 'find-your-scent', kdar_by_locale( 'Find Your Scent', 'اكتشف عطرك' ), kdar_seed_pattern( 'kdar/find-your-scent' ) );
 	kdar_seed_page( 'personalized-beauty', kdar_by_locale( 'Personalized Beauty', 'عناية بتفاصيلك' ), kdar_seed_pattern( 'kdar/teaser-personalized-beauty' ) );
 
 	// The House page: the owner's "Our Story" (banner, then the story in the site's language, no draft notice).

@@ -1,0 +1,126 @@
+/* K.DAR Find Your Scent page (assets/js/find-your-scent.js). Brand tokens only; logical properties so RTL mirrors.
+   Desktop: one question card, results as 5 cards in a row. Phones (≤ 600 px): results stack, picture on the left. */
+
+.kdar-scent-page {
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	padding-block: 0 clamp(48px, 6vw, 96px);
+}
+.kdar-scent__lead { max-width: 44rem; margin-block: 0 24px; font-size: 17px; line-height: 1.7; }
+
+.kdar-scent { color: var(--wp--preset--color--ink); }
+.kdar-scent button { font: inherit; cursor: pointer; }
+
+.kdar-scent__modes { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 24px; }
+.kdar-scent__mode,
+.kdar-scent__chip {
+	min-height: 44px;
+	padding-inline: 16px;
+	border: 1px solid var(--wp--preset--color--border);
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+	font-size: 14px;
+}
+.kdar-scent__mode[aria-pressed="true"] { background: var(--wp--preset--color--ink); border-color: var(--wp--preset--color--ink); color: var(--wp--preset--color--on-ink); }
+.kdar-scent__chip[aria-pressed="true"] { border-color: var(--wp--preset--color--ink); box-shadow: inset 0 0 0 1px var(--wp--preset--color--ink); font-weight: 600; }
+.kdar-scent__mode:focus-visible,
+.kdar-scent__chip:focus-visible,
+.kdar-scent__btn:focus-visible,
+.kdar-scent__link:focus-visible,
+.kdar-scent input:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+
+.kdar-scent__question,
+.kdar-scent__ask { max-width: 44rem; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--wp--preset--color--line); background: var(--wp--preset--color--paper); }
+.kdar-scent__step { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
+:root[dir="rtl"] .kdar-scent__step { letter-spacing: 0; }
+.kdar-scent__bar { height: 3px; margin-block: 8px 20px; background: var(--wp--preset--color--line); }
+.kdar-scent__bar span { display: block; height: 100%; background: var(--wp--preset--color--accent); }
+@media (prefers-reduced-motion: no-preference) { .kdar-scent__bar span { transition: width 0.2s ease; } }
+.kdar-scent__q { margin-block: 0 16px; font-size: clamp(18px, 2vw, 22px); font-weight: 600; }
+.kdar-scent__hint { margin-block: 0 8px; font-size: 13px; color: var(--wp--preset--color--muted); }
+.kdar-scent__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.kdar-scent__matches { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+.kdar-scent__range { width: 100%; min-height: 44px; accent-color: var(--wp--preset--color--ink); }
+.kdar-scent__ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--wp--preset--color--muted); }
+.kdar-scent__search,
+.kdar-scent__chat-input {
+	width: 100%;
+	min-height: 44px;
+	padding-inline: 0;
+	border: 0;
+	border-block-end: 1px solid var(--wp--preset--color--ink);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+}
+.kdar-scent__search { margin-block-start: 12px; }
+
+.kdar-scent__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px; margin-block-start: 24px; }
+.kdar-scent__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding-inline: 20px;
+	border: 1px solid var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--on-ink);
+	font-size: 14px;
+	font-weight: 600;
+}
+.kdar-scent__btn[disabled] { opacity: 0.6; cursor: progress; }
+.kdar-scent__link {
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--ink);
+	font-size: 14px;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.kdar-scent__now { display: block; margin-block-start: 8px; margin-inline-start: auto; }
+
+.kdar-scent__chat { max-width: 44rem; margin-block-start: 32px; padding-block-start: 20px; border-block-start: 1px solid var(--wp--preset--color--line); }
+.kdar-scent__chat-label { display: block; font-size: 14px; font-weight: 600; }
+.kdar-scent__chat-row { display: flex; gap: 12px; align-items: flex-end; }
+.kdar-scent__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kdar-scent__error:empty { display: none; }
+.kdar-scent__error { margin-block: 12px 0; font-size: 14px; font-weight: 600; }
+.kdar-scent__ask-text { margin-block: 0 16px; font-size: 16px; }
+
+.kdar-scent__results { margin-block-start: 8px; }
+.kdar-scent__tools { display: flex; flex-wrap: wrap; gap: 20px; margin-block: 0 20px; }
+.kdar-scent__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.kdar-scent__result { display: flex; flex-direction: column; min-width: 0; }
+.kdar-scent__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--wp--preset--color--canvas); }
+.kdar-scent__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kdar-scent__art { position: relative; display: block; width: 100%; height: 100%; }
+.kdar-scent__art::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--wp--preset--color--line);
+	-webkit-mask: var(--kdar-pattern) 0 0 / 96px repeat;
+	mask: var(--kdar-pattern) 0 0 / 96px repeat;
+}
+.kdar-scent__body { display: flex; flex-direction: column; gap: 6px; padding-block-start: 12px; flex: 1; }
+.kdar-scent__name { color: inherit; font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.kdar-scent__name:hover { text-decoration: underline; }
+.kdar-scent__notes { margin: 0; font-size: 12px; color: var(--wp--preset--color--muted); }
+.kdar-scent__reason { margin: 0; font-size: 13px; }
+.kdar-scent__price { margin: 0; font-size: 14px; }
+.kdar-scent__add { margin-block-start: auto; width: 100%; }
+.kdar-scent__note { margin-block: 20px 0; font-size: 14px; }
+.kdar-scent__more { margin-block-start: 28px; text-align: center; }
+
+@media (max-width: 960px) {
+	.kdar-scent__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+	.kdar-scent__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	.kdar-scent__result { flex-direction: row; gap: 14px; padding-block: 14px; border-block-end: 1px solid var(--wp--preset--color--line); }
+	.kdar-scent__media { flex: 0 0 96px; width: 96px; align-self: flex-start; }
+	.kdar-scent__body { padding-block-start: 0; }
+	.kdar-scent__add { width: auto; align-self: flex-start; }
+	.kdar-scent__chat-row { flex-direction: column; align-items: stretch; }
+}

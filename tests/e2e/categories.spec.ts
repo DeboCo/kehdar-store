@@ -133,11 +133,6 @@ test.describe('collections', () => {
 test.describe('teaser pages', () => {
   const TEASERS = [
     {
-      slug: 'find-your-scent',
-      title: { en: 'Find Your Scent', ar: 'اكتشف عطرك' },
-      copy: { en: 'Tell us what you like. Discover fragrance recommendations based on your preferences, lifestyle and occasion.', ar: 'عرّفنا بذوقك، واكتشف ترشيحات عطرية تناسب تفضيلاتك وأسلوب حياتك والمناسبة التي تستعد لها.' },
-    },
-    {
       slug: 'personalized-beauty',
       title: { en: 'Personalized Beauty', ar: 'عناية بتفاصيلك' },
       heading: { en: 'Beauty, Made Around You.', ar: 'عناية بتفاصيلك.' },
@@ -161,6 +156,15 @@ test.describe('teaser pages', () => {
       expect(await page.locator('main').innerText()).not.toMatch(/Start Your Discovery|ابدأ رحلتك|Book|احجز/i);
     });
   }
+
+  test('/find-your-scent/ is the advisor: the document's lead line, questions, no "Coming soon"', async ({ page }) => {
+    const res = await page.goto('/find-your-scent/');
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('main h1')).toHaveText(lang() === 'ar' ? 'اكتشف عطرك' : 'Find Your Scent');
+    await expect(page.locator('.kdar-scent__lead')).toHaveText(lang() === 'ar' ? 'عرّفنا بذوقك، واكتشف ترشيحات عطرية تناسب تفضيلاتك وأسلوب حياتك والمناسبة التي تستعد لها.' : 'Tell us what you like. Discover fragrance recommendations based on your preferences, lifestyle and occasion.');
+    await expect(page.locator('.kdar-scent')).toHaveCount(1);
+    await expect(page.locator('main')).not.toContainText(lang() === 'ar' ? 'قريبًا' : 'Coming soon');
+  });
 
   test('Personalized Beauty is a service page, not a collection: no collection link; the old address forwards', async ({ page }) => {
     await page.goto('/personalized-beauty/');
