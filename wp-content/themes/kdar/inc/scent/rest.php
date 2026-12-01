@@ -83,9 +83,79 @@ function kdar_scent_note_choices( $lang ) {
 	return $out;
 }
 
+/**
+ * A light per-visitor limit on the public Find Your Scent routes: 60 requests a minute per IP (hashed), filterable
+ * with kdar_scent_rate_limit. Returns a WP_Error (429) when over the limit.
+ */
+function kdar_scent_rate_check() {
+	$limit = (int) apply_filters( 'kdar_scent_rate_limit', 60 );
+	if ( $limit <= 0 ) {
+		return true;
+	}
+	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$key = 'kdar_scent_rl_' . substr( md5( $ip . '|' . gmdate( 'YmdHi' ) ), 0, 20 );
+	$n   = (int) get_transient( $key ) + 1;
+	set_transient( $key, $n, 2 * MINUTE_IN_SECONDS );
+	return $n > $limit ? new WP_Error( 'kdar_scent_busy', 'Too many requests. Please wait a moment.', array( 'status' => 429 ) ) : true;
+}
+
+/** Validates the list of SKUs already shown in this flow. */
+function kdar_scent_valid_shown( $shown ) {
+	if ( null === $shown ) {
+		return array();
+	}
+	if ( ! is_array( $shown ) || count( $shown ) > 500 ) {
+		return new WP_Error( 'kdar_scent_shown', 'Shown must be a list of at most 500 products.', array( 'status' => 400 ) );
+	}
+	foreach ( $shown as $sku ) {
+		if ( ! is_string( $sku ) || ! preg_match( '/^PRD-\d{6}$/', $sku ) ) {
+			return new WP_Error( 'kdar_scent_shown', 'Shown holds an invalid product code.', array( 'status' => 400 ) );
+		}
+	}
+	return array_values( array_unique( $shown ) );
+}
+
+/** POST /scent/match — questions mode (chat mode is added in Task 4). */
+function kdar_scent_match( WP_REST_Request $request ) {
+	$limit = kdar_scent_rate_check();
+	if ( is_wp_error( $limit ) ) {
+		return $limit;
+	}
+	$body  = $request->get_json_params();
+	$body  = is_array( $body ) ? $body : array();
+	$shown = kdar_scent_valid_shown( $body['shown'] ?? array() );
+	if ( is_wp_error( $shown ) ) {
+		return $shown;
+	}
+	$lang = kdar_is_ar() ? 'ar' : 'en';
+	$mode = $body['mode'] ?? 'questions';
+	if ( 'questions' === $mode ) {
+		$quiz = $body['quiz_mode'] ?? 'quick';
+		if ( ! in_array( $quiz, array( 'quick', 'complete' ), true ) ) {
+			return new WP_Error( 'kdar_scent_mode', 'quiz_mode must be quick or complete.', array( 'status' => 400 ) );
+		}
+		$answers = $body['answers'] ?? array();
+		$valid   = kdar_scent_validate_answers( $answers );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+		return rest_ensure_response( kdar_scent_batch( kdar_scent_prefs_from_answers( $answers, $quiz ), $shown, $lang ) );
+	}
+	return new WP_Error( 'kdar_scent_mode', 'mode must be questions or chat.', array( 'status' => 400 ) );
+}
+
 add_action(
 	'rest_api_init',
 	function () {
+		register_rest_route(
+			'kdar/v1',
+			'/scent/match',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => '__return_true',
+				'callback'            => 'kdar_scent_match',
+			)
+		);
 		register_rest_route(
 			'kdar/v1',
 			'/scent/questions',
