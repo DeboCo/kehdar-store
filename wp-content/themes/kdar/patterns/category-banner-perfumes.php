@@ -5,7 +5,8 @@
  * Inserter: no
  *
  * The banner of the Perfumes category page, with its own image (assets/images/banner-perfumes.webp). It is used by the
- * taxonomy-product_cat-perfumes template; staff can replace the image in the Site Editor.
+ * taxonomy-product_cat-perfumes template; staff can replace the image in the Site Editor. It ends with the owner copy
+ * document's K.INTELLIGENCE line, leading undecided customers to Find Your Scent.
  *
  * @package kdar
  */
@@ -20,5 +21,8 @@ $kdar_intro = kdar_category_intro( $kdar_slug ); // empty when the owner's docum
 <!-- wp:paragraph {"textColor":"on-ink","className":"kdar-banner__intro"} -->
 <p class="kdar-banner__intro has-on-ink-color has-text-color"><?php echo esc_html( $kdar_intro ); ?></p>
 <!-- /wp:paragraph -->
-<?php endif; ?></div></div>
+<?php endif; ?>
+<!-- wp:paragraph {"textColor":"on-ink","className":"kdar-banner__cta"} -->
+<p class="kdar-banner__cta has-on-ink-color has-text-color"><?php echo kdar_e( 'Not sure which fragrance to choose?', 'مش عارف تختار عطرك؟' ); ?> <a href="/find-your-scent/"><?php echo kdar_e( 'Find Your Scent', 'اكتشف عطرك' ); ?></a></p>
+<!-- /wp:paragraph --></div></div>
 <!-- /wp:cover -->

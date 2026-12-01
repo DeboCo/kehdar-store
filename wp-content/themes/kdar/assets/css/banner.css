@@ -57,3 +57,29 @@
 	.kdar-banner { min-height: 200px; }
 	.kdar-banner .wp-block-cover__inner-container { padding-block: 40px; }
 }
+
+/* A page whose pattern banner is not shown keeps its heading for screen readers only (inc/pages.php). */
+.kdar-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Perfumes banner: the line that leads to Find Your Scent (owner copy document's K.INTELLIGENCE line). */
+.kdar-banner .kdar-banner__cta { margin-block-start: 20px; font-size: 15px; }
+.kdar-banner .kdar-banner__cta a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-inline-start: 6px;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}

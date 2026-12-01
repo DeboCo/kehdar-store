@@ -75,3 +75,23 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * Page banners (owner decision 2026-12-01): only photo banners stay (Perfumes, Our Story). A banner made of the brand
+ * pattern alone (Shop, the other collections, search, the teaser and footer pages) is not shown; its heading stays for
+ * screen readers so every page keeps one h1. Done when the block is shown, so saved pages need no edit.
+ */
+add_filter(
+	'render_block_core/cover',
+	function ( $content, $block ) {
+		if ( false === strpos( $block['attrs']['className'] ?? '', 'kdar-banner' ) || ! empty( $block['attrs']['url'] ) ) {
+			return $content;
+		}
+		if ( preg_match( '#<h1\b[^>]*>(.*?)</h1>#s', $content, $m ) ) {
+			return '<h1 class="kdar-sr-only">' . wp_strip_all_tags( $m[1] ) . '</h1>';
+		}
+		return '';
+	},
+	20,
+	2
+);
