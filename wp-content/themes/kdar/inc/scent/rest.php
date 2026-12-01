@@ -115,7 +115,7 @@ function kdar_scent_valid_shown( $shown ) {
 	return array_values( array_unique( $shown ) );
 }
 
-/** POST /scent/match — questions mode (chat mode is added in Task 4). */
+/** POST /scent/match — questions mode or chat mode. */
 function kdar_scent_match( WP_REST_Request $request ) {
 	$limit = kdar_scent_rate_check();
 	if ( is_wp_error( $limit ) ) {
@@ -140,6 +140,22 @@ function kdar_scent_match( WP_REST_Request $request ) {
 			return $valid;
 		}
 		return rest_ensure_response( kdar_scent_batch( kdar_scent_prefs_from_answers( $answers, $quiz ), $shown, $lang ) );
+	}
+	if ( 'chat' === $mode ) {
+		$message  = $body['message'] ?? null;
+		$previous = $body['previous'] ?? array();
+		if ( ! is_string( $message ) || '' === trim( $message ) || mb_strlen( $message, 'UTF-8' ) > 500 ) {
+			return new WP_Error( 'kdar_scent_message', 'Write between 1 and 500 characters.', array( 'status' => 400 ) );
+		}
+		if ( ! is_array( $previous ) || count( $previous ) > 3 ) {
+			return new WP_Error( 'kdar_scent_previous', 'Previous holds at most 3 messages.', array( 'status' => 400 ) );
+		}
+		foreach ( $previous as $item ) {
+			if ( ! is_string( $item ) || mb_strlen( $item, 'UTF-8' ) > 500 ) {
+				return new WP_Error( 'kdar_scent_previous', 'Previous messages must be text of at most 500 characters.', array( 'status' => 400 ) );
+			}
+		}
+		return rest_ensure_response( kdar_scent_chat( array_values( $previous ), $message, $shown, $lang ) );
 	}
 	return new WP_Error( 'kdar_scent_mode', 'mode must be questions or chat.', array( 'status' => 400 ) );
 }

@@ -157,3 +157,52 @@ test('reasons only cite evidenced axes, contexts or notes', async ({ request }) 
   }
   expect(cited).toBeGreaterThan(0);
 });
+
+// ---- Chat ("Or describe what you like"): keyword matching, follow-up questions, limits ----
+type Chat = Batch & { ask?: string; suggestions?: string[] };
+const chat = async (request: APIRequestContext, message: string, previous: string[] = [], shown: string[] = []) =>
+  request.post('/wp-json/kdar/v1/scent/match', { data: { mode: 'chat', message, previous, shown } });
+const chatOk = async (request: APIRequestContext, message: string, previous: string[] = []): Promise<Chat> => {
+  const res = await chat(request, message, previous);
+  expect(res.status(), await res.text()).toBe(200);
+  return res.json();
+};
+const WORK = ['OCC-0018', 'OCC-0019', 'OCC-0022', 'OCC-0024'];
+
+test('chat: "fresh for work, not too strong" returns perfumes that are not strong', async ({ request }) => {
+  const r = await chatOk(request, 'fresh for work, not too strong');
+  expect(r.ask).toBeUndefined();
+  expect(r.products.length).toBeGreaterThan(0);
+  expect(r.products.length).toBeLessThanOrEqual(5);
+  for (const p of r.products) expect(profiles[p.sku].axes.intensity).toBeLessThanOrEqual(60);
+});
+
+test('chat: a bare "hello" asks to narrow down', async ({ request }) => {
+  const r = await chatOk(request, 'hello');
+  expect(r.ask).toBeTruthy();
+  expect(r.products ?? []).toHaveLength(0);
+});
+
+test('chat: "wedding" alone asks whether you are a guest', async ({ request }) => {
+  const r = await chatOk(request, 'wedding');
+  expect(r.ask).toBeTruthy();
+  expect(r.suggestions).toHaveLength(2);
+});
+
+test('chat: "no vanilla" gets the notes reply, not results', async ({ request }) => {
+  const r = await chatOk(request, 'something with no vanilla');
+  expect(r.ask).toBeTruthy();
+  expect(r.products ?? []).toHaveLength(0);
+});
+
+test('chat: a follow-up keeps the occasion from the earlier message', async ({ request }) => {
+  const r = await chatOk(request, 'something sweet', ['for work']);
+  expect(r.products.length).toBeGreaterThan(0);
+  for (const p of r.products) expect(profiles[p.sku].contexts.some((c) => WORK.includes(c))).toBe(true);
+});
+
+test('chat: input limits are a 400', async ({ request }) => {
+  expect((await chat(request, '')).status()).toBe(400);
+  expect((await chat(request, 'x'.repeat(2000))).status()).toBe(400);
+  expect((await chat(request, 'fresh', ['a', 'b', 'c', 'd'])).status()).toBe(400);
+});

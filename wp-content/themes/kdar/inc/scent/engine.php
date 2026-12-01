@@ -476,3 +476,193 @@ function kdar_scent_batch( array $prefs, array $shown, $lang ) {
 	}
 	return $out;
 }
+
+/*
+ * ---- Chat ("Or describe what you like"): keyword matching, a port of Discovery.from_text / suggest without the
+ * embedding fallback. Aliases are the prototype's (Egyptian Arabic + English); the English additions marked
+ * "agent" are agent wording for the English site.
+ */
+
+/** Keyword aliases per signal. */
+function kdar_scent_chat_aliases() {
+	return array(
+		'interview'       => array( 'انترفيو', 'انترفيو شغل', 'مقابله شغل', 'job interview', 'interview' ),
+		'meeting'         => array( 'اجتماع شغل', 'ميتنج', 'meeting' ),
+		'office'          => array( 'في المكتب', 'للمكتب', 'مكتب', 'office' ),
+		'work'            => array( 'شغل', 'للشغل', 'الدوام', 'دوام', 'للدوام', 'في الشغل', 'work' ),
+		'daily'           => array( 'يومي', 'يوميه', 'كل يوم', 'مشاوير', 'استخدام يومي', 'everyday', 'every day', 'daily' ),
+		'romantic_dinner' => array( 'عشا رومانسي', 'عشاء رومانسي', 'romantic dinner' ),
+		'date'            => array( 'ديت', 'رومانسي', 'موعد', 'date night', 'date', 'romantic' ),
+		'night'           => array( 'خروج بالليل', 'بالليل', 'سهره', 'خروجه بالليل', 'سهرة', 'night out', 'evening', 'night' ),
+		'wedding'         => array( 'ضيف في فرح', 'كضيف', 'ضيف في زفاف', 'wedding guest' ),
+		'fresh'           => array( 'فريش', 'منعش', 'انتعاش', 'نضيف', 'نضيفه', 'نظيف', 'صابوني', 'fresh', 'clean' ),
+		'sweet'           => array( 'مسكر', 'مسكره', 'حلوه', 'حلوة', 'سكر', 'جورماند', 'sweet', 'gourmand' ),
+		'dry'             => array( 'مش مسكر', 'مش مسكره', 'مش سكري', 'مش مسكر اوي', 'من غير حلاوه', 'مش حلو', 'بدون حلاوه', 'not sweet' ),
+		'woody'           => array( 'خشبي', 'خشبيه', 'اخشاب', 'woody' ),
+		'dark'            => array( 'غامق', 'غامقه', 'دارك', 'dark' ),
+		'light'           => array( 'خفيف', 'خفيفه', 'هادي', 'هاديه', 'soft', 'subtle', 'light' ),
+		'not_bold'        => array( 'مش تقيل', 'مش تقيله', 'مش مزعج', 'not too strong', 'not strong' ),
+		'balanced'        => array( 'متوازن', 'متوازنه', 'متوسط', 'balanced' ),
+		'bold'            => array( 'تقيل', 'قوي', 'ملفت', 'جريء', 'bold', 'strong' ),
+		'heat'            => array( 'حر', 'حر شديد', 'الحر', 'جو حار', 'الجو حار', 'hot weather', 'hot' ),
+		'humid'           => array( 'رطوبه', 'الرطوبه', 'رطب', 'humid' ),
+		'cold'            => array( 'برد', 'بارد', 'سقعه', 'cold' ),
+		'summer'          => array( 'صيف', 'الصيف', 'للصيف', 'summer' ),
+		'winter'          => array( 'شتا', 'شتاء', 'الشتا', 'للشتا', 'winter' ),
+		'day'             => array( 'نهار', 'النهار', 'بالنهار', 'الصبح', 'daytime' ),
+	);
+}
+
+/** Prototype normalized(): casefold, strip marks and tatweel, unify alef / taa marbuta / alef maqsura, word tokens. */
+function kdar_scent_normalize( $text ) {
+	$text = mb_strtolower( (string) $text, 'UTF-8' );
+	if ( class_exists( 'Normalizer' ) ) {
+		$text = (string) Normalizer::normalize( $text, Normalizer::FORM_KD );
+	}
+	$text = preg_replace( '/\p{Mn}|\x{0640}/u', '', $text );
+	$text = strtr( $text, array( 'أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا', 'ٱ' => 'ا', 'ة' => 'ه', 'ى' => 'ي' ) );
+	preg_match_all( '/\w+/u', $text, $m );
+	return implode( ' ', $m[0] );
+}
+
+/** Whether the normalized text contains the phrase as whole words. */
+function kdar_scent_has_phrase( $text, $phrase ) {
+	$token = kdar_scent_normalize( $phrase );
+	return '' !== $token && false !== strpos( " $text ", " $token " );
+}
+
+/** Whether the phrase occurs without a negation in the two words before it. */
+function kdar_scent_positive_phrase( $text, $phrase ) {
+	$token = kdar_scent_normalize( $phrase );
+	if ( '' === $token || ! preg_match_all( '/(?<!\w)' . preg_quote( $token, '/' ) . '(?!\w)/u', $text, $m, PREG_OFFSET_CAPTURE ) ) {
+		return false;
+	}
+	// "no" and "dont" are agent additions for the English site.
+	$negations = array( 'مش', 'بدون', 'غير', 'بلاش', 'مبحبش', 'without', 'avoid', 'not', 'no', 'dont' );
+	foreach ( $m[0] as $hit ) {
+		$before = array_slice( preg_split( '/\s+/u', trim( substr( $text, 0, $hit[1] ) ), -1, PREG_SPLIT_NO_EMPTY ), -2 );
+		if ( ! array_intersect( $before, $negations ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/** Note search terms (normalized term => note ids), from the note labels plus the prototype's synonyms. */
+function kdar_scent_note_search() {
+	static $search = null;
+	if ( null === $search ) {
+		$search = array();
+		$labels = kdar_scent_note_labels();
+		foreach ( $labels as $id => $label ) {
+			foreach ( array_merge( array( $label['ar'] ?? '', $label['en'] ?? '' ), (array) ( $label['aliases_ar'] ?? array() ) ) as $name ) {
+				$term = kdar_scent_normalize( $name );
+				if ( mb_strlen( $term, 'UTF-8' ) >= 3 ) {
+					$search[ $term ][ $id ] = true;
+				}
+			}
+		}
+		foreach ( array( 'فانيلا' => 'Vanilla', 'مسكي' => 'Musk', 'ورد' => 'Rose', 'جوز هند' => 'Coconut' ) as $alias => $english ) {
+			foreach ( $labels as $id => $label ) {
+				if ( ( $label['en'] ?? '' ) === $english ) {
+					$search[ kdar_scent_normalize( $alias ) ][ $id ] = true;
+				}
+			}
+		}
+	}
+	return $search;
+}
+
+/** Preferences from chat messages (prototype Discovery.from_text, without the embedding guess). */
+function kdar_scent_prefs_from_text( array $previous, $message ) {
+	$prefs   = kdar_scent_empty_prefs();
+	$axes    = kdar_scent_choice_axes();
+	$aliases = kdar_scent_chat_aliases();
+	$signals = array();
+	$groups  = array( 'interview', 'meeting', 'romantic_dinner', 'office', 'work', 'date', 'night', 'wedding', 'daily' );
+	foreach ( array_merge( $previous, array( $message ) ) as $text ) {
+		$text  = kdar_scent_normalize( $text );
+		$found = array();
+		foreach ( $aliases as $key => $terms ) {
+			foreach ( $terms as $term ) {
+				if ( kdar_scent_positive_phrase( $text, $term ) ) {
+					$found[ $key ] = true;
+					break;
+				}
+			}
+		}
+		if ( isset( $found['dry'] ) ) {
+			unset( $found['sweet'] );
+		}
+		if ( isset( $found['light'] ) || isset( $found['not_bold'] ) ) {
+			unset( $found['bold'] );
+		}
+		foreach ( $groups as $occasion ) {
+			if ( isset( $found[ $occasion ] ) ) {
+				$prefs['occasion'] = $occasion;
+				$prefs['axes']     = array_merge( $prefs['axes'], $axes[ $occasion ] ?? ( in_array( $occasion, array( 'interview', 'meeting', 'office' ), true ) ? $axes['work'] : $axes['date'] ) );
+				break;
+			}
+		}
+		foreach ( array( 'fresh', 'sweet', 'dry', 'woody', 'dark', 'heat', 'humid', 'cold', 'summer', 'winter', 'day', 'night', 'not_bold', 'light', 'balanced', 'bold' ) as $key ) {
+			if ( isset( $found[ $key ] ) ) {
+				$prefs['axes'] = array_merge( $prefs['axes'], $axes[ $key ] );
+			}
+		}
+		$prefs['woody'] = $prefs['woody'] || isset( $found['woody'] );
+		foreach ( kdar_scent_note_search() as $term => $ids ) {
+			if ( kdar_scent_has_phrase( $text, $term ) ) {
+				$ids = array_keys( $ids );
+				if ( kdar_scent_positive_phrase( $text, $term ) ) {
+					$prefs['notes']          = array_values( array_unique( array_merge( $prefs['notes'], $ids ) ) );
+					$prefs['excluded_notes'] = array_values( array_diff( $prefs['excluded_notes'], $ids ) );
+				} else {
+					$prefs['excluded_notes'] = array_values( array_unique( array_merge( $prefs['excluded_notes'], $ids ) ) );
+					$prefs['notes']          = array_values( array_diff( $prefs['notes'], $ids ) );
+				}
+			}
+		}
+		$signals = array_merge( $signals, array_keys( $found ) );
+	}
+	$prefs['signals'] = array_values( array_unique( $signals ) );
+	return $prefs;
+}
+
+/** A follow-up question instead of results. */
+function kdar_scent_ask( $text, array $suggestions ) {
+	return array(
+		'ask'         => $text,
+		'suggestions' => $suggestions,
+		'products'    => array(),
+	);
+}
+
+/**
+ * The chat answer: a follow-up question, or a batch (prototype Discovery.suggest, chat branch).
+ * The English questions and suggestions are agent wording; the Arabic ones are the prototype's.
+ */
+function kdar_scent_chat( array $previous, $message, array $shown, $lang ) {
+	$ar    = 'ar' === $lang;
+	$prefs = kdar_scent_prefs_from_text( $previous, $message );
+	$text  = kdar_scent_normalize( $message );
+	$prior = kdar_scent_normalize( implode( ' ', $previous ) );
+	foreach ( array( 'فرح', 'زفاف', 'wedding' ) as $word ) {
+		if ( kdar_scent_has_phrase( $text, $word ) && 'wedding' !== $prefs['occasion'] && ! kdar_scent_has_phrase( $prior, 'كضيف' ) && ! kdar_scent_has_phrase( $prior, 'guest' ) ) {
+			return $ar
+				? kdar_scent_ask( 'هتروح الفرح كضيف، ولا بتختار عطر ليك في فرحك؟', array( 'ضيف في فرح', 'عايز عطر أنيق لخروجة بالليل' ) )
+				: kdar_scent_ask( 'Are you going to the wedding as a guest, or choosing a scent for your own wedding?', array( 'As a wedding guest', 'Something elegant for a night out' ) );
+		}
+	}
+	if ( $prefs['excluded_notes'] ) {
+		return $ar
+			? kdar_scent_ask( 'عندي النوتات المنشورة للعطور. لو عايز تتجنب مكوّن بعينه، محتاجين نراجع المكونات الكاملة قبل ترشيح عطر على الأساس ده.', array( 'رشّح لي عطر خفيف للشغل' ) )
+			: kdar_scent_ask( 'We only have the published notes of each perfume. To avoid a specific ingredient we would need the full ingredient list first, so we can\'t suggest on that basis yet.', array( 'A light scent for work' ) );
+	}
+	if ( ! $prefs['axes'] && ! $prefs['occasion'] && ! $prefs['notes'] ) {
+		return $ar
+			? kdar_scent_ask( 'خلّيني أضيّق الاختيارات. هتلبس العطر في الشغل، يوم عادي، ولا خروجة؟', array( 'عطر خفيف للشغل', 'حاجة فريش لكل يوم', 'عطر دافي لخروجة بالليل' ) )
+			: kdar_scent_ask( 'Let me narrow it down. Is it for work, an ordinary day, or an evening out?', array( 'A light scent for work', 'Something fresh for every day', 'A warm scent for a night out' ) );
+	}
+	unset( $prefs['signals'] );
+	return kdar_scent_batch( $prefs, $shown, $lang );
+}
