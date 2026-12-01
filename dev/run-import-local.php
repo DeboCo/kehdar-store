@@ -1,0 +1,25 @@
+<?php
+/**
+ * Local check only (not for the live site): runs dev/import-kscent-products.php inside a Playground site, where
+ * WP-CLI is not available, with a minimal WP_CLI stand-in that writes to dev/data/import-local.log.
+ */
+require '/wordpress/wp-load.php';
+if ( ! class_exists( 'WP_CLI' ) ) {
+	class WP_CLI {
+		public static function log( $m ) {
+			file_put_contents( '/kehdar-dev/data/import-local.log', $m . "\n", FILE_APPEND );
+		}
+		public static function success( $m ) {
+			self::log( 'Success: ' . $m );
+		}
+		public static function warning( $m ) {
+			self::log( 'Warning: ' . $m );
+		}
+		public static function error( $m ) {
+			self::log( 'Error: ' . $m );
+			throw new RuntimeException( $m );
+		}
+	}
+}
+$args = array( '/kehdar-dev/data/kscent-products.json' );
+require '/kehdar-dev/import-kscent-products.php';

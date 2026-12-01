@@ -196,3 +196,7 @@
 @media (prefers-reduced-motion: reduce) {
 	.kdar-accordion > summary::after { transition: none; }
 }
+
+/* The add-to-bag block (WooCommerce 11) prints its own stock line for simple products; the page already shows one
+   right under the price, so the second is hidden. */
+.kdar-product__info .wp-block-add-to-cart-with-options .wc-block-components-product-stock-indicator { display: none; }

@@ -1,0 +1,4108 @@
+{
+ "source": "K_Scent_Mohannad_Handoff v2.309",
+ "products": [
+  {
+   "sku": "PRD-100001",
+   "name": "Inspired by Creed Aventus",
+   "name_ar": "مستوحى من أفينتوس",
+   "reference": {
+    "name": "Creed Aventus",
+    "brand": "Creed",
+    "edition": "Eau de Parfum",
+    "brand_ar": "كريد"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Calabrian Bergamot",
+    "Sicilian Lemon"
+   ],
+   "heart": [
+    "Pineapple",
+    "Pink Pepper",
+    "Jasmine"
+   ],
+   "base": [
+    "Birch",
+    "Patchouli",
+    "Musk"
+   ],
+   "family": "Dry Woody",
+   "family_ar": "خشبي جاف",
+   "occasion": "Anniversary",
+   "occasion_ar": "ذكرى سنوية"
+  },
+  {
+   "sku": "PRD-100002",
+   "name": "Inspired by Bleu de Chanel EDP",
+   "name_ar": "مستوحى من بلو دو شانيل أو دو بارفان",
+   "reference": {
+    "name": "Bleu de Chanel EDP",
+    "brand": "Chanel",
+    "edition": "Eau de Parfum",
+    "brand_ar": "شانيل"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100003",
+   "name": "Inspired by Dior Sauvage Elixir",
+   "name_ar": "مستوحى من سوفاج إلكسير",
+   "reference": {
+    "name": "Dior Sauvage Elixir",
+    "brand": "Dior",
+    "edition": "Elixir",
+    "brand_ar": "ديور"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Elixir",
+   "top": [
+    "Grapefruit",
+    "Cinnamon",
+    "Nutmeg",
+    "Cardamom"
+   ],
+   "heart": [],
+   "base": [],
+   "family": "Fresh Spicy",
+   "family_ar": "متبّل منعش",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100004",
+   "name": "Inspired by Dior Sauvage EDT",
+   "name_ar": "مستوحى من سوفاج أو دو تواليت",
+   "reference": {
+    "name": "Dior Sauvage EDT",
+    "brand": "Dior",
+    "edition": "Eau de Toilette",
+    "brand_ar": "ديور"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Toilette",
+   "top": [
+    "Calabrian Bergamot"
+   ],
+   "heart": [],
+   "base": [],
+   "family": "Citrus",
+   "family_ar": "حمضي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100005",
+   "name": "Inspired by Louis Vuitton Imagination",
+   "name_ar": "مستوحى من إيماجينيشن",
+   "reference": {
+    "name": "Louis Vuitton Imagination",
+    "brand": "Louis Vuitton",
+    "edition": "Eau de Parfum",
+    "brand_ar": "لوي فيتون"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Tea",
+   "family_ar": "شاي",
+   "occasion": "Travel",
+   "occasion_ar": "سفر"
+  },
+  {
+   "sku": "PRD-100006",
+   "name": "Inspired by Louis Vuitton L’Immensité",
+   "name_ar": "مستوحى من ليمونسيتي",
+   "reference": {
+    "name": "Louis Vuitton L’Immensité",
+    "brand": "Louis Vuitton",
+    "edition": "Eau de Parfum · LP0474",
+    "brand_ar": "لوي فيتون"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fresh Spicy",
+   "family_ar": "متبّل منعش",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100007",
+   "name": "Inspired by Louis Vuitton Afternoon Swim",
+   "name_ar": "مستوحى من أفترنون سويم",
+   "reference": {
+    "name": "Louis Vuitton Afternoon Swim",
+    "brand": "Louis Vuitton",
+    "edition": "Afternoon Swim Eau de Parfum",
+    "brand_ar": "لوي فيتون"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Afternoon Swim Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Citrus",
+   "family_ar": "حمضي",
+   "occasion": "Summer Vacation",
+   "occasion_ar": "إجازة صيفية"
+  },
+  {
+   "sku": "PRD-100008",
+   "name": "Inspired by Xerjoff Naxos",
+   "name_ar": "مستوحى من ناكسوس",
+   "reference": {
+    "name": "Xerjoff Naxos",
+    "brand": "Xerjoff",
+    "edition": "Eau de Parfum",
+    "brand_ar": "زيرجوف"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Lemon",
+    "Bergamot",
+    "Lavender"
+   ],
+   "heart": [
+    "Jasmine Sambac",
+    "Honey",
+    "Cinnamon"
+   ],
+   "base": [
+    "Vanilla",
+    "Tobacco Leaf",
+    "Tonka Bean"
+   ],
+   "family": "Fresh",
+   "family_ar": "منعش",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100009",
+   "name": "Inspired by Nishane Hacivat",
+   "name_ar": "مستوحى من هاجيفات",
+   "reference": {
+    "name": "Nishane Hacivat",
+    "brand": "Nishane",
+    "edition": "Extrait de Parfum",
+    "brand_ar": "نيشان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Extrait de Parfum",
+   "top": [
+    "Bergamot",
+    "Pineapple",
+    "Grapefruit"
+   ],
+   "heart": [
+    "Jasmine",
+    "Patchouli",
+    "Cedarwood"
+   ],
+   "base": [
+    "Clearwood"
+   ],
+   "family": "Citrus",
+   "family_ar": "حمضي",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100010",
+   "name": "Inspired by Tom Ford Oud Wood",
+   "name_ar": "مستوحى من عود وود",
+   "reference": {
+    "name": "Tom Ford Oud Wood",
+    "brand": "Tom Ford",
+    "edition": "Eau de Parfum",
+    "brand_ar": "توم فورد"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Oud Woody",
+   "family_ar": "خشبي بطابع العود",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100011",
+   "name": "Inspired by Tom Ford Ombre Leather",
+   "name_ar": "مستوحى من أومبري ليذر أو دو بارفان",
+   "reference": {
+    "name": "Tom Ford Ombre Leather",
+    "brand": "Tom Ford",
+    "edition": "Eau de Parfum",
+    "brand_ar": "توم فورد"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Floral Leather",
+   "family_ar": "جلدي زهري",
+   "occasion": "Valentine's Day",
+   "occasion_ar": "عيد الحب"
+  },
+  {
+   "sku": "PRD-100012",
+   "name": "Inspired by Parfums de Marly Layton",
+   "name_ar": "مستوحى من ليتون",
+   "reference": {
+    "name": "Parfums de Marly Layton",
+    "brand": "Parfums de Marly",
+    "edition": "Eau de Parfum",
+    "brand_ar": "بارفان دو مارلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Apple",
+    "Bergamot",
+    "Cardamom"
+   ],
+   "heart": [
+    "Lavender",
+    "Violet",
+    "Geranium"
+   ],
+   "base": [
+    "Patchouli",
+    "Vanilla",
+    "Praline",
+    "Guaiac Wood"
+   ],
+   "family": "Aromatic",
+   "family_ar": "أعشاب عطرية",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100013",
+   "name": "Inspired by Parfums de Marly Althaïr",
+   "name_ar": "مستوحى من ألثير",
+   "reference": {
+    "name": "Parfums de Marly Althaïr",
+    "brand": "Parfums de Marly",
+    "edition": "Eau de Parfum",
+    "brand_ar": "بارفان دو مارلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Bergamot",
+    "Elemi",
+    "Mandarin Orange"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Cinnamon",
+    "Cardamom"
+   ],
+   "base": [
+    "Praline",
+    "Guaiac Wood"
+   ],
+   "family": "Vanilla Gourmand",
+   "family_ar": "حلويات بالفانيليا",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100014",
+   "name": "Inspired by Initio Side Effect",
+   "name_ar": "مستوحى من سايد إفكت",
+   "reference": {
+    "name": "Initio Side Effect",
+    "brand": "Initio",
+    "edition": "Eau de Parfum",
+    "brand_ar": "إنيشيو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Amber",
+   "family_ar": "عنبري",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100015",
+   "name": "Inspired by Initio Oud for Greatness",
+   "name_ar": "مستوحى من عود فور جريتنس",
+   "reference": {
+    "name": "Initio Oud for Greatness",
+    "brand": "Initio",
+    "edition": "Eau de Parfum",
+    "brand_ar": "إنيشيو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Oud",
+   "family_ar": "عود",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100016",
+   "name": "Inspired by Giorgio Armani Stronger With You Absolutely",
+   "name_ar": "مستوحى من سترونجر ويذ يو أبسولوتلي",
+   "reference": {
+    "name": "Stronger With You Absolutely",
+    "brand": "Giorgio Armani",
+    "edition": "Parfum",
+    "brand_ar": "جورجيو أرماني"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Parfum",
+   "top": [
+    "Rum",
+    "Bergamot",
+    "Elemi"
+   ],
+   "heart": [
+    "Lavender"
+   ],
+   "base": [
+    "Cedarwood",
+    "Madagascar Vanilla"
+   ],
+   "family": "Earthy Woody",
+   "family_ar": "خشبي ترابي",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100017",
+   "name": "Inspired by Maison Francis Kurkdjian Baccarat Rouge 540 Extrait de Parfum",
+   "name_ar": "مستوحى من باكارات روج 540 إكستريت",
+   "reference": {
+    "name": "Baccarat Rouge 540 Extrait de Parfum",
+    "brand": "Maison Francis Kurkdjian",
+    "edition": "Extrait de Parfum",
+    "brand_ar": "ميزون فرانسيس كوركدجيان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Extrait de Parfum",
+   "top": [],
+   "heart": [
+    "Jasmine Grandiflorum"
+   ],
+   "base": [],
+   "family": "Amber",
+   "family_ar": "عنبري",
+   "occasion": "Bar",
+   "occasion_ar": "خروجة في بار"
+  },
+  {
+   "sku": "PRD-100018",
+   "name": "Inspired by Parfums de Marly Delina Exclusif",
+   "name_ar": "مستوحى من ديلينا إكسكلوسيف",
+   "reference": {
+    "name": "Delina Exclusif",
+    "brand": "Parfums de Marly",
+    "edition": "Parfum (source wording)",
+    "brand_ar": "بارفان دو مارلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Parfum (source wording)",
+   "top": [
+    "Bergamot",
+    "Pear",
+    "Lychee"
+   ],
+   "heart": [
+    "Damask Rose"
+   ],
+   "base": [
+    "Vanilla",
+    "Tonka Bean"
+   ],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100019",
+   "name": "Inspired by Parfums de Marly Valaya",
+   "name_ar": "مستوحى من فالايا أو دو بارفان",
+   "reference": {
+    "name": "Valaya",
+    "brand": "Parfums de Marly",
+    "edition": "Eau de Parfum",
+    "brand_ar": "بارفان دو مارلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Bergamot",
+    "White Peach",
+    "Mandarin Orange"
+   ],
+   "heart": [
+    "Orange Blossom"
+   ],
+   "base": [
+    "Vanilla",
+    "Vetiver",
+    "White Musk"
+   ],
+   "family": "White Floral",
+   "family_ar": "زهور بيضاء",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100020",
+   "name": "Inspired by Parfums de Marly Oriana",
+   "name_ar": "مستوحى من أوريانا",
+   "reference": {
+    "name": "Oriana",
+    "brand": "Parfums de Marly",
+    "edition": "Eau de Parfum",
+    "brand_ar": "بارفان دو مارلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Lemon",
+    "Grapefruit",
+    "Mandarin Orange"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Jasmine"
+   ],
+   "base": [
+    "Marshmallow",
+    "Praline",
+    "White Musk"
+   ],
+   "family": "Gourmand",
+   "family_ar": "روائح مستوحاة من الحلويات",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100021",
+   "name": "Inspired by Yves Saint Laurent Libre Intense",
+   "name_ar": "مستوحى من ليبر إنتنس",
+   "reference": {
+    "name": "Libre Intense",
+    "brand": "Yves Saint Laurent",
+    "edition": "Eau de Parfum Intense",
+    "brand_ar": "إيف سان لوران"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum Intense",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Floral",
+   "family_ar": "زهري",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100022",
+   "name": "Inspired by Chanel Coco Mademoiselle",
+   "name_ar": "مستوحى من كوكو مادموازيل أو دو بارفان",
+   "reference": {
+    "name": "Chanel Coco Mademoiselle",
+    "brand": "Chanel",
+    "edition": "Eau de Parfum",
+    "brand_ar": "شانيل"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [
+    "Jasmine",
+    "Rose"
+   ],
+   "base": [
+    "Patchouli",
+    "Vetiver"
+   ],
+   "family": "Amber",
+   "family_ar": "عنبري",
+   "occasion": "Casual Outing",
+   "occasion_ar": "خروجة عادية"
+  },
+  {
+   "sku": "PRD-100023",
+   "name": "Inspired by Chanel Chance Eau Tendre",
+   "name_ar": "مستوحى من شانس أو تندر أو دو تواليت",
+   "reference": {
+    "name": "Chanel Chance Eau Tendre",
+    "brand": "Chanel",
+    "edition": "Eau de Toilette",
+    "brand_ar": "شانيل"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Toilette",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100024",
+   "name": "Inspired by Dior J'adore L'Or",
+   "name_ar": "مستوحى من جادور لور",
+   "reference": {
+    "name": "Dior J'adore L'Or",
+    "brand": "Dior",
+    "edition": "Perfume Essence · النسخة الحالية",
+    "brand_ar": "ديور"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Perfume Essence",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Solar Floral",
+   "family_ar": "زهري مشمس",
+   "occasion": "Wedding Reception",
+   "occasion_ar": "حفل استقبال الزفاف"
+  },
+  {
+   "sku": "PRD-100025",
+   "name": "Inspired by Dior Gris Dior",
+   "name_ar": "مستوحى من جري ديور أو دو بارفان",
+   "reference": {
+    "name": "Dior Gris Dior",
+    "brand": "Dior",
+    "edition": "Eau de Parfum",
+    "brand_ar": "ديور"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Chypre",
+   "family_ar": "شيبر",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100026",
+   "name": "Inspired by Louis Vuitton LV Attrape-Rêves",
+   "name_ar": "مستوحى من أتراب ريف",
+   "reference": {
+    "name": "LV Attrape-Rêves",
+    "brand": "Louis Vuitton",
+    "edition": "Eau de Parfum",
+    "brand_ar": "لوي فيتون"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100027",
+   "name": "Inspired by Kilian Paris Kilian Angels' Share",
+   "name_ar": "مستوحى من إنجلز شير أو دو بارفان",
+   "reference": {
+    "name": "Kilian Angels' Share",
+    "brand": "Kilian Paris",
+    "edition": "Angels' Share Eau de Parfum · The Liquors",
+    "brand_ar": "كيليان باريس"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Angels' Share Eau de Parfum",
+   "top": [
+    "Cognac"
+   ],
+   "heart": [
+    "Oak",
+    "Cinnamon"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Sandalwood"
+   ],
+   "family": "Boozy Gourmand",
+   "family_ar": "حلويات بطابع مشروبات معتّقة",
+   "occasion": "Casual Date",
+   "occasion_ar": "خروجة رومانسية بسيطة"
+  },
+  {
+   "sku": "PRD-100028",
+   "name": "Inspired by Xerjoff Erba Pura",
+   "name_ar": "مستوحى من إربا بورا",
+   "reference": {
+    "name": "Xerjoff Erba Pura",
+    "brand": "Xerjoff",
+    "edition": "Eau de Parfum",
+    "brand_ar": "زيرجوف"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Lemon",
+    "Calabrian Bergamot"
+   ],
+   "heart": [],
+   "base": [
+    "White Musk",
+    "Madagascar Vanilla"
+   ],
+   "family": "Fruity",
+   "family_ar": "فاكهي",
+   "occasion": "Casual Outing",
+   "occasion_ar": "خروجة عادية"
+  },
+  {
+   "sku": "PRD-100029",
+   "name": "Inspired by Giardini di Toscana Bianco Latte",
+   "name_ar": "مستوحى من بيانكو لاتيه",
+   "reference": {
+    "name": "Bianco Latte",
+    "brand": "Giardini di Toscana",
+    "edition": "Eau de Parfum",
+    "brand_ar": "جيارديني دي توسكانا"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Caramel"
+   ],
+   "heart": [
+    "Honey",
+    "Coumarin"
+   ],
+   "base": [
+    "Vanilla",
+    "White Musk"
+   ],
+   "family": "Amber Gourmand",
+   "family_ar": "عنبري بطابع الحلويات",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100030",
+   "name": "Inspired by Amouage Guidance",
+   "name_ar": "مستوحى من غايدنس",
+   "reference": {
+    "name": "Guidance",
+    "brand": "Amouage",
+    "edition": "Eau de Parfum",
+    "brand_ar": "أمواج"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Pear",
+    "Frankincense",
+    "Hazelnut"
+   ],
+   "heart": [
+    "Saffron",
+    "Rose",
+    "Jasmine Sambac",
+    "Osmanthus"
+   ],
+   "base": [
+    "Sandalwood",
+    "Vanilla"
+   ],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100031",
+   "name": "Inspired by Initio Narcotic Delight",
+   "name_ar": "مستوحى من ناركوتيك ديلايت",
+   "reference": {
+    "name": "Narcotic Delight",
+    "brand": "Initio",
+    "edition": "Eau de Parfum",
+    "brand_ar": "إنيشيو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fruity Gourmand",
+   "family_ar": "حلويات بالفاكهة",
+   "occasion": "Casual Date",
+   "occasion_ar": "خروجة رومانسية بسيطة"
+  },
+  {
+   "sku": "PRD-100032",
+   "name": "Inspired by Burberry Goddess Eau de Parfum",
+   "name_ar": "مستوحى من جوديس أو دو بارفان",
+   "reference": {
+    "name": "Burberry Goddess Eau de Parfum",
+    "brand": "Burberry",
+    "edition": "Burberry Goddess Eau de Parfum",
+    "brand_ar": "بوربيري"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Burberry Goddess Eau de Parfum",
+   "top": [
+    "Vanilla"
+   ],
+   "heart": [
+    "Vanilla"
+   ],
+   "base": [
+    "Vanilla",
+    "Lavender"
+   ],
+   "family": "Vanilla Gourmand",
+   "family_ar": "حلويات بالفانيليا",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100033",
+   "name": "Inspired by Prada Paradoxe",
+   "name_ar": "مستوحى من بارادوكس أو دو بارفان",
+   "reference": {
+    "name": "Prada Paradoxe",
+    "brand": "Prada",
+    "edition": "Eau de Parfum",
+    "brand_ar": "برادا"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [
+    "Neroli"
+   ],
+   "base": [],
+   "family": "Amber Floral",
+   "family_ar": "عنبري زهري",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100034",
+   "name": "Inspired by Valentino Donna Born in Roma",
+   "name_ar": "مستوحى من دونا بورن إن روما أو دو بارفان",
+   "reference": {
+    "name": "Donna Born in Roma",
+    "brand": "Valentino",
+    "edition": "Eau de Parfum",
+    "brand_ar": "فالنتينو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Jasmine Sambac"
+   ],
+   "heart": [
+    "Cashmeran"
+   ],
+   "base": [
+    "Vanilla"
+   ],
+   "family": "Amber",
+   "family_ar": "عنبري",
+   "occasion": "Casual Date",
+   "occasion_ar": "خروجة رومانسية بسيطة"
+  },
+  {
+   "sku": "PRD-100035",
+   "name": "Inspired by BDK Parfums Gris Charnel",
+   "name_ar": "مستوحى من جري شارنيل أو دو بارفان",
+   "reference": {
+    "name": "Gris Charnel",
+    "brand": "BDK Parfums",
+    "edition": "Eau de Parfum",
+    "brand_ar": "بي دي كيه بارفان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Fig",
+    "Black Tea",
+    "Cardamom"
+   ],
+   "heart": [
+    "Iris",
+    "Vetiver"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Sandalwood"
+   ],
+   "family": "Tea",
+   "family_ar": "شاي",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100036",
+   "name": "Inspired by Maison Francis Kurkdjian Gentle Fluidity Silver",
+   "name_ar": "مستوحى من جنتل فلويديتي سيلفر",
+   "reference": {
+    "name": "Gentle Fluidity Silver",
+    "brand": "Maison Francis Kurkdjian",
+    "edition": "Silver Edition Eau de Parfum",
+    "brand_ar": "ميزون فرانسيس كوركدجيان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Silver Edition Eau de Parfum",
+   "top": [
+    "Juniper Berry"
+   ],
+   "heart": [],
+   "base": [],
+   "family": "Aromatic",
+   "family_ar": "أعشاب عطرية",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100037",
+   "name": "Inspired by Louis Vuitton Ombre Nomade",
+   "name_ar": "مستوحى من أومبري نوماد",
+   "reference": {
+    "name": "Ombre Nomade",
+    "brand": "Louis Vuitton",
+    "edition": "Ombre Nomade Eau de Parfum",
+    "brand_ar": "لوي فيتون"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Ombre Nomade Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Incense Oud",
+   "family_ar": "عود وبخور",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100038",
+   "name": "Inspired by Xerjoff Alexandria II",
+   "name_ar": "مستوحى من ألكسندريا 2",
+   "reference": {
+    "name": "Alexandria II",
+    "brand": "Xerjoff",
+    "edition": "Parfum",
+    "brand_ar": "زيرجوف"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Parfum",
+   "top": [
+    "Apple",
+    "Cinnamon",
+    "Lavender",
+    "Rosewood"
+   ],
+   "heart": [
+    "Cedarwood",
+    "Lily of the Valley",
+    "Bulgarian Rose"
+   ],
+   "base": [
+    "Musk",
+    "Sandalwood",
+    "Vanilla"
+   ],
+   "family": "Oud Woody",
+   "family_ar": "خشبي بطابع العود",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100039",
+   "name": "Inspired by Maison Francis Kurkdjian Oud Satin Mood",
+   "name_ar": "مستوحى من عود ساتان مود أو دو بارفان",
+   "reference": {
+    "name": "Oud Satin Mood",
+    "brand": "Maison Francis Kurkdjian",
+    "edition": "Eau de Parfum",
+    "brand_ar": "ميزون فرانسيس كوركدجيان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Rose Oud",
+   "family_ar": "عود وورد",
+   "occasion": "Casual Date",
+   "occasion_ar": "خروجة رومانسية بسيطة"
+  },
+  {
+   "sku": "PRD-100040",
+   "name": "Inspired by Maison Crivelli Oud Maracujá",
+   "name_ar": "مستوحى من عود ماراكوجا",
+   "reference": {
+    "name": "Oud Maracujá",
+    "brand": "Maison Crivelli",
+    "edition": "Extrait de Parfum, 32%",
+    "brand_ar": "ميزون كريفيلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Extrait de Parfum, 32%",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fruity Oud",
+   "family_ar": "عود فاكهي",
+   "occasion": "Daily Errands",
+   "occasion_ar": "مشاوير يومية"
+  },
+  {
+   "sku": "PRD-100041",
+   "name": "Inspired by Parfums de Marly Haltane",
+   "name_ar": "مستوحى من هالتان",
+   "reference": {
+    "name": "Haltane",
+    "brand": "Parfums de Marly",
+    "edition": "Eau de Parfum",
+    "brand_ar": "بارفان دو مارلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Bergamot"
+   ],
+   "heart": [
+    "Saffron",
+    "Praline",
+    "Lavender",
+    "Clary Sage"
+   ],
+   "base": [
+    "Patchouli",
+    "Vetiver",
+    "Leather",
+    "Agarwood / Oud"
+   ],
+   "family": "Oud",
+   "family_ar": "عود",
+   "occasion": "Home",
+   "occasion_ar": "في البيت"
+  },
+  {
+   "sku": "PRD-100042",
+   "name": "Inspired by Arabian Oud Kalemat",
+   "name_ar": "مستوحى من كلمات",
+   "reference": {
+    "name": "Kalemat",
+    "brand": "Arabian Oud",
+    "edition": "Kalemat 100 ml",
+    "brand_ar": "العربية للعود"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Kalemat 100 ml",
+   "top": [
+    "Saffron"
+   ],
+   "heart": [
+    "Cinnamon"
+   ],
+   "base": [
+    "Vanilla",
+    "Sandalwood"
+   ],
+   "family": "Amber",
+   "family_ar": "عنبري",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100043",
+   "name": "Inspired by Montale Arabian Tonka",
+   "name_ar": "مستوحى من أرابيانز تونكا",
+   "reference": {
+    "name": "Arabian Tonka",
+    "brand": "Montale",
+    "edition": "Eau de Parfum",
+    "brand_ar": "مونتال"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Bergamot",
+    "Saffron"
+   ],
+   "heart": [
+    "Rose",
+    "Agarwood / Oud"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Leather",
+    "Brown Sugar",
+    "White Musk"
+   ],
+   "family": "Amber Gourmand",
+   "family_ar": "عنبري بطابع الحلويات",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100044",
+   "name": "Inspired by Creed Aventus Absolu",
+   "name_ar": "مستوحى من أبسولو أفينتوس",
+   "reference": {
+    "name": "Creed Aventus Absolu",
+    "brand": "Creed",
+    "edition": "Absolu Aventus",
+    "brand_ar": "كريد"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Absolu Aventus",
+   "top": [
+    "Bergamot",
+    "Ginger",
+    "Grapefruit"
+   ],
+   "heart": [
+    "Cardamom",
+    "Cinnamon",
+    "Pineapple"
+   ],
+   "base": [
+    "Labdanum",
+    "Vetiver",
+    "Patchouli"
+   ],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100045",
+   "name": "Inspired by Maison Francis Kurkdjian 724",
+   "name_ar": "مستوحى من 724",
+   "reference": {
+    "name": "Maison Francis Kurkdjian 724",
+    "brand": "Maison Francis Kurkdjian",
+    "edition": "Eau de Parfum",
+    "brand_ar": "ميزون فرانسيس كوركدجيان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Bergamot"
+   ],
+   "heart": [
+    "Jasmine Grandiflorum"
+   ],
+   "base": [
+    "Sandalwood",
+    "White Musk"
+   ],
+   "family": "Fresh Floral",
+   "family_ar": "زهري منعش",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100046",
+   "name": "Inspired by Maison Francis Kurkdjian aqua Celestia",
+   "name_ar": "مستوحى من أكوا سيليستيا أو دو تواليت",
+   "reference": {
+    "name": "aqua Celestia",
+    "brand": "Maison Francis Kurkdjian",
+    "edition": "Original Aqua Celestia",
+    "brand_ar": "ميزون فرانسيس كوركدجيان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Original Aqua Celestia",
+   "top": [
+    "Lime",
+    "Mint",
+    "Neroli",
+    "Blackcurrant"
+   ],
+   "heart": [
+    "Mimosa",
+    "Rose"
+   ],
+   "base": [
+    "White Musk"
+   ],
+   "family": "Green Floral",
+   "family_ar": "زهري أخضر",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100047",
+   "name": "Inspired by Louis Vuitton Pacific chill",
+   "name_ar": "مستوحى من باسيفيك تشيل",
+   "reference": {
+    "name": "Pacific chill",
+    "brand": "Louis Vuitton",
+    "edition": "Eau de Parfum",
+    "brand_ar": "لوي فيتون"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fresh Fruity",
+   "family_ar": "فاكهي منعش",
+   "occasion": "Casual Outing",
+   "occasion_ar": "خروجة عادية"
+  },
+  {
+   "sku": "PRD-100048",
+   "name": "Inspired by Roja Dove Burlington",
+   "name_ar": "مستوحى من بيرلنجتون 1819",
+   "reference": {
+    "name": "Burlington",
+    "brand": "Roja Dove",
+    "edition": "Eau de Parfum",
+    "brand_ar": "روجا دوف"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Grapefruit",
+    "Lime",
+    "Mandarin Orange",
+    "Bitter Orange",
+    "Mint"
+   ],
+   "heart": [],
+   "base": [
+    "Ginger",
+    "Cinnamon",
+    "Cumin",
+    "Saffron",
+    "Patchouli",
+    "Rum",
+    "Tobacco",
+    "Cedarwood",
+    "Benzoin",
+    "Vanilla",
+    "Labdanum",
+    "Musk"
+   ],
+   "family": "Fresh Spicy",
+   "family_ar": "متبّل منعش",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100049",
+   "name": "Inspired by Essential Parfums Bois Impérial",
+   "name_ar": "مستوحى من بوا إمبريال أو دو بارفان",
+   "reference": {
+    "name": "Bois Impérial",
+    "brand": "Essential Parfums",
+    "edition": "Eau de Parfum",
+    "brand_ar": "إسينشال بارفان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Aromatic",
+   "family_ar": "أعشاب عطرية",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100050",
+   "name": "Inspired by Dior Bois Talisman",
+   "name_ar": "مستوحى من بوا تاليسمان",
+   "reference": {
+    "name": "Bois Talisman",
+    "brand": "Dior",
+    "edition": "Bois Talisman Eau de Parfum",
+    "brand_ar": "ديور"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Bois Talisman Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100051",
+   "name": "Inspired by Masque Milano Tango",
+   "name_ar": "مستوحى من تانجو",
+   "reference": {
+    "name": "Tango",
+    "brand": "Masque Milano",
+    "edition": "Eau de Parfum",
+    "brand_ar": "ماسك ميلانو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Bergamot",
+    "Black Pepper",
+    "Cardamom"
+   ],
+   "heart": [
+    "Cumin",
+    "Patchouli",
+    "Jasmine Sambac",
+    "Damask Rose"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Amber Accord",
+    "Benzoin",
+    "Vanilla",
+    "Musk"
+   ],
+   "family": "Amber Floral",
+   "family_ar": "عنبري زهري",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100052",
+   "name": "Inspired by Guerlain Tonka Imperiale",
+   "name_ar": "مستوحى من تونكا إمبريال",
+   "reference": {
+    "name": "Tonka Imperiale",
+    "brand": "Guerlain",
+    "edition": "Tonka Imperiale",
+    "brand_ar": "جيرلان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Tonka Imperiale",
+   "top": [
+    "Rosemary",
+    "Bergamot"
+   ],
+   "heart": [
+    "Tonka Bean",
+    "Tobacco",
+    "Jasmine"
+   ],
+   "base": [
+    "Pine",
+    "Cedarwood"
+   ],
+   "family": "Amber",
+   "family_ar": "عنبري",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100053",
+   "name": "Inspired by Orto Parisi Terroni",
+   "name_ar": "مستوحى من تيروني",
+   "reference": {
+    "name": "Terroni",
+    "brand": "Orto Parisi",
+    "edition": "Parfum",
+    "brand_ar": "أورتو باريزي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Smoky Woody",
+   "family_ar": "خشبي مدخن",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100054",
+   "name": "Inspired by Stephane Humbert Lucas God of Fire",
+   "name_ar": "مستوحى من جود أوف فاير",
+   "reference": {
+    "name": "God of Fire",
+    "brand": "Stephane Humbert Lucas",
+    "edition": "God of Fire",
+    "brand_ar": "ستيفان همبرت لوكاس"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "God of Fire",
+   "top": [
+    "Mango",
+    "Lemon",
+    "Ginger"
+   ],
+   "heart": [
+    "Jasmine"
+   ],
+   "base": [
+    "Agarwood / Oud",
+    "Cypriol / Nagarmotha",
+    "Musk"
+   ],
+   "family": "Fruity",
+   "family_ar": "فاكهي",
+   "occasion": "Summer Vacation",
+   "occasion_ar": "إجازة صيفية"
+  },
+  {
+   "sku": "PRD-100055",
+   "name": "Inspired by BORNTOSTANDOUT Gold Juice",
+   "name_ar": "مستوحى من جولد جوس",
+   "reference": {
+    "name": "Gold Juice",
+    "brand": "BORNTOSTANDOUT",
+    "edition": "Gold Juice",
+    "brand_ar": "بورن تو ستاند آوت"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Gold Juice",
+   "top": [
+    "Rhubarb",
+    "Mango"
+   ],
+   "heart": [
+    "Ambroxan",
+    "Osmanthus"
+   ],
+   "base": [
+    "Caramel",
+    "Almond",
+    "Guaiac Wood"
+   ],
+   "family": "Tropical Fruity",
+   "family_ar": "فاكهة استوائية",
+   "occasion": "Travel",
+   "occasion_ar": "سفر"
+  },
+  {
+   "sku": "PRD-100056",
+   "name": "Inspired by BORNTOSTANDOUT Drunk Lovers",
+   "name_ar": "مستوحى من درانك لوفرز",
+   "reference": {
+    "name": "Drunk Lovers",
+    "brand": "BORNTOSTANDOUT",
+    "edition": "Drunk Lovers",
+    "brand_ar": "بورن تو ستاند آوت"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Drunk Lovers",
+   "top": [
+    "Bergamot",
+    "Lemon",
+    "Grapefruit"
+   ],
+   "heart": [
+    "Ginger",
+    "Clary Sage",
+    "Cypress"
+   ],
+   "base": [
+    "Patchouli",
+    "Vetiver",
+    "Cardamom",
+    "Musk",
+    "Virginia Cedar",
+    "Cedarwood",
+    "Sandalwood",
+    "Vanilla",
+    "Benzoin",
+    "Cinnamon"
+   ],
+   "family": "Boozy Gourmand",
+   "family_ar": "حلويات بطابع مشروبات معتّقة",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100057",
+   "name": "Inspired by Lorenzo Pazzaglia Dream Sea",
+   "name_ar": "مستوحى من دريم سي",
+   "reference": {
+    "name": "Dream Sea",
+    "brand": "Lorenzo Pazzaglia",
+    "edition": "Dream Sea",
+    "brand_ar": "لورينزو بادزاغليا"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Dream Sea",
+   "top": [
+    "Water Notes",
+    "Pink Pepper",
+    "Black Pepper",
+    "Ozone"
+   ],
+   "heart": [
+    "Ylang-Ylang",
+    "Bulgarian Rose"
+   ],
+   "base": [
+    "Sandalwood",
+    "Cedarwood",
+    "Vanilla"
+   ],
+   "family": "Aquatic",
+   "family_ar": "مائي",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100059",
+   "name": "Inspired by Amouage Decision",
+   "name_ar": "مستوحى من ديسيشن",
+   "reference": {
+    "name": "Decision",
+    "brand": "Amouage",
+    "edition": "Decision Eau de Parfum",
+    "brand_ar": "أمواج"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Decision Eau de Parfum",
+   "top": [
+    "Pink Pepper",
+    "Bergamot",
+    "Cardamom"
+   ],
+   "heart": [
+    "Frankincense",
+    "Myrrh"
+   ],
+   "base": [
+    "Patchouli",
+    "Cedarwood",
+    "Vanilla"
+   ],
+   "family": "Fresh Woody",
+   "family_ar": "خشبي منعش",
+   "occasion": "Academic",
+   "occasion_ar": "دراسة"
+  },
+  {
+   "sku": "PRD-100060",
+   "name": "Inspired by Le Labo Santal 33",
+   "name_ar": "مستوحى من سانتال 33 أو دو بارفان",
+   "reference": {
+    "name": "Santal 33",
+    "brand": "Le Labo",
+    "edition": "Santal 33 Eau de Parfum",
+    "brand_ar": "لو لابو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Santal 33 Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Woody Leather",
+   "family_ar": "جلدي خشبي",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100063",
+   "name": "Inspired by Lorenzo Pazzaglia Van Py Rhum",
+   "name_ar": "مستوحى من فان باي رام",
+   "reference": {
+    "name": "Van Py Rhum",
+    "brand": "Lorenzo Pazzaglia",
+    "edition": "Van Py Rhum",
+    "brand_ar": "لورينزو بادزاغليا"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Van Py Rhum",
+   "top": [
+    "Madagascar Vanilla",
+    "Tonka Bean",
+    "Tahitian Vanilla"
+   ],
+   "heart": [
+    "Caramel",
+    "Patchouli"
+   ],
+   "base": [
+    "Agarwood / Oud"
+   ],
+   "family": "Boozy Gourmand",
+   "family_ar": "حلويات بطابع مشروبات معتّقة",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100064",
+   "name": "Inspired by Nishane Karagoz",
+   "name_ar": "مستوحى من كاراجوز",
+   "reference": {
+    "name": "Karagoz",
+    "brand": "Nishane",
+    "edition": "Extrait de Parfum",
+    "brand_ar": "نيشان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Extrait de Parfum",
+   "top": [
+    "Pineapple"
+   ],
+   "heart": [
+    "Patchouli",
+    "Neroli",
+    "Jasmine"
+   ],
+   "base": [
+    "Agarwood / Oud",
+    "Vetiver"
+   ],
+   "family": "Fruity",
+   "family_ar": "فاكهي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100065",
+   "name": "Inspired by Unique'e Luxury Crush On Me",
+   "name_ar": "مستوحى من كراش أون مي",
+   "reference": {
+    "name": "Crush On Me",
+    "brand": "Unique'e Luxury",
+    "edition": "Crush On Me Extrait de Parfum",
+    "brand_ar": "يونيك لاكشري"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Crush On Me Extrait de Parfum",
+   "top": [
+    "Lime",
+    "Ginger",
+    "Saffron"
+   ],
+   "heart": [
+    "Magnolia",
+    "Rose",
+    "Caramel"
+   ],
+   "base": [
+    "Patchouli"
+   ],
+   "family": "Caramel Gourmand",
+   "family_ar": "حلويات بالكراميل",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100066",
+   "name": "Inspired by Bond No. 9 Lafayette Street",
+   "name_ar": "مستوحى من لافاييت ستريت",
+   "reference": {
+    "name": "Lafayette Street",
+    "brand": "Bond No. 9",
+    "edition": "Lafayette Street",
+    "brand_ar": "بوند نمبر 9"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Lafayette Street",
+   "top": [
+    "Bergamot"
+   ],
+   "heart": [
+    "Ambroxan",
+    "Apple",
+    "Vanilla"
+   ],
+   "base": [
+    "Tonka Bean"
+   ],
+   "family": "Amber Fougère",
+   "family_ar": "فوجير عنبري",
+   "occasion": "Work",
+   "occasion_ar": "شغل"
+  },
+  {
+   "sku": "PRD-100067",
+   "name": "Inspired by Bvlgari Le Gemme Tygar",
+   "name_ar": "مستوحى من لو جيم تايجر",
+   "reference": {
+    "name": "Bvlgari Le Gemme Tygar",
+    "brand": "Bvlgari",
+    "edition": "Le Gemme Tygar Eau de Parfum",
+    "brand_ar": "بولغاري"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Le Gemme Tygar Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Citrus",
+   "family_ar": "حمضي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100068",
+   "name": "Inspired by Sekushi No. 7 Lengling",
+   "name_ar": "مستوحى من سيكوشي رقم 7",
+   "reference": {
+    "name": "Sekushi No. 7 Lengling",
+    "brand": "Lengling",
+    "edition": "No. 7 Sekushi Extrait de Parfum",
+    "brand_ar": "لينغلينغ"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "No. 7 Sekushi Extrait de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Leather",
+   "family_ar": "جلدي",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100069",
+   "name": "Inspired by Rosendo Mateu Nº 7",
+   "name_ar": "مستوحى من روزيندو ماتيو رقم 7",
+   "reference": {
+    "name": "Rosendo Mateu Nº 7",
+    "brand": "Rosendo Mateu",
+    "edition": "No. 7",
+    "brand_ar": "روزيندو ماتيو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "No. 7",
+   "top": [],
+   "heart": [
+    "Jasmine",
+    "Patchouli"
+   ],
+   "base": [],
+   "family": "Rose Oud",
+   "family_ar": "عود وورد",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100070",
+   "name": "Inspired by Clive Christian Matsukita",
+   "name_ar": "مستوحى من ماتسوكيتا",
+   "reference": {
+    "name": "Matsukita",
+    "brand": "Clive Christian",
+    "edition": "Matsukita",
+    "brand_ar": "كلايف كريستيان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Matsukita",
+   "top": [
+    "Bergamot",
+    "Pink Pepper",
+    "Nutmeg"
+   ],
+   "heart": [
+    "Mate Tea"
+   ],
+   "base": [],
+   "family": "Tea",
+   "family_ar": "شاي",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100071",
+   "name": "Inspired by Louis Vuitton Météore",
+   "name_ar": "مستوحى من ميتيور",
+   "reference": {
+    "name": "Météore",
+    "brand": "Louis Vuitton",
+    "edition": "Meteore",
+    "brand_ar": "لوي فيتون"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Meteore",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fresh Spicy",
+   "family_ar": "متبّل منعش",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100072",
+   "name": "Inspired by Orto Parisi Megamare",
+   "name_ar": "مستوحى من ميجاماري",
+   "reference": {
+    "name": "Megamare",
+    "brand": "Orto Parisi",
+    "edition": "Megamare Parfum",
+    "brand_ar": "أورتو باريزي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Megamare Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Marine",
+   "family_ar": "بحري",
+   "occasion": "Travel",
+   "occasion_ar": "سفر"
+  },
+  {
+   "sku": "PRD-100073",
+   "name": "Inspired by Louis Vuitton Nuit de Feu",
+   "name_ar": "مستوحى من نوي دو فو",
+   "reference": {
+    "name": "Nuit de Feu",
+    "brand": "Louis Vuitton",
+    "edition": "Nuit de Feu",
+    "brand_ar": "لوي فيتون"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Nuit de Feu",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Incense Oud",
+   "family_ar": "عود وبخور",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100074",
+   "name": "Inspired by Unique'e Luxury Kutay Unique'e",
+   "name_ar": "مستوحى من كوتاي",
+   "reference": {
+    "name": "Kutay Unique'e",
+    "brand": "Unique'e Luxury",
+    "edition": "Extrait de Parfum",
+    "brand_ar": "يونيك لاكشري"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Extrait de Parfum",
+   "top": [
+    "Bergamot",
+    "Lemon",
+    "Whisky"
+   ],
+   "heart": [
+    "Caramel",
+    "Tobacco",
+    "Cypriol / Nagarmotha"
+   ],
+   "base": [
+    "Sandalwood",
+    "Vanilla",
+    "Agarwood / Oud"
+   ],
+   "family": "Boozy Gourmand",
+   "family_ar": "حلويات بطابع مشروبات معتّقة",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100075",
+   "name": "Inspired by Amouage Purpose 50",
+   "name_ar": "مستوحى من بيربوس 50",
+   "reference": {
+    "name": "Purpose 50",
+    "brand": "Amouage",
+    "edition": "Purpose 50 Extrait 50%",
+    "brand_ar": "أمواج"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Purpose 50 Extrait 50%",
+   "top": [
+    "Bergamot",
+    "Pink Pepper",
+    "Frankincense"
+   ],
+   "heart": [
+    "Rose",
+    "Sandalwood"
+   ],
+   "base": [
+    "Saffron",
+    "Suede",
+    "Vanilla"
+   ],
+   "family": "Incense Resinous",
+   "family_ar": "بخور راتنجي",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100076",
+   "name": "Inspired by Ex Nihilo Blue talisman",
+   "name_ar": "مستوحى من بلو تاليسمان أو دو بارفان",
+   "reference": {
+    "name": "Blue talisman",
+    "brand": "Ex Nihilo",
+    "edition": "Eau de Parfum",
+    "brand_ar": "إكس نيهيلو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Pear",
+    "Bergamot",
+    "Ginger",
+    "Mandarin Orange"
+   ],
+   "heart": [
+    "Orange Blossom"
+   ],
+   "base": [],
+   "family": "Fresh Fruity",
+   "family_ar": "فاكهي منعش",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100077",
+   "name": "Inspired by Maison Crivelli Hibiscus Mahajád",
+   "name_ar": "مستوحى من هيبسكس مهاجاد",
+   "reference": {
+    "name": "Hibiscus Mahajád",
+    "brand": "Maison Crivelli",
+    "edition": "Hibiscus Mahajad Extrait 32%",
+    "brand_ar": "ميزون كريفيلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Hibiscus Mahajad Extrait 32%",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100078",
+   "name": "Inspired by Clive Christian Blonde Amber",
+   "name_ar": "مستوحى من بلوند أمبر",
+   "reference": {
+    "name": "Blonde Amber",
+    "brand": "Clive Christian",
+    "edition": "Blonde Amber Eau de Parfum",
+    "brand_ar": "كلايف كريستيان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Blonde Amber Eau de Parfum",
+   "top": [
+    "Bitter Orange"
+   ],
+   "heart": [
+    "Tobacco"
+   ],
+   "base": [
+    "Tonka Bean"
+   ],
+   "family": "Amber",
+   "family_ar": "عنبري",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100079",
+   "name": "Inspired by Byredo Bal d'Afrique Absolu",
+   "name_ar": "مستوحى من بال دافريك أبسولو",
+   "reference": {
+    "name": "Bal d'Afrique Absolu",
+    "brand": "Byredo",
+    "edition": "Bal d'Afrique Absolu",
+    "brand_ar": "بيريدو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Bal d'Afrique Absolu",
+   "top": [
+    "Bergamot",
+    "Blackcurrant",
+    "Lemon"
+   ],
+   "heart": [
+    "Praline",
+    "Violet"
+   ],
+   "base": [
+    "Cedarwood",
+    "Vetiver"
+   ],
+   "family": "Musky Fruity",
+   "family_ar": "فاكهي مسكي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100080",
+   "name": "Inspired by Kayali Yum Boujee Marshmallow",
+   "name_ar": "مستوحى من يام بوجي مارشميلو 81",
+   "reference": {
+    "name": "Yum Boujee Marshmallow",
+    "brand": "Kayali",
+    "edition": "Yum Boujee Marshmallow 81 Eau de Parfum Intense",
+    "brand_ar": "كيالي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Yum Boujee Marshmallow 81 Eau de Parfum Intense",
+   "top": [
+    "Apple",
+    "Freesia",
+    "Lemon"
+   ],
+   "heart": [
+    "Marshmallow",
+    "Strawberry",
+    "Coconut",
+    "Orange Blossom"
+   ],
+   "base": [
+    "Vanilla",
+    "Musk"
+   ],
+   "family": "Fruity Gourmand",
+   "family_ar": "حلويات بالفاكهة",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100081",
+   "name": "Inspired by Elie Saab Le Parfum In White",
+   "name_ar": "مستوحى من لو بارفان إن وايت",
+   "reference": {
+    "name": "Le Parfum In White",
+    "brand": "Elie Saab",
+    "edition": "In White",
+    "brand_ar": "إيلي صعب"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "In White",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "White Floral",
+   "family_ar": "زهور بيضاء",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100082",
+   "name": "Inspired by Armani My way ylang",
+   "name_ar": "مستوحى من ماي واي يلانج",
+   "reference": {
+    "name": "My way ylang",
+    "brand": "Armani",
+    "edition": "My Way Ylang Eau de Parfum",
+    "brand_ar": "أرماني"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "My Way Ylang Eau de Parfum",
+   "top": [
+    "Mango"
+   ],
+   "heart": [
+    "Coconut Water",
+    "Ylang-Ylang",
+    "Tuberose"
+   ],
+   "base": [
+    "Vanilla",
+    "White Musk"
+   ],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100083",
+   "name": "Inspired by Valentino Donna Born in Roma The Gold",
+   "name_ar": "مستوحى من دونا بورن إن روما ذا جولد",
+   "reference": {
+    "name": "Valentino Donna Born in Roma The Gold",
+    "brand": "Valentino",
+    "edition": "Eau de Parfum · Donna The Gold",
+    "brand_ar": "فالنتينو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Mandarin Orange"
+   ],
+   "heart": [
+    "Gardenia"
+   ],
+   "base": [
+    "Coconut"
+   ],
+   "family": "Yellow Floral",
+   "family_ar": "زهور صفراء",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100085",
+   "name": "Inspired by Prada Paradigme Eau de Parfum",
+   "name_ar": "مستوحى من باراديم أو دو بارفان",
+   "reference": {
+    "name": "Paradigme Eau de Parfum",
+    "brand": "Prada",
+    "edition": "Paradigme Eau de Parfum",
+    "brand_ar": "برادا"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Paradigme Eau de Parfum",
+   "top": [
+    "Calabrian Bergamot",
+    "Musk"
+   ],
+   "heart": [
+    "Geranium"
+   ],
+   "base": [
+    "Peru Balsam",
+    "Benzoin",
+    "Guaiac Wood"
+   ],
+   "family": "Amber Woody",
+   "family_ar": "عنبري خشبي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100086",
+   "name": "Inspired by Armani Acqua di Giò Elixir",
+   "name_ar": "مستوحى من أكوا دي جيو إلكسير",
+   "reference": {
+    "name": "Acqua di Giò Elixir",
+    "brand": "Armani",
+    "edition": "Acqua di Gio Elixir",
+    "brand_ar": "أرماني"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Acqua di Gio Elixir",
+   "top": [
+    "Bergamot",
+    "Green Mandarin"
+   ],
+   "heart": [
+    "Violet",
+    "Calone"
+   ],
+   "base": [
+    "Patchouli",
+    "Leather"
+   ],
+   "family": "Marine",
+   "family_ar": "بحري",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100087",
+   "name": "Inspired by Rosendo Mateu Nº 5",
+   "name_ar": "مستوحى من روزيندو ماتيو رقم 5",
+   "reference": {
+    "name": "Rosendo Mateu Nº 5",
+    "brand": "Rosendo Mateu",
+    "edition": "No. 5",
+    "brand_ar": "روزيندو ماتيو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "No. 5",
+   "top": [
+    "Saffron",
+    "Lily of the Valley"
+   ],
+   "heart": [
+    "Carnation",
+    "Lily of the Valley"
+   ],
+   "base": [
+    "Vanilla",
+    "White Musk",
+    "Strawberry",
+    "Tonka Bean"
+   ],
+   "family": "Amber",
+   "family_ar": "عنبري",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100089",
+   "name": "Inspired by Millésime Impérial Creed",
+   "name_ar": "مستوحى من ميليسيم إمبريال",
+   "reference": {
+    "name": "Millésime Impérial Creed",
+    "brand": "Creed",
+    "edition": "Millesime Imperial",
+    "brand_ar": "كريد"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Millesime Imperial",
+   "top": [
+    "Bergamot",
+    "Blackcurrant",
+    "Violet Leaf"
+   ],
+   "heart": [
+    "Orris Root"
+   ],
+   "base": [
+    "Cedarwood",
+    "Musk",
+    "Sandalwood"
+   ],
+   "family": "Marine",
+   "family_ar": "بحري",
+   "occasion": "Casual Outing",
+   "occasion_ar": "خروجة عادية"
+  },
+  {
+   "sku": "PRD-100090",
+   "name": "Inspired by Jean Paul Gaultier Scandal absolu",
+   "name_ar": "مستوحى من سكاندال أبسولو",
+   "reference": {
+    "name": "Scandal absolu",
+    "brand": "Jean Paul Gaultier",
+    "edition": "Parfum Concentré",
+    "brand_ar": "جان بول غوتييه"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Parfum Concentré",
+   "top": [
+    "Fig"
+   ],
+   "heart": [
+    "Tuberose"
+   ],
+   "base": [
+    "Sandalwood"
+   ],
+   "family": "Chypre",
+   "family_ar": "شيبر",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100092",
+   "name": "Inspired by Prada paradoxe intense",
+   "name_ar": "مستوحى من بارادوكس إنتنس",
+   "reference": {
+    "name": "Prada paradoxe intense",
+    "brand": "Prada",
+    "edition": "Paradoxe Intense Eau de Parfum",
+    "brand_ar": "برادا"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Paradoxe Intense Eau de Parfum",
+   "top": [
+    "Neroli"
+   ],
+   "heart": [],
+   "base": [],
+   "family": "Floral",
+   "family_ar": "زهري",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100093",
+   "name": "Inspired by Amouage 46",
+   "name_ar": "مستوحى من غايدنس 46",
+   "reference": {
+    "name": "Amouage 46",
+    "brand": "Amouage",
+    "edition": "Guidance 46",
+    "brand_ar": "أمواج"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Guidance 46",
+   "top": [
+    "Pear",
+    "Frankincense",
+    "Hazelnut",
+    "Pink Pepper"
+   ],
+   "heart": [
+    "Saffron",
+    "Rose",
+    "Osmanthus",
+    "Jasmine Sambac"
+   ],
+   "base": [
+    "Sandalwood",
+    "Vanilla",
+    "Cypriol / Nagarmotha"
+   ],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100094",
+   "name": "Inspired by Rabanne Invictus",
+   "name_ar": "مستوحى من إنفيكتوس أو دو تواليت",
+   "reference": {
+    "name": "Invictus",
+    "brand": "Rabanne",
+    "edition": "Eau de Toilette",
+    "brand_ar": "رابان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Toilette",
+   "top": [
+    "Grapefruit"
+   ],
+   "heart": [],
+   "base": [
+    "Guaiac Wood",
+    "Patchouli"
+   ],
+   "family": "Fresh Woody",
+   "family_ar": "خشبي منعش",
+   "occasion": "Daily Errands",
+   "occasion_ar": "مشاوير يومية"
+  },
+  {
+   "sku": "PRD-100095",
+   "name": "Inspired by Rabanne Invictus Victory Elixir",
+   "name_ar": "مستوحى من إنفيكتوس فيكتوري إلكسير",
+   "reference": {
+    "name": "Invictus Victory Elixir",
+    "brand": "Rabanne",
+    "edition": "Intense Parfum",
+    "brand_ar": "رابان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Intense Parfum",
+   "top": [
+    "Tonka Bean"
+   ],
+   "heart": [],
+   "base": [],
+   "family": "Smoky Resinous",
+   "family_ar": "راتنجي مدخن",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100096",
+   "name": "Inspired by Jean Paul Gaultier Le Male Le Parfum",
+   "name_ar": "مستوحى من لو مال لو بارفان",
+   "reference": {
+    "name": "Le Male Le Parfum",
+    "brand": "Jean Paul Gaultier",
+    "edition": "Le Male Le Parfum Eau de Parfum Intense",
+    "brand_ar": "جان بول غوتييه"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Le Male Le Parfum Eau de Parfum Intense",
+   "top": [
+    "Cardamom"
+   ],
+   "heart": [
+    "Lavender",
+    "Iris"
+   ],
+   "base": [
+    "Vanilla"
+   ],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Casual Date",
+   "occasion_ar": "خروجة رومانسية بسيطة"
+  },
+  {
+   "sku": "PRD-100097",
+   "name": "Inspired by Jean Paul Gaultier Le Male Elixir",
+   "name_ar": "مستوحى من لو مال إلكسير",
+   "reference": {
+    "name": "Le Male Elixir",
+    "brand": "Jean Paul Gaultier",
+    "edition": "Le Male Elixir Parfum",
+    "brand_ar": "جان بول غوتييه"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Le Male Elixir Parfum",
+   "top": [
+    "Mint"
+   ],
+   "heart": [],
+   "base": [],
+   "family": "Amber Resinous",
+   "family_ar": "عنبري راتنجي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100098",
+   "name": "Inspired by Yves Saint Laurent Y Eau de Parfum",
+   "name_ar": "مستوحى من واي أو دو بارفان",
+   "reference": {
+    "name": "Y Eau de Parfum",
+    "brand": "Yves Saint Laurent",
+    "edition": "Y Eau de Parfum",
+    "brand_ar": "إيف سان لوران"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Y Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Aromatic",
+   "family_ar": "أعشاب عطرية",
+   "occasion": "Daily Errands",
+   "occasion_ar": "مشاوير يومية"
+  },
+  {
+   "sku": "PRD-100099",
+   "name": "Inspired by Y Elixir Yves Saint Laurent",
+   "name_ar": "مستوحى من واي إلكسير",
+   "reference": {
+    "name": "Y Elixir Yves Saint Laurent",
+    "brand": "Yves Saint Laurent",
+    "edition": "Y L’Elixir",
+    "brand_ar": "إيف سان لوران"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Y L’Elixir",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100100",
+   "name": "Inspired by Bath & Body Works Strawberry Pound Cake — Fine Fragrance Mist",
+   "name_ar": "مستوحى من ستروبيري باوند كيك رذاذ الجسم",
+   "reference": {
+    "name": "Strawberry Pound Cake — Fine Fragrance Mist",
+    "brand": "Bath & Body Works",
+    "edition": "Fine Fragrance Mist",
+    "brand_ar": "باث آند بودي وركس"
+   },
+   "category": "body-mists",
+   "price": "1000",
+   "concentration": "Fine Fragrance Mist",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fruity Gourmand",
+   "family_ar": "حلويات بالفاكهة",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100101",
+   "name": "Inspired by Givenchy Gentleman Society",
+   "name_ar": "مستوحى من جنتلمان سوسايتي",
+   "reference": {
+    "name": "Gentleman Society",
+    "brand": "Givenchy",
+    "edition": "Gentleman Society Eau de Parfum",
+    "brand_ar": "جيفنشي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Gentleman Society Eau de Parfum",
+   "top": [
+    "Sage",
+    "Cardamom"
+   ],
+   "heart": [
+    "Narcissus",
+    "Vetiver"
+   ],
+   "base": [
+    "Cedarwood",
+    "Sandalwood",
+    "Vanilla"
+   ],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Casual Outing",
+   "occasion_ar": "خروجة عادية"
+  },
+  {
+   "sku": "PRD-100102",
+   "name": "Inspired by Givenchy Gentleman Eau de Parfum Boisée",
+   "name_ar": "مستوحى من جنتلمان بوازيه",
+   "reference": {
+    "name": "Gentleman Eau de Parfum Boisée",
+    "brand": "Givenchy",
+    "edition": "Gentleman Boisee Eau de Parfum",
+    "brand_ar": "جيفنشي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Gentleman Boisee Eau de Parfum",
+   "top": [
+    "Black Pepper",
+    "Geranium"
+   ],
+   "heart": [
+    "Orris Root",
+    "Iris",
+    "Cacao"
+   ],
+   "base": [
+    "Patchouli",
+    "Sandalwood"
+   ],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100103",
+   "name": "Inspired by Lacoste Fragrances Lacoste white",
+   "name_ar": "مستوحى من لاكوست بلان أبيض أو دو بارفان",
+   "reference": {
+    "name": "Lacoste white",
+    "brand": "Lacoste Fragrances",
+    "edition": "Eau de Parfum",
+    "brand_ar": "لاكوست"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Cardamom"
+   ],
+   "heart": [
+    "Eucalyptus",
+    "Pine"
+   ],
+   "base": [
+    "Fir Balsam",
+    "Cedarwood"
+   ],
+   "family": "Green Woody",
+   "family_ar": "خشبي أخضر",
+   "occasion": "Daily Errands",
+   "occasion_ar": "مشاوير يومية"
+  },
+  {
+   "sku": "PRD-100104",
+   "name": "Inspired by Lacoste Fragrances Lacoste la rose",
+   "name_ar": "مستوحى من لاكوست روز أو دو بارفان",
+   "reference": {
+    "name": "Lacoste la rose",
+    "brand": "Lacoste Fragrances",
+    "edition": "Eau de Parfum",
+    "brand_ar": "لاكوست"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Green Mandarin",
+    "Mint"
+   ],
+   "heart": [
+    "Rose",
+    "Musk"
+   ],
+   "base": [
+    "Cedarwood"
+   ],
+   "family": "Rose Floral",
+   "family_ar": "زهري بطابع الورد",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100105",
+   "name": "Inspired by Giorgio Armani Si Armani",
+   "name_ar": "مستوحى من سي أو دو بارفان",
+   "reference": {
+    "name": "Si Armani",
+    "brand": "Giorgio Armani",
+    "edition": "Eau de Parfum",
+    "brand_ar": "جورجيو أرماني"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Blackcurrant"
+   ],
+   "heart": [
+    "Rose",
+    "Freesia"
+   ],
+   "base": [
+    "Patchouli"
+   ],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100106",
+   "name": "Inspired by Giorgio Armani Sì Fiori",
+   "name_ar": "مستوحى من سي فيوري",
+   "reference": {
+    "name": "Sì Fiori",
+    "brand": "Giorgio Armani",
+    "edition": "Sì Fiori Eau de Parfum",
+    "brand_ar": "جورجيو أرماني"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Sì Fiori Eau de Parfum",
+   "top": [
+    "Mandarin Orange",
+    "Blackcurrant"
+   ],
+   "heart": [
+    "Neroli",
+    "Patchouli"
+   ],
+   "base": [
+    "Vanilla",
+    "White Musk"
+   ],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Home",
+   "occasion_ar": "في البيت"
+  },
+  {
+   "sku": "PRD-100107",
+   "name": "Inspired by Carolina Herrera Good Girl",
+   "name_ar": "مستوحى من جود جيرل أو دو بارفان",
+   "reference": {
+    "name": "Good Girl",
+    "brand": "Carolina Herrera",
+    "edition": "Eau de Parfum",
+    "brand_ar": "كارولينا هيريرا"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Almond"
+   ],
+   "heart": [
+    "Jasmine Sambac",
+    "Tuberose"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Cacao"
+   ],
+   "family": "Amber Floral",
+   "family_ar": "عنبري زهري",
+   "occasion": "Casual Date",
+   "occasion_ar": "خروجة رومانسية بسيطة"
+  },
+  {
+   "sku": "PRD-100108",
+   "name": "Inspired by Viktor & Rolf Bonbon Viktor&Rolf",
+   "name_ar": "مستوحى من بونبون أو دو بارفان",
+   "reference": {
+    "name": "Bonbon Viktor&Rolf",
+    "brand": "Viktor & Rolf",
+    "edition": "Bonbon Eau de Parfum",
+    "brand_ar": "فيكتور آند رولف"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Bonbon Eau de Parfum",
+   "top": [
+    "Mandarin Orange",
+    "Peach"
+   ],
+   "heart": [
+    "Caramel",
+    "Orange Blossom",
+    "Jasmine"
+   ],
+   "base": [
+    "Caramel",
+    "Cedarwood",
+    "Guaiac Wood",
+    "Sandalwood"
+   ],
+   "family": "Caramel Gourmand",
+   "family_ar": "حلويات بالكراميل",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100109",
+   "name": "Inspired by Viktor & Rolf Spicebomb Extreme",
+   "name_ar": "مستوحى من سبايس بومب إكستريم",
+   "reference": {
+    "name": "Spicebomb Extreme",
+    "brand": "Viktor & Rolf",
+    "edition": "Spicebomb Extreme Eau de Parfum",
+    "brand_ar": "فيكتور آند رولف"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Spicebomb Extreme Eau de Parfum",
+   "top": [
+    "Black Pepper"
+   ],
+   "heart": [
+    "Cinnamon"
+   ],
+   "base": [
+    "Vanilla"
+   ],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Casual Date",
+   "occasion_ar": "خروجة رومانسية بسيطة"
+  },
+  {
+   "sku": "PRD-100110",
+   "name": "Inspired by Le Parfum Elie Saab",
+   "name_ar": "مستوحى من لو بارفان إيلي صعب أو دو بارفان",
+   "reference": {
+    "name": "Le Parfum Elie Saab",
+    "brand": "Elie Saab",
+    "edition": "Eau de Parfum · إطلاق 2011",
+    "brand_ar": "إيلي صعب"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Orange Blossom"
+   ],
+   "heart": [
+    "Jasmine",
+    "Patchouli"
+   ],
+   "base": [],
+   "family": "White Floral",
+   "family_ar": "زهور بيضاء",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100111",
+   "name": "Inspired by Kayali Vanilla Candy Rock Sugar",
+   "name_ar": "مستوحى من فانيلا كاندي روك شوجر 42",
+   "reference": {
+    "name": "Vanilla Candy Rock Sugar",
+    "brand": "Kayali",
+    "edition": "Vanilla Candy Rock Sugar 42 Eau de Parfum",
+    "brand_ar": "كيالي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Vanilla Candy Rock Sugar 42 Eau de Parfum",
+   "top": [
+    "Violet Leaf",
+    "Pear",
+    "Marshmallow",
+    "Vanilla",
+    "Ylang-Ylang",
+    "Rum"
+   ],
+   "heart": [
+    "Caramel",
+    "Labdanum",
+    "Jasmine"
+   ],
+   "base": [
+    "Tonka Bean",
+    "Vetiver",
+    "Patchouli",
+    "Sandalwood",
+    "Cashmere Wood"
+   ],
+   "family": "Gourmand",
+   "family_ar": "روائح مستوحاة من الحلويات",
+   "occasion": "Academic",
+   "occasion_ar": "دراسة"
+  },
+  {
+   "sku": "PRD-100112",
+   "name": "Inspired by Kayali Eden Juicy Apple",
+   "name_ar": "مستوحى من إيدن جوسي أبل 01",
+   "reference": {
+    "name": "Eden Juicy Apple",
+    "brand": "Kayali",
+    "edition": "Eden Juicy Apple 01 Eau de Parfum",
+    "brand_ar": "كيالي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eden Juicy Apple 01 Eau de Parfum",
+   "top": [
+    "Red Apple",
+    "Blackcurrant",
+    "Pink Grapefruit",
+    "Lychee"
+   ],
+   "heart": [
+    "Jasmine",
+    "Rose"
+   ],
+   "base": [
+    "Musk"
+   ],
+   "family": "Fruity",
+   "family_ar": "فاكهي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100113",
+   "name": "Inspired by Kayali Vanilla | 28",
+   "name_ar": "مستوحى من فانيلا 28",
+   "reference": {
+    "name": "Vanilla | 28",
+    "brand": "Kayali",
+    "edition": "Vanilla 28 Eau de Parfum",
+    "brand_ar": "كيالي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Vanilla 28 Eau de Parfum",
+   "top": [
+    "Jasmine"
+   ],
+   "heart": [
+    "Tonka Bean"
+   ],
+   "base": [
+    "Brown Sugar",
+    "Musk",
+    "Patchouli"
+   ],
+   "family": "Gourmand",
+   "family_ar": "روائح مستوحاة من الحلويات",
+   "occasion": "Home",
+   "occasion_ar": "في البيت"
+  },
+  {
+   "sku": "PRD-100114",
+   "name": "Inspired by Xerjoff 40 Knot",
+   "name_ar": "مستوحى من 40 نوتس",
+   "reference": {
+    "name": "40 Knot",
+    "brand": "Xerjoff",
+    "edition": "Join the Club 40 Knots",
+    "brand_ar": "زيرجوف"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Join the Club 40 Knots",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100115",
+   "name": "Inspired by Arabian Oud Madawi Gold",
+   "name_ar": "مستوحى من مضاوي جولد",
+   "reference": {
+    "name": "Madawi Gold",
+    "brand": "Arabian Oud",
+    "edition": "Madawi Gold",
+    "brand_ar": "العربية للعود"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Madawi Gold",
+   "top": [
+    "Cardamom"
+   ],
+   "heart": [
+    "Pineapple",
+    "Tonka Bean"
+   ],
+   "base": [
+    "Vanilla"
+   ],
+   "family": "Tropical Fruity",
+   "family_ar": "فاكهة استوائية",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100116",
+   "name": "Inspired by Gissah Hudson Valley",
+   "name_ar": "مستوحى من هادسون فالي",
+   "reference": {
+    "name": "Hudson Valley",
+    "brand": "Gissah",
+    "edition": "Hudson Valley · Gissah",
+    "brand_ar": "قِصّة"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Hudson Valley",
+   "top": [
+    "Bergamot",
+    "Rose"
+   ],
+   "heart": [
+    "Guaiac Wood",
+    "Jasmine",
+    "Patchouli"
+   ],
+   "base": [
+    "Cedarwood",
+    "Musk"
+   ],
+   "family": "Amber Floral",
+   "family_ar": "عنبري زهري",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100117",
+   "name": "Inspired by Gissah Imperial Valley",
+   "name_ar": "مستوحى من إمبريال فالي",
+   "reference": {
+    "name": "Imperial Valley",
+    "brand": "Gissah",
+    "edition": "Imperial Valley",
+    "brand_ar": "قِصّة"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Imperial Valley",
+   "top": [
+    "Pink Pepper",
+    "Bergamot"
+   ],
+   "heart": [
+    "Agarwood / Oud"
+   ],
+   "base": [
+    "Musk",
+    "Leather",
+    "Haitian Vetiver"
+   ],
+   "family": "Leather Oud",
+   "family_ar": "عود جلدي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100118",
+   "name": "Inspired by Yves Saint Laurent MYSLF",
+   "name_ar": "مستوحى من مايسيلف أو دو بارفان",
+   "reference": {
+    "name": "MYSLF",
+    "brand": "Yves Saint Laurent",
+    "edition": "Eau de Parfum",
+    "brand_ar": "إيف سان لوران"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Bergamot"
+   ],
+   "heart": [
+    "Orange Blossom"
+   ],
+   "base": [
+    "Patchouli"
+   ],
+   "family": "Fresh Woody",
+   "family_ar": "خشبي منعش",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100119",
+   "name": "Inspired by Yves Saint Laurent MYSLF L’Absolu",
+   "name_ar": "مستوحى من مايسيلف لابسولو",
+   "reference": {
+    "name": "MYSLF L’Absolu",
+    "brand": "Yves Saint Laurent",
+    "edition": "MYSLF L'Absolu",
+    "brand_ar": "إيف سان لوران"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "MYSLF L'Absolu",
+   "top": [
+    "Bergamot",
+    "Ginger",
+    "Cardamom"
+   ],
+   "heart": [
+    "Orange Blossom"
+   ],
+   "base": [
+    "Patchouli"
+   ],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100120",
+   "name": "Inspired by Rabanne One Million Lucky",
+   "name_ar": "مستوحى من ون مليون لاكي",
+   "reference": {
+    "name": "One Million Lucky",
+    "brand": "Rabanne",
+    "edition": "1 Million Lucky Eau de Toilette",
+    "brand_ar": "رابان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "1 Million Lucky Eau de Toilette",
+   "top": [
+    "Plum",
+    "Grapefruit",
+    "Bergamot"
+   ],
+   "heart": [
+    "Hazelnut",
+    "Honey"
+   ],
+   "base": [
+    "Cedarwood",
+    "Patchouli"
+   ],
+   "family": "Nutty Gourmand",
+   "family_ar": "حلويات بطابع المكسرات",
+   "occasion": "Daily Errands",
+   "occasion_ar": "مشاوير يومية"
+  },
+  {
+   "sku": "PRD-100121",
+   "name": "Inspired by Rabanne One million",
+   "name_ar": "مستوحى من ون مليون أو دو تواليت",
+   "reference": {
+    "name": "One million",
+    "brand": "Rabanne",
+    "edition": "Eau de Toilette",
+    "brand_ar": "رابان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Toilette",
+   "top": [
+    "Grapefruit",
+    "Mint"
+   ],
+   "heart": [
+    "Cinnamon",
+    "Rose"
+   ],
+   "base": [
+    "Patchouli"
+   ],
+   "family": "Fresh Woody",
+   "family_ar": "خشبي منعش",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100122",
+   "name": "Inspired by Yves Saint Laurent Black Opium Floral Shock",
+   "name_ar": "مستوحى من بلاك أوبيوم فلورال شوك",
+   "reference": {
+    "name": "Black Opium Floral Shock",
+    "brand": "Yves Saint Laurent",
+    "edition": "Eau de Parfum · Limited Edition",
+    "brand_ar": "إيف سان لوران"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Bergamot",
+    "Pear",
+    "Freesia"
+   ],
+   "heart": [
+    "Gardenia",
+    "Orange Blossom"
+   ],
+   "base": [
+    "Vanilla"
+   ],
+   "family": "Coffee Gourmand",
+   "family_ar": "حلويات بالقهوة",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100123",
+   "name": "Inspired by Yves Saint Laurent Black Opium Over Red",
+   "name_ar": "مستوحى من بلاك أوبيوم أوفر ريد",
+   "reference": {
+    "name": "Black Opium Over Red",
+    "brand": "Yves Saint Laurent",
+    "edition": "Black Opium Over Red Eau de Parfum",
+    "brand_ar": "إيف سان لوران"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Black Opium Over Red Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Coffee Gourmand",
+   "family_ar": "حلويات بالقهوة",
+   "occasion": "Valentine's Day",
+   "occasion_ar": "عيد الحب"
+  },
+  {
+   "sku": "PRD-100124",
+   "name": "Inspired by Lattafa Khamrah Qahwa",
+   "name_ar": "مستوحى من خمرة قهوة",
+   "reference": {
+    "name": "Khamrah Qahwa",
+    "brand": "Lattafa",
+    "edition": "Khamrah Qahwa",
+    "brand_ar": "لطافة"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Khamrah Qahwa",
+   "top": [
+    "Ginger",
+    "Cinnamon",
+    "Cardamom"
+   ],
+   "heart": [
+    "Praline"
+   ],
+   "base": [
+    "Musk",
+    "Benzoin",
+    "Vanilla",
+    "Tonka Bean",
+    "Coffee"
+   ],
+   "family": "Coffee Gourmand",
+   "family_ar": "حلويات بالقهوة",
+   "occasion": "First Date",
+   "occasion_ar": "أول خروجة رومانسية"
+  },
+  {
+   "sku": "PRD-100125",
+   "name": "Inspired by Al Fareed Arabian Oud",
+   "name_ar": "مستوحى من الفريد",
+   "reference": {
+    "name": "Al Fareed Arabian Oud",
+    "brand": "Arabian Oud",
+    "edition": "Al Fareed",
+    "brand_ar": "العربية للعود"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Al Fareed",
+   "top": [
+    "Bergamot"
+   ],
+   "heart": [],
+   "base": [
+    "Agarwood / Oud"
+   ],
+   "family": "Amber Oud",
+   "family_ar": "عود عنبري",
+   "occasion": "Fine Dining",
+   "occasion_ar": "عشاء في مطعم راقٍ"
+  },
+  {
+   "sku": "PRD-100126",
+   "name": "Inspired by Armani Stronger With You Sandalwood",
+   "name_ar": "مستوحى من سترونجر ويذ يو ساندلوود",
+   "reference": {
+    "name": "Stronger With You Sandalwood",
+    "brand": "Armani",
+    "edition": "Stronger With You Sandalwood Eau de Parfum",
+    "brand_ar": "أرماني"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Stronger With You Sandalwood Eau de Parfum",
+   "top": [
+    "Saffron"
+   ],
+   "heart": [
+    "Lavender",
+    "Chestnut"
+   ],
+   "base": [
+    "Sandalwood",
+    "Vanilla",
+    "Cedarwood"
+   ],
+   "family": "Spicy",
+   "family_ar": "متبّل",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100127",
+   "name": "Inspired by Arabian Oud Madawi",
+   "name_ar": "مستوحى من مضاوي أو دو بارفان",
+   "reference": {
+    "name": "Madawi",
+    "brand": "Arabian Oud",
+    "edition": "Madawi 50 ml",
+    "brand_ar": "العربية للعود"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Madawi 50 ml",
+   "top": [
+    "Pineapple"
+   ],
+   "heart": [
+    "Orange Blossom"
+   ],
+   "base": [
+    "Patchouli"
+   ],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100131",
+   "name": "Inspired by Hanan Athoor Al Alam",
+   "name_ar": "مستوحى من حنان عطور العالم",
+   "reference": {
+    "name": "Hanan Athoor Al Alam",
+    "brand": "Athoor Al Alam",
+    "edition": "Hanan",
+    "brand_ar": "عطور العالم"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Hanan",
+   "top": [
+    "Passionfruit",
+    "Blackcurrant",
+    "Banana",
+    "Guava"
+   ],
+   "heart": [
+    "Raspberry",
+    "Jasmine",
+    "Rose",
+    "Spices"
+   ],
+   "base": [
+    "Musk",
+    "Cedarwood"
+   ],
+   "family": "Amber Floral",
+   "family_ar": "عنبري زهري",
+   "occasion": "Travel",
+   "occasion_ar": "سفر"
+  },
+  {
+   "sku": "PRD-100134",
+   "name": "Inspired by Ajmal Musk Silk",
+   "name_ar": "مستوحى من مسك سيلك",
+   "reference": {
+    "name": "Musk Silk",
+    "brand": "Ajmal",
+    "edition": "Perfume Oil",
+    "brand_ar": "أجمل"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Perfume Oil",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Musk",
+   "family_ar": "مسكي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100140",
+   "name": "Inspired by Nasomatto Black Afgano",
+   "name_ar": "مستوحى من بلاك أفغانو",
+   "reference": {
+    "name": "Black Afgano",
+    "brand": "Nasomatto",
+    "edition": "Black Afgano Extrait de Parfum",
+    "brand_ar": "ناسوماتو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Black Afgano Extrait de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Smoky Woody",
+   "family_ar": "خشبي مدخن",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100141",
+   "name": "Inspired by Lattafa Yara candy",
+   "name_ar": "مستوحى من يارا كاندي",
+   "reference": {
+    "name": "Yara candy",
+    "brand": "Lattafa",
+    "edition": "Yara Candy",
+    "brand_ar": "لطافة"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Yara Candy",
+   "top": [
+    "Green Mandarin",
+    "Blackcurrant"
+   ],
+   "heart": [
+    "Gardenia"
+   ],
+   "base": [
+    "Sandalwood",
+    "Musk"
+   ],
+   "family": "Fruity Gourmand",
+   "family_ar": "حلويات بالفاكهة",
+   "occasion": "Work",
+   "occasion_ar": "شغل"
+  },
+  {
+   "sku": "PRD-100142",
+   "name": "Inspired by Bath & Body Works Dark Kiss Eau de Parfum · 2014",
+   "name_ar": "مستوحى من دارك كيس أو دو بارفان 2014",
+   "reference": {
+    "name": "Dark Kiss Eau de Parfum · 2014",
+    "brand": "Bath & Body Works",
+    "edition": "Dark Kiss Eau de Parfum · 2014",
+    "brand_ar": "باث آند بودي وركس"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Dark Kiss Eau de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100144",
+   "name": "Inspired by Bath & Body Works Dahlia",
+   "name_ar": "مستوحى من داليا رذاذ الجسم",
+   "reference": {
+    "name": "Dahlia",
+    "brand": "Bath & Body Works",
+    "edition": "Fine Fragrance Mist",
+    "brand_ar": "باث آند بودي وركس"
+   },
+   "category": "body-mists",
+   "price": "1000",
+   "concentration": "Fine Fragrance Mist",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Home",
+   "occasion_ar": "في البيت"
+  },
+  {
+   "sku": "PRD-100145",
+   "name": "Inspired by Victoria's Secret Tease Sugar Fleur Eau de Parfum",
+   "name_ar": "مستوحى من تيز شوجر فلور أو دو بارفان",
+   "reference": {
+    "name": "Tease Sugar Fleur Eau de Parfum",
+    "brand": "Victoria's Secret",
+    "edition": "Tease Sugar Fleur Eau de Parfum · 2022",
+    "brand_ar": "فيكتوريا سيكريت"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Tease Sugar Fleur Eau de Parfum",
+   "top": [
+    "Apple"
+   ],
+   "heart": [
+    "Jasmine",
+    "Caramel"
+   ],
+   "base": [
+    "Sandalwood"
+   ],
+   "family": "Gourmand",
+   "family_ar": "روائح مستوحاة من الحلويات",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100148",
+   "name": "Inspired by Cheirosa '62 Sol de Janeiro",
+   "name_ar": "مستوحى من شيروزا 62 رذاذ الجسم والشعر",
+   "reference": {
+    "name": "Cheirosa '62 Sol de Janeiro",
+    "brand": "Sol de Janeiro",
+    "edition": "Hair & Body Perfume Mist",
+    "brand_ar": "سول دي جانيرو"
+   },
+   "category": "body-mists",
+   "price": "1000",
+   "concentration": "Hair & Body Perfume Mist",
+   "top": [
+    "Pistachio",
+    "Almond"
+   ],
+   "heart": [
+    "Heliotrope"
+   ],
+   "base": [
+    "Vanilla",
+    "Salted Caramel",
+    "Sandalwood"
+   ],
+   "family": "Nutty Gourmand",
+   "family_ar": "حلويات بطابع المكسرات",
+   "occasion": "Work",
+   "occasion_ar": "شغل"
+  },
+  {
+   "sku": "PRD-100150",
+   "name": "Inspired by Amethyst Lalique",
+   "name_ar": "مستوحى من أميثيست من لاليك",
+   "reference": {
+    "name": "Amethyst Lalique",
+    "brand": "Lalique",
+    "edition": "Amethyst Eau de Parfum",
+    "brand_ar": "لاليك"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Amethyst Eau de Parfum",
+   "top": [
+    "Blackberry",
+    "Blackcurrant",
+    "Raspberry"
+   ],
+   "heart": [],
+   "base": [
+    "Vanilla"
+   ],
+   "family": "Berry Fruity",
+   "family_ar": "فاكهي بطابع التوت",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100152",
+   "name": "Inspired by Victoria's Secret Pure seduction",
+   "name_ar": "مستوحى من بيور سيدكشن رذاذ الجسم",
+   "reference": {
+    "name": "Pure seduction",
+    "brand": "Victoria's Secret",
+    "edition": "Pure Seduction Classic Fragrance Mist",
+    "brand_ar": "فيكتوريا سيكريت"
+   },
+   "category": "body-mists",
+   "price": "1000",
+   "concentration": "Pure Seduction Classic Fragrance Mist",
+   "top": [],
+   "heart": [
+    "Freesia"
+   ],
+   "base": [],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Home",
+   "occasion_ar": "في البيت"
+  },
+  {
+   "sku": "PRD-100155",
+   "name": "Inspired by Vibrato Sospiro",
+   "name_ar": "مستوحى من فيبراتو",
+   "reference": {
+    "name": "Vibrato Sospiro",
+    "brand": "Sospiro",
+    "edition": "Vibrato Eau de Parfum",
+    "brand_ar": "سوسبيرو"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Vibrato Eau de Parfum",
+   "top": [
+    "Grapefruit",
+    "Bergamot",
+    "Ginger",
+    "Rosemary",
+    "Mandarin Orange"
+   ],
+   "heart": [
+    "Magnolia",
+    "Damask Rose"
+   ],
+   "base": [
+    "Vetiver",
+    "Patchouli",
+    "Musk",
+    "Tonka Bean"
+   ],
+   "family": "Fresh Spicy",
+   "family_ar": "متبّل منعش",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100156",
+   "name": "Inspired by Dior Homme",
+   "name_ar": "مستوحى من ديور أوم أو دو تواليت 2020",
+   "reference": {
+    "name": "Dior Homme",
+    "brand": "Dior",
+    "edition": "Eau de Toilette · Y0996157",
+    "brand_ar": "ديور"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Toilette",
+   "top": [],
+   "heart": [
+    "Patchouli",
+    "Atlas Cedar"
+   ],
+   "base": [],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100157",
+   "name": "Inspired by Creed Bois du Portugal",
+   "name_ar": "مستوحى من بوا دو بورتوجال",
+   "reference": {
+    "name": "Bois du Portugal",
+    "brand": "Creed",
+    "edition": "Bois du Portugal",
+    "brand_ar": "كريد"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Bois du Portugal",
+   "top": [
+    "Lemon",
+    "Bergamot",
+    "Lime",
+    "Mandarin Orange",
+    "Basil"
+   ],
+   "heart": [
+    "Lavender"
+   ],
+   "base": [
+    "Vetiver",
+    "Patchouli",
+    "Sandalwood",
+    "Cedarwood"
+   ],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100158",
+   "name": "Inspired by Kilian Straight to Heaven",
+   "name_ar": "مستوحى من ستريت تو هيفن وايت كريستال",
+   "reference": {
+    "name": "Straight to Heaven",
+    "brand": "Kilian",
+    "edition": "Straight to Heaven White Cristal",
+    "brand_ar": "كيليان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Straight to Heaven White Cristal",
+   "top": [
+    "Rum",
+    "Nutmeg"
+   ],
+   "heart": [
+    "Patchouli"
+   ],
+   "base": [
+    "Vanilla",
+    "Cedarwood"
+   ],
+   "family": "Woody",
+   "family_ar": "خشبي",
+   "occasion": "Casual Date",
+   "occasion_ar": "خروجة رومانسية بسيطة"
+  },
+  {
+   "sku": "PRD-100160",
+   "name": "Inspired by Xerjoff Wardasina",
+   "name_ar": "مستوحى من وارداسينا",
+   "reference": {
+    "name": "Wardasina",
+    "brand": "Xerjoff",
+    "edition": "Wardasina Eau de Parfum",
+    "brand_ar": "زيرجوف"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Wardasina Eau de Parfum",
+   "top": [],
+   "heart": [
+    "Bulgarian Rose",
+    "Cedarwood",
+    "Patchouli",
+    "Saffron"
+   ],
+   "base": [
+    "Tobacco",
+    "Musk",
+    "Vanilla"
+   ],
+   "family": "Vanilla Tobacco",
+   "family_ar": "تبغ بالفانيليا",
+   "occasion": "Romance",
+   "occasion_ar": "أجواء رومانسية"
+  },
+  {
+   "sku": "PRD-100162",
+   "name": "Inspired by Roja Dove Enigma Pour Homme EDP",
+   "name_ar": "مستوحى من إنيجما بور أوم أو دو بارفان",
+   "reference": {
+    "name": "Enigma Pour Homme EDP",
+    "brand": "Roja Dove",
+    "edition": "Eau de Parfum",
+    "brand_ar": "روجا دوف"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Eau de Parfum",
+   "top": [
+    "Bergamot",
+    "Lemon",
+    "Mandarin Orange"
+   ],
+   "heart": [
+    "Geranium",
+    "Neroli",
+    "Heliotrope"
+   ],
+   "base": [
+    "Cardamom",
+    "Ginger",
+    "Patchouli",
+    "Cognac",
+    "Tobacco",
+    "Sandalwood",
+    "Benzoin",
+    "Vanilla"
+   ],
+   "family": "Boozy Gourmand",
+   "family_ar": "حلويات بطابع مشروبات معتّقة",
+   "occasion": "Wedding Formal",
+   "occasion_ar": "حفل زفاف رسمي"
+  },
+  {
+   "sku": "PRD-100163",
+   "name": "Inspired by Francesca Bianchi The Dark Side",
+   "name_ar": "مستوحى من ذا دارك سايد",
+   "reference": {
+    "name": "The Dark Side",
+    "brand": "Francesca Bianchi",
+    "edition": "Extrait de Parfum",
+    "brand_ar": "فرانشيسكا بيانكي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Extrait de Parfum",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Incense Resinous",
+   "family_ar": "بخور راتنجي",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100164",
+   "name": "Inspired by Francesca Bianchi Sex and the Sea",
+   "name_ar": "مستوحى من سكس أند ذا سي",
+   "reference": {
+    "name": "Sex and the Sea",
+    "brand": "Francesca Bianchi",
+    "edition": "Sex and the Sea",
+    "brand_ar": "فرانشيسكا بيانكي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Sex and the Sea",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Tropical Fruity",
+   "family_ar": "فاكهة استوائية",
+   "occasion": "Summer Vacation",
+   "occasion_ar": "إجازة صيفية"
+  },
+  {
+   "sku": "PRD-100165",
+   "name": "Inspired by Guerlain Vanille Planifolia Extrait 21",
+   "name_ar": "مستوحى من فاني بلانيفوليا إكستريت 21",
+   "reference": {
+    "name": "Vanille Planifolia Extrait 21",
+    "brand": "Guerlain",
+    "edition": "Vanille Planifolia Extrait 21 Extract 30%",
+    "brand_ar": "جيرلان"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Vanille Planifolia Extrait 21 Extract 30%",
+   "top": [],
+   "heart": [],
+   "base": [
+    "Musk"
+   ],
+   "family": "Amber",
+   "family_ar": "عنبري",
+   "occasion": "Birthday Party",
+   "occasion_ar": "عيد ميلاد"
+  },
+  {
+   "sku": "PRD-100166",
+   "name": "Inspired by Maison Crivelli Oud Stallion",
+   "name_ar": "مستوحى من عود ستاليون",
+   "reference": {
+    "name": "Oud Stallion",
+    "brand": "Maison Crivelli",
+    "edition": "Oud Stallion Extrait 32%",
+    "brand_ar": "ميزون كريفيلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Oud Stallion Extrait 32%",
+   "top": [
+    "Nutmeg"
+   ],
+   "heart": [
+    "Cedarwood"
+   ],
+   "base": [],
+   "family": "Leather Oud",
+   "family_ar": "عود جلدي",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100167",
+   "name": "Inspired by Louis Vuitton Symphony",
+   "name_ar": "مستوحى من سيمفوني",
+   "reference": {
+    "name": "Symphony",
+    "brand": "Louis Vuitton",
+    "edition": "Les Extraits · LP0527",
+    "brand_ar": "لوي فيتون"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Les Extraits",
+   "top": [],
+   "heart": [],
+   "base": [],
+   "family": "Citrus",
+   "family_ar": "حمضي",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100168",
+   "name": "Inspired by Hawas for Him Rasasi",
+   "name_ar": "مستوحى من هوس فور هيم",
+   "reference": {
+    "name": "Hawas for Him Rasasi",
+    "brand": "Rasasi",
+    "edition": "Hawas For Him · Rasasi",
+    "brand_ar": "رصاصي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Hawas For Him",
+   "top": [
+    "Apple",
+    "Bergamot",
+    "Lemon",
+    "Cinnamon"
+   ],
+   "heart": [
+    "Orange Blossom",
+    "Cardamom",
+    "Plum"
+   ],
+   "base": [
+    "Patchouli",
+    "Driftwood",
+    "Musk"
+   ],
+   "family": "Fresh Fruity",
+   "family_ar": "فاكهي منعش",
+   "occasion": "Daily",
+   "occasion_ar": "استخدام يومي"
+  },
+  {
+   "sku": "PRD-100169",
+   "name": "Inspired by Stephane Humbert Lucas Pink Boa",
+   "name_ar": "مستوحى من بينك بوا",
+   "reference": {
+    "name": "Pink Boa",
+    "brand": "Stephane Humbert Lucas",
+    "edition": "Pink Boa Eau de Parfum",
+    "brand_ar": "ستيفان همبرت لوكاس"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Pink Boa Eau de Parfum",
+   "top": [
+    "Rosemary",
+    "Bergamot",
+    "Blackcurrant"
+   ],
+   "heart": [
+    "Raspberry",
+    "Basil"
+   ],
+   "base": [
+    "Patchouli",
+    "Olibanum",
+    "Musk"
+   ],
+   "family": "Musky Fruity",
+   "family_ar": "فاكهي مسكي",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100170",
+   "name": "Inspired by Castley Parfums de Marly",
+   "name_ar": "مستوحى من كاستلي",
+   "reference": {
+    "name": "Castley Parfums de Marly",
+    "brand": "Parfums de Marly",
+    "edition": "Castley",
+    "brand_ar": "بارفان دو مارلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Castley",
+   "top": [
+    "Bergamot",
+    "Ginger",
+    "Black Pepper"
+   ],
+   "heart": [
+    "Neroli"
+   ],
+   "base": [
+    "Labdanum",
+    "Benzoin"
+   ],
+   "family": "Fresh Spicy",
+   "family_ar": "متبّل منعش",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100171",
+   "name": "Inspired by Xerjoff Casamorati Lira Casamorati",
+   "name_ar": "مستوحى من ليرا كازاموراتي",
+   "reference": {
+    "name": "Lira Casamorati",
+    "brand": "Xerjoff Casamorati",
+    "edition": "Lira",
+    "brand_ar": "زيرجوف كازاموراتي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Lira",
+   "top": [
+    "Blood Orange",
+    "Bergamot"
+   ],
+   "heart": [
+    "Cinnamon",
+    "Jasmine",
+    "Rose"
+   ],
+   "base": [
+    "Caramel",
+    "Musk",
+    "Vanilla"
+   ],
+   "family": "Caramel Gourmand",
+   "family_ar": "حلويات بالكراميل",
+   "occasion": "Work",
+   "occasion_ar": "شغل"
+  },
+  {
+   "sku": "PRD-100172",
+   "name": "Inspired by La Bomba Carolina Herrera",
+   "name_ar": "مستوحى من لا بومبا",
+   "reference": {
+    "name": "La Bomba Carolina Herrera",
+    "brand": "Carolina Herrera",
+    "edition": "La Bomba Eau de Parfum",
+    "brand_ar": "كارولينا هيريرا"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "La Bomba Eau de Parfum",
+   "top": [
+    "Dragon Fruit"
+   ],
+   "heart": [
+    "Frangipani",
+    "Peony"
+   ],
+   "base": [
+    "Vanilla"
+   ],
+   "family": "Fruity Floral",
+   "family_ar": "زهري فاكهي",
+   "occasion": "Night Out",
+   "occasion_ar": "خروجة بالليل"
+  },
+  {
+   "sku": "PRD-100174",
+   "name": "Inspired by Kayali Maui in a Bottle Sweet Banana | 37",
+   "name_ar": "مستوحى من ماوي إن أ بوتل سويت بنانا 37",
+   "reference": {
+    "name": "Maui in a Bottle Sweet Banana | 37",
+    "brand": "Kayali",
+    "edition": "Maui in a Bottle Sweet Banana 37 Eau de Parfum",
+    "brand_ar": "كيالي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Maui in a Bottle Sweet Banana 37 Eau de Parfum",
+   "top": [
+    "Banana",
+    "Coconut"
+   ],
+   "heart": [
+    "Gardenia",
+    "Jasmine"
+   ],
+   "base": [
+    "Rum",
+    "Sandalwood",
+    "Vanilla"
+   ],
+   "family": "Fruity Gourmand",
+   "family_ar": "حلويات بالفاكهة",
+   "occasion": "Summer Vacation",
+   "occasion_ar": "إجازة صيفية"
+  },
+  {
+   "sku": "PRD-100175",
+   "name": "Inspired by Maison Crivelli Oud Cadenza",
+   "name_ar": "مستوحى من عود كادينزا",
+   "reference": {
+    "name": "Oud Cadenza",
+    "brand": "Maison Crivelli",
+    "edition": "Extrait de Parfum 32%",
+    "brand_ar": "ميزون كريفيلي"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Extrait de Parfum 32%",
+   "top": [
+    "Cardamom",
+    "Cinnamon",
+    "Saffron"
+   ],
+   "heart": [],
+   "base": [],
+   "family": "Gourmand",
+   "family_ar": "روائح مستوحاة من الحلويات",
+   "occasion": "Office",
+   "occasion_ar": "مكتب"
+  },
+  {
+   "sku": "PRD-100176",
+   "name": "Inspired by Haute Fragrance Company Great Way",
+   "name_ar": "مستوحى من جريت واي",
+   "reference": {
+    "name": "Great Way",
+    "brand": "Haute Fragrance Company",
+    "edition": "Great Way Eau de Parfum",
+    "brand_ar": "هوت فراجنس كومباني"
+   },
+   "category": "perfumes",
+   "price": "1000",
+   "concentration": "Great Way Eau de Parfum",
+   "top": [
+    "Cardamom",
+    "Ginger",
+    "Saffron",
+    "Sichuan Pepper"
+   ],
+   "heart": [
+    "Magnolia",
+    "Date"
+   ],
+   "base": [
+    "Sandalwood",
+    "Ambroxan",
+    "Agarwood / Oud"
+   ],
+   "family": "Amber Oud",
+   "family_ar": "عنبري مع العود",
+   "occasion": "Casual Outing",
+   "occasion_ar": "خروجة عادية"
+  }
+ ]
+}
