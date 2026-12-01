@@ -18,12 +18,16 @@ async function toEnd(page: Page) {
   await page.mouse.move(400, 300);
   await sleep(450); // rest at the end: the next input is a fresh gesture
 }
+// Wheel notches are dispatched inside the page every 60 ms: the real mouse path goes through DevTools and its
+// round trip is slower than a real wheel when the machine is busy. The page script does not look at isTrusted.
 async function wheelFor(page: Page, ms: number) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < ms) {
-    await page.mouse.wheel(0, 100);
-    await sleep(70);
-  }
+  await page.evaluate(async (total) => {
+    const t0 = performance.now();
+    while (performance.now() - t0 < total && location.pathname.includes('perfumes')) {
+      document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 100, bubbles: true, cancelable: true }));
+      await new Promise((r) => setTimeout(r, 60));
+    }
+  }, ms).catch(() => {}); // the page may navigate away mid-loop
 }
 
 test('continued scrolling at the end opens the next page', async ({ page }) => {
@@ -36,7 +40,7 @@ test('continued scrolling at the end opens the next page', async ({ page }) => {
 
 test('a short flick does not navigate', async ({ page }) => {
   await toEnd(page);
-  await page.mouse.wheel(0, 120);
+  await page.evaluate(() => document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true })));
   await sleep(1400);
   expect(here(page)).toBe(START);
 });
