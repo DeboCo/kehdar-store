@@ -159,7 +159,8 @@ test.describe('product page sections', () => {
   test('empty product: no detail panels; stock and related labels', async ({ page }, info) => {
     const ar = isAr(info);
     await page.goto('/product/sample-perfume-simple/');
-    await expect(page.locator('.kdar-accordion')).toHaveCount(0);
+    // The sample has only a size (seeded with the collections), so only that panel shows: no empty sections.
+    await expect(page.locator('.kdar-accordion > summary')).toHaveText([ar ? 'الحجم' : 'Size']);
     await expect(page.locator('.kdar-product__info')).toContainText(ar ? 'متوفر' : 'In Stock');
     await expect(page.locator('.kdar-product__info .single_add_to_cart_button, .kdar-product__info .wc-block-components-product-button__button').first()).toHaveText(ar ? 'أضف إلى الحقيبة' : 'Add to Bag');
     await expect(page.locator('.kdar-related').getByRole('heading', { level: 2 })).toHaveText(ar ? 'قد يعجبك أيضًا' : 'You May Also Like');
@@ -195,7 +196,8 @@ test.describe('product page sections', () => {
     });
     await page.goto('/product/sample-perfume-simple/');
     const heads = (await page.locator('.kdar-product__info .kdar-accordion > summary').allTextContents()).map((h) => h.trim());
-    expect(heads).toEqual(ar ? ['الوصف', 'النوتات العطرية', 'التركيز', 'طريقة الاستخدام'] : ['Description', 'Fragrance Notes', 'Concentration', 'How to Use']);
+    // The sample also has a seeded size, which sits in the document order between Fragrance Notes and Concentration.
+    expect(heads).toEqual(ar ? ['الوصف', 'النوتات العطرية', 'الحجم', 'التركيز', 'طريقة الاستخدام'] : ['Description', 'Fragrance Notes', 'Size', 'Concentration', 'How to Use']);
     const notes = page.locator('.kdar-product__notes');
     await expect(notes.locator('dt')).toHaveText(ar ? ['النوتات الافتتاحية', 'النوتات الأساسية'] : ['Top Notes', 'Base Notes']);
     await expect(notes.locator('dd')).toHaveText(['Bergamot, Pink pepper', 'Cedar']);

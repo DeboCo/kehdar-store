@@ -65,11 +65,11 @@ test('page banner renders with a decorative art layer holding no logo', async ({
   await expect(banner.locator('.kdar-banner__art img, .kdar-banner__art svg')).toHaveCount(0);
 });
 
-test('banner has heading, intro and the pattern layer when no image is set', async ({ page }) => {
+test('banner has heading and the pattern layer, and no invented intro, when no image is set', async ({ page }) => {
   await page.goto('/product-category/uncategorized/');
   const banner = page.locator('.kdar-banner');
   await expect(banner.getByRole('heading', { level: 1 })).not.toBeEmpty();
-  await expect(banner.locator('.kdar-banner__intro')).not.toBeEmpty();
+  await expect(banner.locator('.kdar-banner__intro')).toHaveCount(0); // the document has no line for this page
   await expect(banner.locator('.wp-block-cover__image-background')).toHaveCount(0);
   const art = banner.locator('.kdar-banner__art');
   await expect(art).toHaveCount(1);

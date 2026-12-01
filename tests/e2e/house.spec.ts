@@ -90,7 +90,7 @@ test('the House page has no draft notice, but the other pages keep theirs', asyn
   await expect(page.locator('main')).not.toContainText(NOTICE);
   await expect(page.locator('main.kdar-house .kdar-house-art')).toHaveCount(1);
   await expect(page.locator('main .kdar-logo, main .kdar-mark')).toHaveCount(0);
-  await page.goto('/help-centre/');
+  await page.goto('/faqs/');
   await expect(page.locator('main .kdar-draft-notice').first()).toHaveText(NOTICE);
 });
 

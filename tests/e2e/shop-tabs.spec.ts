@@ -36,7 +36,7 @@ test('/shop/ has the tab bar and one section per category, in order', async ({ p
   }
   // Same cards and button rules as the other listings.
   await expect(page.locator('.kdar-shop-grid .wc-block-product')).toHaveCount(7);
-  await expect(section(page, 'perfumes').getByRole('button', { name: /sold out|نفد/i })).toBeDisabled();
+  await expect(section(page, 'perfumes').getByRole('button', { name: /out of stock|غير متوفر/i })).toBeDisabled();
 });
 
 test('/shop/ has no filter bar, count or sort; category pages still do', async ({ page }) => {

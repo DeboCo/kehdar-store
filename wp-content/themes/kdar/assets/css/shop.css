@@ -406,3 +406,7 @@
 }
 :root[dir="rtl"] .kdar-cat-section__more a { letter-spacing: 0; }
 .kdar-cat-section__more a:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+
+/* The price range's min/max boxes are finger-sized (44 px) like every other control in the filter panel. */
+.kdar-filter .wc-block-product-filter-price-slider input.min,
+.kdar-filter .wc-block-product-filter-price-slider input.max { min-height: 44px; box-sizing: border-box; }

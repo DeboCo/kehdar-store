@@ -112,7 +112,8 @@ test('filter bar order is Category, Fragrance Family, Occasion, Size, Price, Sor
 test('sort options are New Arrivals, Price: Low to High, Price: High to Low', async ({ page }, info) => {
   await page.goto(LISTING);
   const opts = await page.locator('.woocommerce-ordering select option').allTextContents();
-  expect(opts.map((o) => o.trim())).toEqual(info.project.name === 'ar'
+  // LISTING is a search URL, where WooCommerce adds its own "Relevance" first; the document's three follow.
+  expect(opts.map((o) => o.trim()).filter((o) => !/^(Relevance|الأكثر صلة|الصلة)$/.test(o))).toEqual(info.project.name === 'ar'
     ? ['وصل حديثًا', 'السعر: من الأقل إلى الأعلى', 'السعر: من الأعلى إلى الأقل']
     : ['New Arrivals', 'Price: Low to High', 'Price: High to Low']);
 });

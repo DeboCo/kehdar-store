@@ -195,7 +195,8 @@ test.describe('menu data', () => {
     expect(html).not.toContain('&amp;amp;');
     for (const nav of ['nav.kdar-menu-desktop', 'nav.kdar-menu-phone']) {
       const labels = await page.locator(`${nav} .wp-block-navigation-item__label`).allTextContents();
-      expect(labels, nav).toEqual(MENU[info.project.name as 'en' | 'ar']);
+      const account = info.project.name === 'ar' ? 'حسابي' : 'Account'; // phone menu only (ruling R37)
+      expect(labels, nav).toEqual(nav.includes('phone') ? [...MENU[info.project.name as 'en' | 'ar'], account] : MENU[info.project.name as 'en' | 'ar']);
     }
   });
 

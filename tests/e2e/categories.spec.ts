@@ -40,11 +40,13 @@ test.describe('primary menu', () => {
   test('desktop and phone navigation list the five items in order, with the right addresses', async ({ page }) => {
     await page.goto('/');
     for (const nav of ['nav.kdar-menu-desktop', 'nav.kdar-menu-phone']) {
-      const items = page.locator(`${nav} .wp-block-navigation-item__content`);
+      // The phone menu adds Account (ruling R37); it is checked separately below.
+      const items = page.locator(`${nav} li:not(.kdar-nav-account) > .wp-block-navigation-item__content`);
       expect(await items.locator('.wp-block-navigation-item__label').allTextContents(), nav).toEqual(MENU[lang()].map((m) => m.text));
       const hrefs = await items.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
       MENU[lang()].forEach((m, i) => expect(hrefs[i], `${nav} ${m.text}`).toMatch(m.href));
     }
+    await expect(page.locator('nav.kdar-menu-phone li.kdar-nav-account a')).toHaveAttribute('href', /\/my-account\/$/);
     // Nothing the old menu had survives.
     const all = await page.locator('nav.kdar-menu-desktop').innerText();
     expect(all).not.toMatch(/Cosmetics|Gifts|New & notable|House of K\.DAR|Account/);

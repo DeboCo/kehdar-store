@@ -17,23 +17,23 @@
 <div class="wp-block-group kdar-help"><!-- wp:group {"tagName":"nav","className":"kdar-help__nav","layout":{"type":"default"}} -->
 <nav class="wp-block-group kdar-help__nav"><!-- wp:list {"className":"kdar-help__list"} -->
 <ul class="wp-block-list kdar-help__list"><!-- wp:list-item -->
-<li><a href="/contact-us/"><?php echo esc_html_x( 'Contact us', 'help link', 'kdar' ); ?></a></li>
+<li><a href="/contact-us/"><?php echo esc_html( kdar_help_links()['contact-us'] ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="/help-centre/"><?php echo esc_html_x( 'Help centre', 'help link', 'kdar' ); ?></a></li>
+<li><a href="/faqs/"><?php echo esc_html( kdar_help_links()['faqs'] ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="/returns-policy/"><?php echo esc_html_x( 'Returns policy', 'help link', 'kdar' ); ?></a></li>
+<li><a href="/shipping-delivery/"><?php echo esc_html( kdar_help_links()['shipping-delivery'] ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="/delivery-information/"><?php echo esc_html_x( 'Delivery information', 'help link', 'kdar' ); ?></a></li>
+<li><a href="/returns-exchanges/"><?php echo esc_html( kdar_help_links()['returns-exchanges'] ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="/online-benefits/"><?php echo esc_html_x( 'Online benefits', 'help link', 'kdar' ); ?></a></li>
+<li><a href="/visit-us/"><?php echo esc_html( kdar_help_links()['visit-us'] ); ?></a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></nav>
 <!-- /wp:group -->

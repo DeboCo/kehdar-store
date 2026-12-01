@@ -64,6 +64,8 @@ add_filter(
 			$map = array(
 				'Add to cart'  => array( 'Add to Bag', 'أضف إلى الحقيبة' ),
 				'Add to cart: “%s”' => array( 'Add to Bag: “%s”', 'أضف إلى الحقيبة: “%s”' ),
+				// WooCommerce's PHP templates write the quotes as entities; this is the label the product buttons carry.
+				'Add to cart: &ldquo;%s&rdquo;' => array( 'Add to Bag: &ldquo;%s&rdquo;', 'أضف إلى الحقيبة: &ldquo;%s&rdquo;' ),
 				'Subtotal'     => array( 'Subtotal', 'المجموع الفرعي' ),
 				'Total'        => array( 'Order Total', 'إجمالي الطلب' ),
 				'Estimated total' => array( 'Order Total', 'إجمالي الطلب' ),

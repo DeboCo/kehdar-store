@@ -1,9 +1,9 @@
 import { test, expect, Page } from '@playwright/test';
 
-const HELP = ['contact-us', 'help-centre', 'returns-policy', 'delivery-information', 'online-benefits'];
-const COMPANY = ['the-story-of-k-dar', 'store-locator', 'careers'];
-const LEGAL = ['privacy-policy', 'user-content-terms', 'cookies-policy', 'terms-of-sale'];
-const ALL = [...HELP, ...COMPANY, ...LEGAL];
+// The owner copy document's footer pages (slugs per doc-contract.md); the story page is the owner's own text.
+const HELP = ['contact-us', 'faqs', 'shipping-delivery', 'returns-exchanges', 'visit-us'];
+const LEGAL = ['privacy-policy', 'terms-conditions'];
+const ALL = [...HELP, ...LEGAL];
 const NOTICE = 'Draft for K.DAR to review';
 
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -12,7 +12,7 @@ test('every footer link returns 200 and shows a heading', async ({ page }) => {
   test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
   await page.goto('/');
   const hrefs = await page.locator('footer .kdar-footer-links a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!));
-  expect(hrefs.length).toBe(12);
+  expect(hrefs.length).toBe(7);
   for (const href of hrefs) {
     const res = await page.goto(href);
     expect(res?.status(), href).toBe(200);
@@ -36,7 +36,7 @@ test('help pages show the draft notice', async ({ page }) => {
 
 test('help pages: banner, labelled side list with the current page marked, body', async ({ page }) => {
   test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
-  for (const slug of [...HELP, 'careers']) {
+  for (const slug of [...HELP, 'privacy-policy']) {
     await page.goto(`/${slug}/`);
     await expect(page.locator('.kdar-banner')).toHaveCount(1);
     const nav = page.getByRole('navigation', { name: 'Help and information' });
@@ -77,7 +77,7 @@ for (const width of [390, 768, 1440]) {
   test(`no horizontal scroll on help and house pages at ${width}`, async ({ page }) => {
     test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
     await page.setViewportSize({ width, height: 900 });
-    for (const slug of ['delivery-information', 'the-story-of-k-dar', 'privacy-policy']) {
+    for (const slug of ['shipping-delivery', 'the-story-of-k-dar', 'privacy-policy']) {
       await page.goto(`/${slug}/`);
       expect(await overflow(page), slug).toBeLessThanOrEqual(0);
     }
@@ -86,7 +86,7 @@ for (const width of [390, 768, 1440]) {
 
 test('phone: side list links are finger-sized (44 px)', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 900 });
-  await page.goto('/delivery-information/');
+  await page.goto('/shipping-delivery/');
   const small = await page.locator('.kdar-help__list a').evaluateAll((as) =>
     as.map((a) => a.getBoundingClientRect()).filter((r) => r.height < 44 || r.width < 44).length);
   expect(small).toBe(0);

@@ -6,6 +6,19 @@
  */
 
 /**
+ * The help side list: the owner copy document's help pages (slug => label in the site's language).
+ */
+function kdar_help_links() {
+	return array(
+		'contact-us'         => kdar_t( 'Contact Us', 'تواصل معنا' ),
+		'faqs'               => kdar_t( 'FAQs', 'الأسئلة الشائعة' ),
+		'shipping-delivery'  => kdar_t( 'Shipping & Delivery', 'الشحن والتوصيل' ),
+		'returns-exchanges'  => kdar_t( 'Returns & Exchanges', 'الاسترجاع والاستبدال' ),
+		'visit-us'           => kdar_t( 'Visit Us', 'زرنا' ),
+	);
+}
+
+/**
  * The help side list is a navigation landmark with a name, and the link of the page being viewed is marked
  * aria-current="page". Done when the block is shown, so the saved content stays plain and editable.
  */
@@ -15,6 +28,13 @@ add_filter(
 		if ( false === strpos( $block['attrs']['className'] ?? '', 'kdar-help__nav' ) ) {
 			return $content;
 		}
+		// The list itself comes from the theme, not the saved page: the owner copy document's help pages in the site's
+		// language. Pages saved earlier with the demo's list (Help centre, Online benefits...) show the current one.
+		$items = '';
+		foreach ( kdar_help_links() as $slug => $label ) {
+			$items .= '<li><a href="/' . esc_attr( $slug ) . '/">' . esc_html( $label ) . '</a></li>';
+		}
+		$content = preg_replace( '#(<ul[^>]*kdar-help__list[^>]*>).*?(</ul>)#s', '$1' . $items . '$2', $content, 1 );
 		$here = '';
 		if ( is_singular() ) {
 			$here = untrailingslashit( (string) wp_parse_url( (string) get_permalink( get_queried_object_id() ), PHP_URL_PATH ) );
@@ -23,7 +43,7 @@ add_filter(
 		while ( $tags->next_tag() ) {
 			$tag = $tags->get_tag();
 			if ( 'NAV' === $tag ) {
-				$tags->set_attribute( 'aria-label', __( 'Help and information', 'kdar' ) );
+				$tags->set_attribute( 'aria-label', kdar_t( 'Help and information', 'المساعدة والمعلومات' ) );
 			} elseif ( 'A' === $tag ) {
 				$path = untrailingslashit( (string) wp_parse_url( (string) $tags->get_attribute( 'href' ), PHP_URL_PATH ) );
 				if ( '' !== $here && $path === $here ) {

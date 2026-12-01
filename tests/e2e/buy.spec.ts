@@ -82,8 +82,8 @@ test('product page layout: slot left, category, name, price, quantity, add to ba
   await expect(info.locator('.wc-block-components-product-price')).toContainText(/1[,٬]?200/);
   await expect(info.getByRole('spinbutton')).toBeVisible();
   await expect(info.getByRole('button', { name: ADD })).toBeVisible();
-  // The sample products carry no detail data (no description, notes, ingredients ...): no empty panels are shown.
-  await expect(info.locator('.kdar-accordion')).toHaveCount(0);
+  // The sample carries only a size (no description, notes, ingredients ...): only that panel shows, never an empty one.
+  await expect(info.locator('.kdar-accordion > summary')).toHaveText(['Size']);
 });
 
 test('add to cart opens the drawer with count 1', async ({ page }) => {
