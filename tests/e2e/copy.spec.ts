@@ -161,7 +161,7 @@ test.describe('product page sections', () => {
     await page.goto('/product/sample-perfume-simple/');
     await expect(page.locator('.kdar-accordion')).toHaveCount(0);
     await expect(page.locator('.kdar-product__info')).toContainText(ar ? 'متوفر' : 'In Stock');
-    await expect(page.locator('.kdar-product__info').getByRole('button', { name: ar ? 'أضف إلى الحقيبة' : 'Add to Bag' })).toBeVisible();
+    await expect(page.locator('.kdar-product__info .single_add_to_cart_button, .kdar-product__info .wc-block-components-product-button__button').first()).toHaveText(ar ? 'أضف إلى الحقيبة' : 'Add to Bag');
     await expect(page.locator('.kdar-related').getByRole('heading', { level: 2 })).toHaveText(ar ? 'قد يعجبك أيضًا' : 'You May Also Like');
     await expect(page.locator('.kdar-helpline')).toBeVisible();
     const text = await page.locator('main').innerText();
@@ -233,7 +233,7 @@ test('bag: header label, drawer title, empty message, cart page labels', async (
   await page.goto('/cart/');
   await expect(page.getByText(ar ? 'حقيبتك في انتظار ما تحب.' : 'Your bag is waiting for something you love.')).toBeVisible();
   await page.goto('/product/sample-perfume-simple/');
-  await page.locator('.kdar-product__info').getByRole('button', { name: ar ? 'أضف إلى الحقيبة' : 'Add to Bag' }).click();
+  await page.locator('.kdar-product__info .single_add_to_cart_button, .kdar-product__info .wc-block-components-product-button__button').first().click();
   const d = page.getByRole('dialog');
   await expect(d).toBeVisible();
   await expect(d).toContainText(ar ? 'حقيبة التسوق' : 'Your Bag');

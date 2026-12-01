@@ -96,11 +96,11 @@ function kdar_shop_filters_markup( $with_sort ) {
 	$sort = $with_sort ? '<!-- wp:woocommerce/catalog-sorting /-->' : '';
 
 	// No wording in the document for these panel controls: English from the theme, Arabic from the document's own words where it has them.
-	$title = esc_html_x( 'Filters', 'shop filter panel title', 'kdar' );
-	$done  = esc_html_x( 'Show results', 'shop filter panel button', 'kdar' );
-	$open  = esc_html_x( 'Filter', 'shop filter button', 'kdar' );
-	$close = esc_attr_x( 'Close filters', 'shop filter panel close', 'kdar' );
-	$clear = esc_html__( 'Clear all', 'woocommerce' );
+	$title = kdar_e( 'Filters', 'التصفية' );
+	$done  = kdar_e( 'Show results', 'عرض النتائج' );
+	$open  = kdar_e( 'Filter', 'تصفية' );
+	$close = kdar_attr( 'Close filters', 'إغلاق التصفية' );
+	$clear = kdar_e( 'Clear all', 'مسح الكل' );
 
 	$count = $with_sort ? '<!-- wp:woocommerce/product-results-count /-->' : '';
 

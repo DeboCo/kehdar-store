@@ -10,8 +10,10 @@
  */
 
 /** True on the Arabic site (any Arabic locale). */
-function kdar_is_ar() {
-	return 0 === strpos( determine_locale(), 'ar' );
+if ( ! function_exists( 'kdar_is_ar' ) ) {
+	function kdar_is_ar() {
+		return 0 === strpos( determine_locale(), 'ar' );
+	}
 }
 
 /**
@@ -62,11 +64,17 @@ add_filter(
 			$map = array(
 				'Add to cart'  => array( 'Add to Bag', 'أضف إلى الحقيبة' ),
 				'Add to cart: “%s”' => array( 'Add to Bag: “%s”', 'أضف إلى الحقيبة: “%s”' ),
+				'Subtotal'     => array( 'Subtotal', 'المجموع الفرعي' ),
+				'Total'        => array( 'Order Total', 'إجمالي الطلب' ),
+				'Estimated total' => array( 'Order Total', 'إجمالي الطلب' ),
+				'Shipping'     => array( 'Delivery Fee', 'رسوم التوصيل' ),
 				'View cart'    => array( 'View Bag', 'عرض الحقيبة' ),
 				'Related products' => array( 'You May Also Like', 'قد يعجبك أيضًا' ),
 				'In stock'     => array( 'In Stock', 'متوفر' ),
 				'Out of stock' => array( 'Out of Stock', 'غير متوفر' ),
 				'Your cart is currently empty!' => array( 'Your bag is waiting for something you love.', 'حقيبتك في انتظار ما تحب.' ),
+				'Your cart is empty' => array( 'Your bag is waiting for something you love.', 'حقيبتك في انتظار ما تحب.' ),
+				'Return to shop' => array( 'Explore Our Collections', 'استكشف مجموعاتنا' ),
 			);
 		}
 		return isset( $map[ $text ] ) ? kdar_t( $map[ $text ][0], $map[ $text ][1] ) : $translated;
@@ -138,25 +146,51 @@ add_filter(
  * They read their text through @wordpress/i18n, so the theme hands that library the document's wording for
  * exactly these strings in the "woocommerce" domain.
  */
-add_action(
-	'wp_enqueue_scripts',
-	function () {
-		$map  = array(
+function kdar_browser_words() {
+	$map = array(
 			'Subtotal'                          => array( 'Subtotal', 'المجموع الفرعي' ),
 			'Shipping'                          => array( 'Delivery Fee', 'رسوم التوصيل' ),
 			'Total'                             => array( 'Order Total', 'إجمالي الطلب' ),
 			'Estimated total'                   => array( 'Order Total', 'إجمالي الطلب' ),
 			'Proceed to Checkout'               => array( 'Proceed to Checkout', 'إتمام الشراء' ),
 			'Your cart is currently empty!'     => array( 'Your bag is waiting for something you love.', 'حقيبتك في انتظار ما تحب.' ),
+			'Your cart is empty'                => array( 'Your bag is waiting for something you love.', 'حقيبتك في انتظار ما تحب.' ),
+			'Return to shop'                    => array( 'Explore Our Collections', 'استكشف مجموعاتنا' ),
+			'Add to cart: “%s”'            => array( 'Add to Bag: “%s”', 'أضف إلى الحقيبة: “%s”' ),
 			'Your cart'                         => array( 'Your Bag', 'حقيبة التسوق' ),
 		);
-		$data = array( '' => array( 'domain' => 'woocommerce' ) );
-		foreach ( $map as $source => $pair ) {
-			$data[ $source ] = array( kdar_t( $pair[0], $pair[1] ) );
-		}
+	$data = array();
+	foreach ( $map as $source => $pair ) {
+		$data[ $source ] = array( kdar_t( $pair[0], $pair[1] ) );
+	}
+	return $data;
+}
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		$data = array( '' => array( 'domain' => 'woocommerce' ) ) + kdar_browser_words();
 		wp_add_inline_script( 'wp-i18n', 'wp.i18n.setLocaleData(' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE ) . ',"woocommerce");', 'after' );
 	},
 	20
+);
+// The language pack's own browser translations are loaded after the line above and would win: put the document's words into them too.
+add_filter(
+	'load_script_translations',
+	function ( $translations, $file, $handle, $domain ) {
+		if ( 'woocommerce' !== $domain || is_admin() || ! $translations ) {
+			return $translations;
+		}
+		$json = json_decode( $translations, true );
+		if ( ! is_array( $json ) || ! isset( $json['locale_data'] ) ) {
+			return $translations;
+		}
+		foreach ( kdar_browser_words() as $source => $words ) {
+			$json['locale_data']['woocommerce'][ $source ] = $words;
+		}
+		return wp_json_encode( $json, JSON_UNESCAPED_UNICODE );
+	},
+	10,
+	4
 );
 
 /** Home page: the title and meta description from the document. The site stays noindex while the store is closed. */
@@ -203,7 +237,7 @@ add_filter(
 		if ( 'core/search' === ( $parsed_block['blockName'] ?? '' ) && false !== strpos( $parsed_block['attrs']['className'] ?? '', 'kdar-search' ) ) {
 			$parsed_block['attrs']['label']       = kdar_t( 'Search products', 'ابحث عن منتج' );
 			$parsed_block['attrs']['placeholder'] = kdar_t( 'Search products', 'ابحث عن منتج' );
-			$parsed_block['attrs']['buttonText']  = __( 'Search' );
+			$parsed_block['attrs']['buttonText']  = kdar_t( 'Search', 'بحث' );
 		}
 		return $parsed_block;
 	}
@@ -233,5 +267,20 @@ add_filter(
 			$content,
 			1
 		);
+	}
+);
+
+// The breadcrumb's first crumb and the search results line, in the site's language.
+add_filter(
+	'woocommerce_breadcrumb_defaults',
+	function ( $defaults ) {
+		$defaults['home'] = kdar_t( 'Home', 'الرئيسية' );
+		return $defaults;
+	}
+);
+add_filter(
+	'render_block_core/paragraph',
+	function ( $content ) {
+		return false !== strpos( $content, 'Products that match your search.' ) ? str_replace( 'Products that match your search.', kdar_e( 'Products that match your search.', 'منتجات تطابق بحثك.' ), $content ) : $content;
 	}
 );

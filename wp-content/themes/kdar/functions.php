@@ -27,7 +27,7 @@ add_filter(
 	function ( $content, $block ) {
 		if ( 'woocommerce/customer-account' === $block['blockName'] ) {
 			// Translated by WooCommerce on the Arabic site.
-			return preg_replace( '#(<span class="label">).*?(</span>)#s', '$1' . esc_html__( 'Account', 'woocommerce' ) . '$2', $content, 1 );
+			return preg_replace( '#(<span class="label">).*?(</span>)#s', '$1' . kdar_e( 'Account', 'الحساب' ) . '$2', $content, 1 );
 		}
 		if ( 'woocommerce/mini-cart' === $block['blockName'] ) {
 			$label = '<span class="kdar-cart-label">' . kdar_e( 'Bag', 'الحقيبة' ) . '</span>';
@@ -124,7 +124,7 @@ add_filter(
 					'label'         => kdar_t( 'Search products', 'ابحث عن منتج' ),
 					'showLabel'     => false,
 					'placeholder'   => kdar_t( 'Search products', 'ابحث عن منتج' ),
-					'buttonText'    => __( 'Search' ),
+					'buttonText'    => kdar_t( 'Search', 'بحث' ),
 					'buttonUseIcon' => true,
 					'query'         => array( 'post_type' => 'product' ),
 					'namespace'     => 'woocommerce/product-search',
