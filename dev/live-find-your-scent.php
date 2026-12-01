@@ -36,6 +36,8 @@ $kdar_backup = $kdar_dir . '/fys-page-' . gmdate( 'Ymd-His' ) . '.html';
 if ( false === file_put_contents( $kdar_backup, (string) $kdar_page->post_content ) ) {
 	WP_CLI::error( "Could not write the backup $kdar_backup; nothing was changed." );
 }
+// WP-CLI runs without a user, so the content filter (kses) would strip the pattern's <noscript> fallback.
+kses_remove_filters();
 $kdar_done = wp_update_post(
 	array(
 		'ID'           => $kdar_page->ID,
@@ -45,6 +47,12 @@ $kdar_done = wp_update_post(
 );
 if ( is_wp_error( $kdar_done ) ) {
 	WP_CLI::error( 'Could not update the page: ' . $kdar_done->get_error_message() . " (backup: $kdar_backup)" );
+}
+clean_post_cache( $kdar_page->ID );
+$kdar_saved = (string) get_post_field( 'post_content', $kdar_page->ID );
+if ( false === strpos( $kdar_saved, 'data-kdar-scent' ) || false === strpos( $kdar_saved, '<noscript>' ) ) {
+	wp_update_post( array( 'ID' => $kdar_page->ID, 'post_content' => wp_slash( (string) file_get_contents( $kdar_backup ) ) ) );
+	WP_CLI::error( "The saved page lost its advisor markup; the previous content was restored from $kdar_backup." );
 }
 WP_CLI::log( "page: replaced (backup: $kdar_backup)" );
 WP_CLI::success( 'Find Your Scent is in place.' );

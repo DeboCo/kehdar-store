@@ -15,6 +15,7 @@
 	var questions = {}; // mode => question list from the server
 	var state = fresh();
 	var busy = false;
+	var focusNext = null; // after a re-render: { option: id } | { heading: true } | { search: true } | { mode: m }
 
 	function fresh() {
 		return { v: 1, mode: 'quick', answers: {}, step: 0, shown: { questions: [], chat: [] }, chat: [], last: null };
@@ -122,12 +123,14 @@
 			modes.appendChild( el( 'button', {
 				type: 'button',
 				class: 'kdar-scent__mode',
+				'data-mode': m,
 				'aria-pressed': String( state.mode === m ),
 				text: m === 'quick' ? L.quick : L.complete,
 				onclick: function () {
 					if ( state.mode !== m ) {
 						state.mode = m;
 						state.last = null;
+						focusNext = { mode: m };
 						save();
 						render();
 					}
@@ -159,7 +162,19 @@
 		getQuestions( state.mode ).then( renderQuestion ).catch( showError );
 	}
 
-	function renderQuestion( list ) {
+	function activeQuestions( list ) {
+		if ( state.mode !== 'complete' ) {
+			return list;
+		}
+		var purpose = answered( 'Q-0002' ) ? state.answers[ 'Q-0002' ].value : null;
+		var level = answered( 'Q-0001' ) ? state.answers[ 'Q-0001' ].value : null;
+		return list.filter( function ( q ) {
+			return ! ( q.id === 'Q-0004' && purpose === 'A-00009' ) && ! ( q.id === 'Q-0022' && ( level === 'A-00001' || level === 'A-00002' ) );
+		} );
+	}
+
+	function renderQuestion( all ) {
+		var list = activeQuestions( all );
 		if ( state.step >= list.length ) {
 			state.step = list.length - 1;
 		}
@@ -171,12 +186,16 @@
 		card.appendChild( el( 'p', { class: 'kdar-scent__step', text: fmt( L.questionOf, state.step + 1, list.length ) } ) );
 		var bar = el( 'div', { class: 'kdar-scent__bar', 'aria-hidden': 'true' }, [ el( 'span', { style: 'width:' + Math.round( ( ( state.step + 1 ) / list.length ) * 100 ) + '%' } ) ] );
 		card.appendChild( bar );
-		card.appendChild( el( 'h2', { id: 'kdar-scent-q', class: 'kdar-scent__q', text: q.text } ) );
+		card.appendChild( el( 'h2', { id: 'kdar-scent-q', class: 'kdar-scent__q', tabindex: '-1', text: q.text } ) );
+		if ( answered( 'Q-0002' ) && state.answers[ 'Q-0002' ].value === 'A-00009' && q.id !== 'Q-0001' && q.id !== 'Q-0002' ) {
+			card.appendChild( el( 'p', { class: 'kdar-scent__hint', text: L.giftHint } ) );
+		}
 		card.appendChild( control( q ) );
 		var actions = el( 'div', { class: 'kdar-scent__actions' } );
 		if ( state.step > 0 ) {
 			actions.appendChild( el( 'button', { type: 'button', class: 'kdar-scent__link', text: L.back, onclick: function () {
 				state.step--;
+				focusNext = { heading: true };
 				save();
 				render();
 			} } ) );
@@ -199,6 +218,30 @@
 		}
 		stage.textContent = '';
 		stage.appendChild( card );
+		applyFocus( card );
+	}
+
+	function applyFocus( scope ) {
+		var want = focusNext;
+		focusNext = null;
+		if ( ! want ) {
+			return;
+		}
+		var target = null;
+		if ( want.option ) {
+			target = scope.querySelector( '[data-option="' + want.option + '"]' );
+		} else if ( want.search ) {
+			target = scope.querySelector( '.kdar-scent__search' );
+		} else if ( want.mode ) {
+			target = modes.querySelector( '[data-mode="' + want.mode + '"]' );
+		}
+		if ( want.heading || ! target ) {
+			target = scope.querySelector( 'h2' );
+			live.textContent = ( scope.querySelector( '.kdar-scent__step' ) || {} ).textContent || '';
+		}
+		if ( target ) {
+			target.focus();
+		}
 	}
 
 	function advance( list ) {
@@ -208,6 +251,7 @@
 			return;
 		}
 		state.step++;
+		focusNext = { heading: true };
 		save();
 		render();
 	}
@@ -224,7 +268,7 @@
 			var chips = el( 'div', { class: 'kdar-scent__chips' } );
 			q.options.forEach( function ( o ) {
 				var on = multi ? picked.indexOf( o.id ) !== -1 : picked === o.id;
-				chips.appendChild( el( 'button', { type: 'button', class: 'kdar-scent__chip', 'aria-pressed': String( on ), text: o.text, onclick: function () {
+				chips.appendChild( el( 'button', { type: 'button', class: 'kdar-scent__chip', 'data-option': o.id, 'aria-pressed': String( on ), text: o.text, onclick: function () {
 					if ( multi ) {
 						var i = picked.indexOf( o.id );
 						if ( i !== -1 ) {
@@ -236,6 +280,7 @@
 					} else {
 						setAnswer( q.id, picked === o.id ? null : o.id );
 					}
+					focusNext = { option: o.id };
 					render();
 				} } ) );
 			} );
@@ -260,6 +305,7 @@
 				picks.appendChild( el( 'button', { type: 'button', class: 'kdar-scent__chip', 'aria-pressed': 'true', 'aria-label': fmt( L.remove, byId[ v ] || v ), text: ( byId[ v ] || v ) + ' ×', onclick: function () {
 					chosen.splice( chosen.indexOf( v ), 1 );
 					setAnswer( q.id, single ? null : chosen.slice() );
+					focusNext = { search: true };
 					render();
 				} } ) );
 			} );
@@ -279,6 +325,7 @@
 						matches.appendChild( el( 'button', { type: 'button', class: 'kdar-scent__chip', text: o.text, onclick: function () {
 							chosen.push( o.id );
 							setAnswer( q.id, single ? o.id : chosen.slice() );
+							focusNext = { search: true };
 							render();
 						} } ) );
 					} );
@@ -332,6 +379,9 @@
 		} ).catch( function ( err ) {
 			busy = false;
 			showError( err );
+			if ( resume ) {
+				render();
+			}
 		} );
 	}
 

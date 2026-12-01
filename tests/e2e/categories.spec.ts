@@ -157,7 +157,7 @@ test.describe('teaser pages', () => {
     });
   }
 
-  test('/find-your-scent/ is the advisor: the document's lead line, questions, no "Coming soon"', async ({ page }) => {
+  test(`/find-your-scent/ is the advisor: the document's lead line, questions, no "Coming soon"`, async ({ page }) => {
     const res = await page.goto('/find-your-scent/');
     expect(res?.status()).toBe(200);
     await expect(page.locator('main h1')).toHaveText(lang() === 'ar' ? 'اكتشف عطرك' : 'Find Your Scent');

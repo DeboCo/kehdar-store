@@ -131,3 +131,39 @@ test('Add to Bag from a result opens the bag with 1 item', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('.wc-block-mini-cart__badge').first()).toHaveText('1');
 });
+
+// ---- Final review fixes ----
+test('review: choosing an option keeps focus on it, and Next moves focus to the new question', async ({ page }) => {
+  await open(page);
+  const chip = app(page).getByRole('button', { name: 'Work or university', exact: true });
+  await chip.focus();
+  await page.keyboard.press('Space');
+  await expect(chip).toHaveAttribute('aria-pressed', 'true');
+  await expect(app(page).getByRole('button', { name: 'Work or university', exact: true })).toBeFocused();
+  await app(page).getByRole('button', { name: 'Next', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(app(page)).toContainText('Question 2 of 5');
+  await expect(app(page).locator('h2.kdar-scent__q')).toBeFocused();
+});
+
+test('review: More detail skips the venue question for a gift and the notes question for beginners', async ({ page }) => {
+  await open(page);
+  await app(page).getByRole('button', { name: 'More detail', exact: true }).click();
+  await expect(app(page)).toContainText('Question 1 of 16');
+  await app(page).getByRole('button', { name: 'Gift', exact: true }).click();
+  await app(page).getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(app(page)).toContainText('Question 2 of 15');
+  await app(page).getByRole('button', { name: 'Beginner', exact: true }).click();
+  await app(page).getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(app(page)).toContainText('Question 3 of 14');
+  // From the third question on (the first two are about the buyer), as in the prototype.
+  await expect(app(page)).toContainText('the person you are buying for');
+});
+
+test('review: if resuming results fails, the questions and Start over are still there', async ({ page }) => {
+  await quickWork(page);
+  await page.route('**/kdar/v1/scent/match', (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"down"}' }));
+  await page.reload();
+  await expect(app(page).locator('.kdar-scent__question')).toBeVisible();
+  await expect(app(page).locator('.kdar-scent__error')).not.toBeEmpty();
+});

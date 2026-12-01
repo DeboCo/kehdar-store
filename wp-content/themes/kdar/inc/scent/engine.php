@@ -516,6 +516,7 @@ function kdar_scent_chat_aliases() {
 /** Prototype normalized(): casefold, strip marks and tatweel, unify alef / taa marbuta / alef maqsura, word tokens. */
 function kdar_scent_normalize( $text ) {
 	$text = mb_strtolower( (string) $text, 'UTF-8' );
+	$text = preg_replace( "/n['\x{2019}]t\b/u", ' not', $text ); // "don't" -> "do not", so the negation is seen
 	if ( class_exists( 'Normalizer' ) ) {
 		$text = (string) Normalizer::normalize( $text, Normalizer::FORM_KD );
 	}
@@ -548,16 +549,37 @@ function kdar_scent_positive_phrase( $text, $phrase ) {
 	return false;
 }
 
+/** Note ids that at least one profile lists (the prototype offers and searches only these). */
+function kdar_scent_used_notes() {
+	static $used = null;
+	if ( null === $used ) {
+		$used = array();
+		foreach ( kdar_scent_profiles() as $profile ) {
+			foreach ( kdar_scent_profile_notes( $profile ) as $id ) {
+				$used[ $id ] = true;
+			}
+		}
+	}
+	return $used;
+}
+
 /** Note search terms (normalized term => note ids), from the note labels plus the prototype's synonyms. */
 function kdar_scent_note_search() {
 	static $search = null;
 	if ( null === $search ) {
-		$search = array();
-		$labels = kdar_scent_note_labels();
+		$search  = array();
+		$labels  = array_intersect_key( kdar_scent_note_labels(), kdar_scent_used_notes() );
+		$aliases = array();
+		foreach ( kdar_scent_chat_aliases() as $terms ) {
+			foreach ( $terms as $term ) {
+				$aliases[ kdar_scent_normalize( $term ) ] = true;
+			}
+		}
 		foreach ( $labels as $id => $label ) {
 			foreach ( array_merge( array( $label['ar'] ?? '', $label['en'] ?? '' ), (array) ( $label['aliases_ar'] ?? array() ) ) as $name ) {
 				$term = kdar_scent_normalize( $name );
-				if ( mb_strlen( $term, 'UTF-8' ) >= 3 ) {
+				// A note named like an occasion or style word ("Date") must not turn "for a date" into a note filter.
+				if ( mb_strlen( $term, 'UTF-8' ) >= 3 && ! isset( $aliases[ $term ] ) ) {
 					$search[ $term ][ $id ] = true;
 				}
 			}
@@ -653,7 +675,8 @@ function kdar_scent_chat( array $previous, $message, array $shown, $lang ) {
 				: kdar_scent_ask( 'Are you going to the wedding as a guest, or choosing a scent for your own wedding?', array( 'As a wedding guest', 'Something elegant for a night out' ) );
 		}
 	}
-	if ( $prefs['excluded_notes'] ) {
+	$now = kdar_scent_prefs_from_text( array(), $message ); // earlier dislikes still filter; only a new one gets the reply
+	if ( $now['excluded_notes'] ) {
 		return $ar
 			? kdar_scent_ask( 'عندي النوتات المنشورة للعطور. لو عايز تتجنب مكوّن بعينه، محتاجين نراجع المكونات الكاملة قبل ترشيح عطر على الأساس ده.', array( 'رشّح لي عطر خفيف للشغل' ) )
 			: kdar_scent_ask( 'We only have the published notes of each perfume. To avoid a specific ingredient we would need the full ingredient list first, so we can\'t suggest on that basis yet.', array( 'A light scent for work' ) );
@@ -664,5 +687,8 @@ function kdar_scent_chat( array $previous, $message, array $shown, $lang ) {
 			: kdar_scent_ask( 'Let me narrow it down. Is it for work, an ordinary day, or an evening out?', array( 'A light scent for work', 'Something fresh for every day', 'A warm scent for a night out' ) );
 	}
 	unset( $prefs['signals'] );
+	// As in the prototype, a disliked note only ever draws the reply above: note absence cannot be verified from
+	// published notes, so an earlier dislike is not turned into a filter that could empty the follow-up.
+	$prefs['excluded_notes'] = array();
 	return kdar_scent_batch( $prefs, $shown, $lang );
 }

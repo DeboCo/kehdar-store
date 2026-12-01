@@ -206,3 +206,32 @@ test('chat: input limits are a 400', async ({ request }) => {
   expect((await chat(request, 'x'.repeat(2000))).status()).toBe(400);
   expect((await chat(request, 'fresh', ['a', 'b', 'c', 'd'])).status()).toBe(400);
 });
+
+// ---- Final review fixes ----
+test('review: chat "something for a date" returns results (the Date note does not hijack the occasion)', async ({ request }) => {
+  const r = await chatOk(request, 'something for a date');
+  expect(r.ask).toBeUndefined();
+  expect(r.products.length).toBeGreaterThan(0);
+});
+
+test('review: liked/disliked note choices only offer notes some perfume lists', async ({ request }) => {
+  const used = new Set(Object.values(profiles).flatMap((p) => [...p.notes.top, ...p.notes.heart, ...p.notes.base]));
+  const c = await (await request.get('/wp-json/kdar/v1/scent/questions?mode=complete')).json();
+  for (const id of ['Q-0022', 'Q-0023']) {
+    const q = c.questions.find((x: { id: string }) => x.id === id);
+    expect(q.options.length).toBeGreaterThan(0);
+    for (const o of q.options) expect(used.has(o.id), `${id} ${o.id}`).toBe(true);
+  }
+});
+
+test('review: "I don\'t like vanilla" is read as a dislike', async ({ request }) => {
+  const r = await chatOk(request, "I don't like vanilla");
+  expect(r.ask).toBeTruthy();
+  expect(r.products ?? []).toHaveLength(0);
+});
+
+test('review: the suggestion offered after a disliked note gives results', async ({ request }) => {
+  const r = await chatOk(request, 'A light scent for work', ['something with no vanilla']);
+  expect(r.ask).toBeUndefined();
+  expect(r.products.length).toBeGreaterThan(0);
+});

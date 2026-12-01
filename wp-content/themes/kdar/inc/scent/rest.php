@@ -68,7 +68,7 @@ function kdar_scent_product_choices() {
 /** Notes to pick liked / disliked ones from. */
 function kdar_scent_note_choices( $lang ) {
 	$out = array();
-	foreach ( kdar_scent_note_labels() as $id => $label ) {
+	foreach ( array_intersect_key( kdar_scent_note_labels(), kdar_scent_used_notes() ) as $id => $label ) {
 		$out[] = array(
 			'id'   => $id,
 			'text' => (string) ( $label[ $lang ] ?? $label['en'] ?? $id ),

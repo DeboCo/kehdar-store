@@ -22,6 +22,7 @@ function kdar_scent_labels() {
 		'next'         => $t( 'Next', 'التالي' ),
 		'showNow'      => $t( 'Show my results now', 'اعرض الترشيحات الآن' ),
 		'pickUpTo'     => $t( 'Pick up to %s', 'اختار لحد %s' ),
+		'giftHint'     => $t( 'Answer about the taste of the person you are buying for.', 'جاوب عن ذوق الشخص اللي هتجيب له الهدية.' ),
 		'search'       => $t( 'Type to search', 'اكتب للبحث' ),
 		'remove'       => $t( 'Remove %s', 'شيل %s' ),
 		'resultsTitle' => $t( 'Your scents', 'العطور الأقرب لطلبك' ),
