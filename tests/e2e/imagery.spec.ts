@@ -53,22 +53,24 @@ test('the House page banner shows the house image', async ({ page }) => {
   await expectServed(page, await img.getAttribute('src'), 'assets/images/banner-house.webp');
 });
 
-test('home story and the four tiles show their images, in order', async ({ page }) => {
+test('home K.SCENT intro shows the closed box; the perfumes tile shows its banner; the other tiles keep the pattern', async ({ page }) => {
   await page.goto('/');
-  const story = page.locator(`.kdar-split ${IMG}`);
-  await expect(story).toHaveCount(1);
-  await expectServed(page, await story.getAttribute('src'), 'assets/images/story.webp');
-  await expect(page.locator('.kdar-split').getByText('Photo goes here')).toBeHidden();
-  const tiles = page.locator(`.kdar-details__media ${IMG}`);
+  const box = page.locator(`.kdar-ksent ${IMG}`);
+  await expect(box).toHaveCount(1);
+  await expectServed(page, await box.getAttribute('src'), 'assets/images/next-gifts.webp');
+  await expect(page.locator('.kdar-ksent').getByText('Photo goes here')).toBeHidden();
+  const tiles = page.locator('.kdar-tile');
   await expect(tiles).toHaveCount(4);
-  const names = ['tile-glass', 'tile-gold', 'tile-paper', 'tile-petals'];
-  for (let i = 0; i < 4; i++) await expectServed(page, await tiles.nth(i).getAttribute('src'), `assets/images/${names[i]}.webp`);
-  await expect(page.locator('.kdar-details .kdar-slot__sign:visible')).toHaveCount(0);
+  await expectServed(page, await tiles.nth(0).locator(IMG).getAttribute('src'), 'assets/images/banner-perfumes.webp');
+  for (const i of [1, 2, 3]) {
+    await expect(tiles.nth(i).locator(IMG)).toHaveCount(0);
+    await expect(tiles.nth(i).locator('.kdar-tile__art')).toHaveCount(1);
+  }
 });
 
 test('mood images are decorative (alt="")', async ({ page }) => {
   const cases: Array<[string, string]> = [
-    ['/', `.kdar-hero ${IMG}, .kdar-split ${IMG}, .kdar-details__media ${IMG}`],
+    ['/', `.kdar-hero ${IMG}, .kdar-split ${IMG}, .kdar-tile ${IMG}`],
     ['/product-category/perfumes/', `.kdar-banner ${IMG}`],
     [HOUSE, `.kdar-banner ${IMG}`],
   ];
@@ -110,8 +112,8 @@ test('below-the-fold images are lazy; hero and banner images are not, and have f
   expect(await hero.getAttribute('loading')).not.toBe('lazy');
   await expect(hero).toHaveAttribute('width', '2400');
   await expect(hero).toHaveAttribute('height', '1029');
-  const below = page.locator(`.kdar-split ${IMG}, .kdar-details__media ${IMG}`);
-  expect(await below.count()).toBe(5);
+  const below = page.locator(`.kdar-split ${IMG}, .kdar-tile ${IMG}`);
+  expect(await below.count()).toBe(2);
   for (const l of await below.evaluateAll((els) => els.map((e) => e.getAttribute('loading')))) expect(l).toBe('lazy');
 
   for (const path of ['/product-category/perfumes/', HOUSE]) {

@@ -9,5 +9,5 @@
 
 ?>
 <!-- wp:paragraph {"className":"kdar-draft-notice"} -->
-<p class="kdar-draft-notice"><?php echo esc_html_x( 'Draft for K.DAR to review', 'draft notice', 'kdar' ); ?></p>
+<p class="kdar-draft-notice"><?php echo kdar_e( 'Draft for K.DAR to review', 'مسودة لمراجعة K.DAR' ); ?></p>
 <!-- /wp:paragraph -->

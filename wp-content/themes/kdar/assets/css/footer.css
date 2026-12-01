@@ -1,24 +1,6 @@
-/* K.DAR footer and newsletter band. Logical properties so RTL mirrors by itself. */
+/* K.DAR footer. Logical properties so RTL mirrors by itself. */
 
-.wp-block-template-part:has(> .kdar-newsletter) { margin-block-start: 0; }
-
-.kdar-newsletter,
 .kdar-footer { margin-block: 0; }
-
-.kdar-newsletter {
-	display: grid;
-	grid-template-columns: minmax(0, 32rem) auto 1fr;
-	align-items: center;
-	gap: 32px;
-	padding-block: 28px;
-	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
-	border-block: 1px solid var(--wp--preset--color--line);
-	background: var(--wp--preset--color--paper);
-	color: var(--wp--preset--color--ink);
-}
-.kdar-newsletter > * { margin: 0; }
-.kdar-newsletter__text { font-size: 13px; font-weight: 500; letter-spacing: 0.02em; }
-:root[dir="rtl"] .kdar-newsletter__text { letter-spacing: 0; }
 
 .kdar-btn-ink .wp-block-button__link {
 	display: inline-flex;
@@ -35,22 +17,9 @@
 	text-decoration: none;
 }
 :root[dir="rtl"] .kdar-btn-ink .wp-block-button__link { letter-spacing: 0; }
-/* "Sign up" is not live yet: no hover change, announced as unavailable (aria-disabled). */
-.kdar-btn-ink button.wp-block-button__link { border: 0; font-family: inherit; cursor: default; }
-.kdar-btn-ink button.wp-block-button__link:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
-
-.kdar-newsletter__cta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-.kdar-newsletter__cta .wp-block-buttons { margin: 0; }
-.kdar-social { display: flex; justify-content: flex-end; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
-.kdar-social p { margin: 0; margin-inline-end: 12px; }
-.kdar-social-links { gap: 6px; margin: 0; padding: 0; }
-.kdar-social-links.is-style-logos-only .wp-social-link a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; }
-.kdar-social-links .wp-social-link,
-.kdar-social-links .wp-social-link a { color: var(--wp--preset--color--ink) !important; background: none; }
-.kdar-social-links .wp-social-link a:hover { color: var(--wp--preset--color--accent) !important; }
-.kdar-social-links .wp-social-link svg { width: 18px; height: 18px; }
 
 .kdar-footer {
+	border-block-start: 1px solid var(--wp--preset--color--line);
 	background: var(--wp--preset--color--paper);
 	color: var(--wp--preset--color--text);
 	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
@@ -58,6 +27,7 @@
 .kdar-footer__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; padding-block: 48px; }
 .kdar-footer__grid > * { margin: 0; }
 .kdar-footer-logo { display: block; width: 120px; height: auto; }
+.kdar-footer-tagline { margin: 16px 0 0; font-size: 14px; font-weight: 500; color: var(--wp--preset--color--ink); }
 .kdar-footer-heading { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--wp--preset--color--ink); }
 :root[dir="rtl"] .kdar-footer-heading { letter-spacing: 0; }
 .kdar-footer-links { margin: 0; padding: 0; list-style: none; font-size: 13px; }
@@ -67,13 +37,8 @@
 
 .kdar-footer__base { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding-block: 24px 40px; font-size: 12px; color: var(--wp--preset--color--muted); }
 .kdar-footer__base p { margin: 0; }
-.kdar-payments { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-.kdar-payment-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.kdar-payment-list li { padding: 4px 8px; border: 1px solid var(--wp--preset--color--border); font-size: 11px; font-weight: 600; color: var(--wp--preset--color--ink); }
 
 @media (max-width: 960px) {
-	.kdar-newsletter { grid-template-columns: 1fr; gap: 16px; }
-	.kdar-social { justify-content: flex-start; }
 	.kdar-footer__grid { grid-template-columns: repeat(2, 1fr); padding-block: 32px; }
 	.kdar-footer-brand { grid-column: 1 / -1; }
 }

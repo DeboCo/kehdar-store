@@ -1,4 +1,4 @@
-/* K.DAR home page: hero, media slots, carousel, shop grid, editorial split, details tiles.
+/* K.DAR home page: hero, collection tiles, media slots, carousel, split, teaser bands, heritage strip.
    Logical properties so RTL mirrors by itself. Fades and masks apply only to the pattern art layers,
    which never hold a logo. */
 
@@ -181,27 +181,89 @@
 .kdar-split__copy p { margin-block: 0 26px; font-size: 16px; }
 .kdar-split__copy .kdar-draft-notice { margin-block-end: 0; }
 
-/* ---- Details tiles ---- */
-.kdar-details {
-	margin-block: 0;
-	padding-block: var(--wp--preset--spacing--section);
-	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
-	max-width: none;
+/* ---- Section heading row (title and "Explore the Collection") ---- */
+.kdar-section__head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-block-end: 40px; }
+.kdar-section__head > * { margin-block: 0; }
+.kdar-section__head .kdar-section__title { margin-block-end: 0 !important; }
+.kdar-section__more { font-size: 14px; font-weight: 600; }
+.kdar-section__more a { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
+
+/* ---- Explore our world: four collection tiles ---- */
+.kdar-collections__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.kdar-collections__grid > * { margin: 0; }
+.kdar-tile.kdar-tile {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	min-height: clamp(240px, 27vw, 420px);
+	margin: 0;
+	padding: 24px;
+	background: var(--wp--preset--color--stage);
+	color: var(--wp--preset--color--ink);
 }
-.kdar-details > * { max-width: none; }
-.kdar-details > h2 { margin-block: 0 40px; font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 600; max-width: none; }
-.kdar-details__grid { gap: 32px; margin-block: 0 32px; }
-.kdar-details__tile { align-items: center; text-align: center; height: 100%; }
-.kdar-details__media.kdar-details__media { width: 100%; aspect-ratio: 4 / 3 !important; margin-block-end: 24px; }
-.kdar-details__tile h3 { margin-block: 0 10px; font-size: 15px; font-weight: 600; }
-.kdar-details__tile p { max-width: 18rem; margin-block: 0; font-size: 14px; }
-.kdar-details > .kdar-draft-notice { display: block; width: fit-content; margin-inline: auto; }
+.kdar-tile--photo { color: var(--wp--preset--color--on-ink); }
+.kdar-tile .wp-block-cover__image-background { z-index: 0; transition: transform 0.4s; }
+.kdar-tile > .wp-block-cover__background { z-index: 1; }
+.kdar-tile .wp-block-cover__inner-container { position: relative; z-index: 2; width: 100%; }
+.kdar-tile__art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.kdar-tile__art::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--wp--preset--color--ink);
+	opacity: 0.07;
+	-webkit-mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
+	mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
+}
+.kdar-tile:has(.wp-block-cover__image-background) .kdar-tile__art { display: none; }
+.kdar-tile__title { margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 600; color: inherit; }
+.kdar-tile__title a { color: inherit; text-decoration: none; }
+/* The whole tile is the link. */
+.kdar-tile__title a::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+.kdar-tile:hover .kdar-tile__title a,
+.kdar-tile__title a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: var(--wp--preset--color--accent-light); }
+.kdar-tile__title a:focus-visible { outline: none; }
+.kdar-tile:has(a:focus-visible) { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+	.kdar-tile:hover .wp-block-cover__image-background { transform: scale(1.03); }
+}
+
+/* ---- K.SCENT intro: the split with its closed-box picture ---- */
+.kdar-ksent { padding-block: var(--wp--preset--spacing--section); }
+
+/* ---- Teaser bands (K.INTELLIGENCE dark, personalization light) ---- */
+.kdar-band {
+	margin-block: 0;
+	padding-block: clamp(48px, 6vw, 88px);
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	text-align: center;
+}
+.kdar-band--ink { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--on-ink); }
+.kdar-band--stage { background: var(--wp--preset--color--stage); color: var(--wp--preset--color--ink); }
+.kdar-band > * { max-width: 40rem; margin-inline: auto; }
+.kdar-band__title { margin-block: 0 14px; font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 600; color: inherit; }
+.kdar-band__text { margin-block: 0 28px; font-size: 17px; unicode-bidi: plaintext; }
+.kdar-band .wp-block-buttons { margin: 0; }
+
+/* ---- Heritage strip ---- */
+.kdar-heritage {
+	margin-block: 0;
+	padding-block: 36px;
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	border-block-start: 1px solid var(--wp--preset--color--line);
+	text-align: center;
+}
+.kdar-heritage > * { margin-block: 0; }
+.kdar-heritage__text { font-size: 17px; font-weight: 500; color: var(--wp--preset--color--ink); unicode-bidi: plaintext; }
+.kdar-heritage__link { margin-block-start: 8px; font-size: 14px; font-weight: 600; }
+.kdar-heritage__link a { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
 
 /* ---- Tablet and phone ---- */
 @media (max-width: 960px) {
 	.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: calc((100% - 32px) / 2); }
 	.kdar-shop-grid .wc-block-product-template.wc-block-product-template { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.kdar-hero { min-height: 480px; }
+	.kdar-collections__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
 @media (max-width: 600px) {
 	.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: 78%; gap: 16px; }

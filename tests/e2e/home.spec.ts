@@ -1,12 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-test('hero buttons link correctly', async ({ page }) => {
+test('hero buttons link correctly', async ({ page }, info) => {
+  const ar = info.project.name === 'ar';
   await page.goto('/');
   const hero = page.locator('.kdar-hero');
   await expect(hero).toHaveCount(1);
-  await expect(hero.getByRole('heading', { level: 1 })).not.toBeEmpty();
-  await expect(hero.getByRole('link', { name: 'Shop now', exact: true })).toHaveAttribute('href', /\/shop\/$/);
-  await expect(hero.getByRole('link', { name: 'Our story', exact: true })).toHaveAttribute('href', /\/the-story-of-k-dar\/$/);
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(ar ? 'دار لكل ما يشبهك.' : 'A House of Endless Possibilities.');
+  await expect(hero.getByRole('link', { name: ar ? 'تسوّق الآن' : 'Shop Now', exact: true })).toHaveAttribute('href', /\/shop\/$/);
+  await expect(hero.getByRole('link', { name: ar ? 'اكتشف عطرك' : 'Find Your Scent', exact: true })).toHaveAttribute('href', /\/find-your-scent\/$/);
 });
 
 test('hero keeps the brand pattern layer (hidden behind its image), never a logo', async ({ page }) => {
@@ -19,37 +20,26 @@ test('hero keeps the brand pattern layer (hidden behind its image), never a logo
   expect(text).not.toContain('oud'); // no invented product copy
 });
 
-test('new & notable shows the six sample products', async ({ page }) => {
+test('featured shows the six sample products under "Discover Our Creations"', async ({ page }, info) => {
+  const ar = info.project.name === 'ar';
   await page.goto('/');
   const section = page.locator('#notable');
-  await expect(section.getByRole('heading', { name: 'New & notable' })).toBeVisible();
+  await expect(section.getByRole('heading', { name: ar ? 'اكتشف إبداعاتنا' : 'Discover Our Creations' })).toBeVisible();
+  await expect(section.getByRole('link', { name: ar ? 'استكشف المجموعة' : 'Explore the Collection' })).toHaveAttribute('href', /\/shop\/$/);
   await expect(section.locator('.wc-block-product')).toHaveCount(6);
   // The carousel is driven by the "new" tag: every card carries it, so a missing tag cannot show all products.
   await expect(section.locator('.wc-block-product:not(.product_tag-new)')).toHaveCount(0);
 });
 
-test('#shop anchor exists and lists products', async ({ page }) => {
-  await page.goto('/#shop');
-  const shop = page.locator('#shop');
-  await expect(shop).toHaveCount(1);
-  expect(await shop.locator('.wc-block-product').count()).toBeGreaterThanOrEqual(6);
-  await expect(shop.locator('.wc-block-product').first()).toBeVisible();
-});
-
-test('editorial split and details tiles carry their images and the draft notice', async ({ page }) => {
+test('the old placeholder sections and the home shop grid are gone', async ({ page }) => {
   await page.goto('/');
-  const split = page.locator('.kdar-split').first();
-  await expect(split.getByText('Photo goes here')).toBeHidden();
-  await expect(split.getByText('Draft for K.DAR to review')).toBeVisible();
-  const tiles = page.locator('.kdar-details');
-  await expect(tiles.locator('.kdar-details__tile')).toHaveCount(4);
-  await expect(tiles.getByText('Draft for K.DAR to review')).toBeVisible();
+  await expect(page.locator('.kdar-details, #shop, #newsletter, .kdar-draft-notice')).toHaveCount(0);
 });
 
-test('order: hero, notable, shop, split, details, newsletter', async ({ page }) => {
+test('order: hero, explore, featured, K.SCENT, K.INTELLIGENCE, personalization, heritage', async ({ page }) => {
   await page.goto('/');
   const ys: number[] = [];
-  for (const sel of ['.kdar-hero', '#notable', '#shop', '.kdar-split', '.kdar-details', '#newsletter']) {
+  for (const sel of ['.kdar-hero', '#collections', '#notable', '.kdar-ksent', '.kdar-band--ink', '.kdar-band--stage', '.kdar-heritage']) {
     const b = await page.locator(sel).first().boundingBox();
     expect(b, sel).not.toBeNull();
     ys.push(b!.y);
@@ -61,7 +51,7 @@ for (const width of [390, 768, 1440]) {
   test(`no horizontal scroll at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.locator('#shop .wc-block-product').first()).toBeVisible();
+    await expect(page.locator('#notable .wc-block-product').first()).toBeVisible();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(0);
   });

@@ -1,41 +1,31 @@
 import { test, expect } from '@playwright/test';
 
-test('newsletter band has the #newsletter anchor on the home page', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#newsletter')).toHaveCount(1);
-  // Sign up is not live yet: it is a visible button look with no link, next to the draft notice.
-  await expect(page.locator('#newsletter .wp-block-button__link')).toHaveText('Sign up');
-  await expect(page.locator('#newsletter .wp-block-button__link')).not.toHaveAttribute('href', /.+/);
-  await expect(page.locator('#newsletter button.wp-block-button__link')).toHaveAttribute('aria-disabled', 'true');
-  await expect(page.locator('#newsletter button.wp-block-button__link')).toHaveAccessibleDescription('Draft for K.DAR to review');
-  await expect(page.locator('#newsletter').getByText('Draft for K.DAR to review')).toBeVisible();
-  for (const name of ['Instagram', 'Facebook', 'X', 'TikTok']) {
-    await expect(page.locator('#newsletter').getByRole('link', { name, exact: true })).toBeVisible();
-  }
-});
+const FOOTER_LINKS: Array<[string, string, string]> = [
+  ['Contact Us', 'تواصل معنا', '/contact-us/'],
+  ['Visit Us', 'زرنا', '/visit-us/'],
+  ['FAQs', 'الأسئلة الشائعة', '/faqs/'],
+  ['Shipping & Delivery', 'الشحن والتوصيل', '/shipping-delivery/'],
+  ['Returns & Exchanges', 'الاسترجاع والاستبدال', '/returns-exchanges/'],
+  ['Privacy Policy', 'سياسة الخصوصية', '/privacy-policy/'],
+  ['Terms & Conditions', 'الشروط والأحكام', '/terms-conditions/'],
+];
 
-test('footer has three link columns', async ({ page }) => {
+test('footer has the short line and exactly the seven document links, in order', async ({ page }, info) => {
+  const ar = info.project.name === 'ar';
   await page.goto('/');
-  const footer = page.locator('footer.wp-block-template-part, footer').last();
-  const cols: Record<string, string[]> = {
-    'Help and information': ['Contact us', 'Help centre', 'Returns policy', 'Delivery information', 'Online benefits'],
-    'The company': ['The story of K.DAR', 'Store locator', 'Careers'],
-    'Terms and conditions': ['Privacy policy', 'User content terms', 'Cookies policy', 'Terms of sale'],
-  };
-  for (const [heading, links] of Object.entries(cols)) {
-    await expect(footer.getByRole('heading', { name: heading, exact: true })).toHaveCount(1);
-    const col = footer.locator('.kdar-footer-col', { has: page.getByRole('heading', { name: heading, exact: true }) });
-    for (const l of links) await expect(col.getByRole('link', { name: l, exact: true })).toHaveCount(1);
-  }
+  const footer = page.locator('footer').last();
+  await expect(footer.locator('.kdar-footer-tagline')).toHaveText(ar ? 'العطور. الجمال. التفرد.' : 'Fragrance. Beauty. Individuality.');
+  const links = footer.locator('.kdar-footer-links a');
+  await expect(links).toHaveCount(7);
+  expect((await links.allTextContents()).map((t) => t.trim())).toEqual(FOOTER_LINKS.map((l) => (ar ? l[1] : l[0])));
+  const hrefs = await links.evaluateAll((els) => els.map((e) => new URL((e as HTMLAnchorElement).href).pathname));
+  expect(hrefs).toEqual(FOOTER_LINKS.map((l) => l[2]));
   await expect(footer.getByText('© 2026 K.DAR')).toBeVisible();
 });
 
-test('payment row shows only cash on delivery', async ({ page }) => {
+test('footer has no newsletter sign-up, social placeholders or payment row', async ({ page }) => {
   await page.goto('/');
-  const pay = page.locator('.kdar-payments');
-  await expect(pay).toContainText('Cash on delivery');
-  const text = (await pay.innerText()).toLowerCase();
-  for (const bad of ['visa', 'mastercard', 'meeza', 'fawry', 'valu']) expect(text).not.toContain(bad);
+  await expect(page.locator('footer').last().locator('.kdar-newsletter, .kdar-social, .kdar-payments, button')).toHaveCount(0);
 });
 
 for (const path of ['/', '/shop/']) {

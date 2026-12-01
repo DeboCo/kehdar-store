@@ -4,7 +4,7 @@
  * Slug: kdar/home-notable
  * Inserter: no
  *
- * Products tagged "new", as a row that scrolls with dots (assets/js/carousel.js).
+ * The featured creations ("Discover Our Creations"): products tagged "new", as a row that scrolls with dots (assets/js/carousel.js).
  *
  * @package kdar
  */
@@ -17,9 +17,15 @@ if ( '' === $kdar_tax ) {
 }
 ?>
 <!-- wp:group {"anchor":"notable","tagName":"section","className":"kdar-section kdar-notable"} -->
-<section id="notable" class="wp-block-group kdar-section kdar-notable"><!-- wp:heading {"textColor":"ink","className":"kdar-section__title"} -->
-<h2 class="wp-block-heading kdar-section__title has-ink-color has-text-color"><?php echo esc_html_x( 'New & notable', 'home section heading', 'kdar' ); ?></h2>
+<section id="notable" class="wp-block-group kdar-section kdar-notable"><!-- wp:group {"className":"kdar-section__head","layout":{"type":"default"}} -->
+<div class="wp-block-group kdar-section__head"><!-- wp:heading {"textColor":"ink","className":"kdar-section__title"} -->
+<h2 class="wp-block-heading kdar-section__title has-ink-color has-text-color"><?php echo kdar_e( 'Discover Our Creations', 'اكتشف إبداعاتنا' ); ?></h2>
 <!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"kdar-section__more"} -->
+<p class="kdar-section__more"><a href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php echo kdar_e( 'Explore the Collection', 'استكشف المجموعة' ); ?></a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
 
 <!-- wp:woocommerce/product-collection {"queryId":1,"query":{"perPage":12,"pages":0,"offset":0,"postType":"product","order":"desc","orderBy":"date","search":"","exclude":[],"inherit":false,"taxQuery":<?php echo $kdar_tax; // phpcs:ignore WordPress.Security.EscapeOutput ?>,"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"className":"kdar-carousel"} -->
 <div class="wp-block-woocommerce-product-collection kdar-carousel"><!-- wp:woocommerce/product-template -->

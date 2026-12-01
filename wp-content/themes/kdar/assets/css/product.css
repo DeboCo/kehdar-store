@@ -180,7 +180,11 @@
 .kdar-accordion > :not(summary):last-child { margin-block-end: 20px; }
 .kdar-accordion p { margin-block: 0 12px; }
 .kdar-accordion .kdar-product__desc > * { margin-block: 0 12px; }
-.kdar-accordion .kdar-draft-notice { margin-block-end: 0; }
+.kdar-accordion__body > :last-child { margin-block-end: 20px; }
+.kdar-product__notes { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; }
+.kdar-product__notes dt { font-weight: 600; color: var(--wp--preset--color--ink); }
+.kdar-product__notes dd { margin: 0; }
+.kdar-related { margin-block-start: clamp(32px, 4vw, 56px); padding-inline: 0; }
 
 @media (max-width: 960px) {
 	.kdar-product__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }

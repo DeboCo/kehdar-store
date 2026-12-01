@@ -64,9 +64,10 @@ function kdar_shop_filters_markup( $with_sort ) {
 		if ( ! $id ) {
 			return '';
 		}
-		$obj = wc_get_attribute( $id );
+		$obj    = wc_get_attribute( $id );
+		$labels = kdar_filter_labels();
 		return kdar_filter_dropdown(
-			$obj ? $obj->name : $slug,
+			isset( $labels[ $slug ] ) ? kdar_t( $labels[ $slug ][0], $labels[ $slug ][1] ) : ( $obj ? $obj->name : $slug ),
 			'<!-- wp:woocommerce/product-filter-attribute {"attributeId":' . $id . '} -->' . "\n"
 			. '<div class="wp-block-woocommerce-product-filter-attribute">' . kdar_filter_list_markup() . '</div>' . "\n"
 			. '<!-- /wp:woocommerce/product-filter-attribute -->'
@@ -74,37 +75,32 @@ function kdar_shop_filters_markup( $with_sort ) {
 	};
 
 	$dropdowns .= kdar_filter_dropdown(
-		__( 'Category', 'woocommerce' ),
-		'<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"product_cat"} -->' . "
-"
-		. '<div class="wp-block-woocommerce-product-filter-taxonomy">' . kdar_filter_list_markup() . '</div>' . "
-"
+		kdar_t( 'Category', 'الفئة' ),
+		'<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"product_cat"} -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filter-taxonomy">' . kdar_filter_list_markup() . '</div>' . "\n"
 		. '<!-- /wp:woocommerce/product-filter-taxonomy -->'
 	);
 	$dropdowns .= $attribute( 'fragrance-family' );
 	$dropdowns .= $attribute( 'occasion' );
 	$dropdowns .= $attribute( 'size' );
 	$dropdowns .= kdar_filter_dropdown(
-		__( 'Price', 'woocommerce' ),
-		'<!-- wp:woocommerce/product-filter-price -->' . "
-"
+		kdar_t( 'Price', 'السعر' ),
+		'<!-- wp:woocommerce/product-filter-price -->' . "\n"
 		. '<div class="wp-block-woocommerce-product-filter-price">'
-		. '<!-- wp:woocommerce/product-filter-price-slider -->' . "
-"
-		. '<div class="wp-block-woocommerce-product-filter-price-slider wc-block-product-filter-price-slider"></div>' . "
-"
-		. '<!-- /wp:woocommerce/product-filter-price-slider --></div>' . "
-"
+		. '<!-- wp:woocommerce/product-filter-price-slider -->' . "\n"
+		. '<div class="wp-block-woocommerce-product-filter-price-slider wc-block-product-filter-price-slider"></div>' . "\n"
+		. '<!-- /wp:woocommerce/product-filter-price-slider --></div>' . "\n"
 		. '<!-- /wp:woocommerce/product-filter-price -->'
 	);
 
 	$sort = $with_sort ? '<!-- wp:woocommerce/catalog-sorting /-->' : '';
 
-	$title = esc_html_x( 'Filters', 'shop filter panel title', 'kdar' );
-	$done  = esc_html_x( 'Show results', 'shop filter panel button', 'kdar' );
-	$open  = esc_html_x( 'Filter', 'shop filter button', 'kdar' );
-	$close = esc_attr_x( 'Close filters', 'shop filter panel close', 'kdar' );
-	$clear = esc_html__( 'Clear all', 'woocommerce' );
+	// No wording in the document for these panel controls: English from the theme, Arabic from the document's own words where it has them.
+	$title = kdar_e( 'Filters', 'التصفية' );
+	$done  = kdar_e( 'Show results', 'عرض النتائج' );
+	$open  = kdar_e( 'Filter', 'تصفية' );
+	$close = kdar_attr( 'Close filters', 'إغلاق التصفية' );
+	$clear = kdar_e( 'Clear all', 'مسح الكل' );
 
 	$count = $with_sort ? '<!-- wp:woocommerce/product-results-count /-->' : '';
 
@@ -141,7 +137,7 @@ function kdar_shop_filters_markup( $with_sort ) {
 
 /**
  * Product cards: the brand placeholder in place of WooCommerce's grey picture, a fragrance-family tag on the
- * image slot, and a "Sold out" label instead of an add-to-cart or read-more link.
+ * image slot, and an "Out of Stock" label instead of an add-to-cart or read-more link.
  */
 add_filter(
 	'render_block_woocommerce/product-image',
@@ -191,7 +187,7 @@ add_filter(
 		if ( ! $product || $product->is_in_stock() ) {
 			return $content;
 		}
-		return '<div class="wp-block-button wc-block-components-product-button kdar-soldout"><button type="button" class="wp-block-button__link wp-element-button" disabled aria-disabled="true">' . esc_html_x( 'Sold out', 'product card', 'kdar' ) . '</button></div>';
+		return '<div class="wp-block-button wc-block-components-product-button kdar-soldout"><button type="button" class="wp-block-button__link wp-element-button" disabled aria-disabled="true">' . kdar_e( 'Out of Stock', 'غير متوفر' ) . '</button></div>';
 	},
 	10,
 	3

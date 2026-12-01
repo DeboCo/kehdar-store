@@ -75,7 +75,7 @@ foreach ( $kdar_sections as $kdar_term ) :
 <!-- wp:paragraph {"className":"kdar-cat-section__more"} -->
 <p class="kdar-cat-section__more"><a href="<?php echo esc_url( $kdar_link ); ?>"><?php
 	/* translators: %s: product category name */
-	echo esc_html( sprintf( _x( 'View all %s', 'shop section link', 'kdar' ), $kdar_term->name ) );
+	echo esc_html( sprintf( kdar_t( 'View all %s', 'عرض كل %s' ), $kdar_term->name ) );
 ?></a></p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->

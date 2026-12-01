@@ -46,16 +46,15 @@ test.describe('desktop', () => {
   test('desktop: utility bar, menu and promo strip are present', async ({ page }, info) => {
     await page.goto('/');
     await expect(page.locator('.kdar-utility .kdar-lang-slot')).toBeVisible();
-    await expect(page.locator('.kdar-utility').getByText('Store locator')).toBeVisible();
+    await expect(page.locator('.kdar-utility').getByText(info.project.name === 'ar' ? 'زرنا' : 'Visit Us')).toBeVisible();
     await expect(page.locator('nav.kdar-menu-desktop')).toBeVisible();
-    await expect(page.locator('.kdar-promo')).toContainText('Free delivery across Egypt');
-    await expect(page.locator('.kdar-promo').getByRole('link', { name: /newsletter/ })).toHaveAttribute('href', '#newsletter');
-    await expect(page.locator('.kdar-promo svg')).toHaveCount(2);
+    // The offer bar appears only for a real offer: with no staff message it renders nothing.
+    await expect(page.locator('.kdar-promo')).toHaveCount(0);
     const account = page.locator('.kdar-header .wp-block-woocommerce-customer-account');
     await expect(account).not.toContainText('Login');
     if (info.project.name === 'en') await expect(account).toContainText('Account');
     await expect(page.locator('.kdar-utility .kdar-lang-slot a')).toHaveAttribute('lang', info.project.name === 'en' ? 'ar' : 'en');
-    await expect(page.locator('.kdar-header .kdar-cart-label')).toBeVisible();
+    await expect(page.locator('.kdar-header .kdar-cart-label')).toHaveText(info.project.name === 'ar' ? 'الحقيبة' : 'Bag');
     await expect(page.locator('.kdar-mark')).toBeHidden();
   });
 
@@ -180,10 +179,8 @@ test.describe('phone', () => {
     expect(xs).toEqual(sorted);
   });
 
-  test('phone: one promo line and menu opens with search first', async ({ page }, info) => {
+  test('phone: menu opens with search first', async ({ page }, info) => {
     await page.goto('/');
-    const promos = page.locator('.kdar-promo p:visible');
-    await expect(promos).toHaveCount(1);
     await page.locator('.kdar-menu .wp-block-navigation__responsive-container-open').click();
     const overlay = page.locator('.kdar-menu .wp-block-navigation__responsive-container.is-menu-open');
     for (const label of MENU[info.project.name as 'en' | 'ar']) await expect(overlay.getByRole('link', { name: label, exact: true })).toBeVisible();

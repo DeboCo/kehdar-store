@@ -3,7 +3,8 @@ import { test, expect as baseExpect, Page, Locator } from '@playwright/test';
 // Playground's PHP is slow: cart and checkout calls take a few seconds.
 const expect = baseExpect.configure({ timeout: 25_000 });
 
-const ADD = /add to cart|إضافة إلى/i;
+const ADD = /add to bag|أضف إلى الحقيبة/i;
+const EXPLORE = /^(explore our collections|استكشف مجموعاتنا)$/i;
 const SIMPLE = '/product/sample-perfume-simple/';
 const VARIABLE = '/product/sample-perfume-variable/';
 
@@ -65,7 +66,7 @@ test('variable product: choosing a size updates the price', async ({ page }) => 
   await expect(fifty).toHaveAttribute('aria-checked', 'true');
 });
 
-test('product page layout: slot left, category, name, price, quantity, add to cart, accordion', async ({ page }) => {
+test('product page layout: slot left, category, name, price, quantity, add to bag', async ({ page }) => {
   await page.goto(SIMPLE);
   const media = page.locator('.kdar-product__media');
   const info = page.locator('.kdar-product__info');
@@ -81,26 +82,8 @@ test('product page layout: slot left, category, name, price, quantity, add to ca
   await expect(info.locator('.wc-block-components-product-price')).toContainText(/1[,٬]?200/);
   await expect(info.getByRole('spinbutton')).toBeVisible();
   await expect(info.getByRole('button', { name: ADD })).toBeVisible();
-  const heads = await info.locator('.kdar-accordion > summary').allTextContents();
-  expect(heads.map((h) => h.trim())).toEqual(['Description', 'Ingredients', 'Delivery and returns']);
-});
-
-test('accordion: opens and closes with the keyboard, placeholders carry the draft notice', async ({ page }) => {
-  await page.goto(SIMPLE);
-  const items = page.locator('.kdar-product__info .kdar-accordion');
-  const ingredients = items.nth(1);
-  const delivery = items.nth(2);
-  await expect(ingredients).not.toHaveAttribute('open', '');
-  await ingredients.locator('summary').focus();
-  await page.keyboard.press('Enter');
-  await expect(ingredients).toHaveAttribute('open', '');
-  await expect(ingredients.locator('.kdar-draft-notice')).toHaveText('Draft for K.DAR to review');
-  await page.keyboard.press('Enter');
-  await expect(ingredients).not.toHaveAttribute('open', '');
-  await delivery.locator('summary').click();
-  await expect(delivery.locator('.kdar-draft-notice')).toBeVisible();
-  // No invented figures: no digits in the placeholder copy.
-  expect(await delivery.innerText()).not.toMatch(/\d/);
+  // The sample products carry no detail data (no description, notes, ingredients ...): no empty panels are shown.
+  await expect(info.locator('.kdar-accordion')).toHaveCount(0);
 });
 
 test('add to cart opens the drawer with count 1', async ({ page }) => {
@@ -116,12 +99,12 @@ test('add to cart opens the drawer with count 1', async ({ page }) => {
   await expect(d.getByRole('spinbutton')).toHaveAccessibleName(/\S/);
   await expect(d.getByRole('button', { name: /remove|إزالة|حذف/i })).toBeVisible();
   await expect(d.locator('.wc-block-mini-cart__footer-subtotal')).toContainText(/1[,٬]?200/);
-  const checkout = d.getByRole('link', { name: /^(checkout|إتمام الطلب|الدفع)/i });
+  const checkout = d.getByRole('link', { name: /^(proceed to checkout|إتمام الشراء)$/i });
   // The theme sets this label through the block's own attribute: fail loudly if WooCommerce stops honouring it.
-  const view = d.getByRole('link', { name: 'View cart', exact: true });
+  const view = d.getByRole('link', { name: /^(view bag|عرض الحقيبة)$/i });
   await expect(checkout).toHaveAttribute('href', /\/checkout\/?$/);
   await expect(view).toHaveAttribute('href', /\/cart\/?$/);
-  // Escape closes and focus goes back to the button that was pressed (Add to cart).
+  // Escape closes and focus goes back to the button that was pressed (Add to Bag).
   await page.keyboard.press('Escape');
   await expect(d).toBeHidden();
   await expect(page.locator('.kdar-product__info').getByRole('button', { name: ADD })).toBeFocused();
@@ -134,7 +117,7 @@ test('drawer: quantity change and remove work', async ({ page }) => {
   await expect(d.getByRole('spinbutton')).toHaveValue('2');
   await expect(cartButton(page).locator('.wc-block-mini-cart__badge')).toHaveText('2');
   await d.getByRole('button', { name: /remove|إزالة|حذف/i }).click();
-  await expect(d.getByRole('link', { name: 'Continue shopping' })).toBeVisible();
+  await expect(d.getByRole('link', { name: EXPLORE })).toBeVisible();
 });
 
 test('empty mini-cart', async ({ page }) => {
@@ -142,8 +125,9 @@ test('empty mini-cart', async ({ page }) => {
   await cartButton(page).click();
   const d = drawer(page);
   await expect(d).toBeVisible();
-  await expect(d.getByRole('link', { name: 'Continue shopping' })).toBeVisible();
-  await expect(d.getByRole('link', { name: 'Continue shopping' })).toHaveAttribute('href', /\/shop\/?$/);
+  await expect(d.getByText(/Your bag is waiting for something you love\.|حقيبتك في انتظار ما تحب/)).toBeVisible();
+  await expect(d.getByRole('link', { name: EXPLORE })).toBeVisible();
+  await expect(d.getByRole('link', { name: EXPLORE })).toHaveAttribute('href', /\/shop\/?$/);
   // Opened with the cart button, Escape returns focus to it.
   await page.keyboard.press('Escape');
   await expect(d).toBeHidden();
@@ -172,7 +156,7 @@ test('drawer: a change other than aria-hidden does not move focus', async ({ pag
   expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
 });
 
-test('cart page: line item, labelled quantity, remove, totals, delivery threshold', async ({ page }) => {
+test('cart page: line item, labelled quantity, remove, totals, continue shopping', async ({ page }) => {
   await addSimpleOnProductPage(page);
   await page.goto('/cart/');
   const main = page.locator('main');
@@ -180,8 +164,9 @@ test('cart page: line item, labelled quantity, remove, totals, delivery threshol
   await expect(main.getByText('Sample perfume simple').first()).toBeVisible();
   await expect(main.getByRole('spinbutton')).toHaveAccessibleName(/\S/);
   await expect(main.getByRole('button', { name: /remove|إزالة|حذف/i }).first()).toBeVisible();
-  await expect(main.getByRole('link', { name: /checkout|إتمام الطلب|الدفع/i })).toBeVisible();
-  await expect(main.locator('.kdar-delivery-note')).toContainText('EGP 1,500');
+  await expect(main.getByRole('link', { name: /proceed to checkout|إتمام الشراء/i })).toBeVisible();
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText(/^(Your Bag|حقيبة التسوق)$/);
+  await expect(main.getByRole('link', { name: /^(continue shopping|تابع التسوق)$/i })).toHaveAttribute('href', /\/shop\/?$/);
 });
 
 async function fillGuestCheckout(page: Page) {
@@ -215,6 +200,7 @@ test('guest can place a cash-on-delivery order', async ({ page }) => {
   const main = page.locator('main');
   await expect(main.locator('.wc-block-order-confirmation-summary')).toContainText(/(Order #|رقم الطلب)\s*:?\s*\d+/);
   await expect(main.locator('.wc-block-order-confirmation-summary')).toContainText(/Cash on delivery|عند الاستلام/);
+  await expect(main).toContainText(/Thank you for your order\. We have received it and will share updates through your contact details\.|شكرًا لطلبك\. استلمنا طلبك وسنرسل إليك التحديثات عبر بيانات التواصل التي أدخلتها\./);
 });
 
 test('checkout offers only cash on delivery', async ({ page }) => {
@@ -223,8 +209,6 @@ test('checkout offers only cash on delivery', async ({ page }) => {
   await expect(page.locator('main #radio-control-wc-payment-method-options-cod')).toBeVisible();
   await expect(page.locator('main .wc-block-checkout__payment-method .wc-block-components-radio-control__option')).toHaveCount(1);
   await expect(page.locator('main').getByText(/paypal|bank transfer|cheque|credit card/i)).toHaveCount(0);
-  // Egypt is the only country; the delivery line states the threshold.
-  await expect(page.locator('main .kdar-delivery-note')).toContainText('EGP 1,500');
 });
 
 test('checkout needs a phone number and a governorate', async ({ page }) => {
