@@ -13,9 +13,13 @@ const here = (page: Page) => new URL(page.url()).pathname;
 async function toEnd(page: Page) {
   await page.goto(START);
   await expect(page.locator('.kdar-next__progress')).toHaveCount(1); // page-chain.js is running
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForLoadState('load');
+  // Lazy images and the grid can still make the page taller after the first scroll: settle at the true end.
+  for (let i = 0; i < 4; i++) {
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await sleep(500);
+  }
   await expect.poll(() => page.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2)).toBe(true);
-  await page.mouse.move(400, 300);
   await sleep(450); // rest at the end: the next input is a fresh gesture
 }
 // Wheel notches are dispatched inside the page every 60 ms: the real mouse path goes through DevTools and its
