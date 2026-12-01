@@ -162,19 +162,22 @@
 		getQuestions( state.mode ).then( renderQuestion ).catch( showError );
 	}
 
-	function activeQuestions( list ) {
-		if ( state.mode !== 'complete' ) {
+	function activeQuestions( list, answers, mode ) {
+		if ( mode !== 'complete' ) {
 			return list;
 		}
-		var purpose = answered( 'Q-0002' ) ? state.answers[ 'Q-0002' ].value : null;
-		var level = answered( 'Q-0001' ) ? state.answers[ 'Q-0001' ].value : null;
+		var pick = function ( id ) {
+			return answers[ id ] && answers[ id ].state === 'answered' ? answers[ id ].value : null;
+		};
+		var purpose = pick( 'Q-0002' );
+		var level = pick( 'Q-0001' );
 		return list.filter( function ( q ) {
 			return ! ( q.id === 'Q-0004' && purpose === 'A-00009' ) && ! ( q.id === 'Q-0022' && ( level === 'A-00001' || level === 'A-00002' ) );
 		} );
 	}
 
 	function renderQuestion( all ) {
-		var list = activeQuestions( all );
+		var list = activeQuestions( all, state.answers, state.mode );
 		if ( state.step >= list.length ) {
 			state.step = list.length - 1;
 		}
@@ -300,6 +303,9 @@
 			q.options.forEach( function ( o ) {
 				byId[ o.id ] = o.text;
 			} );
+			if ( single ) {
+				box.appendChild( el( 'p', { class: 'kdar-scent__hint', text: L.pickOne } ) );
+			}
 			var picks = el( 'div', { class: 'kdar-scent__chips' } );
 			chosen.forEach( function ( v ) {
 				picks.appendChild( el( 'button', { type: 'button', class: 'kdar-scent__chip', 'aria-pressed': 'true', 'aria-label': fmt( L.remove, byId[ v ] || v ), text: ( byId[ v ] || v ) + ' ×', onclick: function () {
@@ -319,9 +325,13 @@
 					if ( term.length < 2 ) {
 						return;
 					}
-					q.options.filter( function ( o ) {
+					var found = q.options.filter( function ( o ) {
 						return chosen.indexOf( o.id ) === -1 && o.text.toLowerCase().indexOf( term ) !== -1;
-					} ).slice( 0, 8 ).forEach( function ( o ) {
+					} );
+					if ( ! found.length && single ) {
+						matches.appendChild( el( 'p', { class: 'kdar-scent__hint', role: 'status', text: L.notStocked } ) );
+					}
+					found.slice( 0, 8 ).forEach( function ( o ) {
 						matches.appendChild( el( 'button', { type: 'button', class: 'kdar-scent__chip', text: o.text, onclick: function () {
 							chosen.push( o.id );
 							setAnswer( q.id, single ? o.id : chosen.slice() );
@@ -349,7 +359,7 @@
 	function onChat( e ) {
 		e.preventDefault();
 		var message = input.value.trim();
-		if ( ! message ) {
+		if ( ! message || busy ) {
 			return;
 		}
 		state.shown.chat = [];
@@ -368,11 +378,11 @@
 		live.textContent = L.loading;
 		api( 'match', { method: 'POST', body: JSON.stringify( request ) } ).then( function ( body ) {
 			busy = false;
-			if ( ! resume ) {
-				( body.products || [] ).forEach( function ( p ) {
+			( body.products || [] ).forEach( function ( p ) {
+				if ( state.shown[ kind ].indexOf( p.sku ) === -1 ) {
 					state.shown[ kind ].push( p.sku );
-				} );
-			}
+				}
+			} );
 			state.last = { kind: kind, request: request, body: body };
 			save();
 			render();
@@ -410,6 +420,7 @@
 		}
 		var wrap = el( 'section', { class: 'kdar-scent__results', 'aria-labelledby': 'kdar-scent-results' } );
 		wrap.appendChild( el( 'h2', { id: 'kdar-scent-results', class: 'kdar-scent__q', text: L.resultsTitle } ) );
+		wrap.appendChild( summary( state.last ) );
 		wrap.appendChild( tools() );
 		var list = el( 'ul', { class: 'kdar-scent__list' } );
 		( body.products || [] ).forEach( function ( p ) {
@@ -424,6 +435,47 @@
 		}
 		stage.appendChild( wrap );
 		live.textContent = body.products && body.products.length ? L.resultsTitle : ( L[ body.note ] || '' );
+	}
+
+	// "Based on: …": the message, or the answers in question order (options by name; the strength slider by its end
+	// label when clearly low or high; disliked notes as "no …").
+	function summary( last ) {
+		var line = el( 'p', { class: 'kdar-scent__summary' } );
+		var req = last.request || {};
+		if ( last.kind === 'chat' ) {
+			line.textContent = fmt( L.basedOn, '\u201c' + req.message + '\u201d' );
+			return line;
+		}
+		var answers = req.answers || {};
+		getQuestions( req.quiz_mode ).then( function ( all ) {
+			var parts = [];
+			activeQuestions( all, answers, req.quiz_mode ).forEach( function ( q ) {
+				var a = answers[ q.id ];
+				if ( ! a || a.state !== 'answered' ) {
+					return;
+				}
+				if ( q.type === 'slider' ) {
+					if ( q.id === 'Q-0015' && q.ends ) {
+						parts.push( a.value <= 33 ? q.ends[ 0 ] : ( a.value >= 67 ? q.ends[ 1 ] : '' ) );
+					}
+					return;
+				}
+				var names = {};
+				( q.options || [] ).forEach( function ( o ) {
+					names[ o.id ] = o.text;
+				} );
+				( Array.isArray( a.value ) ? a.value : [ a.value ] ).forEach( function ( v ) {
+					if ( names[ v ] ) {
+						parts.push( q.id === 'Q-0023' ? fmt( L.without, names[ v ] ) : names[ v ] );
+					}
+				} );
+			} );
+			parts = parts.filter( Boolean );
+			if ( parts.length ) {
+				line.textContent = fmt( L.basedOn, parts.join( ' \u00b7 ' ) );
+			}
+		} ).catch( function () {} );
+		return line;
 	}
 
 	function showMore() {
@@ -539,7 +591,10 @@
 				return;
 			}
 			return fetch( cfg.rest + 'rating?sku=' + encodeURIComponent( p.sku ), { credentials: 'same-origin', headers: { 'X-WP-Nonce': n } } ).then( function ( res ) {
-				return res.ok ? res.json() : null;
+				if ( ! res.ok ) {
+					throw new Error( 'rating' );
+				}
+				return res.json();
 			} ).then( function ( mine ) {
 				openDialog( p, opener, mine );
 			} );

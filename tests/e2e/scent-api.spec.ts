@@ -235,3 +235,24 @@ test('review: the suggestion offered after a disliked note gives results', async
   expect(r.ask).toBeUndefined();
   expect(r.products.length).toBeGreaterThan(0);
 });
+
+// ---- Deferred minors (2026-12-01) ----
+test('minors: nested arrays in answers are a clean JSON 400, with no PHP warning', async ({ request }) => {
+  for (const answers of [
+    { ...skip(...QUICK), 'Q-0017': { state: 'answered', value: [['A-00030']] } },
+    { 'Q-0022': { state: 'answered', value: [['x']] } },
+  ]) {
+    const res = await match(request, { quiz_mode: 'complete', answers });
+    const text = await res.text();
+    expect(res.status(), text).toBe(400);
+    expect(text).not.toMatch(/Warning|Notice|Array to string/);
+    expect(() => JSON.parse(text)).not.toThrow();
+  }
+});
+
+test('minors: the sweetness slider scores by its own value, not by a bucket (as in the prototype)', async ({ request }) => {
+  // Sweetness in the data is 25, 50 or 75. 35 and 65 were both bucketed to 50; as given they lean to 25 and to 75.
+  const top = async (v: number) => profiles[(await batch(request, { quiz_mode: 'complete', answers: { 'Q-0010': { state: 'answered', value: v } } })).products[0].sku].axes.sweetness;
+  expect(await top(35)).toBe(25);
+  expect(await top(65)).toBe(75);
+});

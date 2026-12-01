@@ -6,8 +6,9 @@
  * Score = 0.8 × numeric axis fit + 0.18 × woody bonus + 0.07 × each liked-note match
  *         (+ 0.2 × fingerprint similarity to the favourite perfume, when one is given).
  * Hard filters as in the prototype: occasion context support, excluded / liked notes, weather minimums (50), and the
- * light / not-bold caps. The intensity (Q-0015) and sweetness (Q-0010) sliders are bucketed (≤33 → 25, ≤66 → 50,
- * else 85) so the prototype's "light" caps apply to the slider too.
+ * light / not-bold caps. Slider answers are the scoring target as given (prototype); the intensity (Q-0015) and
+ * sweetness (Q-0010) sliders are also bucketed (≤33 → 25, ≤66 → 50, else 85) for the caps only, so the prototype's
+ * "light" caps apply to a low slider too.
  *
  * @package kdar
  */
@@ -135,6 +136,16 @@ function kdar_scent_answer( array $answers, $qid ) {
 	return ( isset( $answers[ $qid ]['state'] ) && 'answered' === $answers[ $qid ]['state'] ) ? $answers[ $qid ]['value'] : null;
 }
 
+/** True when every item of the list is a string (array_unique() would warn on nested arrays). */
+function kdar_scent_all_strings( array $list ) {
+	foreach ( $list as $item ) {
+		if ( ! is_string( $item ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
 /**
  * Validates answers against the question definitions. Unknown questions or options, wrong shapes and out-of-range
  * values are errors; known questions that are not active in this path are ignored by the caller.
@@ -172,7 +183,7 @@ function kdar_scent_validate_answers( $answers ) {
 				}
 				break;
 			case 'multiple_choice':
-				if ( ! is_array( $value ) || ! $value || count( $value ) > (int) $q['max'] || count( array_unique( $value ) ) !== count( $value ) ) {
+				if ( ! is_array( $value ) || ! $value || count( $value ) > (int) $q['max'] || ! kdar_scent_all_strings( $value ) || count( array_unique( $value ) ) !== count( $value ) ) {
 					return $bad;
 				}
 				foreach ( $value as $v ) {
@@ -191,7 +202,7 @@ function kdar_scent_validate_answers( $answers ) {
 					}
 				} else {
 					$labels = kdar_scent_note_labels();
-					if ( ! is_array( $value ) || ! $value || count( $value ) > 3 || count( array_unique( $value ) ) !== count( $value ) ) {
+					if ( ! is_array( $value ) || ! $value || count( $value ) > 3 || ! kdar_scent_all_strings( $value ) || count( array_unique( $value ) ) !== count( $value ) ) {
 						return $bad;
 					}
 					foreach ( $value as $v ) {
@@ -221,6 +232,7 @@ function kdar_scent_empty_prefs() {
 		'woody'          => false,
 		'favourite'      => null,
 		'gift'           => false,
+		'caps'           => array(), // axis => bucketed slider level, for the light / not-bold caps only
 	);
 }
 
@@ -253,7 +265,10 @@ function kdar_scent_prefs_from_answers( array $answers, $mode ) {
 			continue;
 		}
 		if ( isset( $sliders[ $qid ] ) ) {
-			$prefs['axes'][ $sliders[ $qid ] ] = in_array( $qid, array( 'Q-0015', 'Q-0010' ), true ) ? kdar_scent_bucket( $value ) : $value;
+			$prefs['axes'][ $sliders[ $qid ] ] = $value;
+			if ( in_array( $qid, array( 'Q-0015', 'Q-0010' ), true ) ) {
+				$prefs['caps'][ $sliders[ $qid ] ] = kdar_scent_bucket( $value );
+			}
 			continue;
 		}
 		$picks = is_array( $value ) ? $value : array( $value );
@@ -329,11 +344,11 @@ function kdar_scent_rank( array $prefs, array $exclude = array() ) {
 			}
 		}
 		foreach ( array( 'sweetness', 'intensity' ) as $capped ) {
-			if ( 25 === ( $prefs['axes'][ $capped ] ?? null ) && ( $axes[ $capped ] ?? 0 ) > 40 ) {
+			if ( 25 === ( $prefs['caps'][ $capped ] ?? $prefs['axes'][ $capped ] ?? null ) && ( $axes[ $capped ] ?? 0 ) > 40 ) {
 				continue 2;
 			}
 		}
-		if ( 40 === ( $prefs['axes']['intensity'] ?? null ) && ( $axes['intensity'] ?? 0 ) > 60 ) {
+		if ( 40 === ( $prefs['caps']['intensity'] ?? $prefs['axes']['intensity'] ?? null ) && ( $axes['intensity'] ?? 0 ) > 60 ) {
 			continue;
 		}
 		$fit = 0;

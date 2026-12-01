@@ -36,7 +36,7 @@ function kdar_scent_install() {
   KEY product_id (product_id)
 ) $charset;"
 	);
-	update_option( 'kdar_scent_db_version', KDAR_SCENT_DB_VERSION, false );
+	update_option( 'kdar_scent_db_version', KDAR_SCENT_DB_VERSION, true );
 }
 add_action( 'after_switch_theme', 'kdar_scent_install' );
 add_action(
@@ -95,6 +95,10 @@ function kdar_scent_questions() {
  */
 function kdar_scent_eligible() {
 	global $wpdb;
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
 	$profiles = kdar_scent_profiles();
 	if ( ! $profiles ) {
 		return array();
@@ -111,5 +115,6 @@ function kdar_scent_eligible() {
 			$out[ $row['sku'] ] = (int) $row['product_id'];
 		}
 	}
+	$cache = $out;
 	return $out;
 }

@@ -46,7 +46,7 @@ test('logged out: Rate this leads to login and back to the same results, no dial
   await page.waitForURL(/find-your-scent/);
   await expect(results(page)).toHaveCount(5);
   expect(await page.locator('.kdar-scent__name').allTextContents()).toEqual(before);
-  await expect(page.locator('.kdar-scent [role="dialog"]')).toHaveCount(0);
+  await expect(page.locator('.kdar-scent__dialog')).toHaveCount(0); // the dialog is added to <body>, not inside .kdar-scent
 });
 
 test('logged in: rate 4 stars, then change to 2; one rating is kept', async ({ page }) => {
@@ -111,6 +111,9 @@ test('rating dialog works with the keyboard', async ({ page }) => {
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('radio').first()).toBeFocused();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).toBe('solid'); // theme focus outline
+  expect((await dialog.getByRole('button', { name: 'Cancel', exact: true }).boundingBox())!.width).toBeGreaterThanOrEqual(44);
   for (let i = 0; i < 8; i++) {
     await page.keyboard.press('Tab');
     expect(await dialog.evaluate((d) => d.contains(document.activeElement))).toBe(true);
@@ -118,4 +121,13 @@ test('rating dialog works with the keyboard', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(opener).toBeFocused();
+});
+
+test('minors: if loading my rating fails, no empty dialog opens and an error shows', async ({ page }) => {
+  await wpLogin(page);
+  await quickWork(page);
+  await page.route(/scent\/rating\?sku=/, (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"down"}' }));
+  await results(page).first().getByRole('button', { name: /rate this/i }).click();
+  await expect(page.locator('.kdar-scent .kdar-scent__error')).not.toBeEmpty();
+  await expect(page.locator('.kdar-scent__dialog')).toHaveCount(0);
 });

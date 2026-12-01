@@ -72,7 +72,7 @@ function kdar_scent_save_rating( WP_REST_Request $request ) {
 	$comment = sanitize_textarea_field( $comment );
 	$now     = current_time( 'mysql', true );
 	$table   = kdar_scent_ratings_table();
-	$wpdb->query(
+	$saved = $wpdb->query(
 		$wpdb->prepare(
 			"INSERT INTO $table (user_id, product_id, stars, comment, created_at, updated_at) VALUES (%d, %d, %d, %s, %s, %s)
 			 ON DUPLICATE KEY UPDATE stars = VALUES(stars), comment = VALUES(comment), updated_at = VALUES(updated_at)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -84,6 +84,9 @@ function kdar_scent_save_rating( WP_REST_Request $request ) {
 			$now
 		)
 	);
+	if ( false === $saved ) {
+		return new WP_Error( 'kdar_scent_rating_db', 'The rating could not be saved. Please try again.', array( 'status' => 500 ) );
+	}
 	kdar_scent_refresh_stats( $product );
 	return rest_ensure_response(
 		array(
