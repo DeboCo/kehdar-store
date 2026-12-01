@@ -413,7 +413,10 @@
 		var add = el( 'button', { type: 'button', class: 'kdar-scent__btn kdar-scent__add', text: L.addToBag, 'aria-label': L.addToBag + ': ' + p.name, onclick: function () {
 			addToBag( p, add );
 		} } );
-		return el( 'li', { class: 'kdar-scent__result' }, [
+		var rate = el( 'button', { type: 'button', class: 'kdar-scent__link kdar-scent__rate', text: L.rate, 'aria-label': L.rate + ': ' + p.name, onclick: function () {
+			startRating( p, rate );
+		} } );
+		return el( 'li', { class: 'kdar-scent__result', 'data-sku': p.sku }, [
 			media,
 			el( 'div', { class: 'kdar-scent__body' }, [
 				el( 'a', { class: 'kdar-scent__name', href: p.url, text: p.name } ),
@@ -421,6 +424,7 @@
 				p.reason ? el( 'p', { class: 'kdar-scent__reason', text: p.reason } ) : null,
 				el( 'p', { class: 'kdar-scent__price', html: p.price_html } ),
 				add,
+				rate,
 			] ),
 		] );
 	}
@@ -461,6 +465,122 @@
 		} ).then( function () {
 			button.disabled = false;
 		} );
+	}
+
+	// ---- Rate this: logged-in accounts only (1-5 stars + optional comment); logged out goes to My account and back ----
+	var restNonce = null;
+	function nonce() {
+		if ( restNonce ) {
+			return Promise.resolve( restNonce );
+		}
+		return fetch( cfg.ajax + '?action=rest-nonce', { credentials: 'same-origin' } ).then( function ( res ) {
+			return res.ok ? res.text() : '0';
+		} ).then( function ( text ) {
+			text = ( text || '' ).trim();
+			restNonce = /^[a-f0-9]{6,}$/i.test( text ) ? text : null;
+			return restNonce;
+		} );
+	}
+	function startRating( p, opener ) {
+		nonce().then( function ( n ) {
+			if ( ! n ) {
+				save(); // the results come back after login (resume)
+				window.location.href = cfg.account;
+				return;
+			}
+			return fetch( cfg.rest + 'rating?sku=' + encodeURIComponent( p.sku ), { credentials: 'same-origin', headers: { 'X-WP-Nonce': n } } ).then( function ( res ) {
+				return res.ok ? res.json() : null;
+			} ).then( function ( mine ) {
+				openDialog( p, opener, mine );
+			} );
+		} ).catch( showError );
+	}
+	function openDialog( p, opener, mine ) {
+		var titleId = 'kdar-scent-rate-title';
+		var errorLine = el( 'p', { class: 'kdar-scent__error', role: 'alert' } );
+		var radios = [];
+		var group = el( 'fieldset', { class: 'kdar-scent__stars' }, [ el( 'legend', { text: L.stars } ) ] );
+		for ( var i = 1; i <= 5; i++ ) {
+			var id = 'kdar-scent-star-' + i;
+			var radio = el( 'input', { type: 'radio', name: 'kdar-scent-stars', id: id, value: String( i ), checked: mine && mine.stars === i } );
+			radios.push( radio );
+			group.appendChild( el( 'label', { for: id, class: 'kdar-scent__star' }, [ radio, el( 'span', { text: i === 1 ? L.star1 : fmt( L.starN, i ) } ) ] ) );
+		}
+		var comment = el( 'textarea', { id: 'kdar-scent-comment', maxlength: '1000', rows: '3' } );
+		comment.value = mine && mine.comment ? mine.comment : '';
+		var saveBtn = el( 'button', { type: 'submit', class: 'kdar-scent__btn', text: L.save } );
+		var cancel = el( 'button', { type: 'button', class: 'kdar-scent__link', text: L.cancel } );
+		var formEl = el( 'form', { class: 'kdar-scent__rate-form' }, [
+			el( 'h2', { id: titleId, class: 'kdar-scent__q', text: fmt( L.rateTitle, p.name ) } ),
+			group,
+			el( 'label', { for: 'kdar-scent-comment', class: 'kdar-scent__chat-label', text: L.comment } ),
+			comment,
+			errorLine,
+			el( 'div', { class: 'kdar-scent__actions' }, [ cancel, saveBtn ] ),
+		] );
+		var dialog = el( 'div', { class: 'kdar-scent__dialog', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId }, [ formEl ] );
+		var backdrop = el( 'div', { class: 'kdar-scent__backdrop' }, [ dialog ] );
+		function close() {
+			backdrop.remove();
+			document.removeEventListener( 'keydown', onKey, true );
+			if ( opener && document.contains( opener ) ) {
+				opener.focus();
+			}
+		}
+		function onKey( e ) {
+			if ( e.key === 'Escape' ) {
+				e.preventDefault();
+				close();
+			} else if ( e.key === 'Tab' ) {
+				var items = Array.prototype.filter.call( dialog.querySelectorAll( 'input, textarea, button' ), function ( n ) {
+					return ! n.disabled && ( n.type !== 'radio' || n.checked || ! dialog.querySelector( 'input[type=radio]:checked' ) && n === radios[ 0 ] );
+				} );
+				var firstItem = items[ 0 ];
+				var lastItem = items[ items.length - 1 ];
+				if ( e.shiftKey && document.activeElement === firstItem ) {
+					e.preventDefault();
+					lastItem.focus();
+				} else if ( ! e.shiftKey && document.activeElement === lastItem ) {
+					e.preventDefault();
+					firstItem.focus();
+				} else if ( ! dialog.contains( document.activeElement ) ) {
+					e.preventDefault();
+					firstItem.focus();
+				}
+			}
+		}
+		cancel.addEventListener( 'click', close );
+		backdrop.addEventListener( 'click', function ( e ) {
+			if ( e.target === backdrop ) {
+				close();
+			}
+		} );
+		formEl.addEventListener( 'submit', function ( e ) {
+			e.preventDefault();
+			var picked = radios.filter( function ( r ) {
+				return r.checked;
+			} )[ 0 ];
+			if ( ! picked ) {
+				errorLine.textContent = L.pickStars;
+				return;
+			}
+			saveBtn.disabled = true;
+			fetch( cfg.rest + 'rating', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': restNonce }, body: JSON.stringify( { sku: p.sku, stars: parseInt( picked.value, 10 ), comment: comment.value } ) } ).then( function ( res ) {
+				if ( ! res.ok ) {
+					throw new Error( 'rating' );
+				}
+				close();
+				live.textContent = L.saved;
+			} ).catch( function () {
+				saveBtn.disabled = false;
+				errorLine.textContent = L.error;
+			} );
+		} );
+		document.addEventListener( 'keydown', onKey, true );
+		document.body.appendChild( backdrop );
+		( radios.filter( function ( r ) {
+			return r.checked;
+		} )[ 0 ] || radios[ 0 ] ).focus();
 	}
 
 	// ---- start: resume a stored result by asking again (stock may have changed), else the question card ----

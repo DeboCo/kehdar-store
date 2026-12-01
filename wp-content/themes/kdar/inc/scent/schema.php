@@ -8,7 +8,7 @@
  * @package kdar
  */
 
-const KDAR_SCENT_DB_VERSION = '1';
+const KDAR_SCENT_DB_VERSION = '2'; // 2: ratings table
 
 /** Creates or updates the Find Your Scent tables. */
 function kdar_scent_install() {
@@ -20,6 +20,20 @@ function kdar_scent_install() {
   sku varchar(32) NOT NULL,
   data longtext NOT NULL,
   PRIMARY KEY  (sku)
+) $charset;"
+	);
+	dbDelta(
+		"CREATE TABLE {$wpdb->prefix}kdar_scent_ratings (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  user_id bigint(20) unsigned NOT NULL,
+  product_id bigint(20) unsigned NOT NULL,
+  stars tinyint(3) unsigned NOT NULL,
+  comment text NULL,
+  created_at datetime NOT NULL,
+  updated_at datetime NOT NULL,
+  PRIMARY KEY  (id),
+  UNIQUE KEY user_product (user_id,product_id),
+  KEY product_id (product_id)
 ) $charset;"
 	);
 	update_option( 'kdar_scent_db_version', KDAR_SCENT_DB_VERSION, false );

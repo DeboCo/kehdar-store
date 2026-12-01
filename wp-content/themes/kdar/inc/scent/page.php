@@ -39,6 +39,16 @@ function kdar_scent_labels() {
 		'error'        => $t( 'Something went wrong. Please try again.', 'حصلت مشكلة. جرّب تاني.' ),
 		'busy'         => $t( 'Too many requests. Please wait a moment.', 'طلبات كتير. استنى لحظة.' ),
 		'loading'      => $t( 'Finding your scents…', 'بندوّر على العطور المناسبة…' ),
+		'rate'         => $t( 'Rate this', 'قيّم العطر' ),
+		'rateTitle'    => $t( 'Rate %s', 'قيّم %s' ),
+		'stars'        => $t( 'Your rating', 'تقييمك' ),
+		'star1'        => $t( '1 star', 'نجمة واحدة' ),
+		'starN'        => $t( '%s stars', '%s نجوم' ),
+		'comment'      => $t( 'Comment (optional)', 'تعليق (اختياري)' ),
+		'save'         => $t( 'Save rating', 'احفظ التقييم' ),
+		'cancel'       => $t( 'Cancel', 'إلغاء' ),
+		'saved'        => $t( 'Thanks, your rating is saved.', 'شكرًا، اتحفظ تقييمك.' ),
+		'pickStars'    => $t( 'Choose from 1 to 5 stars.', 'اختار من نجمة لخمس نجوم.' ),
 	);
 }
 
@@ -57,6 +67,8 @@ add_action(
 			'rest'     => esc_url_raw( rest_url( 'kdar/v1/scent/' ) ),
 			'store'    => esc_url_raw( rest_url( 'wc/store/v1/' ) ),
 			'lang'     => kdar_is_ar() ? 'ar' : 'en',
+			'ajax'     => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
+			'account'  => esc_url_raw( add_query_arg( 'kdar_return', '/find-your-scent/', wc_get_page_permalink( 'myaccount' ) ) ),
 			'labels'   => kdar_scent_labels(),
 		);
 		wp_add_inline_script( 'kdar-scent', 'window.kdarScent = ' . wp_json_encode( $settings, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
