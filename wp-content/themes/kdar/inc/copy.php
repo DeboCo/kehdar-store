@@ -160,6 +160,7 @@ function kdar_browser_words() {
 			'Return to shop'                    => array( 'Explore Our Collections', 'استكشف مجموعاتنا' ),
 			'Add to cart: “%s”'            => array( 'Add to Bag: “%s”', 'أضف إلى الحقيبة: “%s”' ),
 			'Your cart'                         => array( 'Your Bag', 'حقيبة التسوق' ),
+			'Cart totals'                       => array( 'Summary', 'الملخص' ),
 		);
 	$data = array();
 	foreach ( $map as $source => $pair ) {

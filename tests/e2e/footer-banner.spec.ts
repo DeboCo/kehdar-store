@@ -55,13 +55,15 @@ for (const path of ['/', '/shop/']) {
   }
 }
 
-// Owner decision DW63: a banner made of the brand pattern alone is not shown; the page keeps its h1 for screen readers.
-test('pattern-only banners are not shown; the page keeps one screen-reader h1', async ({ page }) => {
+// Owner decision DW63: a banner made of the brand pattern alone is not shown. Since 2026-12-07 the page shows its
+// heading as plain text in ink (owner: shoppers need to see where they are).
+test('pattern-only banners are not shown; the page shows one visible text h1', async ({ page }) => {
   for (const path of ['/shop/', '/product-category/uncategorized/']) {
     await page.goto(path);
     await expect(page.locator('.kdar-banner'), path).toHaveCount(0);
-    await expect(page.locator('h1.kdar-sr-only'), path).toHaveCount(1);
-    await expect(page.locator('h1.kdar-sr-only'), path).not.toBeEmpty();
+    await expect(page.locator('h1'), path).toHaveCount(1);
+    await expect(page.locator('h1.kdar-pagehead__title'), path).toBeVisible();
+    await expect(page.locator('h1.kdar-pagehead__title'), path).not.toBeEmpty();
   }
 });
 

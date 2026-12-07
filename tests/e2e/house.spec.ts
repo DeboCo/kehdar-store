@@ -84,14 +84,14 @@ test('the closing lines carry their languages and never mix them', async ({ page
   }
 });
 
-test('the House page has no draft notice, but the other pages keep theirs', async ({ page }) => {
+test('the House page has no draft notice; on other pages it is shown to staff only', async ({ page }) => {
   await page.goto(HOUSE);
   await expect(page.locator('main .kdar-draft-notice')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(NOTICE);
   await expect(page.locator('main.kdar-house .kdar-house-art')).toHaveCount(1);
   await expect(page.locator('main .kdar-logo, main .kdar-mark')).toHaveCount(0);
   await page.goto('/faqs/');
-  await expect(page.locator('main .kdar-draft-notice').first()).toHaveText(NOTICE);
+  await expect(page.locator('main .kdar-draft-notice')).toHaveCount(0);
 });
 
 for (const width of [390, 768, 1440]) {

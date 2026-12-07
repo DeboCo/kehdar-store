@@ -31,7 +31,7 @@
 .kdar-product__kind { margin-block-end: 8px; font-size: 13px; color: var(--wp--preset--color--muted); }
 .kdar-product__kind a { color: inherit; text-decoration: none; }
 .kdar-product__kind a:hover { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
-.kdar-product__info h1 { margin-block: 0 12px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.15; color: var(--wp--preset--color--ink); }
+.kdar-product__info h1 { margin-block: 0 12px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; line-height: 1.15; color: var(--wp--preset--color--ink); }
 .kdar-product__info .wp-block-woocommerce-product-price { margin-block: 0 24px; }
 .kdar-product__info .wc-block-components-product-price { font-size: 20px; font-weight: 500; color: var(--wp--preset--color--ink); }
 

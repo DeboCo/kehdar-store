@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // Owner decisions 2026-12-01: collection buttons at the top of the Shop and collection pages (no Shop dropdown);
-// /shop/ is one grid with the filter bar; pattern banners are gone (each page keeps an h1 for screen readers);
+// /shop/ is one grid with the filter bar; pattern banners are gone (each page shows a plain text title as its h1);
 // Perfumes keeps its photo banner with the copy document's line leading to Find Your Scent.
 const isAr = (name: string) => name === 'ar';
 
@@ -33,12 +33,15 @@ test('/shop/ is one product grid with the filter bar, no banner and no old secti
   await expect(page.locator('.kdar-cat-section, .kdar-cat-tabs')).toHaveCount(0);
 });
 
-test('pattern banners are gone; their page keeps one h1 for screen readers', async ({ page }) => {
+test('pattern banners are gone; their page shows a plain text title as its one h1', async ({ page }) => {
   for (const path of ['/product-category/body-mists/', '/faqs/', '/find-your-scent/']) {
     await page.goto(path);
     await expect(page.locator('.kdar-banner'), path).toHaveCount(0);
-    await expect(page.locator('h1.kdar-sr-only'), path).toHaveCount(1);
-    await expect(page.locator('h1.kdar-sr-only'), path).not.toBeEmpty();
+    await expect(page.locator('h1'), path).toHaveCount(1);
+    await expect(page.locator('h1'), path).toBeVisible();
+    await expect(page.locator('h1'), path).not.toBeEmpty();
+    // A pattern banner's page gets the plain text title (Find Your Scent has its own visible title).
+    if (path !== '/find-your-scent/') await expect(page.locator('h1.kdar-pagehead__title'), path).toBeVisible();
   }
 });
 

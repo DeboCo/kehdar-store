@@ -66,9 +66,12 @@
 	border: 1px solid var(--wp--preset--color--ink);
 	background: var(--wp--preset--color--ink);
 	color: var(--wp--preset--color--on-ink);
-	font-size: 14px;
+	font-size: 13px;
 	font-weight: 600;
+	letter-spacing: 0.04em;
 }
+.kdar-scent__btn:hover { background: var(--wp--preset--color--ink-soft); }
+:root[dir="rtl"] .kdar-scent__btn { letter-spacing: 0; }
 .kdar-scent__btn[disabled] { opacity: 0.6; cursor: progress; }
 .kdar-scent__link {
 	min-width: 44px;
@@ -109,7 +112,7 @@
 	mask: var(--kdar-pattern) 0 0 / 96px repeat;
 }
 .kdar-scent__body { display: flex; flex-direction: column; gap: 6px; padding-block-start: 12px; flex: 1; }
-.kdar-scent__name { color: inherit; font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.kdar-scent__name { color: inherit; font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration: none; }
 .kdar-scent__name:hover { text-decoration: underline; }
 .kdar-scent__notes { margin: 0; font-size: 12px; color: var(--wp--preset--color--muted); }
 .kdar-scent__reason { margin: 0; font-size: 13px; }

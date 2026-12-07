@@ -21,6 +21,11 @@ add_filter(
 				'hidden'   => true,
 			)
 		);
+		// Egypt's regions are governorates (WooCommerce's generic label reads "State / County").
+		$locale['EG']['state'] = array_merge(
+			isset( $locale['EG']['state'] ) && is_array( $locale['EG']['state'] ) ? $locale['EG']['state'] : array(),
+			array( 'label' => kdar_t( 'Governorate', 'المحافظة' ) )
+		);
 		return $locale;
 	}
 );

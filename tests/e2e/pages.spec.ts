@@ -26,11 +26,11 @@ test('the header House of K.DAR link opens the House page', async ({ page }) => 
   expect(res?.status()).toBe(200);
 });
 
-test('help pages show the draft notice', async ({ page }) => {
+test('help pages keep the draft notice for staff only: shoppers do not see it', async ({ page }) => {
   test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
   for (const slug of ALL) {
     await page.goto(`/${slug}/`);
-    await expect(page.getByText(NOTICE, { exact: true }).first(), slug).toBeVisible();
+    await expect(page.getByText(NOTICE, { exact: true }), slug).toHaveCount(0);
   }
 });
 

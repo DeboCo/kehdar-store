@@ -195,3 +195,49 @@ add_filter(
 		return preg_replace( '#(<div\b[^>]*?)\s+role="list"#', '$1', $content, 1 );
 	}
 );
+
+/**
+ * "You May Also Like": the perfumes whose scent fingerprint is closest to this one (Find Your Scent profiles: freshness,
+ * sweetness, warmth, season and the other axes), instead of WooCommerce's same-category list, which in a 146-perfume
+ * collection gave every product the same four alphabetical neighbours. Products without a profile keep WooCommerce's list.
+ * WooCommerce shuffles and trims what this returns, so it returns exactly the four best.
+ */
+add_filter(
+	'woocommerce_related_products',
+	function ( $related, $product_id ) {
+		if ( ! function_exists( 'kdar_scent_similarity' ) || ! function_exists( 'kdar_scent_profiles' ) ) {
+			return $related;
+		}
+		$product  = wc_get_product( $product_id );
+		$sku      = $product ? (string) $product->get_sku() : '';
+		$profiles = kdar_scent_profiles();
+		if ( '' === $sku || ! isset( $profiles[ $sku ] ) ) {
+			return $related;
+		}
+		$scores = array();
+		foreach ( kdar_scent_eligible() as $other => $id ) {
+			if ( $other !== $sku && (int) $id !== (int) $product_id ) {
+				$scores[ (int) $id ] = kdar_scent_similarity( $profiles[ $sku ], $profiles[ $other ] );
+			}
+		}
+		if ( count( $scores ) < 4 ) {
+			return $related;
+		}
+		arsort( $scores );
+		return array_slice( array_keys( $scores ), 0, 4 );
+	},
+	10,
+	2
+);
+
+/**
+ * WooCommerce's grey picture icon (cart, checkout summary, "New in store" on the empty bag) becomes the brand pattern on
+ * the stage colour, like the product cards. The file name keeps "woocommerce-placeholder" so the rules that recognise a
+ * placeholder by its address (cart.css, inc/shop.php) still do.
+ */
+add_filter(
+	'woocommerce_placeholder_img_src',
+	function () {
+		return get_theme_file_uri( 'assets/images/woocommerce-placeholder-kdar.svg' );
+	}
+);

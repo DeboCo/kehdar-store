@@ -70,7 +70,9 @@ test('product page layout: slot left, category, name, price, quantity, add to ba
   await page.goto(SIMPLE);
   const media = page.locator('.kdar-product__media');
   const info = page.locator('.kdar-product__info');
-  await expect(media.locator('.kdar-slot__sign')).toHaveText('Photo goes here');
+  // The "Photo goes here" sign is for staff only (2026-12-07); visitors see the brand pattern.
+  await expect(media.locator('.kdar-slot__sign')).toHaveCount(0);
+  await expect(media.locator('.kdar-slot__art')).toHaveCount(1);
   await expect(media.locator('img')).toHaveCount(0);
   const m = (await media.boundingBox())!;
   const i = (await info.boundingBox())!;

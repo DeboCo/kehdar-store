@@ -9,7 +9,7 @@
 .kdar-pagecontent > .wp-block-post-content > * { margin-block: 0; }
 
 /* A page without a banner: the title, then plain text in a readable column. */
-.kdar-pagetitle { padding: clamp(24px, 3vw, 40px) var(--kdar-edge) 16px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.15; color: var(--wp--preset--color--ink); }
+.kdar-pagetitle { padding: clamp(24px, 3vw, 40px) var(--kdar-edge) 16px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; line-height: 1.15; color: var(--wp--preset--color--ink); }
 .kdar-pagecontent > .wp-block-post-content > :where(p, h2, h3, h4, ul, ol, blockquote, table, figure) {
 	max-width: 44rem;
 	margin-inline: var(--kdar-edge);
@@ -39,7 +39,7 @@
 	display: block;
 	padding: 10px 14px;
 	border-inline-start: 2px solid var(--wp--preset--color--line);
-	color: var(--wp--preset--color--text);
+	color: var(--wp--preset--color--body);
 	font-size: 14px;
 	text-decoration: none;
 }
@@ -61,7 +61,7 @@
 }
 .kdar-house-block__copy { max-width: 36rem; }
 .kdar-house-block__copy > * { margin-block: 0 16px; }
-.kdar-house-block__copy h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; }
+.kdar-house-block__copy h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; }
 .kdar-house-block__copy p { unicode-bidi: plaintext; }
 /* The brand illustration, drawn as a background: decorative, so it has no text alternative. */
 .kdar-house-art {
@@ -90,19 +90,20 @@
 	text-align: center;
 }
 .kdar-house-finale > * { max-width: 40rem; }
-.kdar-house-finale h2 { margin-block: 0 16px; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; }
+.kdar-house-finale h2 { margin-block: 0 16px; font-size: clamp(1.5rem, 2.4vw, 2rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; }
 .kdar-house-finale p { margin-block: 0 16px; unicode-bidi: plaintext; }
 .kdar-house-finale__line { font-size: clamp(1.125rem, 1.8vw, 1.375rem); }
 
 /* ---- Teaser pages (Find Your Scent, Personalized Beauty): copy, then "Coming soon". Gold is a hairline only. ---- */
 .kdar-teaser { max-width: 44rem; padding-block: clamp(32px, 4vw, 64px) clamp(48px, 6vw, 96px); padding-inline: var(--kdar-edge); }
 .kdar-teaser > * { margin-block: 0 20px; }
-.kdar-teaser__heading { font-size: clamp(22px, 2.6vw, 30px); }
+.kdar-teaser__heading { font-family: var(--wp--preset--font-family--display); font-weight: 400; font-size: clamp(24px, 2.8vw, 34px); }
 .kdar-teaser__lead { font-size: 17px; line-height: 1.7; unicode-bidi: plaintext; }
+/* A status, not a control: plain text with a small gold dot, no box (a boxed label read as a button that did nothing). */
 .kdar-teaser__soon {
-	display: inline-block; padding: 10px 20px; border: 1px solid var(--wp--preset--color--border);
-	box-shadow: inset 0 -2px 0 var(--wp--preset--color--accent);
-	font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp--preset--color--ink);
+	display: inline-flex; align-items: center; gap: 10px; padding: 0;
+	font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp--preset--color--muted);
 }
+.kdar-teaser__soon::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--wp--preset--color--accent); }
 :root[dir="rtl"] .kdar-teaser__soon { letter-spacing: 0; text-transform: none; }
 .kdar-teaser__link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--wp--preset--color--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }

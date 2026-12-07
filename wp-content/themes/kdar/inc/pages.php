@@ -78,8 +78,9 @@ add_filter(
 
 /**
  * Page banners (owner decision 2026-12-01): only photo banners stay (Perfumes, Our Story). A banner made of the brand
- * pattern alone (Shop, the other collections, search, the teaser and footer pages) is not shown; its heading stays for
- * screen readers so every page keeps one h1. Done when the block is shown, so saved pages need no edit.
+ * pattern alone (Shop, the other collections, search, the teaser and footer pages) is not shown. In its place the page
+ * gets a plain text heading in ink on paper, with the banner's intro line under it (owner, 2026-12-07: shoppers need to
+ * see where they are). Done when the block is shown, so saved pages need no edit.
  */
 add_filter(
 	'render_block_core/cover',
@@ -87,11 +88,44 @@ add_filter(
 		if ( false === strpos( $block['attrs']['className'] ?? '', 'kdar-banner' ) || ! empty( $block['attrs']['url'] ) ) {
 			return $content;
 		}
-		if ( preg_match( '#<h1\b[^>]*>(.*?)</h1>#s', $content, $m ) ) {
-			return '<h1 class="kdar-sr-only">' . wp_strip_all_tags( $m[1] ) . '</h1>';
+		if ( ! preg_match( '#<h1\b[^>]*>(.*?)</h1>#s', $content, $m ) ) {
+			return '';
 		}
-		return '';
+		$html = '<div class="kdar-pagehead"><h1 class="kdar-pagehead__title">' . esc_html( wp_strip_all_tags( $m[1] ) ) . '</h1>';
+		// The intro line, unless it is still the pattern's placeholder sentence (shown to staff only, like the draft notice).
+		$placeholders = array( 'The page text will be added here.', 'Short introduction to this page.' );
+		if ( preg_match( '#<p\b[^>]*kdar-banner__intro[^>]*>(.*?)</p>#s', $content, $intro ) ) {
+			$text = trim( html_entity_decode( wp_strip_all_tags( $intro[1] ), ENT_QUOTES ) );
+			if ( '' !== $text && ( ! in_array( $text, $placeholders, true ) || kdar_staff_view() ) ) {
+				$html .= '<p class="kdar-pagehead__intro">' . esc_html( $text ) . '</p>';
+			}
+		}
+		return $html . '</div>';
 	},
 	20,
+	2
+);
+
+/**
+ * The menu's Shop item is marked as the current section on the collection, search and product pages under it (core
+ * marks only the Shop page itself), with the same gold underline as the current page.
+ */
+add_filter(
+	'render_block_core/navigation-link',
+	function ( $content, $block ) {
+		$url = (string) ( $block['attrs']['url'] ?? '' );
+		if ( ! function_exists( 'is_product' ) || '/shop' !== untrailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) {
+			return $content;
+		}
+		if ( ! ( is_product() || is_product_taxonomy() || ( is_search() && 'product' === get_query_var( 'post_type' ) ) ) ) {
+			return $content;
+		}
+		$tags = new WP_HTML_Tag_Processor( $content );
+		if ( $tags->next_tag( 'a' ) && null === $tags->get_attribute( 'aria-current' ) ) {
+			$tags->add_class( 'kdar-current-section' );
+		}
+		return $tags->get_updated_html();
+	},
+	10,
 	2
 );

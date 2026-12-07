@@ -86,7 +86,8 @@ nav.kdar-menu-phone { display: none; }
 }
 :root[dir="rtl"] .kdar-menu .wp-block-navigation-item__content { letter-spacing: 0; }
 .kdar-menu .wp-block-navigation-item__content:hover { border-bottom-color: var(--wp--preset--color--border); }
-.kdar-menu .wp-block-navigation-item__content[aria-current="page"] { border-bottom-color: var(--wp--preset--color--accent); }
+.kdar-menu .wp-block-navigation-item__content[aria-current="page"],
+.kdar-menu .wp-block-navigation-item__content.kdar-current-section { border-bottom-color: var(--wp--preset--color--accent); }
 .kdar-nav-search { display: none; }
 
 /* Promo strip */

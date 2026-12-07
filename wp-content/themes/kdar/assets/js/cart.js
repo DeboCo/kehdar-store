@@ -32,9 +32,19 @@
 		var hiddenChanged = ( records || [] ).some( function ( r ) {
 			return r.attributeName === 'aria-hidden';
 		} );
-		if ( ! hiddenChanged || d.getAttribute( 'aria-hidden' ) !== 'true' ) {
+		if ( ! hiddenChanged ) {
 			return;
 		}
+		if ( d.getAttribute( 'aria-hidden' ) !== 'true' ) {
+			d.kdarWasOpen = true;
+			return;
+		}
+		// WooCommerce also sets aria-hidden="true" when it first renders the closed drawer on page load. Only a drawer
+		// that was really open hands focus back; otherwise every page load would move focus to the cart button.
+		if ( ! d.kdarWasOpen ) {
+			return;
+		}
+		d.kdarWasOpen = false;
 		var a = document.activeElement;
 		if ( ! a || a === document.body || d.contains( a ) ) {
 			var target = opener && document.contains( opener ) ? opener : cartButton();
@@ -108,8 +118,26 @@
 		}
 	} );
 
+	// Orders closed (inc/closed.php): the bag and the mini-cart get a short note where "Proceed to Checkout" was
+	// (CSS hides that button). Both are drawn in the browser, so the note is placed whenever they appear.
+	function placeClosedNotes() {
+		var tpl = document.getElementById( 'kdar-closed-note' );
+		if ( ! tpl ) {
+			return;
+		}
+		document.querySelectorAll( '.wc-block-mini-cart__footer, .wc-block-cart__submit-container' ).forEach( function ( box ) {
+			if ( ! box.querySelector( '.kdar-closed-note' ) ) {
+				box.insertBefore( tpl.content.cloneNode( true ), box.firstChild );
+			}
+		} );
+	}
+
 	function start() {
 		syncAddToCart();
+		if ( document.getElementById( 'kdar-closed-note' ) ) {
+			placeClosedNotes();
+			new MutationObserver( placeClosedNotes ).observe( document.body, { childList: true, subtree: true } );
+		}
 		// Only a product page has the Add to cart form; watch that form, not the whole page.
 		var button = document.querySelector( '.single_add_to_cart_button' );
 		var form = button && button.closest( 'form' );

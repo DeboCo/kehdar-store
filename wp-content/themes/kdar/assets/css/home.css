@@ -30,7 +30,8 @@
 	-webkit-mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
 	mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
 }
-/* Crop marks in the four corners, like an art director's frame. */
+/* Crop marks in the four corners, like an art director's frame: staff view only (functions.php kdar_staff_view). */
+body:not(.kdar-staff-view) .kdar-slot__art::after { content: none; }
 .kdar-slot__art::after {
 	content: "";
 	position: absolute;
@@ -90,7 +91,7 @@
 }
 .kdar-hero .wp-block-cover__inner-container { width: 100%; padding-block: 48px; }
 .kdar-hero .wp-block-cover__inner-container > * { max-width: 460px; margin-inline: 0; margin-block: 0; }
-.kdar-hero__title { margin-block-end: 18px !important; font-size: clamp(1.75rem, 2.6vw, 2.375rem); font-weight: 600; color: inherit; }
+.kdar-hero__title { margin-block-end: 20px !important; font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1.08; font-family: var(--wp--preset--font-family--display); font-weight: 400; color: inherit; }
 .kdar-hero__text { margin-block-end: 30px !important; font-size: 17px; unicode-bidi: plaintext; }
 
 /* Outlined light buttons on dark. */
@@ -112,6 +113,10 @@
 }
 .kdar-btn-light .wp-block-button__link:hover { background: var(--wp--preset--color--on-ink); color: var(--wp--preset--color--ink); }
 :root[dir="rtl"] .kdar-btn-light .wp-block-button__link { letter-spacing: 0; }
+/* The hero's main action is filled; the second stays outlined. */
+.kdar-btn-light--solid .wp-block-button__link { background: var(--wp--preset--color--on-ink); color: var(--wp--preset--color--ink); }
+.kdar-btn-light--solid .wp-block-button__link:hover { background: var(--wp--preset--color--accent-light); border-color: var(--wp--preset--color--accent-light); }
+.kdar-btn-light .wp-block-button__link:focus-visible { outline: 2px solid var(--wp--preset--color--on-ink); outline-offset: 3px; }
 
 /* ---- Sections ---- */
 .kdar-section {
@@ -121,14 +126,15 @@
 	scroll-margin-top: 110px;
 }
 .kdar-section > * { margin-block: 0; }
-.kdar-section__title { margin-block-end: 40px !important; font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 600; color: var(--wp--preset--color--ink); }
+.kdar-section__title { margin-block-end: 40px !important; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.1; font-family: var(--wp--preset--font-family--display); font-weight: 400; color: var(--wp--preset--color--ink); }
 
 /* Product cards (shared by the carousel and the shop grid). */
 .kdar-section .wc-block-product-template { margin: 0; padding: 0; list-style: none; gap: 32px; }
 .kdar-section .wc-block-product { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 0; }
 .kdar-section .wc-block-product .wc-block-components-product-image { width: 100%; margin: 0 0 18px; aspect-ratio: 1 / 1.05; background: var(--wp--preset--color--stage); overflow: hidden; }
 .kdar-section .wc-block-product .wc-block-components-product-image img { width: 100%; height: 100%; object-fit: cover; }
-.kdar-section .wc-block-product .wp-block-post-title { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.kdar-section .wc-block-product .wp-block-post-title { margin: 0 0 8px; font-size: 15px; font-weight: 500; line-height: 1.4; }
+.kdar-section .wc-block-product .wp-block-post-title a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .kdar-section .wc-block-product .wp-block-post-title a { color: var(--wp--preset--color--ink); text-decoration: none; }
 .kdar-section .wc-block-product .wc-block-components-product-price { margin: 0 0 16px; font-size: 14px; color: var(--wp--preset--color--ink); }
 
@@ -177,7 +183,7 @@
 }
 .kdar-split__media.kdar-split__media { aspect-ratio: 1 / 1 !important; width: 100%; }
 .kdar-split__copy { max-width: 32rem; margin-inline: auto; align-items: center; text-align: center; }
-.kdar-split__copy h2 { margin-block: 0 14px; font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 600; }
+.kdar-split__copy h2 { margin-block: 0 14px; font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; }
 .kdar-split__copy p { margin-block: 0 26px; font-size: 16px; }
 .kdar-split__copy .kdar-draft-notice { margin-block-end: 0; }
 
@@ -216,7 +222,7 @@
 	mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
 }
 .kdar-tile:has(.wp-block-cover__image-background) .kdar-tile__art { display: none; }
-.kdar-tile__title { margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 600; color: inherit; }
+.kdar-tile__title { margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; color: inherit; }
 .kdar-tile__title a { color: inherit; text-decoration: none; }
 /* The whole tile is the link. */
 .kdar-tile__title a::after { content: ""; position: absolute; inset: 0; z-index: 3; }
@@ -241,7 +247,7 @@
 .kdar-band--ink { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--on-ink); }
 .kdar-band--stage { background: var(--wp--preset--color--stage); color: var(--wp--preset--color--ink); }
 .kdar-band > * { max-width: 40rem; margin-inline: auto; }
-.kdar-band__title { margin-block: 0 14px; font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 600; color: inherit; }
+.kdar-band__title { margin-block: 0 14px; font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; color: inherit; }
 .kdar-band__text { margin-block: 0 28px; font-size: 17px; unicode-bidi: plaintext; }
 .kdar-band .wp-block-buttons { margin: 0; }
 
@@ -270,3 +276,7 @@
 	.kdar-section .wc-block-product-template { gap: 16px; }
 	.kdar-slot__sign { bottom: 16px; inset-inline-end: 16px; }
 }
+
+/* One section gap between two plain (paper) home sections, not two: each section's own top and bottom padding used to
+   stack into a double gap (about 224 px) between Explore Our World, Discover Our Creations and the split. */
+main > :is(.kdar-section, .kdar-split) + :is(.kdar-section, .kdar-split) { padding-block-start: 0; }

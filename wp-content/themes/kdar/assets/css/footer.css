@@ -21,7 +21,7 @@
 .kdar-footer {
 	border-block-start: 1px solid var(--wp--preset--color--line);
 	background: var(--wp--preset--color--paper);
-	color: var(--wp--preset--color--text);
+	color: var(--wp--preset--color--body);
 	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
 }
 .kdar-footer__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; padding-block: 48px; }
@@ -39,6 +39,7 @@
 .kdar-footer__base p { margin: 0; }
 
 @media (max-width: 960px) {
+	.kdar-footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
 	.kdar-footer__grid { grid-template-columns: repeat(2, 1fr); padding-block: 32px; }
 	.kdar-footer-brand { grid-column: 1 / -1; }
 }

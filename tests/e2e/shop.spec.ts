@@ -76,8 +76,8 @@ test('product images are brand placeholders, not the WooCommerce grey picture', 
   await expect(cards(page)).toHaveCount(7);
   await expect(page.locator('.kdar-shop-grid img.woocommerce-placeholder, .kdar-shop-grid img[src*="placeholder"]')).toHaveCount(0);
   const first = cards(page).first().locator('.wc-block-components-product-image');
-  await expect(first.locator('.kdar-slot__sign')).toBeVisible();
-  await expect(first.locator('.kdar-slot__sign')).toHaveText('Photo goes here');
+  // The "Photo goes here" sign is for staff only (2026-12-07); visitors see the pattern alone.
+  await expect(first.locator('.kdar-slot__sign')).toHaveCount(0);
   expect(await first.locator('.kdar-slot__art').evaluate((el) => getComputedStyle(el, '::before').maskImage)).toContain('pattern-tile.svg');
   // Stage colour (#eeebe5), not the blue-grey of WooCommerce's placeholder.
   expect(await first.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(238, 235, 229)');

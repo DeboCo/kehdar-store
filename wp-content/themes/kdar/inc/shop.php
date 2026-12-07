@@ -144,7 +144,7 @@ add_filter(
 	function ( $content, $parsed_block, $block ) {
 		$post_id = $block->context['postId'] ?? 0;
 		if ( false !== strpos( $content, 'woocommerce-placeholder' ) ) {
-			$content = preg_replace( '#<img\b[^>]*>#', '<span class="kdar-slot__art" aria-hidden="true"></span><span class="kdar-slot__sign" aria-hidden="true">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</span>', $content, 1 );
+			$content = preg_replace( '#<img\b[^>]*>#', '<span class="kdar-slot__art" aria-hidden="true"></span>' . ( kdar_staff_view() ? '<span class="kdar-slot__sign" aria-hidden="true">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</span>' : '' ), $content, 1 );
 			$content = preg_replace( '#class="([^"]*wc-block-components-product-image[^"]*)"#', 'class="$1 kdar-slot"', $content, 1 );
 		}
 		// The picture's link is a second tab stop to the same page as the title link, and a link around a
@@ -242,4 +242,28 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/**
+ * An empty collection (no products yet, no filter chosen) says so, instead of the filters' "No products match these
+ * filters", which blamed filters nobody had set. It points to what can be explored now.
+ */
+add_filter(
+	'render_block_woocommerce/product-collection-no-results',
+	function ( $content ) {
+		if ( ! is_product_category() ) {
+			return $content;
+		}
+		foreach ( array_keys( $_GET ) as $key ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( ! in_array( $key, array( 'paged', 'orderby', 'product-page' ), true ) ) {
+				return $content; // A filter, sort or search is set: the filters' own message is right.
+			}
+		}
+		$html  = '<div class="wp-block-group kdar-shop__empty kdar-shop__empty--soon">';
+		$html .= '<h2 class="wp-block-heading has-text-align-center">' . kdar_e( 'This collection is coming soon', 'هذه المجموعة قادمة قريبًا' ) . '</h2>';
+		$html .= '<p class="has-text-align-center">' . kdar_e( 'In the meantime, explore our perfumes or let us help you find your scent.', 'حتى ذلك الحين، اكتشف عطورنا أو دعنا نساعدك في اختيار عطرك.' ) . '</p>';
+		$html .= '<p class="has-text-align-center kdar-shop__empty-links"><a href="' . esc_url( home_url( '/product-category/perfumes/' ) ) . '">' . kdar_e( 'Explore Perfumes', 'اكتشف العطور' ) . '</a>';
+		$html .= '<a href="' . esc_url( home_url( '/find-your-scent/' ) ) . '">' . kdar_e( 'Find Your Scent', 'اكتشف عطرك' ) . '</a></p>';
+		return $html . '</div>';
+	}
 );

@@ -2,7 +2,7 @@
 Theme Name: K.DAR
 Author: K.DAR
 Description: Block theme for K.DAR: fragrance, beauty and personalization (Egypt).
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -17,3 +17,29 @@ Text Domain: kdar
 :root[dir="rtl"] body {
 	font-family: var(--wp--preset--font-family--body-ar);
 }
+
+/* ---- Type and browser surfaces (impeccable pass 2026-12-07) ----
+   Display headings use Marcellus (one weight, 400): never let the browser fake a bold. Headings balance their lines
+   so a last line is never a single stranded word. */
+body { font-synthesis-weight: none; }
+h1, h2, h3, .kdar-pagehead__title { text-wrap: balance; }
+::selection { background: var(--wp--preset--color--accent-light); color: var(--wp--preset--color--ink); }
+/* Text links get the theme's focus ring, like every theme control (browsers draw a thin 1px ring by default). */
+a:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+
+/* Page heading where a page has no photo banner (inc/pages.php): ink on paper, the page's intro line under it. */
+.kdar-pagehead {
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	padding-block: clamp(32px, 4.5vw, 64px) clamp(8px, 1.5vw, 16px);
+}
+.kdar-pagehead__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(2.125rem, 4vw, 3.5rem);
+	font-weight: 400;
+	line-height: 1.08;
+	color: var(--wp--preset--color--ink);
+}
+.kdar-pagehead__intro { max-width: 40rem; margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: var(--wp--preset--color--body); }
+/* Placeholder text in every field uses the muted token (5.7:1 on paper); browsers default to a lighter grey. */
+::placeholder { color: var(--wp--preset--color--muted); opacity: 1; }

@@ -13,6 +13,10 @@
 <!-- wp:group {"tagName":"section","className":"kdar-section kdar-shop kdar-shop--archive"} -->
 <section class="wp-block-group kdar-section kdar-shop kdar-shop--archive"><?php echo kdar_shop_filters_markup( true ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
+<!-- wp:heading {"className":"kdar-sr-only"} -->
+<h2 class="wp-block-heading kdar-sr-only"><?php echo kdar_e( 'Products', 'المنتجات' ); ?></h2>
+<!-- /wp:heading -->
+
 <!-- wp:woocommerce/product-collection {"queryId":3,"query":{"perPage":12,"pages":0,"offset":0,"postType":"product","order":"desc","orderBy":"date","search":"","exclude":[],"inherit":true,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":true,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"className":"kdar-shop-grid"} -->
 <div class="wp-block-woocommerce-product-collection kdar-shop-grid"><!-- wp:woocommerce/product-template -->
 <!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"thumbnail"} -->
@@ -21,7 +25,7 @@
 
 <!-- wp:post-terms {"term":"product_cat","separator":", ","textAlign":"center","className":"kdar-card__kind"} /-->
 
-<!-- wp:post-title {"textAlign":"center","level":3,"isLink":true,"fontSize":"medium","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+<!-- wp:post-title {"textAlign":"center","level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
 
 <!-- wp:woocommerce/product-price {"textAlign":"center","fontSize":"small"} /-->
 

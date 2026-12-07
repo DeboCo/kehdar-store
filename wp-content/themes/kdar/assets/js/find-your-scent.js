@@ -44,6 +44,9 @@
 		return raw;
 	}
 
+	// Set by "Show me others" until its results are drawn (not saved: a reload must not move focus).
+	var moreAsked = false;
+
 	function save() {
 		try {
 			sessionStorage.setItem( KEY, JSON.stringify( state ) );
@@ -293,6 +296,13 @@
 			var range = el( 'input', { type: 'range', id: id, min: '0', max: '100', step: '5', value: String( current === null ? 50 : current ), 'aria-labelledby': 'kdar-scent-q', class: 'kdar-scent__range', oninput: function () {
 				setAnswer( q.id, parseInt( range.value, 10 ) );
 			} } );
+			// A screen reader hears the end label (Light / Strong) instead of a bare number.
+			var spoken = function () {
+				var v = parseInt( range.value, 10 );
+				range.setAttribute( 'aria-valuetext', ( v <= 33 ? q.ends[ 0 ] : ( v >= 67 ? q.ends[ 1 ] : L.balanced ) ) + ' (' + v + ')' );
+			};
+			range.addEventListener( 'input', spoken );
+			spoken();
 			box.appendChild( range );
 			box.appendChild( el( 'div', { class: 'kdar-scent__ends', 'aria-hidden': 'true' }, [ el( 'span', { text: q.ends[ 0 ] } ), el( 'span', { text: q.ends[ 1 ] } ) ] ) );
 		} else if ( q.type === 'autocomplete' ) {
@@ -434,7 +444,17 @@
 			wrap.appendChild( el( 'div', { class: 'kdar-scent__more' }, [ el( 'button', { type: 'button', class: 'kdar-scent__btn', text: L.more, onclick: showMore } ) ] ) );
 		}
 		stage.appendChild( wrap );
-		live.textContent = body.products && body.products.length ? L.resultsTitle : ( L[ body.note ] || '' );
+		live.textContent = body.products && body.products.length ? ( moreAsked ? L.moreShown : L.resultsTitle ) : ( L[ body.note ] || '' );
+		// "Show me others" rebuilds the list and its own button goes away: focus moves to the new results' heading,
+		// so keyboard and screen reader users are not dropped at the top of the page.
+		if ( moreAsked ) {
+			moreAsked = false;
+			var head = document.getElementById( 'kdar-scent-results' );
+			if ( head ) {
+				head.setAttribute( 'tabindex', '-1' );
+				head.focus( { preventScroll: false } );
+			}
+		}
 	}
 
 	// "Based on: …": the message, or the answers in question order (options by name; the strength slider by its end
@@ -481,6 +501,7 @@
 	function showMore() {
 		var kind = state.last.kind;
 		var request = Object.assign( {}, state.last.request, { shown: state.shown[ kind ].slice() } );
+		moreAsked = true;
 		send( kind, request );
 	}
 

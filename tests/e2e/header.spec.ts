@@ -45,7 +45,7 @@ test.describe('desktop', () => {
 
   test('desktop: utility bar, menu and promo strip are present', async ({ page }, info) => {
     await page.goto('/');
-    await expect(page.locator('.kdar-utility .kdar-lang-slot')).toBeVisible();
+    await expect(page.locator('.kdar-utility .kdar-lang-slot')).toHaveCount(1);
     await expect(page.locator('.kdar-utility').getByText(info.project.name === 'ar' ? 'زرنا' : 'Visit Us')).toBeVisible();
     await expect(page.locator('nav.kdar-menu-desktop')).toBeVisible();
     // The offer bar appears only for a real offer: with no staff message it renders nothing.
@@ -53,7 +53,8 @@ test.describe('desktop', () => {
     const account = page.locator('.kdar-header .wp-block-woocommerce-customer-account');
     await expect(account).not.toContainText('Login');
     if (info.project.name === 'en') await expect(account).toContainText('Account');
-    await expect(page.locator('.kdar-utility .kdar-lang-slot a')).toHaveAttribute('lang', info.project.name === 'en' ? 'ar' : 'en');
+    // The language link shows only once the other site is live (option kdar_other_language_url); none is set here.
+    await expect(page.locator('.kdar-utility .kdar-lang-slot a')).toHaveCount(0);
     await expect(page.locator('.kdar-header .kdar-cart-label')).toHaveText(info.project.name === 'ar' ? 'الحقيبة' : 'Bag');
     await expect(page.locator('.kdar-mark')).toBeHidden();
   });
@@ -148,7 +149,7 @@ test.describe('phone', () => {
       }, scope);
 
     const closed = await measure('.kdar-utility a, .kdar-utility button, .kdar-header a, .kdar-header button');
-    expect(closed.count).toBeGreaterThanOrEqual(5); // language, locator, menu, mark, cart
+    expect(closed.count).toBeGreaterThanOrEqual(4); // locator, menu, mark, cart (the language link shows once its site exists)
     expect(closed.out).toEqual([]);
 
     await menuBtn.click();

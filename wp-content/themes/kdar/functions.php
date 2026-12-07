@@ -19,6 +19,29 @@ add_action(
 );
 
 /**
+ * Staff view: placeholders and drafts carry signs ("Photo goes here", "Draft for K.DAR to review", crop marks) that
+ * tell editors what still needs content. Shoppers never see them; they get the brand pattern and the page as it is.
+ */
+function kdar_staff_view() {
+	return is_user_logged_in() && current_user_can( 'edit_pages' );
+}
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( kdar_staff_view() ) {
+			$classes[] = 'kdar-staff-view';
+		}
+		return $classes;
+	}
+);
+add_filter(
+	'render_block_core/paragraph',
+	function ( $content ) {
+		return ( false !== strpos( $content, 'kdar-draft-notice' ) && ! kdar_staff_view() ) ? '' : $content;
+	}
+);
+
+/**
  * Header controls read "Account" and "Bag" with an icon, as in the design.
  * WooCommerce's account block says "Login" when logged out, and its cart button has no text.
  */
@@ -149,9 +172,10 @@ add_filter(
 			$art = '<div class="kdar-next__art" aria-hidden="true"></div>';
 		} elseif ( false !== strpos( $class, 'kdar-slot' ) ) {
 			$art = '<div class="kdar-slot__art" aria-hidden="true"></div>';
+			// The sign naming what belongs in the slot is for staff only; shoppers see the brand pattern alone.
 			if ( false !== strpos( $class, 'kdar-slot--video' ) ) {
-				$art = '<div class="kdar-hero__art" aria-hidden="true"></div>' . '<p class="kdar-slot__sign">' . esc_html_x( 'Video goes here', 'media slot sign', 'kdar' ) . '</p>';
-			} elseif ( false !== strpos( $class, 'kdar-slot--photo' ) ) {
+				$art = '<div class="kdar-hero__art" aria-hidden="true"></div>' . ( kdar_staff_view() ? '<p class="kdar-slot__sign">' . esc_html_x( 'Video goes here', 'media slot sign', 'kdar' ) . '</p>' : '' );
+			} elseif ( false !== strpos( $class, 'kdar-slot--photo' ) && kdar_staff_view() ) {
 				$art .= '<p class="kdar-slot__sign">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</p>';
 			}
 		}
@@ -219,6 +243,7 @@ add_action(
 		}
 		// Every page has the mini-cart drawer.
 		wp_enqueue_script( 'kdar-cart', get_theme_file_uri( 'assets/js/cart.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/cart.js' ) ), array( 'strategy' => 'defer' ) );
+		wp_enqueue_script( 'kdar-menu', get_theme_file_uri( 'assets/js/menu.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/menu.js' ) ), array( 'strategy' => 'defer' ) );
 		if ( is_front_page() ) {
 			wp_enqueue_script( 'kdar-carousel', get_theme_file_uri( 'assets/js/carousel.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/carousel.js' ) ), array( 'strategy' => 'defer' ) );
 		}
@@ -231,6 +256,7 @@ require_once get_theme_file_path( 'inc/shop.php' );
 require_once get_theme_file_path( 'inc/product.php' );
 require_once get_theme_file_path( 'inc/pages.php' );
 require_once get_theme_file_path( 'inc/checkout.php' );
+require_once get_theme_file_path( 'inc/closed.php' );
 
 require_once get_theme_file_path( 'inc/motion.php' );
 
@@ -240,3 +266,25 @@ foreach ( array( 'schema', 'engine', 'rest', 'page', 'ratings' ) as $kdar_scent_
 		require_once get_theme_file_path( "inc/scent/$kdar_scent_part.php" );
 	}
 }
+
+// Browser tab icon: the K.DAR mark (unchanged brand file) until staff set a Site Icon in Settings > General.
+add_action(
+	'wp_head',
+	function () {
+		if ( ! has_site_icon() ) {
+			echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'assets/brand/logo-mark.svg' ) ) . '" type="image/svg+xml" />' . "\n";
+		}
+	},
+	2
+);
+
+// Marks that JavaScript runs, before the first paint, so script-enhanced parts (the phone filter panel) take their final
+// shape at once instead of jumping when their script loads.
+add_action(
+	'wp_head',
+	function () {
+		echo "<script>document.documentElement.classList.add('kdar-js');</script>
+";
+	},
+	0
+);

@@ -147,14 +147,14 @@ test('store notice: brand colours and a finger-sized Dismiss', async ({ page, ba
         const s = getComputedStyle(el);
         const a = el.querySelector('.woocommerce-store-notice__dismiss-link') as HTMLElement;
         const r = a.getBoundingClientRect();
-        return { bg: s.backgroundColor, color: s.color, top: s.borderTopColor, topW: s.borderTopWidth, link: getComputedStyle(a).color, w: r.width, h: r.height };
+        return { bg: s.backgroundColor, color: s.color, pos: s.position, y: el.getBoundingClientRect().top + window.scrollY, link: getComputedStyle(a).color, w: r.width, h: r.height };
       });
       expect(css.bg).toBe('rgb(35, 31, 32)');
       expect(css.color).toBe('rgb(250, 249, 248)');
       expect(css.link).toBe('rgb(250, 249, 248)');
-      expect(css.top).toBe('rgb(138, 112, 69)');
-      expect(parseFloat(css.topW)).toBeGreaterThan(0);
-      expect(parseFloat(css.topW)).toBeLessThanOrEqual(3);
+      // A static bar at the very top of the page (it used to float over prices and the bag's buttons).
+      expect(css.pos).toBe('static');
+      expect(css.y).toBeLessThanOrEqual(1);
       expect(css.h).toBeGreaterThanOrEqual(43.5);
       expect(css.w).toBeGreaterThanOrEqual(43.5);
       if (width === 1440 && test.info().project.name === 'en') await page.screenshot({ path: '.superpowers/sdd/2026-11-27-plan-1-foundation-and-layout/task-9-store-notice-en.png' });

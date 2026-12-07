@@ -33,6 +33,8 @@ function kdar_scent_labels() {
 		'change'       => $t( 'Change my answers', 'عدّل إجاباتك' ),
 		'startOver'    => $t( 'Start over', 'ابدأ جلسة جديدة' ),
 		'more'         => $t( 'Show me others', 'رشّح لي غيرهم' ),
+		'moreShown'    => $t( 'More scents for you', 'عطور تانية مناسبة ليك' ),
+		'balanced'     => $t( 'Balanced', 'متوسط' ),
 		'short'        => $t( 'These are all the close matches for now.', 'ده كل اللي متاح حسب الاختيارات الحالية.' ),
 		'exhausted'    => $t( 'That is every perfume that matches. Change your answers or start over.', 'عرضنا كل العطور المناسبة لاختياراتك. ممكن تعدّل إجاباتك أو تبدأ جلسة جديدة.' ),
 		'none'         => $t( 'No perfume matches all of that. Try changing an answer.', 'مافيش عطور مطابقة للشروط دي. ممكن تعدّل إجابة وترجع تطلب الترشيحات.' ),
