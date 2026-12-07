@@ -3,3 +3,7 @@ test-results/
 playwright-report/
 dev/cache/
 .claude/worktrees/
+dev/data/product-images/
+dev/data/import-local.log
+.impeccable/config.local.json
+.impeccable/hook.cache.json

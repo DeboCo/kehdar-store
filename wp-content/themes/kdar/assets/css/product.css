@@ -25,6 +25,12 @@
 .kdar-product__media .wc-block-components-product-image { width: 100%; margin: 0; aspect-ratio: 4 / 5; }
 .kdar-product__media .wc-block-components-product-image__inner-container { display: none; }
 .kdar-product__media .wc-block-components-product-image img { width: 100%; height: 100%; object-fit: cover; }
+/* Real product photos (white backgrounds): square white tiles, the whole photo shown. More than one photo: stacked,
+   then a swipe row on phones (inc/shop.php). */
+.kdar-product__media .kdar-has-photo { aspect-ratio: 1 / 1; background: var(--wp--preset--color--surface); }
+.kdar-product__media .kdar-has-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.kdar-product__media:has(.kdar-product__more) { display: grid; gap: 12px; }
+.kdar-product__media:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 4px; }
 
 /* Details column */
 .kdar-product__info > * { margin-block: 0; }
@@ -189,6 +195,17 @@
 @media (max-width: 960px) {
 	.kdar-product__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 	.kdar-product__media .wc-block-components-product-image { aspect-ratio: 1 / 1; }
+	/* Photos side by side, the next one peeking in, one swipe each. */
+	.kdar-product__media:has(.kdar-product__more) {
+		grid-auto-flow: column;
+		grid-auto-columns: 86%;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.kdar-product__media:has(.kdar-product__more)::-webkit-scrollbar { display: none; }
+	.kdar-product__media:has(.kdar-product__more) > * { scroll-snap-align: start; }
 	.kdar-product .woocommerce-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
 	.kdar-product .woocommerce-breadcrumb { padding-block: 0 12px; }
 	.kdar-product__kind a { display: inline-block; min-width: 44px; padding: 16px 8px; margin: -16px -8px; }

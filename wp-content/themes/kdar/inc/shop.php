@@ -139,6 +139,68 @@ function kdar_shop_filters_markup( $with_sort ) {
  * Product cards: the brand placeholder in place of WooCommerce's grey picture (no tag on the picture: owner,
  * 2026-12-01), and an "Out of Stock" label instead of an add-to-cart or read-more link.
  */
+/**
+ * Real product photos (owner, 2026-12-07): the main photo is "Full notes" (the bottle among its notes), the first
+ * gallery photo is "Bottle and box". Both have white backgrounds, so the picture area is marked kdar-has-photo and
+ * drawn as a white tile with the whole photo shown.
+ * - On a card, the gallery photo is added on top of the main one; on a device with a mouse it crossfades in, with a
+ *   slow zoom, while the card is hovered (shop.css). Phones never load it (display: none with lazy loading).
+ * - On the product page, every gallery photo follows the main one (stacked; a swipe row on phones).
+ */
+function kdar_product_photos( $content, $post_id, $single ) {
+	$product = $post_id ? wc_get_product( $post_id ) : null;
+	if ( ! $product || ! $product->get_image_id() ) {
+		return $content;
+	}
+	$content = preg_replace( '#class="([^"]*wc-block-components-product-image(?:\s[^"]*)?)"#', 'class="$1 kdar-has-photo"', $content, 1 );
+	// WooCommerce writes object-fit:cover inline on the image (its "scale" setting), which would crop the photo.
+	$content = str_replace( 'object-fit:cover;', 'object-fit:contain;', $content );
+	$gallery = array_filter( array_map( 'absint', $product->get_gallery_image_ids() ) );
+	if ( ! $gallery ) {
+		return $content;
+	}
+	if ( $single ) {
+		foreach ( $gallery as $id ) {
+			$content .= '<div class="kdar-product__more kdar-has-photo">' . wp_get_attachment_image( $id, 'woocommerce_single', false, array( 'loading' => 'lazy', 'decoding' => 'async' ) ) . '</div>';
+		}
+		return $content;
+	}
+	$alt = wp_get_attachment_image(
+		$gallery[0],
+		'woocommerce_thumbnail',
+		false,
+		array( 'class' => 'kdar-card__alt', 'alt' => '', 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async' )
+	);
+	return preg_replace_callback(
+		'#<img\b[^>]*>#',
+		function ( $m ) use ( $alt ) {
+			return $m[0] . $alt;
+		},
+		$content,
+		1
+	);
+}
+
+// With more than one photo the product page's photo column becomes a swipe row on phones: a scrolling region,
+// so it is named and reachable from the keyboard.
+add_filter(
+	'render_block_core/group',
+	function ( $content, $block ) {
+		if ( false === strpos( $block['attrs']['className'] ?? '', 'kdar-product__media' ) || false === strpos( $content, 'kdar-product__more' ) ) {
+			return $content;
+		}
+		$tags = new WP_HTML_Tag_Processor( $content );
+		if ( $tags->next_tag() ) {
+			$tags->set_attribute( 'role', 'region' );
+			$tags->set_attribute( 'aria-label', kdar_t( 'Product photos', 'صور المنتج' ) );
+			$tags->set_attribute( 'tabindex', '0' );
+		}
+		return $tags->get_updated_html();
+	},
+	10,
+	2
+);
+
 add_filter(
 	'render_block_woocommerce/product-image',
 	function ( $content, $parsed_block, $block ) {
@@ -146,6 +208,8 @@ add_filter(
 		if ( false !== strpos( $content, 'woocommerce-placeholder' ) ) {
 			$content = preg_replace( '#<img\b[^>]*>#', '<span class="kdar-slot__art" aria-hidden="true"></span>' . ( kdar_staff_view() ? '<span class="kdar-slot__sign" aria-hidden="true">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</span>' : '' ), $content, 1 );
 			$content = preg_replace( '#class="([^"]*wc-block-components-product-image[^"]*)"#', 'class="$1 kdar-slot"', $content, 1 );
+		} else {
+			$content = kdar_product_photos( $content, $post_id, ! empty( $parsed_block['attrs']['isDescendentOfSingleProductBlock'] ) );
 		}
 		// The picture's link is a second tab stop to the same page as the title link, and a link around a
 		// placeholder has no name at all. The title link names the product, so the picture link steps aside.

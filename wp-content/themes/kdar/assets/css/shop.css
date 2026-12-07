@@ -10,6 +10,27 @@
 .kdar-section .wc-block-product .kdar-slot__art::after { inset: 10px; --tick: 10px; }
 .kdar-section .wc-block-product:hover .wc-block-components-product-image { background: var(--wp--preset--color--canvas); }
 .kdar-section .wc-block-product .wc-block-components-product-image a { color: var(--wp--preset--color--ink); }
+/* Real product photos have white backgrounds: a white tile, and the whole photo shown (inc/shop.php). */
+.kdar-section .wc-block-product .wc-block-components-product-image.kdar-has-photo,
+.kdar-section .wc-block-product:hover .wc-block-components-product-image.kdar-has-photo { background: var(--wp--preset--color--surface); }
+.kdar-section .wc-block-product .wc-block-components-product-image.kdar-has-photo img { object-fit: contain; }
+/* Hover: the bottle-and-box photo crossfades in over the notes photo with a slow zoom. Mouse devices only; phones
+   never show (or load) it. Without motion the swap is instant and there is no zoom. */
+.kdar-card__alt { display: none; }
+@media (hover: hover) and (pointer: fine) {
+	.kdar-section .wc-block-product .kdar-has-photo .kdar-card__alt {
+		display: block;
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity 0.5s ease, transform 1.2s cubic-bezier(0.2, 0.6, 0.2, 1);
+	}
+	.kdar-section .wc-block-product:is(:hover, :focus-within) .kdar-has-photo .kdar-card__alt { opacity: 1; transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.kdar-section .wc-block-product .kdar-has-photo .kdar-card__alt { transition: none; }
+	.kdar-section .wc-block-product:is(:hover, :focus-within) .kdar-has-photo .kdar-card__alt { transform: none; }
+}
 .kdar-card__tag {
 	position: absolute;
 	z-index: 4;

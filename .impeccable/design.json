@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T21:41:23.613Z",
+  "title": "Design System: K.DAR",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#231f20",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#282626",
+          "#484445",
+          "#696566",
+          "#8c8889",
+          "#b1adae",
+          "#d3d0d1",
+          "#f0edee"
+        ]
+      },
+      "ink-soft": {
+        "role": "primary",
+        "displayName": "Ink Soft",
+        "canonical": "#3a3536",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#292526",
+          "#484445",
+          "#6a6465",
+          "#8d8789",
+          "#b1acad",
+          "#d4d0d0",
+          "#f1edee"
+        ]
+      },
+      "house-gold": {
+        "role": "secondary",
+        "displayName": "House Gold",
+        "canonical": "#8a7045",
+        "tonalRamp": [
+          "#130900",
+          "#322409",
+          "#554121",
+          "#7a623a",
+          "#9d855e",
+          "#c0ab89",
+          "#e0ceb2",
+          "#fcecd5"
+        ]
+      },
+      "pale-gold": {
+        "role": "secondary",
+        "displayName": "Pale Gold",
+        "canonical": "#d0c6b5",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2b261d",
+          "#4b4439",
+          "#6d6556",
+          "#90887a",
+          "#b4ada0",
+          "#d6d0c5",
+          "#f3eee5"
+        ]
+      },
+      "body-text": {
+        "role": "neutral",
+        "displayName": "Body Text",
+        "canonical": "#4f4c4d",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#282626",
+          "#474445",
+          "#686566",
+          "#8b8889",
+          "#b0adae",
+          "#d2d0d1",
+          "#f0eeee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#656263",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#282626",
+          "#474445",
+          "#686566",
+          "#8b8889",
+          "#b0adae",
+          "#d2d0d1",
+          "#f0eeee"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#faf9f8",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#272626",
+          "#454544",
+          "#676665",
+          "#8a8988",
+          "#aeaead",
+          "#d1d1d0",
+          "#efeeee"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#f6f4f1",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272625",
+          "#464543",
+          "#676663",
+          "#8a8986",
+          "#afaeab",
+          "#d2d1cf",
+          "#efeeed"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#f3f1ec",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272624",
+          "#464542",
+          "#686662",
+          "#8b8985",
+          "#afaeaa",
+          "#d2d1ce",
+          "#efeeec"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Stage",
+        "canonical": "#eeebe5",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282623",
+          "#474541",
+          "#686661",
+          "#8b8984",
+          "#b0aea9",
+          "#d2d1cd",
+          "#f0eeeb"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e8e2da",
+        "tonalRamp": [
+          "#0d0b08",
+          "#292622",
+          "#48443f",
+          "#6a655f",
+          "#8d8882",
+          "#b1ada7",
+          "#d4d0cb",
+          "#f1eeea"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#dcd4c7",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2a261f",
+          "#4a443c",
+          "#6c655a",
+          "#8f887d",
+          "#b3ada4",
+          "#d5d0c8",
+          "#f2eee7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page and hero titles; one per page. Marcellus at 400 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, empty and opening-soon states."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Product names on cards; underline on hover."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and intros (intros capped at 40rem)."
+      },
+      "body-ar": {
+        "displayName": "Body (Arabic)",
+        "purpose": "All text on the Arabic site; letter-spacing 0."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and small labels; uppercase only for status labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover",
+        "value": "0 24px 40px -28px rgba(35, 31, 32, 0.45)",
+        "purpose": "Dropdowns such as the sort menu."
+      },
+      {
+        "name": "drawer",
+        "value": "0 0 48px rgba(35, 31, 32, 0.25)",
+        "purpose": "The mini-cart drawer over the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "0.2s ease",
+        "purpose": "Hover and focus changes on buttons, links and underlines."
+      },
+      {
+        "name": "reveal",
+        "value": "0.35s ease",
+        "purpose": "Fades and slides of revealed content; off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "960px"
+      },
+      {
+        "name": "small",
+        "value": "600px"
+      },
+      {
+        "name": "narrow",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Add to Bag and main actions on paper.",
+      "html": "<button class=\"ds-btn-primary\">Add to Bag</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #231f20;border-radius:0;background:#231f20;color:#fff;font:600 13px/1 Montserrat,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}.ds-btn-primary:hover{background:#3a3536;border-color:#3a3536}.ds-btn-primary:focus-visible{outline:2px solid #8a7045;outline-offset:2px}"
+    },
+    {
+      "name": "Light Button (solid)",
+      "kind": "button",
+      "refersTo": "button-light-solid",
+      "description": "Main action on dark bands and the hero.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-btn-light ds-btn-light--solid\">Shop Perfumes</button> <button class=\"ds-btn-light\">Find Your Scent</button></div>",
+      "css": ".ds-dark{display:flex;gap:12px;padding:24px;background:#231f20}.ds-btn-light{display:inline-flex;align-items:center;min-height:44px;padding:0 28px;border:1px solid #fff;border-radius:0;background:transparent;color:#fff;font:600 13px/1 Montserrat,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.ds-btn-light:hover{background:#fff;color:#231f20}.ds-btn-light--solid{background:#fff;color:#231f20}.ds-btn-light--solid:hover{background:#d0c6b5;border-color:#d0c6b5}.ds-btn-light:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Sold Out Button",
+      "kind": "button",
+      "refersTo": "button-soldout",
+      "description": "A quiet disabled label in place of Add to Bag.",
+      "html": "<button class=\"ds-btn-soldout\" disabled>Sold Out</button>",
+      "css": ".ds-btn-soldout{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #dcd4c7;border-radius:0;background:transparent;color:#656263;font:600 13px/1 Montserrat,system-ui,sans-serif;letter-spacing:.04em;cursor:default}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "An active filter with a 44px remove target.",
+      "html": "<span class=\"ds-chip\">Woody<button class=\"ds-chip__x\" aria-label=\"Remove Woody\">×</button></span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding-inline:10px 2px;border:1px solid #dcd4c7;color:#231f20;font:400 12px Montserrat,system-ui,sans-serif}.ds-chip__x{display:grid;place-items:center;width:44px;height:44px;margin-block:-6px;border:0;background:none;color:inherit;font-size:16px;cursor:pointer}.ds-chip__x:focus-visible{outline:2px solid #8a7045;outline-offset:-4px}"
+    },
+    {
+      "name": "Header Search",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Search field with an ink underline only.",
+      "html": "<label class=\"ds-search\"><input placeholder=\"Search products\"><span aria-hidden=\"true\">⌕</span></label>",
+      "css": ".ds-search{display:flex;align-items:center;max-width:420px;border-bottom:1px solid #231f20}.ds-search input{flex:1;border:0;background:transparent;padding:10px 0;font:400 15px Montserrat,system-ui,sans-serif;color:#231f20}.ds-search input::placeholder{color:#656263;opacity:1}.ds-search input:focus-visible{outline:2px solid #8a7045;outline-offset:2px}.ds-search span{font-size:20px;color:#231f20}"
+    },
+    {
+      "name": "Menu Row",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Desktop menu: gold underline marks the current section.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Home</a><a href=\"#\" aria-current=\"page\">Shop</a><a href=\"#\">Find Your Scent</a><a href=\"#\">Our Story</a></nav>",
+      "css": ".ds-nav{display:flex;gap:32px;justify-content:center}.ds-nav a{padding:12px 0 14px;border-bottom:2px solid transparent;color:#231f20;font:500 14px Montserrat,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;transition:border-color .2s}.ds-nav a:hover{border-bottom-color:#dcd4c7}.ds-nav a[aria-current=page]{border-bottom-color:#8a7045}.ds-nav a:focus-visible{outline:2px solid #8a7045;outline-offset:2px}"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": null,
+      "description": "No box: image on a stage, name, price, button.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card__img\"></div><a class=\"ds-card__name\" href=\"#\">Gentleman Society</a><p class=\"ds-card__price\">EGP 4,850</p><button class=\"ds-card__btn\">Add to Bag</button></article>",
+      "css": ".ds-card{display:grid;gap:8px;width:240px;font-family:Montserrat,system-ui,sans-serif}.ds-card__img{aspect-ratio:1/1.05;background:#eeebe5}.ds-card__name{color:#231f20;font-size:15px;font-weight:500;line-height:1.4;text-decoration:none}.ds-card__name:hover{text-decoration:underline}.ds-card__price{margin:0;color:#4f4c4d;font-size:14px}.ds-card__btn{justify-self:start;min-height:44px;padding:0 20px;border:1px solid #231f20;border-radius:0;background:#231f20;color:#fff;font:600 13px/1 Montserrat,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}.ds-card__btn:focus-visible{outline:2px solid #8a7045;outline-offset:2px}"
+    },
+    {
+      "name": "Page Header",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Display title in ink on paper with an intro line.",
+      "html": "<header class=\"ds-pagehead\"><h1>Shipping &amp; Delivery</h1><p>How and when your order reaches you.</p></header>",
+      "css": ".ds-pagehead{padding:40px 0 12px;background:#faf9f8}.ds-pagehead h1{margin:0;font:400 clamp(2.125rem,4vw,3.5rem)/1.08 Marcellus,Georgia,serif;color:#231f20}.ds-pagehead p{max-width:40rem;margin:12px 0 0;font:400 17px/1.6 Montserrat,system-ui,sans-serif;color:#4f4c4d}"
+    },
+    {
+      "name": "Status Label",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Coming soon: muted caps with a gold dot, no box.",
+      "html": "<p class=\"ds-soon\">Coming soon</p>",
+      "css": ".ds-soon{display:inline-flex;align-items:center;gap:8px;margin:0;color:#656263;font:600 13px Montserrat,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}.ds-soon::before{content:\"\";width:6px;height:6px;border-radius:50%;background:#8a7045}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The House of Senses",
+    "overview": "kehdar.com should feel like walking into a quiet fragrance house. The page is warm paper, the type is ink, and gold appears only where something is marked or chosen. Products sit on calm, pale stages, the way bottles sit on a shelf, and the brand pattern stays in the background like the texture of the walls. Nothing competes with the product or with the shopper's choice.\n\nDensity is calm, not sparse. Shopping pages (the grid, filters, bag and checkout) follow patterns shoppers already know, with precise spacing and square edges. Brand pages (home, Our Story, Find Your Scent) give the display serif room to breathe. English and Arabic get the same care, and the layout mirrors through logical properties, never through a separate design.\n\nThe logo and pattern are the client's brand files. They are never redrawn, recoloured, faded or given effects.",
+    "keyCharacteristics": [
+      "Square corners everywhere. Only true dots are round.",
+      "Marcellus serif for headings, Montserrat for everything you read or press, IBM Plex Sans Arabic for Arabic.",
+      "Ink and warm neutrals do the work. Gold is a marker, not a fill.",
+      "Flat surfaces. Depth comes from tone (paper, mist, stage) and hairlines, with shadows only on things that float above the page.",
+      "44 px minimum for anything pressed on a phone."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Marker Rule",
+        "body": "House Gold marks: the current item, focus, a status dot. If gold fills an area larger than a line or a dot, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Heading Rule",
+        "body": "Headings are Ink. Body Text grey on a heading makes the page look unfinished. (The palette slug for Body Text is `body`, not `text`, because WordPress forces a `text` slug onto headings.)",
+        "section": "colors"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Marcellus is used only at 400. Faux bold is switched off (`font-synthesis-weight: none`); emphasis comes from size, not weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Tracking In Arabic Rule",
+        "body": "Every letter-spacing returns to 0 under `dir=\"rtl\"`. Tracking breaks Arabic letter joins.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat House Rule",
+        "body": "Cards, buttons, notes and banners have no shadow. If it does not float over the page, it does not cast one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every corner square (0 radius). Only true circles are round.",
+      "**Do** set headings in Marcellus at 400 in Ink, and everything else in Montserrat (IBM Plex Sans Arabic on the Arabic site).",
+      "**Do** use House Gold (#8a7045) only for markers: the current item, focus and status dots.",
+      "**Do** make anything pressed on a phone at least 44 × 44px.",
+      "**Do** use logical properties and reset letter-spacing to 0 in RTL.",
+      "**Do** keep the brand pattern as a background mask and the logo files exactly as supplied.",
+      "**Do** show product photos whole on a white tile; never crop them or tint their white.",
+      "**Do** show staff-only scaffolding (placeholder signs, crop marks, draft notices) to logged-in staff only."
+    ],
+    "donts": [
+      "**Don't** redraw, recolour, fade or add effects to the logo or pattern.",
+      "**Don't** add shadows to cards, buttons or banners. Only popovers and the drawer float.",
+      "**Don't** use Body Text grey (#4f4c4d) for headings.",
+      "**Don't** bold or fake-bold Marcellus.",
+      "**Don't** use AI imagery that invents or misrepresents a product.",
+      "**Don't** add rounded \"pill\" buttons or gradient fills."
+    ]
+  }
+}

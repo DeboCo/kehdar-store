@@ -3,6 +3,7 @@
  * Local check only (not for the live site): runs dev/import-kscent-products.php inside a Playground site, where
  * WP-CLI is not available, with a minimal WP_CLI stand-in that writes to dev/data/import-local.log.
  */
+set_time_limit( 0 ); // The photo import (266 photos) runs well past PHP's default time limit.
 require '/wordpress/wp-load.php';
 if ( ! class_exists( 'WP_CLI' ) ) {
 	class WP_CLI {
@@ -26,3 +27,9 @@ require '/kehdar-dev/import-kscent-products.php';
 // Find Your Scent matching profiles for the same products.
 $args = array( '/kehdar-dev/data/kscent-profiles.json' );
 require '/kehdar-dev/import-kscent-profiles.php';
+// The owner's product photos, only when they were prepared on this machine (python dev/build-product-images.py
+// --download, into the git-ignored dev/data/product-images/). Without that folder the site keeps the placeholders.
+if ( is_dir( '/kehdar-dev/data/product-images' ) ) {
+	$args = array( '/kehdar-dev/data/product-images.json', '/kehdar-dev/data/product-images' );
+	require '/kehdar-dev/import-product-images.php';
+}
