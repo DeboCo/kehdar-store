@@ -262,6 +262,9 @@ body:not(.kdar-staff-view) .kdar-slot__art::after { content: none; }
 .kdar-heritage > * { margin-block: 0; }
 .kdar-heritage__text { font-size: 17px; font-weight: 500; color: var(--wp--preset--color--ink); unicode-bidi: plaintext; }
 .kdar-heritage__link { margin-block-start: 8px; font-size: 14px; font-weight: 600; }
+/* Text links: a 44px tall tap area without moving the line (the padding is taken back by the negative margin). */
+.kdar-heritage__link a,
+.kdar-section__more a { display: inline-block; padding-block: 13px; margin-block: -13px; }
 .kdar-heritage__link a { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
 
 /* ---- Tablet and phone ---- */

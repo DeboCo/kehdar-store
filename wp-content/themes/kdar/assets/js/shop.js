@@ -199,3 +199,19 @@
 	// Runs as a microtask, before the browser paints, so a swap never flashes a closed panel.
 	new MutationObserver( enhance ).observe( document.body, { childList: true, subtree: true, attributes: true, attributeFilter: [ 'class' ] } );
 } )();
+
+/* Collection buttons on a phone: the row scrolls sideways; has-more-start / has-more-end tell the CSS which side has
+   more buttons, for a soft fade there. scrollLeft is negative in a right-to-left page, hence Math.abs. */
+( function () {
+	document.querySelectorAll( '.kdar-colrow__list' ).forEach( function ( list ) {
+		function update() {
+			var max = list.scrollWidth - list.clientWidth;
+			var pos = Math.abs( list.scrollLeft );
+			list.classList.toggle( 'has-more-start', max > 2 && pos > 2 );
+			list.classList.toggle( 'has-more-end', max > 2 && pos < max - 2 );
+		}
+		list.addEventListener( 'scroll', update, { passive: true } );
+		window.addEventListener( 'resize', update );
+		update();
+	} );
+} )();

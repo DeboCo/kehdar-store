@@ -507,6 +507,15 @@
 		padding-block-end: 2px;
 	}
 	.kdar-colrow__list::-webkit-scrollbar { display: none; }
+	/* A soft fade on the side that has more buttons, so a cut-off row reads as one that scrolls (shop.js sets the
+	   classes). Gone while a button has focus, so its outline is never faded. */
+	.kdar-colrow__list.has-more-end { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+	.kdar-colrow__list.has-more-start { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+	.kdar-colrow__list.has-more-start.has-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+	:root[dir="rtl"] .kdar-colrow__list.has-more-end { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+	:root[dir="rtl"] .kdar-colrow__list.has-more-start { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+	:root[dir="rtl"] .kdar-colrow__list.has-more-start.has-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+	.kdar-colrow__list:focus-within { -webkit-mask-image: none !important; mask-image: none !important; }
 }
 
 /* Body Mists / Body Lotions: the line to Personalized Beauty above the collection buttons (patterns/collection-cta.php). */
