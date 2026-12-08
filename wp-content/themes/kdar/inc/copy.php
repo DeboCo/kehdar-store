@@ -136,7 +136,7 @@ add_filter(
 			'popularity' => kdar_t( 'Popularity', 'الأكثر شعبية' ),
 			'price'      => kdar_t( 'Price: Low to High', 'السعر: من الأقل إلى الأعلى' ),
 			'price-desc' => kdar_t( 'Price: High to Low', 'السعر: من الأعلى إلى الأقل' ),
-			'title'      => kdar_t( 'A - Z', 'أ - ي' ),
+			'title'      => kdar_t( 'A – Z', 'أ – ي' ),
 			'date'       => kdar_t( 'Newest Arrivals', 'الأحدث وصولًا' ),
 			'discount'   => kdar_t( 'Percentage Discount', 'نسبة الخصم' ),
 		);

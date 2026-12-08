@@ -25,8 +25,8 @@ async function openFilter(page: Page, label: string) {
 // The sort box (owner, 2026-12-08): "Sort" over the current choice; seven options in this order on /shop/.
 const S = () =>
   isAr()
-    ? { sort: 'الترتيب', options: ['الافتراضي', 'الأكثر شعبية', 'السعر: من الأقل إلى الأعلى', 'السعر: من الأعلى إلى الأقل', 'أ - ي', 'الأحدث وصولًا', 'نسبة الخصم'] }
-    : { sort: 'Sort', options: ['Default', 'Popularity', 'Price: Low to High', 'Price: High to Low', 'A - Z', 'Newest Arrivals', 'Percentage Discount'] };
+    ? { sort: 'الترتيب', options: ['الافتراضي', 'الأكثر شعبية', 'السعر: من الأقل إلى الأعلى', 'السعر: من الأعلى إلى الأقل', 'أ – ي', 'الأحدث وصولًا', 'نسبة الخصم'] }
+    : { sort: 'Sort', options: ['Default', 'Popularity', 'Price: Low to High', 'Price: High to Low', 'A – Z', 'Newest Arrivals', 'Percentage Discount'] };
 const sortBox = (page: Page) => page.locator('.kdar-filters__row > .kdar-sort details.kdar-filter');
 
 async function sortBy(page: Page, label: string) {
@@ -61,7 +61,7 @@ test('Gender shows Men, Women and Unisex before any product has one; picking one
   await expect(gender.getByRole('checkbox')).toHaveCount(3);
   expect((await gender.locator('.wc-block-product-filter-checkbox-list__text').allTextContents()).map((t) => t.trim())).toEqual(names);
   // No sample product has a gender (the owner assigns them later), so any choice matches nothing.
-  await gender.getByRole('checkbox', { name: names[0] }).check();
+  await gender.getByRole('checkbox', { name: names[0], exact: true }).check();
   await expect(cards(page)).toHaveCount(0);
   await expect(page.locator('.kdar-shop__empty')).toBeVisible();
   await expect(page.locator('.kdar-shop__empty h2')).not.toBeEmpty();

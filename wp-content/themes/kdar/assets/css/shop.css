@@ -114,7 +114,9 @@
    <details> with a 1px ink border; its menu floats under it with the popover shadow. Phones: the same row, scrolling
    sideways (see the phone rules below). */
 .kdar-filters { margin-bottom: 8px; }
-.kdar-filters .wc-block-product-filters__content { display: block; }
+/* The content is a flex item of WooCommerce's wrapper: without min-width 0 it grows to the whole row on a phone and the page
+   scrolls sideways, instead of the row scrolling inside itself. */
+.kdar-filters .wc-block-product-filters__content { display: block; flex: 1 1 100%; min-width: 0; max-width: 100%; }
 .kdar-filters__row {
 	display: flex;
 	flex-wrap: wrap;
