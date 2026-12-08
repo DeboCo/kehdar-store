@@ -30,10 +30,19 @@
 .kdar-scent__dialog input:focus-visible,
 .kdar-scent__dialog textarea:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }
 
-/* The first question arrives after a request; its height is kept free meanwhile so the describe-it box and the
-   footer do not jump down when it lands (measured first card: 319px wide screens, 416px phones). */
+/* No jump while the tool loads (measured 2026-12-08 with the first question showing). The script builds the tool
+   after the first paint on a slow phone, so the whole tool's height is kept free until it is there; then the first
+   question arrives after a request, so the question card's height is kept free until it lands. */
+.kdar-js .kdar-scent:not(:has(.kdar-scent__stage)) { min-height: 505px; }
 .kdar-scent__stage:empty { min-height: 319px; }
-@media (max-width: 600px) { .kdar-scent__stage:empty { min-height: 416px; } }
+@media (max-width: 960px) {
+	.kdar-js .kdar-scent:not(:has(.kdar-scent__stage)) { min-height: 482px; }
+	.kdar-scent__stage:empty { min-height: 296px; }
+}
+@media (max-width: 600px) {
+	.kdar-js .kdar-scent:not(:has(.kdar-scent__stage)) { min-height: 658px; }
+	.kdar-scent__stage:empty { min-height: 416px; }
+}
 
 .kdar-scent__question,
 .kdar-scent__ask { max-width: 44rem; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--wp--preset--color--line); background: var(--wp--preset--color--paper); }
