@@ -44,9 +44,34 @@ function kdar_attr( $en, $ar ) {
 function kdar_filter_labels() {
 	return array(
 		'fragrance-family' => array( 'Fragrance Family', 'العائلة العطرية' ),
+		'gender'           => array( 'Gender', 'الجنس' ),
 		'occasion'         => array( 'Occasion', 'المناسبة' ),
-		'size'             => array( 'Size', 'الحجم' ),
 	);
+}
+
+/**
+ * "N Results" under the filter bar. Arabic follows its plural forms (one, two, 3 to 10, 11 to 99, then by the last two
+ * digits), so the count always reads naturally.
+ *
+ * @param int $n Number of products found.
+ */
+function kdar_results_label( $n ) {
+	$n = (int) $n;
+	if ( ! kdar_is_ar() ) {
+		return sprintf( 1 === $n ? '%s Result' : '%s Results', number_format_i18n( $n ) );
+	}
+	$num  = number_format_i18n( $n );
+	$tail = $n % 100;
+	if ( 0 === $n ) {
+		return 'لا توجد نتائج';
+	}
+	if ( 1 === $n ) {
+		return 'نتيجة واحدة';
+	}
+	if ( 2 === $n ) {
+		return 'نتيجتان';
+	}
+	return ( $tail >= 3 && $tail <= 10 ) ? $num . ' نتائج' : $num . ' نتيجة';
 }
 
 /**
@@ -99,23 +124,28 @@ add_filter(
 );
 
 /**
- * Sort options: New Arrivals, Price low to high, Price high to low. New Arrivals is also the order a visitor
- * gets without choosing, so the select shows what the list really is.
+ * Sort options, in the owner's order (2026-12-08). Default is the store's own product order (menu order, then
+ * title), which is also what a visitor gets without choosing. On search pages WooCommerce puts its "Relevance" first
+ * and leaves Default out; that is kept. Percentage Discount is the theme's own sort (inc/shop.php).
  */
 add_filter(
 	'woocommerce_catalog_orderby',
 	function () {
 		return array(
-			'date'       => kdar_t( 'New Arrivals', 'وصل حديثًا' ),
+			'menu_order' => kdar_t( 'Default', 'الافتراضي' ),
+			'popularity' => kdar_t( 'Popularity', 'الأكثر شعبية' ),
 			'price'      => kdar_t( 'Price: Low to High', 'السعر: من الأقل إلى الأعلى' ),
 			'price-desc' => kdar_t( 'Price: High to Low', 'السعر: من الأعلى إلى الأقل' ),
+			'title'      => kdar_t( 'A - Z', 'أ - ي' ),
+			'date'       => kdar_t( 'Newest Arrivals', 'الأحدث وصولًا' ),
+			'discount'   => kdar_t( 'Percentage Discount', 'نسبة الخصم' ),
 		);
 	}
 );
 add_filter(
 	'woocommerce_default_catalog_orderby',
 	function () {
-		return 'date';
+		return 'menu_order';
 	}
 );
 

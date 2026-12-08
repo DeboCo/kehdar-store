@@ -101,7 +101,7 @@
 		if ( document.documentElement.classList.contains( 'has-modal-open' ) ) {
 			return true;
 		}
-		if ( document.querySelector( '.kdar-filters.is-open, .kdar-filters[open], .kdar-filters-panel.is-open, [data-kdar-filters-open="true"], details.kdar-filter[open]' ) ) {
+		if ( document.querySelector( 'details.kdar-filter[open]' ) ) {
 			return true;
 		}
 		return !! document.querySelector( '.kdar-shop-grid[aria-busy="true"]' );

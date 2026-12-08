@@ -12,6 +12,7 @@
  *  2. Renames the earlier sample products that still have their old default name (Sample lipstick, Sample cream,
  *     Sample gift set) and moves the sample lipstick, cream, long-name and gift set to the new collections.
  *  3. Creates the Fragrance Family and Occasion attributes (sample terms) and gives each sample product one of each.
+ *     Since 2026-12-08 it also makes sure the Gender attribute has its terms Men, Women and Unisex (no product gets one).
  *  4. Removes the Cosmetics and Gifts categories only if no product is left in them (otherwise warns and keeps them).
  *  5. Renames the footer pages whose address changed (the old address then redirects), gives a footer page that still
  *     holds the old placeholder the new title and placeholder, and creates the missing footer and teaser pages. A page

@@ -109,39 +109,47 @@
 .kdar-shop__empty-links a:first-child { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--on-ink); }
 :root[dir="rtl"] .kdar-shop__empty-links a { letter-spacing: 0; }
 
-/* ---- Filter bar ---- */
+/* ---- Filter bar ----
+   One row of equal boxes on a pale band (owner, 2026-12-08): Sort first, then the filters. Each box is a native
+   <details> with a 1px ink border; its menu floats under it with the popover shadow. Phones: the same row, scrolling
+   sideways (see the phone rules below). */
 .kdar-filters { margin-bottom: 8px; }
 .kdar-filters .wc-block-product-filters__content { display: block; }
-.kdar-filters__toggle,
-.kdar-filters__head,
-.kdar-filters__done { display: none; }
-.kdar-filters__panel {
+.kdar-filters__row {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	gap: 12px 8px;
-	padding-block: 14px;
-	border-block: 1px solid var(--wp--preset--color--line);
+	gap: 8px;
+	padding: 12px;
+	background: var(--wp--preset--color--canvas);
 }
-.kdar-filters__panel > * { margin-block: 0; }
+.kdar-filters__row > * { margin-block: 0; }
+/* Equal boxes filling the band; none narrower than its own label (the row wraps before a label is cut). */
+.kdar-filters__row > :is(.kdar-filter, .kdar-sort) { flex: 1 1 0; }
 .kdar-filter { position: relative; }
 .kdar-filter > summary {
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	min-height: 44px;
+	justify-content: space-between;
+	gap: 12px;
+	box-sizing: border-box;
+	height: 100%;
+	min-height: 52px;
 	padding: 0 14px;
-	border: 1px solid var(--wp--preset--color--border);
+	border: 1px solid var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--paper);
 	list-style: none;
 	cursor: pointer;
 	user-select: none;
 	color: var(--wp--preset--color--ink);
 	font-size: 13px;
 	font-weight: 500;
+	line-height: 1.3;
+	white-space: nowrap;
 }
 .kdar-filter > summary::-webkit-details-marker { display: none; }
 .kdar-filter > summary::after {
 	content: "";
+	flex: none;
 	width: 6px;
 	height: 6px;
 	margin-inline-start: 2px;
@@ -152,52 +160,76 @@
 	transition: transform 0.2s;
 }
 .kdar-filter > summary:hover,
-.kdar-filter[open] > summary { border-color: var(--wp--preset--color--ink); }
+.kdar-filter[open] > summary { background: var(--wp--preset--color--surface); }
 .kdar-filter[open] > summary::after { transform: translateY(1px) rotate(225deg); }
 .kdar-filter > summary:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
-/* A filter with nothing to offer on this page (e.g. Shade on a perfumes page) is left out. */
+@media (prefers-reduced-motion: reduce) {
+	.kdar-filter > summary::after { transition: none; }
+}
+/* A filter with nothing to offer on this page (e.g. Fragrance Family on a page with no perfumes) is left out. */
 .kdar-filter:has(> .wc-block-product-filter--hidden) { display: none; }
+/* The menu: a white panel under its box, at least as wide as the box. The last box's menu keeps to the row's end. */
 .kdar-filter > :not(summary) {
 	position: absolute;
 	z-index: 30;
-	top: calc(100% + 6px);
+	top: calc(100% + 4px);
 	inset-inline-start: 0;
-	min-width: 240px;
-	padding: 10px 16px;
+	box-sizing: border-box;
+	min-width: max(100%, 240px);
+	padding: 8px 16px;
 	border: 1px solid var(--wp--preset--color--line);
-	background: var(--wp--preset--color--paper);
+	background: var(--wp--preset--color--surface);
 	box-shadow: 0 24px 40px -28px rgba(35, 31, 32, 0.45);
 	color: var(--wp--preset--color--ink);
 	font-size: 14px;
 }
+.kdar-filters__row > .kdar-filter:last-child > :not(summary) { inset-inline-start: auto; inset-inline-end: 0; }
 .kdar-filter fieldset { margin: 0; padding: 0; border: 0; }
 .kdar-filter .wc-block-product-filter-checkbox-list__label { min-height: 44px; display: flex; align-items: center; gap: 12px; cursor: pointer; white-space: nowrap; }
 .kdar-filter .wc-block-product-filter-checkbox-list__input-wrapper { flex: none; }
 .kdar-filter .wc-block-product-filter-checkbox-list__input { accent-color: var(--wp--preset--color--ink); border-color: var(--wp--preset--color--ink-soft); }
 .kdar-filter .wc-block-product-filter-price-slider__content { min-width: 220px; }
 
-/* Sort: last in the bar, apart from the filters. */
-.kdar-filters__panel .wc-block-catalog-sorting { margin-inline-start: auto; }
-.kdar-filters__panel .woocommerce-ordering { margin: 0; }
-.kdar-filters__panel .woocommerce-ordering select {
+/* Sort: the first box. WooCommerce's ordering form, redrawn by kdar_sort_box() (inc/shop.php): "Sort" above the
+   current choice, and a menu of options with a gold check on the chosen one (gold marks the current item). */
+.kdar-filters__row .kdar-sort.wc-block-catalog-sorting .woocommerce-ordering { float: none; height: 100%; margin: 0; }
+.kdar-sort .kdar-sort__box { height: 100%; }
+.kdar-sort .kdar-sort__select { display: none; }
+.kdar-sort__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kdar-sort__label { color: var(--wp--preset--color--muted); font-size: 11px; font-weight: 500; letter-spacing: 0.04em; line-height: 1.2; }
+.kdar-sort__value { overflow: hidden; text-overflow: ellipsis; }
+:root[dir="rtl"] .kdar-sort__label { letter-spacing: 0; }
+.kdar-filter > .kdar-sort__menu { padding: 6px 0; }
+.kdar-sort__list { margin: 0; padding: 0; list-style: none; }
+.kdar-sort__option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	box-sizing: border-box;
+	width: 100%;
 	min-height: 44px;
-	padding: 0 12px;
-	border: 1px solid var(--wp--preset--color--border);
+	padding: 0 16px;
+	border: 0;
 	border-radius: 0;
-	background-color: var(--wp--preset--color--paper);
+	background: none;
 	color: var(--wp--preset--color--ink);
 	font-family: inherit;
-	font-size: 13px;
-	font-weight: 500;
+	font-size: 14px;
+	font-weight: 400;
+	text-align: start;
+	white-space: nowrap;
 	cursor: pointer;
 }
-.kdar-filters__panel .woocommerce-ordering select:hover { border-color: var(--wp--preset--color--ink); }
-.kdar-filters__panel .woocommerce-ordering select:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+.kdar-sort__option:hover { background: var(--wp--preset--color--mist); }
+.kdar-sort__option[aria-current="true"] { font-weight: 600; }
+.kdar-sort__check { flex: none; color: var(--wp--preset--color--accent); }
+.kdar-sort__option:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: -2px; }
 
-/* Result count, chips, Clear all. */
+/* Under the band: the result count ("89 Results") at the start, then the chips and Clear all. */
 .kdar-filters__status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 44px; padding-block: 16px 24px; }
 .kdar-filters__status > * { margin-block: 0; }
-.kdar-filters__status .woocommerce-result-count { margin: 0; font-size: 13px; color: var(--wp--preset--color--muted); }
+.kdar-filters__status .woocommerce-result-count { margin: 0; font-size: 13px; font-weight: 500; color: var(--wp--preset--color--ink); }
 .kdar-filters__status .wc-block-product-filter--hidden,
 .kdar-filters__status [hidden] { display: none; }
 .kdar-filters__status .wp-block-woocommerce-product-filter-active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
@@ -289,84 +321,33 @@
 .kdar-next:has(a:focus-visible) { outline: 2px solid var(--wp--preset--color--accent); outline-offset: -4px; }
 .kdar-shop--archive { padding-block: clamp(24px, 3vw, 40px) clamp(48px, 6vw, 88px); }
 
-/* ---- Tablet and phone: filters fold into a panel behind a "Filter" button ----
-   .kdar-js (set in <head>, functions.php) folds them before the first paint: no layout shift when shop.js runs. */
+/* ---- Tablet and phone: the same row of boxes, scrolling sideways ----
+   .kdar-js (set in <head> before the first paint, functions.php) gives the row its final one-line shape at once, so
+   nothing shifts when shop.js runs. Without scripts the row wraps instead and the menus drop down as on a computer.
+   A scrolling row would clip a menu hanging below it, so an open menu is fixed to the viewport: shop.js places it
+   under its box (or above, when there is more room there) and keeps it inside the screen. */
 @media (max-width: 960px) {
-	:is(.kdar-filters.is-enhanced, .kdar-js .kdar-filters) .kdar-filters__toggle {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		padding: 0 20px;
-		border: 1px solid var(--wp--preset--color--ink);
-		border-radius: 0;
-		background: none;
-		color: var(--wp--preset--color--ink);
-		font-family: inherit;
-		font-size: 13px;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		cursor: pointer;
+	.kdar-filters__row { padding: 10px; }
+	.kdar-filters__row > :is(.kdar-filter, .kdar-sort) { flex: none; }
+	.kdar-js .kdar-filters__row {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
 	}
-	:root[dir="rtl"] .kdar-filters.is-enhanced .kdar-filters__toggle { letter-spacing: 0; }
-	.kdar-filters.is-enhanced .kdar-filters__toggle[hidden] { display: none; }
-	/* Before shop.js runs the button keeps its place (invisible), so the grid does not jump when it appears. */
-	.kdar-js .kdar-filters:not(.is-enhanced) .kdar-filters__toggle[hidden] { visibility: hidden; }
-	.kdar-filters__toggle:focus-visible,
-	.kdar-filters__close:focus-visible,
-	.kdar-filters__done:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
-	.kdar-filters__panel { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; border-block-start: 0; padding-block: 0; }
-	:is(.kdar-filters.is-enhanced, .kdar-js .kdar-filters) .kdar-filters__panel {
-		display: none;
+	.kdar-js .kdar-filters__row::-webkit-scrollbar { display: none; }
+	.kdar-js .kdar-filters__row .kdar-filter > :not(summary) {
 		position: fixed;
-		inset: 0;
-		z-index: 100000;
+		inset: var(--kdar-menu-top, auto) auto var(--kdar-menu-bottom, auto) var(--kdar-menu-left, 16px);
+		width: var(--kdar-menu-width, calc(100vw - 32px));
+		min-width: 0;
+		max-height: var(--kdar-menu-max, 60vh);
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		padding: 0 20px 24px;
-		border: 0;
-		background: var(--wp--preset--color--paper);
 	}
-	.kdar-filters.is-enhanced.is-open .kdar-filters__panel { display: flex; }
-	.kdar-filters__head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		position: sticky;
-		top: 0;
-		z-index: 2;
-		min-height: 64px;
-		background: var(--wp--preset--color--paper);
-		border-block-end: 1px solid var(--wp--preset--color--line);
-	}
-	.kdar-filters.is-enhanced .kdar-filters__head { display: flex; }
-	.kdar-filters__title { margin: 0; font-size: 15px; font-weight: 600; color: var(--wp--preset--color--ink); }
-	.kdar-filters__close { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -12px; padding: 0; border: 0; background: none; color: var(--wp--preset--color--ink); cursor: pointer; }
-	.kdar-filters.is-enhanced .kdar-filters__done {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 48px;
-		margin-top: 20px;
-		border: 0;
-		border-radius: 0;
-		background: var(--wp--preset--color--ink);
-		color: var(--wp--preset--color--on-ink);
-		font-family: inherit;
-		font-size: 13px;
-		font-weight: 600;
-		cursor: pointer;
-	}
-	.kdar-filter { border-block-end: 1px solid var(--wp--preset--color--line); }
-	.kdar-filter > summary { min-height: 52px; padding: 0; border: 0; font-size: 15px; justify-content: space-between; }
-	.kdar-filter > summary:hover,
-	.kdar-filter[open] > summary { border-color: transparent; }
-	.kdar-filter > :not(summary) { position: static; min-width: 0; padding: 0 0 12px; border: 0; background: none; box-shadow: none; }
 	.kdar-filter .wc-block-product-filter-checkbox-list__label { white-space: normal; }
-	.kdar-filters__panel .wc-block-catalog-sorting { margin: 16px 0 0; }
-	.kdar-filters__panel .woocommerce-ordering select { width: 100%; }
-	body:has(.kdar-filters.is-open) { overflow: hidden; }
+	.kdar-filter .wc-block-product-filter-price-slider__content { min-width: 0; }
 	.kdar-filters__status { padding-block: 12px 20px; }
-	.kdar-filters.is-enhanced .kdar-filters__status { margin-top: 12px; }
 }
 
 /* Finger-sized hit areas for the links on the new pages (pagination, card category), without changing the layout. */

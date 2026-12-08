@@ -36,6 +36,20 @@ function kdar_seed_attribute( $label, $slug, array $terms ) {
 	}
 }
 
+/**
+ * Stores the order of an attribute's terms under the term meta key WooCommerce sorts by ("order"), so a filter that
+ * lists terms in menu order shows them as given here. Terms are matched by slug; a missing one is skipped.
+ */
+function kdar_seed_term_order( $slug, array $term_slugs ) {
+	$tax = wc_attribute_taxonomy_name( $slug );
+	foreach ( $term_slugs as $i => $term_slug ) {
+		$term = get_term_by( 'slug', $term_slug, $tax );
+		if ( $term ) {
+			update_term_meta( (int) $term->term_id, 'order', $i );
+		}
+	}
+}
+
 function kdar_seed_attr_object( $slug, array $term_names, $variation ) {
 	$tax  = wc_attribute_taxonomy_name( $slug );
 	$attr = new WC_Product_Attribute();
@@ -359,7 +373,8 @@ function kdar_seed_collections(): void {
 		return (int) $term->term_id;
 	};
 
-	// Filter attributes (owner copy document): Fragrance Family, Occasion, Size. Shade stays for the variable sample.
+	// Product attributes: Fragrance Family, Occasion and Gender are filters (Gender with no product yet); Size is shown on
+	// the product page only. Shade stays for the variable sample.
 	kdar_seed_attribute( kdar_by_locale( 'Size', 'الحجم' ), 'size', array( '50 ml', '100 ml' ) );
 	kdar_seed_attribute( 'Shade', 'shade', array( 'Rose', 'Nude', 'Red' ) );
 	kdar_seed_attribute(
@@ -372,6 +387,13 @@ function kdar_seed_collections(): void {
 		'occasion',
 		array( array( 'Day', 'نهاري' ), array( 'Evening', 'مسائي' ), array( 'Special occasion', 'مناسبة خاصة' ) )
 	);
+	// Gender (owner, 2026-12-08): Men, Women, Unisex, in that order. No product carries one yet; staff assign them.
+	kdar_seed_attribute(
+		kdar_by_locale( 'Gender', 'الجنس' ),
+		'gender',
+		array( array( 'Men', 'رجالي' ), array( 'Women', 'نسائي' ), array( 'Unisex', 'للجنسين' ) )
+	);
+	kdar_seed_term_order( 'gender', array( 'men', 'women', 'unisex' ) );
 
 	$tags = array( kdar_seed_term( 'New', 'new', 'product_tag' ) );
 	$defs = kdar_seed_sample_defs();
@@ -394,6 +416,33 @@ function kdar_seed_collections(): void {
 	// A size on two simple products, so the Size filter has more than the variable perfume.
 	kdar_seed_add_attribute( 'KD-SAMPLE-PERFUME', 'size', array( '100 ml' ) );
 	kdar_seed_add_attribute( 'KD-SAMPLE-CREAM', 'size', array( '100 ml' ) );
+}
+
+/**
+ * Two samples on sale, so the Percentage Discount sort has something to order (dev only, never part of a live
+ * migration): the rich body lotion at 20% off (a simple product) and the Red body mist at 30% off (one variation of a
+ * variable product). Set once: a sale price already there is kept.
+ */
+function kdar_seed_sales() {
+	$gift_id = wc_get_product_id_by_sku( 'KD-SAMPLE-GIFT' );
+	$gift    = $gift_id ? wc_get_product( $gift_id ) : null;
+	if ( $gift && '' === $gift->get_sale_price() ) {
+		$gift->set_sale_price( '1200' );
+		$gift->save();
+	}
+	$mist_id = wc_get_product_id_by_sku( 'KD-SAMPLE-LIPSTICK' );
+	$mist    = $mist_id ? wc_get_product( $mist_id ) : null;
+	if ( ! $mist || ! $mist->is_type( 'variable' ) ) {
+		return;
+	}
+	foreach ( $mist->get_children() as $variation_id ) {
+		$v = wc_get_product( $variation_id );
+		if ( $v && 'red' === ( $v->get_attributes()['pa_shade'] ?? '' ) && '' === $v->get_sale_price() ) {
+			$v->set_sale_price( '455' );
+			$v->save();
+		}
+	}
+	WC_Product_Variable::sync( $mist_id );
 }
 
 /**
@@ -451,6 +500,7 @@ function kdar_seed(): void {
 
 	// Collections, filter attributes and sample products (the products come before the pages that may link to them).
 	kdar_seed_collections();
+	kdar_seed_sales();
 
 	kdar_seed_pages();
 }

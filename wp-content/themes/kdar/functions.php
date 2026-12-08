@@ -321,8 +321,8 @@ add_action(
 	2
 );
 
-// Marks that JavaScript runs, before the first paint, so script-enhanced parts (the phone filter panel) take their final
-// shape at once instead of jumping when their script loads.
+// Marks that JavaScript runs, before the first paint, so script-enhanced parts (the phone filter row, which scrolls
+// sideways only with scripts) take their final shape at once instead of jumping when their script loads.
 add_action(
 	'wp_head',
 	function () {

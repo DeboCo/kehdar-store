@@ -44,22 +44,24 @@ function kdar_filter_clear_button_markup( $label ) {
 }
 
 /**
- * Block markup for the filter bar: Category, Fragrance Family, Occasion, Size, Price, then Sort (owner copy document).
+ * Block markup for the filter bar (owner, 2026-12-08): one row of equal boxes on a pale band, Sort first, then
+ * Category, Fragrance Family, Gender, Occasion, Price. Under the band: the result count, the active-filter chips and
+ * Clear all. Phones get the same row, scrolling sideways (shop.css, shop.js).
  *
- * Block names (WooCommerce 11.3.1): woocommerce/product-filters (overlay off: the theme folds the
- * bar into its own panel on phones), product-filter-attribute, product-filter-price (+ price-slider),
- * product-filter-taxonomy (+ checkbox-list), product-filter-active (+ removable-chips, clear-button),
- * woocommerce/product-results-count and woocommerce/catalog-sorting.
+ * Block names (WooCommerce 11.3.1): woocommerce/product-filters (overlay off: the theme draws its own row),
+ * product-filter-attribute, product-filter-price (+ price-slider), product-filter-taxonomy (+ checkbox-list),
+ * product-filter-active (+ removable-chips, clear-button), woocommerce/product-results-count and
+ * woocommerce/catalog-sorting (redrawn as a box with a menu by kdar_sort_box()).
  *
  * Attribute ids come from the database (the seed and live stores number them differently); an
  * attribute that does not exist is left out.
  *
- * @param bool $with_sort Whether to end the bar with the sort control (archives only: it reads the main query).
+ * @param bool $with_sort Whether the bar has the sort box and the result count (archives only: they read the main query).
  */
 function kdar_shop_filters_markup( $with_sort ) {
 	$bar_class = $with_sort ? 'kdar-filters' : 'kdar-filters kdar-filters--home';
 	$dropdowns = '';
-	$attribute = static function ( $slug ) {
+	$attribute = static function ( $slug, $attrs = array() ) {
 		$id = (int) wc_attribute_taxonomy_id_by_name( $slug );
 		if ( ! $id ) {
 			return '';
@@ -68,12 +70,15 @@ function kdar_shop_filters_markup( $with_sort ) {
 		$labels = kdar_filter_labels();
 		return kdar_filter_dropdown(
 			isset( $labels[ $slug ] ) ? kdar_t( $labels[ $slug ][0], $labels[ $slug ][1] ) : ( $obj ? $obj->name : $slug ),
-			'<!-- wp:woocommerce/product-filter-attribute {"attributeId":' . $id . '} -->' . "\n"
+			'<!-- wp:woocommerce/product-filter-attribute ' . wp_json_encode( array( 'attributeId' => $id ) + $attrs ) . ' -->' . "\n"
 			. '<div class="wp-block-woocommerce-product-filter-attribute">' . kdar_filter_list_markup() . '</div>' . "\n"
 			. '<!-- /wp:woocommerce/product-filter-attribute -->'
 		);
 	};
 
+	if ( $with_sort ) {
+		$dropdowns .= '<!-- wp:woocommerce/catalog-sorting {"className":"kdar-sort"} /-->' . "\n";
+	}
 	$dropdowns .= kdar_filter_dropdown(
 		kdar_t( 'Category', 'الفئة' ),
 		'<!-- wp:woocommerce/product-filter-taxonomy {"taxonomy":"product_cat"} -->' . "\n"
@@ -81,8 +86,16 @@ function kdar_shop_filters_markup( $with_sort ) {
 		. '<!-- /wp:woocommerce/product-filter-taxonomy -->'
 	);
 	$dropdowns .= $attribute( 'fragrance-family' );
+	// Gender shows Men, Women and Unisex even before any product has one (owner, 2026-12-08): all terms, in their
+	// menu order, and kdar_gender_counts() keeps WooCommerce from hiding a filter with no products yet.
+	$dropdowns .= $attribute(
+		'gender',
+		array(
+			'hideEmpty' => false,
+			'sortOrder' => 'menu_order-asc',
+		)
+	);
 	$dropdowns .= $attribute( 'occasion' );
-	$dropdowns .= $attribute( 'size' );
 	$dropdowns .= kdar_filter_dropdown(
 		kdar_t( 'Price', 'السعر' ),
 		'<!-- wp:woocommerce/product-filter-price -->' . "\n"
@@ -93,32 +106,15 @@ function kdar_shop_filters_markup( $with_sort ) {
 		. '<!-- /wp:woocommerce/product-filter-price -->'
 	);
 
-	$sort = $with_sort ? '<!-- wp:woocommerce/catalog-sorting /-->' : '';
-
-	// No wording in the document for these panel controls: English from the theme, Arabic from the document's own words where it has them.
-	$title = kdar_e( 'Filters', 'التصفية' );
-	$done  = kdar_e( 'Show results', 'عرض النتائج' );
-	$open  = kdar_e( 'Filter', 'تصفية' );
-	$close = kdar_attr( 'Close filters', 'إغلاق التصفية' );
 	$clear = kdar_e( 'Clear all', 'مسح الكل' );
-
 	$count = $with_sort ? '<!-- wp:woocommerce/product-results-count /-->' : '';
 
 	return '<!-- wp:woocommerce/product-filters {"overlayMode":"off","className":"' . $bar_class . '"} -->' . "\n"
 		. '<div class="wp-block-woocommerce-product-filters wc-block-product-filters is-filter-drawer-disabled ' . $bar_class . '">'
-		. '<!-- wp:html -->' . "\n"
-		. '<button type="button" class="kdar-filters__toggle" aria-expanded="false" hidden>' . $open . '</button>' . "\n"
-		. '<!-- /wp:html -->' . "\n"
-		. '<!-- wp:group {"className":"kdar-filters__panel","layout":{"type":"default"}} -->' . "\n"
-		. '<div class="wp-block-group kdar-filters__panel">'
-		. '<!-- wp:html -->' . "\n"
-		. '<div class="kdar-filters__head"><p class="kdar-filters__title" id="kdar-filters-title">' . $title . '</p><button type="button" class="kdar-filters__close" aria-label="' . $close . '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' . "\n"
-		. '<!-- /wp:html -->' . "\n"
+		. '<!-- wp:group {"className":"kdar-filters__row","layout":{"type":"default"}} -->' . "\n"
+		. '<div class="wp-block-group kdar-filters__row">'
 		. $dropdowns . "\n"
-		. $sort . "\n"
-		. '<!-- wp:html -->' . "\n"
-		. '<button type="button" class="kdar-filters__done wp-element-button">' . $done . '</button>' . "\n"
-		. '<!-- /wp:html --></div>' . "\n"
+		. '</div>' . "\n"
 		. '<!-- /wp:group -->' . "\n"
 		. '<!-- wp:group {"className":"kdar-filters__status","layout":{"type":"default"}} -->' . "\n"
 		. '<div class="wp-block-group kdar-filters__status">' . $count . "\n"
@@ -133,6 +129,158 @@ function kdar_shop_filters_markup( $with_sort ) {
 		. '<!-- /wp:woocommerce/product-filter-active --></div>' . "\n"
 		. '<!-- /wp:group --></div>' . "\n"
 		. '<!-- /wp:woocommerce/product-filters -->';
+}
+
+/**
+ * The sort control as a box like the filters (owner, 2026-12-08): "Sort" above the current choice, and a menu of the
+ * options with a checkmark on the chosen one. It stays WooCommerce's ordering form: each option is a submit button
+ * of that form, so without JavaScript a choice reloads the page sorted (the form keeps the search and filters).
+ * With JavaScript, shop.js hands the choice to WooCommerce's own select, kept hidden and without a name, whose change
+ * handler re-sorts the list in place. Only the bar's own sort block (class kdar-sort) is redrawn.
+ *
+ * @param string $content Rendered catalog-sorting block.
+ * @param array  $block   Parsed block.
+ */
+function kdar_sort_box( $content, $block ) {
+	$classes = preg_split( '/\s+/', (string) ( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+	if ( ! in_array( 'kdar-sort', $classes, true ) || false === strpos( $content, '</select>' ) ) {
+		return $content;
+	}
+	// The template's options: value and label already escaped by WooCommerce, the chosen one marked selected.
+	if ( ! preg_match_all( '#<option value="([^"]*)"\s*(selected=[\'"]selected[\'"])?\s*>(.*?)</option>#s', $content, $options, PREG_SET_ORDER ) ) {
+		return $content;
+	}
+	$current = 0;
+	foreach ( $options as $i => $o ) {
+		if ( ! empty( $o[2] ) ) {
+			$current = $i;
+			break;
+		}
+	}
+	$check = '<svg class="kdar-sort__check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+	$rows  = '';
+	foreach ( $options as $i => $o ) {
+		$rows .= '<li><button type="submit" name="orderby" value="' . $o[1] . '" class="kdar-sort__option"' . ( $i === $current ? ' aria-current="true"' : '' ) . '>'
+			. '<span>' . trim( $o[3] ) . '</span>' . ( $i === $current ? $check : '' ) . '</button></li>';
+	}
+	$box = '<details class="kdar-filter kdar-sort__box"><summary><span class="kdar-sort__text">'
+		. '<span class="kdar-sort__label">' . kdar_e( 'Sort', 'الترتيب' ) . '</span><span class="kdar-sr-only">: </span>'
+		. '<span class="kdar-sort__value">' . trim( $options[ $current ][3] ) . '</span></span></summary>'
+		. '<div class="kdar-sort__menu"><ul class="kdar-sort__list">' . $rows . '</ul></div></details>';
+
+	$tags = new WP_HTML_Tag_Processor( $content );
+	if ( $tags->next_tag( 'select' ) ) {
+		$tags->remove_attribute( 'name' );
+		$tags->set_attribute( 'hidden', true );
+		$tags->set_attribute( 'tabindex', '-1' );
+		$tags->set_attribute( 'aria-hidden', 'true' );
+		$tags->add_class( 'kdar-sort__select' );
+	}
+	$content = $tags->get_updated_html();
+	$at      = strpos( $content, '</select>' ) + strlen( '</select>' );
+	return substr( $content, 0, $at ) . $box . substr( $content, $at );
+}
+add_filter( 'render_block_woocommerce/catalog-sorting', 'kdar_sort_box', 10, 2 );
+
+// "89 Results" under the band, in place of WooCommerce's "Showing 1–12 of 89 results" (owner, 2026-12-08).
+add_filter(
+	'render_block_woocommerce/product-results-count',
+	static function ( $content ) {
+		if ( false === strpos( $content, 'woocommerce-result-count' ) ) {
+			return $content;
+		}
+		$label = esc_html( kdar_results_label( (int) wc_get_loop_prop( 'total' ) ) );
+		return preg_replace_callback(
+			'#(<p\b[^>]*class="woocommerce-result-count"[^>]*>).*?(</p>)#s',
+			static function ( $m ) use ( $label ) {
+				return $m[1] . $label . $m[2];
+			},
+			$content,
+			1
+		);
+	}
+);
+
+/**
+ * Gender shows Men, Women and Unisex before any product carries a gender (owner, 2026-12-08). WooCommerce draws an
+ * attribute filter only when the listing has counts for it, so every Gender term gets one (0 when no product in the
+ * listing has it). Picking an option with no products leads to the usual "no products match" state.
+ *
+ * @param array  $results    Term id => number of products.
+ * @param string $type       Filter data type.
+ * @param array  $query_vars Listing query.
+ * @param array  $extra      Holds the attribute taxonomy.
+ */
+function kdar_gender_counts( $results, $type, $query_vars, $extra ) {
+	if ( 'attribute' !== $type || 'pa_gender' !== ( $extra['taxonomy'] ?? '' ) || ! is_array( $results ) ) {
+		return $results;
+	}
+	$ids = get_terms(
+		array(
+			'taxonomy'   => 'pa_gender',
+			'hide_empty' => false,
+			'fields'     => 'ids',
+		)
+	);
+	if ( is_wp_error( $ids ) ) {
+		return $results;
+	}
+	foreach ( $ids as $id ) {
+		if ( ! isset( $results[ $id ] ) ) {
+			$results[ $id ] = 0;
+		}
+	}
+	return $results;
+}
+add_filter( 'woocommerce_product_filter_data', 'kdar_gender_counts', 10, 4 );
+
+/**
+ * Percentage Discount sort (owner, 2026-12-08): the biggest share off the regular price first, measured on the price
+ * shown now (a scheduled sale counts once it has started). A variable product counts the largest discount among its
+ * variations. Products not on sale follow, in the default order (menu order, then title).
+ * WooCommerce has no such sort, so the shop's main query gets it through WooCommerce's ordering hook.
+ */
+add_filter(
+	'woocommerce_get_catalog_ordering_args',
+	static function ( $args, $orderby ) {
+		if ( 'discount' === $orderby ) {
+			$args['orderby'] = 'menu_order title';
+			$args['order']   = 'ASC';
+			add_filter( 'posts_clauses', 'kdar_discount_order_clauses', 20, 2 );
+		}
+		return $args;
+	},
+	10,
+	2
+);
+
+/**
+ * The SQL for the Percentage Discount sort, on the main product query only. The discount is a subquery in ORDER BY that
+ * reads only the product's own ID, so it stays valid when WordPress groups the query by ID (MySQL ONLY_FULL_GROUP_BY).
+ * Plain arithmetic and no IF() or CAST, so it also runs on the local SQLite sites; "+ 0.0" makes the division a
+ * decimal one there too.
+ *
+ * @param array    $clauses Query clauses.
+ * @param WP_Query $query   The query.
+ */
+function kdar_discount_order_clauses( $clauses, $query ) {
+	if ( ! $query->is_main_query() || 'product_query' !== $query->get( 'wc_query' ) ) {
+		return $clauses;
+	}
+	remove_filter( 'posts_clauses', 'kdar_discount_order_clauses', 20 );
+	global $wpdb;
+	// The product itself (a simple product) or its published variations: regular price, and the price shown now.
+	$pct = "SELECT MAX( ( kd_r.meta_value + 0.0 - kd_s.meta_value ) / ( kd_r.meta_value + 0.0 ) )
+		FROM {$wpdb->posts} AS kd_p
+		INNER JOIN {$wpdb->postmeta} AS kd_r ON kd_r.post_id = kd_p.ID AND kd_r.meta_key = '_regular_price'
+		INNER JOIN {$wpdb->postmeta} AS kd_s ON kd_s.post_id = kd_p.ID AND kd_s.meta_key = '_price'
+		WHERE ( kd_p.ID = {$wpdb->posts}.ID
+				OR ( kd_p.post_parent = {$wpdb->posts}.ID AND kd_p.post_type = 'product_variation' AND kd_p.post_status = 'publish' ) )
+			AND kd_r.meta_value + 0.0 > 0
+			AND kd_s.meta_value <> ''
+			AND kd_s.meta_value + 0.0 < kd_r.meta_value + 0.0";
+	$clauses['orderby'] = "COALESCE( ( {$pct} ), 0 ) DESC, {$wpdb->posts}.menu_order ASC, {$wpdb->posts}.post_title ASC, {$wpdb->posts}.ID ASC";
+	return $clauses;
 }
 
 /**

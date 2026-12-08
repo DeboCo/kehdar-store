@@ -173,7 +173,7 @@ A warm, low-chroma palette: near-black ink on off-white paper, a ladder of stone
 - **Container:** content up to 1440px wide, with a fluid side gutter of clamp(16px, 4.5vw, 64px). Text-only content stays within 720px, and wide blocks within 1200px.
 - **Section rhythm:** clamp(64px, 8vw, 112px) above and below each section. When two sections follow each other, the second drops its top padding, so the gap is never doubled.
 - **Header:** three columns (search, logo, account and bag) above a centred menu row. On phones it becomes menu, logo mark and bag.
-- **Product grid:** 24px between columns and 48px between rows. On phones, the filter bar folds into a toggle that is reserved before scripts run, so the grid never jumps.
+- **Product grid:** 24px between columns and 48px between rows. Above it, the filter bar: one row of equal 1px Ink boxes (Sort first, then the filters) on a Canvas band, each opening a white popover menu; the result count ("89 Results"), chips and Clear all sit under the band. On phones the same row scrolls sideways (its shape is set before scripts run, so the grid never jumps) and an open menu is placed inside the screen.
 - **Breakpoints:** 960px (phone layout for header, footer and filters), with smaller adjustments at 600px and 520px.
 - **Direction:** all spacing uses logical properties (inline and block), so the Arabic site mirrors by itself.
 

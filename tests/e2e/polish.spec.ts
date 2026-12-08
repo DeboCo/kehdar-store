@@ -37,10 +37,24 @@ test('orders closed: the notice tops the page, the bag shows a note, checkout sh
   await expect(page.locator('.wc-block-components-checkout-place-order-button')).toHaveCount(0);
 });
 
-test('phone shop: the filter bar is folded before scripts run, so the grid does not jump', async ({ page }) => {
+test('phone shop: the filter row has its final shape before scripts run, so the grid does not jump', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  // The row is one sideways-scrolling line from the first paint (the head script's kdar-js class decides it, shop.css),
+  // not because of shop.js: with shop.js blocked it already has the shape it has once the script runs.
+  const shopJs = /\/assets\/js\/shop\.js/;
+  const shape = () =>
+    page.locator('.kdar-filters__row').evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { wrap: getComputedStyle(el).flexWrap, overflow: getComputedStyle(el).overflowX, top: Math.round(r.top), h: Math.round(r.height) };
+    });
+  await page.route(shopJs, (route) => route.abort());
+  await page.goto('/shop/');
+  const before = await shape();
+  expect(before).toMatchObject({ wrap: 'nowrap', overflow: 'auto' });
+  await page.unroute(shopJs);
   await page.goto('/shop/');
   await page.waitForLoadState('networkidle');
+  expect(await shape()).toEqual(before);
   const cls = await page.evaluate(
     () =>
       new Promise<number>((resolve) => {
