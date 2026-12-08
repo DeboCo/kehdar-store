@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 // The primary menu (owner copy document), in the site's language.
 const MENU = {
@@ -186,6 +186,153 @@ test.describe('phone', () => {
     const overlay = page.locator('.kdar-menu .wp-block-navigation__responsive-container.is-menu-open');
     for (const label of MENU[info.project.name as 'en' | 'ar']) await expect(overlay.locator('.wp-block-navigation__container > li > a', { hasText: label })).toBeVisible();
     await expect(overlay.locator('.wp-block-search')).toBeVisible();
+  });
+});
+
+// The phone menu is core's navigation overlay drawn as a drawer (header.css, menu.js): 85% of the screen wide (at most
+// 400px), sliding in from the left (from the right on Arabic) in 0.3s over a dimmed page, and sliding back out on close.
+test.describe('phone menu drawer', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const OPEN = 'nav.kdar-menu-phone .wp-block-navigation__responsive-container-open';
+  const BOX = 'nav.kdar-menu-phone .wp-block-navigation__responsive-container';
+  const PANEL = `${BOX} .wp-block-navigation__responsive-close`;
+  const CLOSE = `${BOX} .wp-block-navigation__responsive-container-close`;
+  const isAr = () => test.info().project.name === 'ar';
+  const noSideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  const settle = (page: Page) => page.locator(PANEL).evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)).then(() => undefined));
+
+  // Opens with a real click and waits until the panel has finished sliding in.
+  async function openDrawer(page: Page) {
+    await page.locator(OPEN).click();
+    await expect(page.locator(BOX)).toHaveClass(/\bis-menu-open\b/);
+    await settle(page);
+  }
+
+  // One open and close first, so the Interactivity API has certainly hydrated the menu before a scripted click.
+  async function ready(page: Page) {
+    await page.goto('/');
+    await openDrawer(page);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(BOX)).toBeHidden();
+  }
+
+  // Clicks `selector` from inside the page, then records the panel every frame for 600ms: whether it is shown, and
+  // how far it sits from its open place (0 = fully in, minus its width = fully out), mirrored on Arabic.
+  const track = (page: Page, selector: string) =>
+    page.evaluate(
+      async ([sel, panelSel, rtl]) => {
+        const panel = document.querySelector(panelSel as string)!;
+        const frames: { shown: boolean; x: number; w: number }[] = [];
+        (document.querySelector(sel as string) as HTMLElement).click();
+        const t0 = performance.now();
+        while (performance.now() - t0 < 600) {
+          const r = panel.getBoundingClientRect();
+          frames.push({ shown: r.width > 0, x: rtl ? window.innerWidth - r.right : r.left, w: r.width });
+          await new Promise((res) => requestAnimationFrame(res));
+        }
+        return frames;
+      },
+      [selector, PANEL, isAr()] as const
+    );
+
+  test('phone drawer: 85% wide from the start edge, over a dimmed page, search first and Account last', async ({ page }) => {
+    await page.goto('/');
+    await openDrawer(page);
+    const [vw, vh] = await page.evaluate(() => [window.innerWidth, window.innerHeight]);
+    const r = (await page.locator(PANEL).boundingBox())!;
+    expect(r.width / vw).toBeGreaterThan(0.83);
+    expect(r.width / vw).toBeLessThan(0.87);
+    if (isAr()) expect(Math.abs(r.x + r.width - vw)).toBeLessThanOrEqual(1);
+    else expect(Math.abs(r.x)).toBeLessThanOrEqual(1);
+    expect(r.y).toBeLessThanOrEqual(1);
+    expect(r.height).toBeGreaterThanOrEqual(vh - 1);
+    // The page behind is dimmed (ink at 40%), and stays put: core locks its scroll.
+    expect(await page.locator(BOX).evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(35, 31, 32, 0.4)');
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
+    // Everything the menu had: search on top, the five items, Account at the end.
+    const panel = page.locator(PANEL);
+    const search = panel.locator('.kdar-nav-search');
+    const links = panel.locator('.wp-block-navigation__container > li > a');
+    await expect(search).toBeVisible();
+    await expect(links).toHaveCount(6);
+    await expect(links.last()).toHaveText(isAr() ? 'حسابي' : 'Account');
+    expect((await search.boundingBox())!.y).toBeLessThan((await links.first().boundingBox())!.y);
+    expect(await noSideScroll(page)).toBe(true);
+  });
+
+  test('phone drawer: tapping the dimmed page closes it and focus returns to the menu button', async ({ page }) => {
+    await page.goto('/');
+    await openDrawer(page);
+    const vw = await page.evaluate(() => window.innerWidth);
+    await page.touchscreen.tap(isAr() ? 20 : vw - 20, 500);
+    await expect(page.locator(BOX)).not.toHaveClass(/\bis-menu-open\b/);
+    await expect(page.locator(OPEN)).toBeFocused();
+    await expect(page.locator(BOX)).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.classList.contains('has-modal-open'))).toBe(false);
+    expect(await noSideScroll(page)).toBe(true);
+  });
+
+  test('phone drawer: Escape and the X close it and focus returns to the menu button', async ({ page }) => {
+    await page.goto('/');
+    for (const how of ['Escape', 'X']) {
+      await openDrawer(page);
+      await expect(page.locator(CLOSE), how).toBeFocused(); // menu.js: the close button, so no keyboard pops up
+      if (how === 'Escape') await page.keyboard.press('Escape');
+      else await page.locator(CLOSE).click();
+      await expect(page.locator(BOX), how).not.toHaveClass(/\bis-menu-open\b/);
+      await expect(page.locator(OPEN), how).toBeFocused();
+      await expect(page.locator(BOX), how).toBeHidden();
+      expect(await noSideScroll(page), how).toBe(true);
+    }
+  });
+
+  test('phone drawer: focus stays inside while it is open', async ({ page }) => {
+    await page.goto('/');
+    await openDrawer(page);
+    const box = page.locator(BOX);
+    const stops = await box.evaluate((el) => el.querySelectorAll('a[href], button, input').length);
+    const inside = () => box.evaluate((el) => el.contains(document.activeElement) && document.activeElement !== el);
+    for (const key of ['Tab', 'Shift+Tab']) {
+      for (let i = 0; i < stops + 2; i++) {
+        await page.keyboard.press(key);
+        expect(await inside(), `${key} ${i + 1}`).toBe(true);
+      }
+    }
+  });
+
+  test('phone drawer: slides in, and slides back out on close', async ({ page }) => {
+    await ready(page);
+    const t = await page.locator(PANEL).evaluate((el) => ({ prop: getComputedStyle(el).transitionProperty, dur: getComputedStyle(el).transitionDuration }));
+    expect(t.prop).toContain('transform');
+    expect(t.dur).toBe('0.3s');
+
+    const opening = (await track(page, OPEN)).filter((f) => f.shown);
+    expect(opening.length).toBeGreaterThan(3);
+    expect(opening.some((f) => f.x < -20), 'seen part-way in').toBe(true);
+    for (let i = 1; i < opening.length; i++) expect(opening[i].x).toBeGreaterThanOrEqual(opening[i - 1].x - 0.5);
+    expect(Math.abs(opening[opening.length - 1].x)).toBeLessThanOrEqual(1);
+    expect(await noSideScroll(page)).toBe(true);
+
+    const closing = await track(page, CLOSE);
+    expect(closing.some((f) => f.shown && f.x < -20 && f.x > -f.w + 20), 'seen part-way out').toBe(true);
+    expect(closing[closing.length - 1].shown, 'gone at the end').toBe(false);
+    await expect(page.locator(OPEN)).toBeFocused();
+    expect(await noSideScroll(page)).toBe(true);
+  });
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('phone drawer: with reduced motion it appears and goes without sliding', async ({ page }) => {
+      await ready(page);
+      expect(await page.locator(PANEL).evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s');
+      const opening = (await track(page, OPEN)).filter((f) => f.shown);
+      expect(opening.length).toBeGreaterThan(0);
+      for (const f of opening) expect(Math.abs(f.x)).toBeLessThanOrEqual(1);
+      const closing = await track(page, CLOSE);
+      for (const f of closing) if (f.shown) expect(Math.abs(f.x)).toBeLessThanOrEqual(1);
+      expect(closing[closing.length - 1].shown).toBe(false);
+      await expect(page.locator(OPEN)).toBeFocused();
+    });
   });
 });
 

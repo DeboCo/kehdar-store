@@ -118,14 +118,78 @@ nav.kdar-menu-phone { display: none; }
 	.kdar-actions { gap: 0; }
 	.kdar-menu .wp-block-navigation__responsive-container-open,
 	.kdar-menu .wp-block-navigation__responsive-container-close { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; color: var(--wp--preset--color--ink); }
-	.kdar-menu .wp-block-navigation__responsive-container.is-menu-open { background: var(--wp--preset--color--paper); color: var(--wp--preset--color--ink); }
-	.kdar-menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { align-items: stretch; width: 100%; }
-	.kdar-menu .is-menu-open .wp-block-navigation-item__content { display: flex; align-items: center; min-width: 44px; min-height: 48px; padding: 0; font-size: 15px; border-bottom: 0; }
-	.kdar-menu .is-menu-open .kdar-nav-search { display: block; width: 100%; max-width: none; margin-block-end: 8px; }
-	.kdar-menu .is-menu-open .wp-block-navigation__responsive-container-content { padding-inline: var(--wp--preset--spacing--gutter); }
-	/* Phones show menu button, mark and cart only; Account moves into the menu overlay. */
+	/* Phones show menu button, mark and cart only; Account moves into the menu drawer. */
 	.kdar-header .wp-block-woocommerce-customer-account { display: none; }
-	nav.kdar-menu .is-menu-open .wp-block-navigation-item.kdar-nav-account { display: flex; }
+
+	/* Phone menu drawer. Core's overlay still does the work (Interactivity API: open, close, Escape, focus trap, focus
+	   return, page scroll lock); this only reshapes it. Its full-screen container becomes the dimmed backdrop and its
+	   inner wrapper (.wp-block-navigation__responsive-close) the panel, which slides in from the inline start (left;
+	   right on Arabic). Core shows the container only while it has is-menu-open, so:
+	   - open: @starting-style gives the panel and the backdrop a first frame to slide and fade from;
+	   - close: display joins the transitions (allow-discrete), so the container stays shown for the 0.3s the panel
+	     takes to slide back out. Browsers without these features simply open and close at once.
+	   Every rule below holds whether or not the menu is open, so nothing inside reflows while the panel slides out;
+	   where core styles the open state (content top padding, column layout) these rules give the same values. */
+	nav.kdar-menu-phone {
+		--kdar-drawer-off: -100%;
+		--kdar-drawer-ease: cubic-bezier(0.22, 1, 0.36, 1); /* a strong ease-out */
+	}
+	:root[dir="rtl"] nav.kdar-menu-phone { --kdar-drawer-off: 100%; }
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container {
+		/* Core lays the open menu out from these (a column of full-width rows); set here they hold while closing too. */
+		--navigation-layout-justification-setting: stretch;
+		--navigation-layout-direction: column;
+		--navigation-layout-wrap: nowrap;
+		--navigation-layout-justify: flex-start;
+		--navigation-layout-align: stretch;
+		inset: 0;
+		z-index: 100000;
+		overflow: hidden;
+		overflow: clip; /* not a scroll container, so focusing into the sliding panel cannot scroll it sideways */
+		animation: none; /* core's own 0.1s rise-and-fade */
+		transition-property: display, background-color;
+		transition-duration: 0.3s;
+		transition-timing-function: var(--kdar-drawer-ease);
+		transition-behavior: allow-discrete;
+	}
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container:not(.is-menu-open) { pointer-events: none; }
+	/* The backdrop. Specific enough to beat core's white overlay (.wp-block-navigation:not(.has-background) ...). */
+	nav.wp-block-navigation.kdar-menu-phone .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) { background-color: rgba(35, 31, 32, 0.4); }
+	nav.kdar-menu-phone .wp-block-navigation__responsive-close {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		box-sizing: border-box;
+		width: min(85%, 400px);
+		max-width: none;
+		margin: 0;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: var(--wp--preset--color--paper);
+		color: var(--wp--preset--color--ink);
+		box-shadow: 0 0 48px rgba(35, 31, 32, 0.25); /* DESIGN.md: the drawer shadow */
+		transform: translateX(var(--kdar-drawer-off));
+		transition: transform 0.3s var(--kdar-drawer-ease);
+	}
+	nav.kdar-menu-phone .is-menu-open .wp-block-navigation__responsive-close { transform: none; }
+	@starting-style {
+		nav.kdar-menu-phone .is-menu-open .wp-block-navigation__responsive-close { transform: translateX(var(--kdar-drawer-off)); }
+		nav.wp-block-navigation.kdar-menu-phone .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) { background-color: rgba(35, 31, 32, 0); }
+	}
+	/* Reduced motion: no slide and no fade; the drawer and backdrop appear and go at once. */
+	@media (prefers-reduced-motion: reduce) {
+		nav.kdar-menu-phone .wp-block-navigation__responsive-container,
+		nav.kdar-menu-phone .wp-block-navigation__responsive-close { transition: none; }
+	}
+	/* Close button at the panel's top inline end, as in the bag drawer. */
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container-close { inset-block-start: 8px; inset-inline-end: 8px; }
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container-content { padding-block: calc(2rem + 24px) 24px; padding-inline: 24px; }
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container .wp-block-navigation__container { width: 100%; }
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container .wp-block-navigation-item { flex-direction: column; align-items: stretch; }
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container .wp-block-navigation-item__content { display: flex; align-items: center; min-width: 44px; min-height: 48px; padding: 0; font-size: 15px; border-bottom: 0; }
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container .kdar-nav-search { display: block; width: 100%; max-width: none; margin-block-end: 8px; }
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container .wp-block-navigation-item.kdar-nav-account { display: flex; }
 	.kdar-header .wp-block-search__button { min-width: 44px; min-height: 44px; }
 	.kdar-cart-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 	.kdar-promo { padding-block: 10px; }
