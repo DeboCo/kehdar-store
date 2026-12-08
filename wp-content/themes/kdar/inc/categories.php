@@ -26,10 +26,15 @@ function kdar_by_locale( $en, $ar ) {
  */
 function kdar_category_list() {
 	return array(
-		'perfumes'            => array( 'Perfumes', 'العطور' ),
+		'perfumes'            => array( 'Fragrances', 'العطور' ),
 		'body-mists'          => array( 'Body Mists', 'معطرات الجسم' ),
 		'body-lotions'        => array( 'Body Lotions', 'لوشن الجسم' ),
 	);
+}
+
+/** The name of the "new" product tag's page and button: New & Notable. */
+function kdar_new_label() {
+	return kdar_by_locale( 'New & Notable', 'جديد ومميز' );
 }
 
 /** A collection's label for the current site language; falls back to the given name for any other category. */
@@ -63,10 +68,12 @@ add_filter(
 	'get_term',
 	function ( $term, $taxonomy ) {
 		if ( $term instanceof WP_Term && ! is_admin() && ! wp_is_serving_rest_request() ) {
-			if ( 'product_cat' === $taxonomy && kdar_is_ar() ) {
+			if ( 'product_cat' === $taxonomy ) {
+				// The theme's list is the label in both languages, so a renamed collection (Perfumes -> Fragrances) reads
+				// the same everywhere even before its stored name is changed.
 				$term->name = kdar_category_label( $term->slug, $term->name );
 			} elseif ( 'product_tag' === $taxonomy && 'new' === $term->slug ) {
-				$term->name = kdar_by_locale( 'New & notable', 'وصل حديثًا' ); // the "new" tag's page is titled like its menu entry used to be
+				$term->name = kdar_new_label();
 			}
 		}
 		return $term;
@@ -157,7 +164,7 @@ function kdar_ordered_categories( $only_with_products = false ) {
 function kdar_primary_menu_items() {
 	return array(
 		array( kdar_by_locale( 'Home', 'الرئيسية' ), '/', array() ),
-		array( kdar_by_locale( 'Shop', 'تسوّق' ), '/shop/', array() ),
+		array( kdar_by_locale( 'Explore', 'استكشف' ), '/shop/', array() ),
 		array( kdar_by_locale( 'Find Your Scent', 'اكتشف عطرك' ), '/find-your-scent/', array() ),
 		array( kdar_by_locale( 'Personalized Beauty', 'عناية بتفاصيلك' ), '/personalized-beauty/', array() ),
 		array( kdar_by_locale( 'Our Story', 'حكايتنا' ), '/the-story-of-k-dar/', array() ),
@@ -243,6 +250,13 @@ function kdar_sync_primary_menu() {
 			++$changes;
 		}
 	}
+	// 2b. The products item was "Shop" (owner, 2026-12-08: "Explore"), only if still unchanged.
+	foreach ( $blocks as $i => $b ) {
+		if ( in_array( $b['blockName'], array( 'core/navigation-link', 'core/navigation-submenu' ), true ) && 'shop' === $norm( $b['attrs']['url'] ?? '' ) && in_array( $plain( $b ), array( 'Shop', 'تسوّق' ), true ) ) {
+			$blocks[ $i ]['attrs']['label'] = kdar_by_locale( 'Explore', 'استكشف' );
+			++$changes;
+		}
+	}
 
 	// 3. Add what is missing, in order. The home link ("/") matches only a link to "/" itself.
 	$find   = static function ( array $blocks, $label, $url ) use ( $norm, $plain ) {
@@ -279,7 +293,7 @@ function kdar_sync_primary_menu() {
 	//    becomes a plain Shop link again (same label). Collections live on the pages (patterns/collection-row.php).
 	foreach ( $blocks as $i => $b ) {
 		if ( 'core/navigation-submenu' === $b['blockName'] && 'shop' === $norm( $b['attrs']['url'] ?? '' ) ) {
-			$new          = parse_blocks( kdar_nav_link_markup( (string) ( $b['attrs']['label'] ?? kdar_by_locale( 'Shop', 'تسوّق' ) ), '/shop/' ) );
+			$new          = parse_blocks( kdar_nav_link_markup( (string) ( $b['attrs']['label'] ?? kdar_by_locale( 'Explore', 'استكشف' ) ), '/shop/' ) );
 			$blocks[ $i ] = $new[0];
 			++$changes;
 			break;

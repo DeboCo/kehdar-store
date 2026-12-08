@@ -14,6 +14,14 @@
 $kdar_items = array(
 	array( kdar_by_locale( 'All', 'الكل' ), wc_get_page_permalink( 'shop' ), function_exists( 'is_shop' ) && is_shop() ),
 );
+// New & Notable (owner, 2026-12-08): the products tagged "new", right after All.
+$kdar_new = get_term_by( 'slug', 'new', 'product_tag' );
+if ( $kdar_new && ! is_wp_error( $kdar_new ) ) {
+	$kdar_new_url = get_term_link( $kdar_new );
+	if ( ! is_wp_error( $kdar_new_url ) ) {
+		$kdar_items[] = array( kdar_new_label(), $kdar_new_url, is_tax( 'product_tag', $kdar_new->term_id ) );
+	}
+}
 foreach ( kdar_ordered_categories() as $kdar_term ) {
 	$kdar_url = get_term_link( $kdar_term );
 	if ( ! is_wp_error( $kdar_url ) ) {

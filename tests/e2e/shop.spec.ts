@@ -307,7 +307,7 @@ test('only Perfumes carries a banner (DW63); categories end with the next band',
   await expect(page.locator('.kdar-banner')).toHaveCount(0);
   await expect(page.locator('.kdar-next')).toHaveCount(0);
   await page.goto('/product-category/perfumes/');
-  await expect(page.locator('.kdar-banner').getByRole('heading', { level: 1 })).toHaveText(/Perfumes|عطور/);
+  await expect(page.locator('.kdar-banner').getByRole('heading', { level: 1 })).toHaveText(/Fragrances|عطور/);
   const next = page.locator('.kdar-next');
   await expect(next).toHaveCount(1);
   await expect(next.getByText('Next in the house')).toBeVisible();

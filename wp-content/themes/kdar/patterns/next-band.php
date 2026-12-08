@@ -15,7 +15,7 @@
 $kdar_chain = array();
 $kdar_tag   = get_term_by( 'slug', 'new', 'product_tag' );
 if ( $kdar_tag && ! is_wp_error( $kdar_tag ) && ! is_wp_error( get_term_link( $kdar_tag ) ) ) {
-	$kdar_chain[] = array( 'key' => 'tag:' . $kdar_tag->term_id, 'url' => get_term_link( $kdar_tag ), 'name' => kdar_by_locale( 'New & notable', 'وصل حديثًا' ) );
+	$kdar_chain[] = array( 'key' => 'tag:' . $kdar_tag->term_id, 'url' => get_term_link( $kdar_tag ), 'name' => kdar_new_label() );
 }
 foreach ( kdar_ordered_categories() as $kdar_term ) {
 	$kdar_url = get_term_link( $kdar_term );
@@ -23,7 +23,7 @@ foreach ( kdar_ordered_categories() as $kdar_term ) {
 		$kdar_chain[] = array( 'key' => 'cat:' . $kdar_term->term_id, 'url' => $kdar_url, 'name' => $kdar_term->name );
 	}
 }
-$kdar_chain[] = array( 'key' => 'shop', 'url' => wc_get_page_permalink( 'shop' ), 'name' => kdar_by_locale( 'Shop', 'تسوّق' ) );
+$kdar_chain[] = array( 'key' => 'shop', 'url' => wc_get_page_permalink( 'shop' ), 'name' => kdar_by_locale( 'Explore', 'استكشف' ) );
 if ( count( $kdar_chain ) < 2 ) {
 	return;
 }

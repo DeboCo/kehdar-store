@@ -11,7 +11,7 @@
  */
 
 $kdar_tiles = array(
-	array( 'perfumes', kdar_t( 'Perfumes', 'العطور' ), 'banner-perfumes.webp' ),
+	array( 'perfumes', kdar_category_label( 'perfumes' ), 'banner-perfumes.webp' ),
 	array( 'body-mists', kdar_t( 'Body Mists', 'معطرات الجسم' ), '' ),
 	array( 'body-lotions', kdar_t( 'Body Lotions', 'لوشن الجسم' ), '' ),
 );

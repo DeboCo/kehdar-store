@@ -10,7 +10,7 @@ type Lang = 'en' | 'ar';
 const lang = () => test.info().project.name as Lang;
 
 const COLLECTIONS: Array<{ slug: string; en: string; ar: string; introEn: string; introAr: string }> = [
-  { slug: 'perfumes', en: 'Perfumes', ar: 'العطور', introEn: 'Find a fragrance for every mood, moment and occasion.', introAr: 'اكتشف عطرًا لكل مزاج ولحظة ومناسبة.' },
+  { slug: 'perfumes', en: 'Fragrances', ar: 'العطور', introEn: 'Find a fragrance for every mood, moment and occasion.', introAr: 'اكتشف عطرًا لكل مزاج ولحظة ومناسبة.' },
   { slug: 'body-mists', en: 'Body Mists', ar: 'معطرات الجسم', introEn: 'A light touch of fragrance for your everyday routine.', introAr: 'لمسة عطرية خفيفة ترافق تفاصيل يومك.' },
   { slug: 'body-lotions', en: 'Body Lotions', ar: 'لوشن الجسم', introEn: 'Add a touch of fragrance and care to your daily routine.', introAr: 'أضف لمسة من العطر والعناية إلى روتينك اليومي.' },
 ];
@@ -19,14 +19,14 @@ const label = (c: (typeof COLLECTIONS)[number]) => c[lang()];
 const MENU: Record<Lang, Array<{ text: string; href: RegExp }>> = {
   en: [
     { text: 'Home', href: /\/$/ },
-    { text: 'Shop', href: /\/shop\/$/ },
+    { text: 'Explore', href: /\/shop\/$/ },
     { text: 'Find Your Scent', href: /\/find-your-scent\/$/ },
     { text: 'Personalized Beauty', href: /\/personalized-beauty\/$/ },
     { text: 'Our Story', href: /\/the-story-of-k-dar\/$/ },
   ],
   ar: [
     { text: 'الرئيسية', href: /\/$/ },
-    { text: 'تسوّق', href: /\/shop\/$/ },
+    { text: 'استكشف', href: /\/shop\/$/ },
     { text: 'اكتشف عطرك', href: /\/find-your-scent\/$/ },
     { text: 'عناية بتفاصيلك', href: /\/personalized-beauty\/$/ },
     { text: 'حكايتنا', href: /\/the-story-of-k-dar\/$/ },
@@ -110,13 +110,13 @@ test.describe('collections', () => {
     await expect(cards(page)).toHaveCount(7);
   });
 
-  test('the next band follows the chain: New & notable, the collections, then the Shop', async ({ page }) => {
+  test('the next band follows the chain: New & Notable, the collections, then Explore', async ({ page }) => {
     const chain = [
       { path: '/product-tag/new/', href: /\/product-category\/perfumes\/$/, text: label(COLLECTIONS[0]) },
       ...COLLECTIONS.map((c, i) => ({
         path: `/product-category/${c.slug}/`,
         href: i < COLLECTIONS.length - 1 ? new RegExp(`/product-category/${COLLECTIONS[i + 1].slug}/$`) : /\/shop\/$/,
-        text: i < COLLECTIONS.length - 1 ? label(COLLECTIONS[i + 1]) : lang() === 'ar' ? 'تسوّق' : 'Shop',
+        text: i < COLLECTIONS.length - 1 ? label(COLLECTIONS[i + 1]) : lang() === 'ar' ? 'استكشف' : 'Explore',
       })),
     ];
     for (const step of chain) {

@@ -10,11 +10,11 @@ test('the menu has no Shop dropdown', async ({ page }) => {
   await expect(page.locator('.wp-block-navigation-submenu')).toHaveCount(0);
 });
 
-test('Shop and every collection page start with the collection buttons, the current one marked', async ({ page }, info) => {
+test('Explore, New & Notable and every collection page start with the collection buttons, the current one marked', async ({ page }, info) => {
   const labels = isAr(info.project.name)
-    ? ['الكل', 'العطور', 'معطرات الجسم', 'لوشن الجسم']
-    : ['All', 'Perfumes', 'Body Mists', 'Body Lotions'];
-  const paths = ['/shop/', '/product-category/perfumes/', '/product-category/body-mists/', '/product-category/body-lotions/'];
+    ? ['الكل', 'جديد ومميز', 'العطور', 'معطرات الجسم', 'لوشن الجسم']
+    : ['All', 'New & Notable', 'Fragrances', 'Body Mists', 'Body Lotions'];
+  const paths = ['/shop/', '/product-tag/new/', '/product-category/perfumes/', '/product-category/body-mists/', '/product-category/body-lotions/'];
   for (const [i, path] of paths.entries()) {
     await page.goto(path);
     const links = page.locator('nav.kdar-colrow a');

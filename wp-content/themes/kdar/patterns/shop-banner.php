@@ -16,7 +16,7 @@ $kdar_intro = kdar_e( 'Discover products that fit your taste and routine.', 'ا�
 <div class="wp-block-cover has-custom-content-position is-position-center-left kdar-banner"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
 <?php if ( is_shop() ) : ?>
 <!-- wp:heading {"level":1,"textColor":"on-ink","className":"kdar-banner__title"} -->
-<h1 class="wp-block-heading kdar-banner__title has-on-ink-color has-text-color"><?php echo kdar_e( 'Shop Our Collections', 'تسوّق مجموعاتنا' ); ?></h1>
+<h1 class="wp-block-heading kdar-banner__title has-on-ink-color has-text-color"><?php echo kdar_e( 'Explore Our Collections', 'استكشف مجموعاتنا' ); ?></h1>
 <!-- /wp:heading -->
 <?php else : ?>
 <!-- wp:query-title {"type":"archive","showPrefix":false,"level":1,"textColor":"on-ink","className":"kdar-banner__title"} /-->

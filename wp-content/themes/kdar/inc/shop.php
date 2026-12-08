@@ -325,8 +325,8 @@ add_filter(
 		}
 		$html  = '<div class="wp-block-group kdar-shop__empty kdar-shop__empty--soon">';
 		$html .= '<h2 class="wp-block-heading has-text-align-center">' . kdar_e( 'This collection is coming soon', 'هذه المجموعة قادمة قريبًا' ) . '</h2>';
-		$html .= '<p class="has-text-align-center">' . kdar_e( 'In the meantime, explore our perfumes or let us help you find your scent.', 'حتى ذلك الحين، اكتشف عطورنا أو دعنا نساعدك في اختيار عطرك.' ) . '</p>';
-		$html .= '<p class="has-text-align-center kdar-shop__empty-links"><a href="' . esc_url( home_url( '/product-category/perfumes/' ) ) . '">' . kdar_e( 'Explore Perfumes', 'اكتشف العطور' ) . '</a>';
+		$html .= '<p class="has-text-align-center">' . kdar_e( 'In the meantime, explore our fragrances or let us help you find your scent.', 'حتى ذلك الحين، اكتشف عطورنا أو دعنا نساعدك في اختيار عطرك.' ) . '</p>';
+		$html .= '<p class="has-text-align-center kdar-shop__empty-links"><a href="' . esc_url( home_url( '/product-category/perfumes/' ) ) . '">' . kdar_e( 'Explore Fragrances', 'اكتشف العطور' ) . '</a>';
 		$html .= '<a href="' . esc_url( home_url( '/find-your-scent/' ) ) . '">' . kdar_e( 'Find Your Scent', 'اكتشف عطرك' ) . '</a></p>';
 		return $html . '</div>';
 	}

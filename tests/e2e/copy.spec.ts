@@ -16,7 +16,7 @@ const HOME = {
     shop: 'Shop Now',
     find: 'Find Your Scent',
     explore: 'Explore Our World',
-    tiles: ['Perfumes', 'Body Mists', 'Body Lotions'],
+    tiles: ['Fragrances', 'Body Mists', 'Body Lotions'],
     featured: 'Discover Our Creations',
     featuredLink: 'Explore the Collection',
     ksentTitle: 'Our Creations. Your Expression.',
@@ -121,7 +121,7 @@ test('shop: header, search placeholder, help line', async ({ page }, info) => {
   const ar = isAr(info);
   await page.goto('/shop/');
   // The shop banner is not shown (DW63); its heading stays for screen readers.
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(ar ? 'تسوّق مجموعاتنا' : 'Shop Our Collections');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(ar ? 'استكشف مجموعاتنا' : 'Explore Our Collections');
   await expect(page.locator('.kdar-banner')).toHaveCount(0);
   await expect(page.locator('.kdar-header .wp-block-search__input').first()).toHaveAttribute('placeholder', ar ? 'ابحث عن منتج' : 'Search products');
   const help = page.locator('.kdar-helpline');
