@@ -187,8 +187,14 @@ add_filter(
 		if ( ! is_array( $json ) || ! isset( $json['locale_data'] ) ) {
 			return $translations;
 		}
+		// WordPress reads locale_data[domain] when it exists, else locale_data.messages (language packs use "messages").
+		// Writing to a "woocommerce" key that the pack lacks made a bucket with no "" header, which broke the page's script.
+		$bucket = isset( $json['locale_data'][ $domain ] ) ? $domain : 'messages';
+		if ( ! isset( $json['locale_data'][ $bucket ] ) ) {
+			return $translations;
+		}
 		foreach ( kdar_browser_words() as $source => $words ) {
-			$json['locale_data']['woocommerce'][ $source ] = $words;
+			$json['locale_data'][ $bucket ][ $source ] = $words;
 		}
 		return wp_json_encode( $json, JSON_UNESCAPED_UNICODE );
 	},

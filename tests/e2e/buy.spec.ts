@@ -7,6 +7,7 @@ const ADD = /add to bag|أضف إلى الحقيبة/i;
 const EXPLORE = /^(explore our collections|استكشف مجموعاتنا)$/i;
 const SIMPLE = '/product/sample-perfume-simple/';
 const VARIABLE = '/product/sample-perfume-variable/';
+const SIZE = () => (test.info().project.name === 'ar' ? 'الحجم' : 'Size');
 
 const drawer = (page: Page) => page.getByRole('dialog');
 const cartButton = (page: Page) => page.locator('.kdar-actions .wc-block-mini-cart__button');
@@ -41,7 +42,7 @@ test('variable product: choosing a size updates the price', async ({ page }) => 
   await page.goto(VARIABLE);
   const info = page.locator('.kdar-product__info');
   // The selector is labelled with the attribute name.
-  const group = info.getByRole('radiogroup', { name: 'Size' });
+  const group = info.getByRole('radiogroup', { name: SIZE() });
   await expect(group).toBeVisible();
   // Nothing chosen yet: Add to cart cannot be used, and says so to assistive technology.
   const add = info.locator('.single_add_to_cart_button, .wc-block-components-product-button__button').first();
@@ -85,7 +86,7 @@ test('product page layout: slot left, category, name, price, quantity, add to ba
   await expect(info.getByRole('spinbutton')).toBeVisible();
   await expect(info.getByRole('button', { name: ADD })).toBeVisible();
   // The sample carries only a size (no description, notes, ingredients ...): only that panel shows, never an empty one.
-  await expect(info.locator('.kdar-accordion > summary')).toHaveText(['Size']);
+  await expect(info.locator('.kdar-accordion > summary')).toHaveText([SIZE()]);
 });
 
 test('add to cart opens the drawer with count 1', async ({ page }) => {

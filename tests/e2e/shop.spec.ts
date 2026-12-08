@@ -10,6 +10,8 @@ const cards = (page: Page) => page.locator('.kdar-shop-grid .wc-block-product');
 const isAr = () => test.info().project.name === 'ar';
 const OCC = () => (isAr() ? 'المناسبة' : 'Occasion');
 const EVENING = () => (isAr() ? 'مسائي' : 'Evening');
+const CLEAR = () => (isAr() ? 'مسح الكل' : 'Clear all');
+const SHOW = () => (isAr() ? 'عرض النتائج' : 'Show results');
 const card = (page: Page, name: string) => cards(page).filter({ has: page.getByRole('heading', { name }) });
 
 async function openFilter(page: Page, label: string) {
@@ -29,7 +31,7 @@ test('filter by size narrows results and shows a chip', async ({ page }, info) =
   await expect(chips).toHaveCount(1);
   await expect(chips.first()).toContainText('50 ml');
   await page.keyboard.press('Escape'); // close the open dropdown, which can sit over the status row
-  await page.getByRole('button', { name: 'Clear all' }).click();
+  await page.getByRole('button', { name: CLEAR() }).click();
   await expect(cards(page)).toHaveCount(7);
   await expect(chips).toHaveCount(0);
 });
@@ -43,7 +45,7 @@ test('zero results state', async ({ page }) => {
   await expect(page.locator('.kdar-shop__empty')).toBeVisible();
   await expect(page.locator('.kdar-shop__empty h2')).not.toBeEmpty();
   await expect(page.locator('.wc-block-product-filter-removable-chips__item').first()).toBeVisible();
-  const clear = page.getByRole('button', { name: 'Clear all' });
+  const clear = page.getByRole('button', { name: CLEAR() });
   await expect(clear).toBeVisible();
   await clear.click();
   await expect(cards(page)).toHaveCount(7);
@@ -113,7 +115,7 @@ test('sort options are New Arrivals, Price: Low to High, Price: High to Low', as
   await page.goto(LISTING);
   const opts = await page.locator('.woocommerce-ordering select option').allTextContents();
   // LISTING is a search URL, where WooCommerce adds its own "Relevance" first; the document's three follow.
-  expect(opts.map((o) => o.trim()).filter((o) => !/^(Relevance|الأكثر صلة|الصلة)$/.test(o))).toEqual(info.project.name === 'ar'
+  expect(opts.map((o) => o.trim()).filter((o) => !/^(Relevance|الأكثر صلة|الصلة|الملاءمة)$/.test(o))).toEqual(info.project.name === 'ar'
     ? ['وصل حديثًا', 'السعر: من الأقل إلى الأعلى', 'السعر: من الأعلى إلى الأقل']
     : ['New Arrivals', 'Price: Low to High', 'Price: High to Low']);
 });
@@ -146,7 +148,7 @@ test('phone filter button opens the panel', async ({ page }, info) => {
   await expect(page.locator('.wc-block-product-filter-removable-chips__item')).toHaveCount(1);
   // Show results closes it too.
   await toggle.click();
-  await panel.getByRole('button', { name: 'Show results' }).click();
+  await panel.getByRole('button', { name: SHOW() }).click();
   await expect(panel).toBeHidden();
 });
 
@@ -207,7 +209,7 @@ test('phone controls are finger-sized (44 x 44) with a filter applied', async ({
   await expect(panel).toBeHidden();
   const status = page.locator('.kdar-filters__status');
   await expect(status.locator('.wc-block-product-filter-removable-chips__item')).toHaveCount(1);
-  await expect(status.getByRole('button', { name: 'Clear all' })).toBeVisible();
+  await expect(status.getByRole('button', { name: CLEAR() })).toBeVisible();
   expect(await small(status)).toEqual([]);
   expect(await small(toggle)).toEqual([]);
   // The card's category link has a 44 x 44 hit area too.
@@ -351,7 +353,7 @@ test('Clear all is a real button, reachable by Tab and operated with Enter, on a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?s=&post_type=product&filter_size=50-ml&query_type_size=or');
   await expect(cards(page)).toHaveCount(1);
-  const clear = page.locator('.kdar-filters__status').getByRole('button', { name: 'Clear all' });
+  const clear = page.locator('.kdar-filters__status').getByRole('button', { name: CLEAR() });
   await expect(clear).toBeVisible();
   expect(await clear.evaluate((el) => el.tagName)).toBe('BUTTON');
   // The chip's remove button comes first in the status row; Tab reaches Clear all next.

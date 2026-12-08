@@ -40,7 +40,7 @@ test('help pages: no banner (DW63), labelled side list with the current page mar
     await page.goto(`/${slug}/`);
     await expect(page.locator('.kdar-banner')).toHaveCount(0);
     await expect(page.locator('h1')).toHaveCount(1);
-    const nav = page.getByRole('navigation', { name: 'Help and information' });
+    const nav = page.getByRole('navigation', { name: test.info().project.name === 'ar' ? 'المساعدة والمعلومات' : 'Help and information' });
     await expect(nav.getByRole('link')).toHaveCount(5);
     await expect(page.locator('.kdar-help__body h2')).toHaveCount(1);
     const current = nav.locator('[aria-current="page"]');
@@ -70,7 +70,7 @@ test('page bodies contain no invented facts: no digits, prices, periods or conta
     expect(text, slug).not.toMatch(/[0-9٠-٩]/);
     expect(text, slug).not.toMatch(/EGP|days?\b|hours?\b|@|www\.|https?:/i);
     // Legal pages read as placeholders awaiting K.DAR's text.
-    if (LEGAL.includes(slug)) expect(text.toLowerCase(), slug).toContain('placeholder');
+    if (LEGAL.includes(slug)) expect(text.toLowerCase(), slug).toContain(test.info().project.name === 'ar' ? 'نص مبدئي' : 'placeholder');
   }
 });
 

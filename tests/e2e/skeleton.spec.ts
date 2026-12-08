@@ -5,7 +5,7 @@ const expect = baseExpect.configure({ timeout: 20_000 });
 test('an image shows the skeleton until it loads, then it is gone', async ({ page }) => {
   let release!: () => void;
   const gate = new Promise<void>((r) => (release = r));
-  await page.route('**/banner-perfumes.webp*', async (route) => {
+  await page.route('**/banner-perfumes*.webp*', async (route) => {
     await gate;
     await route.continue();
   });
