@@ -183,7 +183,7 @@ Flat by default. Depth comes from the tonal ladder (Paper → Mist → Canvas �
 
 ### Shadow Vocabulary
 - **Popover** (`box-shadow: 0 24px 40px -28px rgba(35, 31, 32, 0.45)`): dropdowns such as the sort menu. A short, low shadow that lifts the panel just off the page.
-- **Drawer** (`box-shadow: 0 0 48px rgba(35, 31, 32, 0.25)`): the mini-cart drawer that slides over the page.
+- **Drawer** (`box-shadow: 0 0 48px rgba(35, 31, 32, 0.25)`): the mini-cart drawer and the phone menu drawer that slide over the page.
 
 ### Named Rules
 **The Flat House Rule.** Cards, buttons, notes and banners have no shadow. If it does not float over the page, it does not cast one.
@@ -217,7 +217,7 @@ Square, confident and quiet.
 
 ### Navigation
 - **Menu row:** Montserrat at 14px, weight 500, with 0.04em tracking, and a 2px underline. The underline is transparent at rest, Border on hover, and House Gold for the current page. Shop also counts as current on its collection, product and search pages.
-- **Phone:** a full-screen menu that opens with focus on its close button and the search field first.
+- **Phone:** a drawer, 85% of the screen wide (at most 400px), that slides in from the inline start (left; right on Arabic) over the page dimmed with Ink at 40%, in 0.3s with a strong ease-out, and slides back out on close. Tapping the dimmed page, the close button or Escape closes it. It opens with focus on its close button and the search field first. With reduced motion it appears and goes at once, with no slide.
 - **Help pages:** a side list with a 2px gold bar on the current page.
 
 ### Product Photos
