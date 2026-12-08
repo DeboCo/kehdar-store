@@ -13,7 +13,8 @@ const NOTICE = 'Draft for K.DAR to review';
 // Owner decision DW59: customer pages never mix languages. The English site ends with the owner's English line from
 // the new copy document (not the Arabic tagline of the story file); the Arabic site keeps the Arabic tagline.
 const EN_TAGLINE = 'KEHDAR — A House of Endless Possibilities.';
-const AR_BANNER = 'حكايتنا';
+const EN_BANNER = 'The House of K.DAR';
+const AR_BANNER = 'دار K.DAR';
 
 type Story = { subtitle: string; sections: { heading: string; paras: string[] }[]; closing: string[] };
 
@@ -50,13 +51,13 @@ test('the House page shows the owner story word for word', async ({ page }, info
   const main = page.locator('main.kdar-house');
   await expect(main).toHaveCount(1);
 
-  // One h1 ("Our Story"; "حكايتنا" on the Arabic site) and the owner's English subtitle, kept as written on both sites.
+  // One h1 ("The House of K.DAR"; "دار K.DAR" on the Arabic site) and the owner's English subtitle, kept as written on both sites.
   await expect(main.locator('h1')).toHaveCount(1);
-  await expect(main.locator('h1')).toHaveText(lang === 'ar' ? AR_BANNER : 'Our Story');
+  await expect(main.locator('h1')).toHaveText(lang === 'ar' ? AR_BANNER : EN_BANNER);
   await expect(main.locator('.kdar-banner__intro')).toHaveText(story.subtitle);
 
-  // The three section headings, in order, exactly.
-  const h2 = (await main.locator('h2').allTextContents()).map(norm);
+  // The three section headings, in order, exactly (the product row below the story has its own heading).
+  const h2 = (await main.locator('.kdar-house-row h2').allTextContents()).map(norm);
   expect(h2).toEqual(story.sections.map((x) => x.heading));
 
   // Every paragraph of every section appears verbatim (so the distinctive sentences do too).
@@ -88,10 +89,43 @@ test('the House page has no draft notice; on other pages it is shown to staff on
   await page.goto(HOUSE);
   await expect(page.locator('main .kdar-draft-notice')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(NOTICE);
-  await expect(page.locator('main.kdar-house .kdar-house-art')).toHaveCount(1);
   await expect(page.locator('main .kdar-logo, main .kdar-mark')).toHaveCount(0);
   await page.goto('/faqs/');
   await expect(page.locator('main .kdar-draft-notice')).toHaveCount(0);
+});
+
+// Layout (owner, 2026-12-08): three rows that alternate text and photo, the closing lines, the "Discover Our Creations"
+// product row, then a Find Your Scent button. On a phone every row shows its photo first.
+test('the story rows alternate photo sides, then the products and the Find Your Scent button follow', async ({ page }, info) => {
+  const rtl = info.project.name === 'ar';
+  const sides = async () =>
+    page.locator('.kdar-house-row').evaluateAll((rows) =>
+      rows.map((r) => {
+        const m = r.querySelector('.kdar-house-row__media')!.getBoundingClientRect();
+        const c = r.querySelector('.kdar-house-row__copy')!.getBoundingClientRect();
+        return { mediaLeft: m.left < c.left, mediaAbove: m.bottom <= c.top + 1 };
+      })
+    );
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(HOUSE);
+  const rows = page.locator('.kdar-house-row');
+  await expect(rows).toHaveCount(3);
+  // Text then photo, photo then text, text then photo, in reading order (mirrored on the Arabic site).
+  expect((await sides()).map((s) => s.mediaLeft)).toEqual(rtl ? [true, false, true] : [false, true, false]);
+  for (const img of await rows.locator('img').all()) expect(await img.getAttribute('alt')).toBe('');
+  await expect(page.locator('main .kdar-house-finale')).toHaveCount(1);
+  const notable = page.locator('main #notable');
+  await expect(notable.locator('h2')).toHaveText(rtl ? 'اكتشف إبداعاتنا' : 'Discover Our Creations');
+  expect(await notable.locator('.wc-block-product').count()).toBeGreaterThan(0);
+  const find = page.locator('main .kdar-house-next').getByRole('link', { name: rtl ? 'اكتشف عطرك' : 'Find Your Scent' });
+  await expect(find).toHaveAttribute('href', /\/find-your-scent\/$/);
+  // Reading order: finale, then products, then the button.
+  const order = await page.locator('main .kdar-house-finale, main #notable, main .kdar-house-next').evaluateAll((els) => els.map((e) => e.className));
+  expect(order.map((c) => (c.includes('finale') ? 'finale' : c.includes('notable') ? 'notable' : 'next'))).toEqual(['finale', 'notable', 'next']);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  expect((await sides()).map((s) => s.mediaAbove)).toEqual([true, true, true]);
 });
 
 for (const width of [390, 768, 1440]) {

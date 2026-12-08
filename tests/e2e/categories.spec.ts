@@ -22,14 +22,14 @@ const MENU: Record<Lang, Array<{ text: string; href: RegExp }>> = {
     { text: 'Explore', href: /\/shop\/$/ },
     { text: 'Find Your Scent', href: /\/find-your-scent\/$/ },
     { text: 'Personalized Beauty', href: /\/personalized-beauty\/$/ },
-    { text: 'Our Story', href: /\/the-story-of-k-dar\/$/ },
+    { text: 'The House of K.DAR', href: /\/the-story-of-k-dar\/$/ },
   ],
   ar: [
     { text: 'الرئيسية', href: /\/$/ },
     { text: 'استكشف', href: /\/shop\/$/ },
     { text: 'اكتشف عطرك', href: /\/find-your-scent\/$/ },
     { text: 'عناية بتفاصيلك', href: /\/personalized-beauty\/$/ },
-    { text: 'حكايتنا', href: /\/the-story-of-k-dar\/$/ },
+    { text: 'دار K.DAR', href: /\/the-story-of-k-dar\/$/ },
   ],
 };
 
@@ -48,7 +48,7 @@ test.describe('primary menu', () => {
     await expect(page.locator('nav.kdar-menu-phone li.kdar-nav-account a')).toHaveAttribute('href', /\/my-account\/$/);
     // Nothing the old menu had survives.
     const all = await page.locator('nav.kdar-menu-desktop').innerText();
-    expect(all).not.toMatch(/Cosmetics|Gifts|New & notable|House of K\.DAR|Account/);
+    expect(all).not.toMatch(/Cosmetics|Gifts|New & notable|Our Story|Account/);
   });
 
   for (const width of [1180, 1280, 1440]) {

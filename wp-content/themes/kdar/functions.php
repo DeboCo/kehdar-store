@@ -226,6 +226,8 @@ function kdar_cover_srcset( $file, $size, $class ) {
 		$sizes = '(max-width: 600px) 170vw, 100vw';
 	} elseif ( preg_match( '/\bkdar-tile\b/', $class ) ) {
 		$sizes = '(max-width: 960px) 150vw, 65vw';
+	} elseif ( preg_match( '/\bkdar-house-row__media\b/', $class ) ) {
+		$sizes = sprintf( '(max-width: 781px) %dvw, %dvw', ceil( 100 * $wide ), ceil( 57 * $wide ) ); // A 1:1 box on phones, 4:5 beside the text.
 	} elseif ( preg_match( '/\bkdar-split__media\b/', $class ) ) {
 		$sizes = sprintf( '(max-width: 960px) %dvw, %dvw', ceil( 90 * $wide ), ceil( 45 * $wide ) );
 	} else {
@@ -276,7 +278,7 @@ add_filter(
 	2
 );
 
-// New & notable carousel: dots and arrows are built from the product list, on the home page only.
+// New & notable carousel: dots and arrows are built from the product list, on the home page and The House of K.DAR page.
 add_action(
 	'wp_enqueue_scripts',
 	function () {
@@ -286,7 +288,7 @@ add_action(
 		// Every page has the mini-cart drawer.
 		wp_enqueue_script( 'kdar-cart', get_theme_file_uri( 'assets/js/cart.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/cart.js' ) ), array( 'strategy' => 'defer' ) );
 		wp_enqueue_script( 'kdar-menu', get_theme_file_uri( 'assets/js/menu.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/menu.js' ) ), array( 'strategy' => 'defer' ) );
-		if ( is_front_page() ) {
+		if ( is_front_page() || is_page_template( 'page-house' ) ) {
 			wp_enqueue_script( 'kdar-carousel', get_theme_file_uri( 'assets/js/carousel.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/carousel.js' ) ), array( 'strategy' => 'defer' ) );
 		}
 	}

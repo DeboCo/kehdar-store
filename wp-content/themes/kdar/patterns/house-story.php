@@ -4,9 +4,10 @@
  * Slug: kdar/house-story
  * Categories: featured
  *
- * The owner's "Our Story" for the House of K.DAR page (owner decisions DW52, 2026-11-29): three sections, the
- * brand illustration (decorative, drawn by CSS) beside the first, a photo beside the second, then the closing lines.
- * Put the house banner pattern above it. There is no draft notice: this is the owner's own text.
+ * The owner's story for The House of K.DAR page (owner decisions DW52, 2026-11-29; layout 2026-12-08): the three
+ * sections as rows that alternate text and photo, the owner's two closing lines, the "Discover Our Creations" product
+ * row (kdar/home-notable), then a Find Your Scent button. The page template (page-house) shows the house banner
+ * pattern above it. There is no draft notice: this is the owner's own text.
  *
  * The words are the owner's and are kept exactly as supplied: the Arabic original (owner text) on an Arabic site,
  * the owner-approved English translation on every other site. Customer pages never mix languages, so the English site
@@ -92,45 +93,53 @@ $kdar_paras = static function ( array $paras ): string {
 $kdar_head = static function ( string $text ): string {
 	return "<!-- wp:heading {\"level\":2,\"textColor\":\"ink\"} -->\n<h2 class=\"wp-block-heading has-ink-color has-text-color\">" . esc_html( $text ) . "</h2>\n<!-- /wp:heading -->\n\n";
 };
-list( $kdar_one, $kdar_two, $kdar_three ) = $kdar_story['sections'];
-$kdar_photo = esc_url( get_theme_file_uri( 'assets/images/story.webp' ) );
-
-// Section one: text beside the decorative illustration.
-echo '<!-- wp:columns {"verticalAlignment":"center","className":"kdar-house-block"} -->
-<div class="wp-block-columns are-vertically-aligned-center kdar-house-block"><!-- wp:column {"verticalAlignment":"center"} -->
-<div class="wp-block-column is-vertically-aligned-center"><!-- wp:group {"className":"kdar-house-block__copy","layout":{"type":"default"}} -->
-<div class="wp-block-group kdar-house-block__copy">' . $kdar_head( $kdar_one[0] ) . $kdar_paras( $kdar_one[1] ) . '</div>
-<!-- /wp:group --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"verticalAlignment":"center"} -->
-<div class="wp-block-column is-vertically-aligned-center"><!-- wp:group {"className":"kdar-house-art","layout":{"type":"default"}} -->
-<div class="wp-block-group kdar-house-art"></div>
-<!-- /wp:group --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:columns {"verticalAlignment":"center","className":"kdar-split"} -->
-<div class="wp-block-columns are-vertically-aligned-center kdar-split"><!-- wp:column {"verticalAlignment":"center"} -->
-<div class="wp-block-column is-vertically-aligned-center"><!-- wp:cover {"url":"' . $kdar_photo . '","alt":"","dimRatio":0,"minHeight":0,"className":"kdar-slot kdar-slot--photo kdar-split__media","layout":{"type":"constrained"}} -->
-<div class="wp-block-cover kdar-slot kdar-slot--photo kdar-split__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="' . $kdar_photo . '" data-object-fit="cover"/><div class="wp-block-cover__inner-container"></div></div>
+// One row: the section's text beside a photo. $flip puts the photo first (on the start side); rows alternate. On a phone
+// every row stacks photo above text (pages.css). The photos are decorative (alt "").
+$kdar_row = static function ( array $section, string $photo, bool $flip ) use ( $kdar_head, $kdar_paras ): string {
+	$url   = esc_url( get_theme_file_uri( 'assets/images/' . $photo ) );
+	$media = '<!-- wp:column {"verticalAlignment":"center","className":"kdar-house-row__media-col"} -->
+<div class="wp-block-column is-vertically-aligned-center kdar-house-row__media-col"><!-- wp:cover {"url":"' . $url . '","alt":"","dimRatio":0,"minHeight":0,"className":"kdar-house-row__media","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover kdar-house-row__media"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="' . $url . '" data-object-fit="cover"/><div class="wp-block-cover__inner-container"></div></div>
 <!-- /wp:cover --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"verticalAlignment":"center"} -->
-<div class="wp-block-column is-vertically-aligned-center"><!-- wp:group {"className":"kdar-house-block__copy","layout":{"type":"default"}} -->
-<div class="wp-block-group kdar-house-block__copy">' . $kdar_head( $kdar_two[0] ) . $kdar_paras( $kdar_two[1] ) . '</div>
+<!-- /wp:column -->';
+	$copy  = '<!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:group {"className":"kdar-house-row__copy","layout":{"type":"default"}} -->
+<div class="wp-block-group kdar-house-row__copy">' . $kdar_head( $section[0] ) . $kdar_paras( $section[1] ) . '</div>
 <!-- /wp:group --></div>
-<!-- /wp:column --></div>
+<!-- /wp:column -->';
+	$class = 'kdar-house-row' . ( $flip ? ' kdar-house-row--flip' : '' );
+	return '<!-- wp:columns {"verticalAlignment":"center","className":"' . $class . '"} -->
+<div class="wp-block-columns are-vertically-aligned-center ' . $class . '">' . ( $flip ? $media . "\n\n" . $copy : $copy . "\n\n" . $media ) . '</div>
 <!-- /wp:columns -->
 
-<!-- wp:group {"className":"kdar-house-finale","layout":{"type":"constrained"}} -->
-<div class="wp-block-group kdar-house-finale">' . $kdar_head( $kdar_three[0] ) . $kdar_paras( $kdar_three[1] ) . '<!-- wp:paragraph {"className":"kdar-house-finale__line"} -->
-<p class="kdar-house-finale__line"><strong>' . esc_html( $kdar_story['closing'] ) . '</strong></p>
+';
+};
+
+list( $kdar_one, $kdar_two, $kdar_three ) = $kdar_story['sections'];
+
+// The three sections, alternating text and photo.
+echo $kdar_row( $kdar_one, 'tile-petals.webp', false ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts above.
+echo $kdar_row( $kdar_two, 'tile-glass.webp', true ); // phpcs:ignore WordPress.Security.EscapeOutput
+echo $kdar_row( $kdar_three, 'story.webp', false ); // phpcs:ignore WordPress.Security.EscapeOutput
+
+// The owner's two closing lines, centred.
+echo '<!-- wp:group {"className":"kdar-house-finale","layout":{"type":"constrained"}} -->
+<div class="wp-block-group kdar-house-finale"><!-- wp:paragraph {"className":"kdar-house-finale__line"} -->
+<p class="kdar-house-finale__line">' . esc_html( $kdar_story['closing'] ) . '</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"kdar-house-finale__line"} -->
-<p class="kdar-house-finale__line"><strong>' . ( '' !== $kdar_story['arabic'] ? 'KEHDAR — <span lang="ar" dir="rtl">' . esc_html( $kdar_story['arabic'] ) . '</span>' : esc_html( $kdar_story['tagline'] ) ) . '</strong></p>
+<p class="kdar-house-finale__line">' . ( '' !== $kdar_story['arabic'] ? 'KEHDAR — <span lang="ar" dir="rtl">' . esc_html( $kdar_story['arabic'] ) . '</span>' : esc_html( $kdar_story['tagline'] ) ) . '</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"kdar/home-notable"} /-->
+
+<!-- wp:group {"className":"kdar-house-next","layout":{"type":"constrained"}} -->
+<div class="wp-block-group kdar-house-next"><!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"kdar-btn-ink"} -->
+<div class="wp-block-button kdar-btn-ink"><a class="wp-block-button__link wp-element-button" href="' . esc_url( home_url( '/find-your-scent/' ) ) . '">' . kdar_e( 'Find Your Scent', 'اكتشف عطرك' ) . '</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:group -->
 ';

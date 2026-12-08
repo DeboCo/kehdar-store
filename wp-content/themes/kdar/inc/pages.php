@@ -77,7 +77,7 @@ add_filter(
 );
 
 /**
- * Page banners (owner decision 2026-12-01): only photo banners stay (Perfumes, Our Story). A banner made of the brand
+ * Page banners (owner decision 2026-12-01): only photo banners stay (Perfumes, The House of K.DAR). A banner made of the brand
  * pattern alone (Shop, the other collections, search, the teaser and footer pages) is not shown. In its place the page
  * gets a plain text heading in ink on paper, with the banner's intro line under it (owner, 2026-12-07: shoppers need to
  * see where they are). Done when the block is shown, so saved pages need no edit.

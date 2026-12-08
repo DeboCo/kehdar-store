@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 
 // The primary menu (owner copy document), in the site's language.
 const MENU = {
-  en: ['Home', 'Explore', 'Find Your Scent', 'Personalized Beauty', 'Our Story'],
-  ar: ['الرئيسية', 'استكشف', 'اكتشف عطرك', 'عناية بتفاصيلك', 'حكايتنا'],
+  en: ['Home', 'Explore', 'Find Your Scent', 'Personalized Beauty', 'The House of K.DAR'],
+  ar: ['الرئيسية', 'استكشف', 'اكتشف عطرك', 'عناية بتفاصيلك', 'دار K.DAR'],
 };
 
 const centreX = async (loc: import('@playwright/test').Locator) => {

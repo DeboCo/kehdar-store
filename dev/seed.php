@@ -285,8 +285,9 @@ function kdar_seed_pages() {
 	kdar_seed_page( 'find-your-scent', kdar_by_locale( 'Find Your Scent', 'اكتشف عطرك' ), kdar_seed_pattern( 'kdar/find-your-scent' ) );
 	kdar_seed_page( 'personalized-beauty', kdar_by_locale( 'Personalized Beauty', 'عناية بتفاصيلك' ), kdar_seed_pattern( 'kdar/teaser-personalized-beauty' ) );
 
-	// The House page: the owner's "Our Story" (banner, then the story in the site's language, no draft notice).
-	kdar_seed_page( 'the-story-of-k-dar', 'The story of K.DAR', kdar_seed_pattern( 'kdar/house-banner' ) . "
+	// The House of K.DAR page. Its template (page-house) shows the banner and story patterns itself; the content below
+	// is only what the editor shows.
+	kdar_seed_page( 'the-story-of-k-dar', 'The House of K.DAR', kdar_seed_pattern( 'kdar/house-banner' ) . "
 
 " . kdar_seed_pattern( 'kdar/house-story' ), 'page-house' );
 }

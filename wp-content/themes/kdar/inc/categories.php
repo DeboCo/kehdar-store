@@ -167,7 +167,7 @@ function kdar_primary_menu_items() {
 		array( kdar_by_locale( 'Explore', 'استكشف' ), '/shop/', array() ),
 		array( kdar_by_locale( 'Find Your Scent', 'اكتشف عطرك' ), '/find-your-scent/', array() ),
 		array( kdar_by_locale( 'Personalized Beauty', 'عناية بتفاصيلك' ), '/personalized-beauty/', array() ),
-		array( kdar_by_locale( 'Our Story', 'حكايتنا' ), '/the-story-of-k-dar/', array() ),
+		array( kdar_by_locale( 'The House of K.DAR', 'دار K.DAR' ), '/the-story-of-k-dar/', array() ),
 	);
 }
 
@@ -205,7 +205,7 @@ function kdar_nav_link_markup( $label, $url, $extra = array() ) {
 /**
  * Brings the primary menu to the current item list without touching what staff made:
  *  1. removes the items an earlier theme version created (kdar_legacy_menu_items(), matched by address);
- *  2. relabels the story page's item from the theme's old "House of K.DAR" to its new label, only if still unchanged;
+ *  2. relabels the story page's item from the theme's old labels ("House of K.DAR", "Our Story") to its new one, only if still unchanged;
  *  3. adds each missing item after the one before it in house order. An item is present when a link with the same
  *     address (or, failing that, the same label) is in the menu.
  * Everything else (links staff added, their order, their labels) stays. Safe to run again. Returns the number of
@@ -243,10 +243,10 @@ function kdar_sync_primary_menu() {
 	}
 	$blocks = array_values( $blocks );
 
-	// 2. The story page's item was "House of K.DAR".
+	// 2. The story page's item was "House of K.DAR", then "Our Story" (owner, 2026-12-08: "The House of K.DAR").
 	foreach ( $blocks as $i => $b ) {
-		if ( 'core/navigation-link' === $b['blockName'] && 'the-story-of-k-dar' === $norm( $b['attrs']['url'] ?? '' ) && 'House of K.DAR' === $plain( $b ) ) {
-			$blocks[ $i ]['attrs']['label'] = kdar_by_locale( 'Our Story', 'حكايتنا' );
+		if ( 'core/navigation-link' === $b['blockName'] && 'the-story-of-k-dar' === $norm( $b['attrs']['url'] ?? '' ) && in_array( $plain( $b ), array( 'House of K.DAR', 'Our Story', 'حكايتنا' ), true ) ) {
+			$blocks[ $i ]['attrs']['label'] = kdar_by_locale( 'The House of K.DAR', 'دار K.DAR' );
 			++$changes;
 		}
 	}

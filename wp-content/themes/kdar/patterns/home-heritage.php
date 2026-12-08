@@ -16,6 +16,6 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"align":"center","className":"kdar-heritage__link"} -->
-<p class="has-text-align-center kdar-heritage__link"><a href="<?php echo esc_url( home_url( '/the-story-of-k-dar/' ) ); ?>"><?php echo kdar_e( 'Our Story', 'حكايتنا' ); ?></a></p>
+<p class="has-text-align-center kdar-heritage__link"><a href="<?php echo esc_url( home_url( '/the-story-of-k-dar/' ) ); ?>"><?php echo kdar_e( 'The House of K.DAR', 'دار K.DAR' ); ?></a></p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
