@@ -60,7 +60,8 @@
 	align-items: center;
 }
 .kdar-house-row + .kdar-house-row { padding-block-start: 0; }
-.kdar-house-row__media.kdar-house-row__media { width: 100%; min-height: 0; aspect-ratio: 4 / 5; padding: 0; background: var(--wp--preset--color--stage); }
+/* !important: core sets the cover's aspect-ratio itself (same as .kdar-split__media). */
+.kdar-house-row__media.kdar-house-row__media { width: 100%; min-height: 0; aspect-ratio: 4 / 5 !important; padding: 0; background: var(--wp--preset--color--stage); }
 .kdar-house-row__copy { max-width: 34rem; margin-inline: auto; }
 .kdar-house-row__copy > * { margin-block: 0 16px; }
 .kdar-house-row__copy > :last-child { margin-block-end: 0; }
@@ -70,7 +71,7 @@
 @media (max-width: 781px) {
 	.kdar-house-row { gap: 28px; }
 	.kdar-house-row__media-col { order: -1; }
-	.kdar-house-row__media.kdar-house-row__media { aspect-ratio: 1 / 1; }
+	.kdar-house-row__media.kdar-house-row__media { aspect-ratio: 1 / 1 !important; }
 }
 
 @media (max-width: 960px) {
