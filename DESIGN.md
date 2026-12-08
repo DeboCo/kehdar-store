@@ -110,7 +110,7 @@ components:
 
 kehdar.com should feel like walking into a quiet fragrance house. The page is warm paper, the type is ink, and gold appears only where something is marked or chosen. Products sit on calm, pale stages, the way bottles sit on a shelf, and the brand pattern stays in the background like the texture of the walls. Nothing competes with the product or with the shopper's choice.
 
-Density is calm, not sparse. Shopping pages (the grid, filters, bag and checkout) follow patterns shoppers already know, with precise spacing and square edges. Brand pages (home, Our Story, Find Your Scent) give the display serif room to breathe. English and Arabic get the same care, and the layout mirrors through logical properties, never through a separate design.
+Density is calm, not sparse. Shopping pages (the grid, filters, bag and checkout) follow patterns shoppers already know, with precise spacing and square edges. Brand pages (home, The House of K.DAR, Find Your Scent) give the display serif room to breathe. English and Arabic get the same care, and the layout mirrors through logical properties, never through a separate design.
 
 The logo and pattern are the client's brand files. They are never redrawn, recoloured, faded or given effects.
 

@@ -55,9 +55,7 @@ test('house page has banner and story sections', async ({ page }) => {
   await expect(page.locator('.kdar-banner')).toHaveCount(1);
   await expect(page.locator('main h1')).toHaveCount(1);
   expect(await page.locator('main h2').count()).toBeGreaterThanOrEqual(2);
-  const art = page.locator('.kdar-house-art');
-  await expect(art).toHaveCount(1);
-  expect(await art.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('illustration.svg');
+  await expect(page.locator('.kdar-house-row')).toHaveCount(3);
   // The logo is never used as decoration on this page (only header and footer carry it).
   await expect(page.locator('main .kdar-logo, main .kdar-mark')).toHaveCount(0);
 });
