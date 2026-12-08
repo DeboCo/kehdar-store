@@ -30,6 +30,11 @@
 .kdar-scent__dialog input:focus-visible,
 .kdar-scent__dialog textarea:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }
 
+/* The first question arrives after a request; its height is kept free meanwhile so the describe-it box and the
+   footer do not jump down when it lands (measured first card: 319px wide screens, 416px phones). */
+.kdar-scent__stage:empty { min-height: 319px; }
+@media (max-width: 600px) { .kdar-scent__stage:empty { min-height: 416px; } }
+
 .kdar-scent__question,
 .kdar-scent__ask { max-width: 44rem; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--wp--preset--color--line); background: var(--wp--preset--color--paper); }
 .kdar-scent__step { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp--preset--color--muted); }

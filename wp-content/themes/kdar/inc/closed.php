@@ -28,6 +28,55 @@ add_action(
 	}
 );
 
+/*
+ * The notice is drawn shown, not hidden until WooCommerce's script shows it: showing it late pushed the whole page
+ * down after the first paint (layout shift on every page). A visitor who dismissed it has WooCommerce's cookie
+ * store_notice<id>=hidden; a line in the head reads it before the page is drawn and the CSS hides the bar.
+ */
+add_filter(
+	'woocommerce_demo_store',
+	function ( $html ) {
+		return preg_replace( '/\sstyle="display:\s*none;?"/', '', $html, 1 );
+	}
+);
+add_action(
+	'wp_head',
+	function () {
+		if ( ! function_exists( 'is_store_notice_showing' ) || ! is_store_notice_showing() ) {
+			return;
+		}
+		echo "<script>if(/(?:^|; )store_notice[^=]*=hidden/.test(document.cookie))document.documentElement.classList.add('kdar-notice-hidden');</script>\n";
+	},
+	1
+);
+
+// Dismiss, where WooCommerce's own script is not loaded (see inc/speed.php): sets the same cookie and hides the bar.
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! function_exists( 'is_store_notice_showing' ) || ! is_store_notice_showing() || wp_script_is( 'woocommerce', 'done' ) ) {
+			return;
+		}
+		?>
+<script>
+(function () {
+	var bar = document.querySelector('.woocommerce-store-notice');
+	var link = bar && bar.querySelector('.woocommerce-store-notice__dismiss-link');
+	if (!link) return;
+	function dismiss(e) {
+		e.preventDefault();
+		document.cookie = 'store_notice' + (bar.getAttribute('data-notice-id') || '') + '=hidden; path=/; SameSite=Lax';
+		bar.style.display = 'none';
+	}
+	link.addEventListener('click', dismiss);
+	link.addEventListener('keydown', function (e) { if (e.key === ' ') dismiss(e); });
+})();
+</script>
+		<?php
+	},
+	99
+);
+
 add_filter(
 	'body_class',
 	function ( $classes ) {

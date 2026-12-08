@@ -229,6 +229,7 @@
    prices and the bag's buttons). Brand ink and paper; the text and the Dismiss link are paper on ink (AA). */
 body .woocommerce-store-notice,
 body p.demo_store {
+	display: block; /* WooCommerce's CSS hides it until its script runs; shown from the first paint (inc/closed.php) */
 	position: static;
 	inset: auto;
 	z-index: auto;
@@ -245,6 +246,8 @@ body p.demo_store {
 	letter-spacing: 0.02em;
 	text-align: center;
 }
+
+.kdar-notice-hidden .woocommerce-store-notice { display: none !important; }
 
 /* Orders closed: "Proceed to Checkout" gives way to a short note (placed by cart.js). */
 .kdar-orders-closed .wc-block-mini-cart__footer-checkout,

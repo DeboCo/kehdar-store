@@ -196,6 +196,45 @@ add_filter(
 );
 
 /**
+ * srcset and sizes for a cover picture the theme ships, from its smaller copies (<name>-<width>w.webp, made by
+ * dev/build-image-sizes.py). A cover crops the picture to fill its box, so on a phone a wide picture shows much
+ * wider than the screen: each size below is the width the cropped picture is drawn at (measured 2026-12-08 at 390
+ * and 1440 px wide), not the box width.
+ *
+ * @param string $file  The file name as served (hero.webp).
+ * @param array  $size  getimagesize() of the original.
+ * @param string $class The cover's classes.
+ * @return string The attributes, with a leading space, or '' when there are no copies.
+ */
+function kdar_cover_srcset( $file, $size, $class ) {
+	$name   = basename( $file, '.webp' );
+	$copies = array();
+	foreach ( (array) glob( get_theme_file_path( 'assets/images/' . $name . '-*w.webp' ) ) as $path ) {
+		if ( preg_match( '/-(\d+)w\.webp$/', $path, $w ) ) {
+			$copies[ (int) $w[1] ] = get_theme_file_uri( 'assets/images/' . basename( $path ) ) . ' ' . (int) $w[1] . 'w';
+		}
+	}
+	if ( ! $copies ) {
+		return '';
+	}
+	ksort( $copies );
+	$copies[ (int) $size[0] ] = get_theme_file_uri( 'assets/images/' . $name . '.webp' ) . ' ' . (int) $size[0] . 'w';
+	$wide = max( 1, $size[0] / max( 1, $size[1] ) ); // How much wider than a square box the cropped picture is drawn.
+	if ( preg_match( '/\bkdar-hero\b/', $class ) ) {
+		$sizes = '(max-width: 600px) 290vw, (max-width: 960px) 160vw, 100vw';
+	} elseif ( preg_match( '/\bkdar-banner\b/', $class ) ) {
+		$sizes = '(max-width: 600px) 170vw, 100vw';
+	} elseif ( preg_match( '/\bkdar-tile\b/', $class ) ) {
+		$sizes = '(max-width: 960px) 150vw, 65vw';
+	} elseif ( preg_match( '/\bkdar-split__media\b/', $class ) ) {
+		$sizes = sprintf( '(max-width: 960px) %dvw, %dvw', ceil( 90 * $wide ), ceil( 45 * $wide ) );
+	} else {
+		$sizes = '100vw';
+	}
+	return ' srcset="' . esc_attr( implode( ', ', $copies ) ) . '" sizes="' . esc_attr( $sizes ) . '"';
+}
+
+/**
  * Cover images the theme ships: the first hero or banner on a page is the largest paint, so it loads at once
  * with high priority; every other cover image is lazy. Width and height come from the file so the layout
  * does not shift. A cover image staff upload gets WordPress's own handling and is left alone.
@@ -208,7 +247,7 @@ add_filter(
 		$lcp   = (bool) preg_match( '/\bkdar-(hero|banner)\b/', $class );
 		return preg_replace_callback(
 			'#<img\b[^>]*wp-block-cover__image-background[^>]*>#',
-			static function ( $m ) use ( &$lcp_done, $lcp ) {
+			static function ( $m ) use ( &$lcp_done, $lcp, $class ) {
 				$tag = $m[0];
 				if ( ! preg_match( '#\ssrc="' . preg_quote( get_theme_file_uri( 'assets/images/' ), '#' ) . '([^"?]+)"#', $tag, $f ) ) {
 					return $tag;
@@ -218,6 +257,9 @@ add_filter(
 				$attr = '';
 				if ( $size && false === strpos( $tag, ' width=' ) ) {
 					$attr .= ' width="' . (int) $size[0] . '" height="' . (int) $size[1] . '"';
+				}
+				if ( $size && false === strpos( $tag, ' srcset=' ) ) {
+					$attr .= kdar_cover_srcset( $f[1], $size, $class );
 				}
 				if ( $lcp && ! $lcp_done ) {
 					$lcp_done = true;
@@ -257,6 +299,7 @@ require_once get_theme_file_path( 'inc/product.php' );
 require_once get_theme_file_path( 'inc/pages.php' );
 require_once get_theme_file_path( 'inc/checkout.php' );
 require_once get_theme_file_path( 'inc/closed.php' );
+require_once get_theme_file_path( 'inc/speed.php' );
 
 require_once get_theme_file_path( 'inc/motion.php' );
 
