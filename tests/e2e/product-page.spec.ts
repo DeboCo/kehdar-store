@@ -12,7 +12,8 @@ async function login(page: Page) {
   await page.goto('/wp-login.php');
   await page.fill('#user_login', 'admin');
   await page.fill('#user_pass', 'password');
-  await page.click('#wp-submit');
+  // Wait for the login to land, or the nonce below is issued to a logged-out visitor and every write is refused.
+  await Promise.all([page.waitForURL(/\/wp-admin\//), page.click('#wp-submit')]);
   await page.goto('/wp-admin/admin-ajax.php?action=rest-nonce');
   nonce = (await page.locator('body').innerText()).trim();
 }
@@ -20,10 +21,14 @@ async function api(page: Page, method: string, path: string, body?: unknown) {
   return page.evaluate(
     async ([m, u, b, n]) => {
       const r = await fetch(u as string, { method: m as string, headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': n as string }, body: b ? JSON.stringify(b) : undefined });
-      return r.json();
+      return { ok: r.ok, status: r.status, json: await r.json() };
     },
     [method, path, body ?? null, nonce]
-  );
+  ).then((r) => {
+    // A refused write must fail here, not later as a page that "didn't change".
+    if (!r.ok) throw new Error(`${method} ${path} → ${r.status}: ${JSON.stringify(r.json).slice(0, 300)}`);
+    return r.json;
+  });
 }
 const box = async (page: Page, sel: string) => (await page.locator(sel).first().boundingBox({ timeout: 15_000 }))!;
 
