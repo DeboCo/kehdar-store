@@ -115,13 +115,76 @@ function kdar_create_primary_menu() {
 }
 add_action( 'after_switch_theme', 'kdar_create_primary_menu' );
 
-// Phone overlay: product search at the top, then the menu. Read-only: it only edits rendered HTML.
+/**
+ * The phone menu drawer (header.css draws it, menu.js runs the Explore panel). Read-only: it only edits rendered HTML.
+ *  - A top bar: a Home icon at the start (the close X sits at the end), so the list itself drops its Home row.
+ *  - Product search under it, then the menu.
+ *  - The Explore row opens a panel of the shop's collections (All, New & Notable, each collection) with a Back
+ *    button. The row keeps its link in the markup (the desktop menu and any script without the panel use it); in the
+ *    drawer a button with the same label stands in for it.
+ */
 add_filter(
 	'render_block',
 	function ( $content, $block ) {
 		if ( 'core/navigation' !== $block['blockName'] || false === strpos( $block['attrs']['className'] ?? '', 'kdar-menu-phone' ) ) {
 			return $content;
 		}
+		$path = static function ( $url ) {
+			return trim( (string) wp_parse_url( (string) $url, PHP_URL_PATH ), '/' );
+		};
+		$home = $path( home_url( '/' ) );
+		$shop = $path( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' ) );
+
+		// Mark the Home and Explore rows (by address, so a relabelled item keeps its place).
+		$tags  = new WP_HTML_Tag_Processor( $content );
+		$found = array();
+		while ( $tags->next_tag() ) {
+			if ( 'LI' === $tags->get_tag() && $tags->has_class( 'wp-block-navigation-item' ) ) {
+				$tags->set_bookmark( 'li' );
+				continue;
+			}
+			if ( 'A' !== $tags->get_tag() || ! $tags->has_class( 'wp-block-navigation-item__content' ) || ! $tags->has_bookmark( 'li' ) ) {
+				continue;
+			}
+			$at  = $path( $tags->get_attribute( 'href' ) );
+			$cls = $at === $home && ! isset( $found['home'] ) ? 'home' : ( $at === $shop && ! isset( $found['explore'] ) ? 'explore' : '' );
+			if ( $cls ) {
+				$found[ $cls ] = true;
+				$tags->seek( 'li' );
+				$tags->add_class( 'kdar-nav-' . $cls );
+				$tags->next_tag(); // back past the link
+			}
+			$tags->release_bookmark( 'li' );
+		}
+		$content = $tags->get_updated_html();
+
+		$chevron = '<svg class="kdar-nav-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>';
+		$sub     = '';
+		if ( isset( $found['explore'] ) && function_exists( 'kdar_collection_links' ) ) {
+			$label = '';
+			// The Explore row: its button and the panel carry the row's own label.
+			$content = preg_replace_callback(
+				'#(<li class="[^"]*\bkdar-nav-explore\b[^"]*"[^>]*>\s*<a\b[^>]*>.*?</a>)#s',
+				static function ( $m ) use ( &$label, $chevron ) {
+					$label = preg_match( '#<span class="wp-block-navigation-item__label">(.*?)</span>#s', $m[1], $l ) ? trim( wp_strip_all_tags( $l[1] ) ) : '';
+					return $m[1] . '<button type="button" class="kdar-nav-more" aria-expanded="false" aria-controls="kdar-nav-explore"><span>' . esc_html( $label ) . '</span>' . $chevron . '</button>';
+				},
+				$content,
+				1
+			);
+			$rows = '';
+			foreach ( kdar_collection_links() as $item ) {
+				$rows .= '<li><a class="kdar-nav-sub__link" href="' . esc_url( $item[1] ) . '"' . ( $item[2] ? ' aria-current="page"' : '' ) . '>' . esc_html( $item[0] ) . '</a></li>';
+			}
+			$sub = '<div class="kdar-nav-sub" id="kdar-nav-explore" role="group" aria-labelledby="kdar-nav-explore-title">'
+				. '<div class="kdar-nav-top"><button type="button" class="kdar-nav-back">' . str_replace( 'M9 5l7 7-7 7', 'M15 5l-7 7 7 7', $chevron ) . '<span>' . kdar_e( 'Back', 'رجوع' ) . '</span></button></div>'
+				. '<h2 class="kdar-nav-sub__title" id="kdar-nav-explore-title">' . esc_html( $label ) . '</h2>'
+				. '<ul class="kdar-nav-sub__list">' . $rows . '</ul></div>';
+		}
+
+		$top = '<div class="kdar-nav-top"><a class="kdar-nav-homeicon" href="' . esc_url( home_url( '/' ) ) . '" aria-label="' . esc_attr( kdar_t( 'Home', 'الرئيسية' ) ) . '">'
+			. '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10.5L12 4l8.5 6.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/></svg></a></div>';
+
 		$search = render_block(
 			array(
 				'blockName'    => 'core/search',
@@ -140,11 +203,12 @@ add_filter(
 				'innerContent' => array(),
 			)
 		);
-		// A callback, so "$1" or backslashes in the search HTML are never read as backreferences.
+		// The panel goes just before the content (outside it, so the list can move aside under it), the top bar and
+		// search at the start of the content. Callbacks, so "$1" or backslashes in the HTML are never backreferences.
 		return preg_replace_callback(
 			'#(<div[^>]*class="wp-block-navigation__responsive-container-content"[^>]*>)#',
-			static function ( $m ) use ( $search ) {
-				return $m[1] . $search;
+			static function ( $m ) use ( $sub, $top, $search ) {
+				return $sub . $m[1] . $top . $search;
 			},
 			$content,
 			1

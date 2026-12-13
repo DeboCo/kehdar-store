@@ -122,19 +122,26 @@ nav.kdar-menu-phone { display: none; }
 	.kdar-header .wp-block-woocommerce-customer-account { display: none; }
 
 	/* Phone menu drawer. Core's overlay still does the work (Interactivity API: open, close, Escape, focus trap, focus
-	   return, page scroll lock); this only reshapes it. Its full-screen container becomes the dimmed backdrop and its
-	   inner wrapper (.wp-block-navigation__responsive-close) the panel, which slides in from the inline start (left;
-	   right on Arabic). Core shows the container only while it has is-menu-open, so:
-	   - open: @starting-style gives the panel and the backdrop a first frame to slide and fade from;
-	   - close: display joins the transitions (allow-discrete), so the container stays shown for the 0.3s the panel
-	     takes to slide back out. Browsers without these features simply open and close at once.
+	   return, page scroll lock); this only reshapes it. Its full-screen container becomes the backdrop (the page dimmed
+	   and softly blurred) and its inner wrapper (.wp-block-navigation__responsive-close) a side panel, 80% of the screen
+	   wide, that slides in from the inline start (left; right on Arabic). Core shows the container only while it has
+	   is-menu-open, so:
+	   - open: @starting-style gives the panel, the backdrop and the rows a first frame to move and fade from;
+	   - close: display joins the transitions (allow-discrete), so the container stays shown while the panel slides
+	     back out. Browsers without these features simply open and close at once.
+	   Inside, top to bottom: a bar with Home (start) and the X (end) over a hairline, search, the menu rows, and
+	   Account in a tinted band at the foot. The Explore row opens a panel of the collections over the list (menu.js).
 	   Every rule below holds whether or not the menu is open, so nothing inside reflows while the panel slides out;
-	   where core styles the open state (content top padding, column layout) these rules give the same values. */
+	   where core styles the open state (content padding, column layout) these rules give the same values. */
 	nav.kdar-menu-phone {
 		--kdar-drawer-off: -100%;
-		--kdar-drawer-ease: cubic-bezier(0.22, 1, 0.36, 1); /* a strong ease-out */
+		--kdar-sub-off: 100%;
+		--kdar-drawer-ease: cubic-bezier(0.32, 0.72, 0, 1); /* quick start, long soft landing */
+		--kdar-drawer-in: 0.5s;
+		--kdar-drawer-out: 0.3s;
+		--kdar-drawer-pad: 24px;
 	}
-	:root[dir="rtl"] nav.kdar-menu-phone { --kdar-drawer-off: 100%; }
+	:root[dir="rtl"] nav.kdar-menu-phone { --kdar-drawer-off: 100%; --kdar-sub-off: -100%; }
 	nav.kdar-menu-phone .wp-block-navigation__responsive-container {
 		/* Core lays the open menu out from these (a column of full-width rows); set here they hold while closing too. */
 		--navigation-layout-justification-setting: stretch;
@@ -147,20 +154,28 @@ nav.kdar-menu-phone { display: none; }
 		overflow: hidden;
 		overflow: clip; /* not a scroll container, so focusing into the sliding panel cannot scroll it sideways */
 		animation: none; /* core's own 0.1s rise-and-fade */
-		transition-property: display, background-color;
-		transition-duration: 0.3s;
+		transition-property: display, background-color, backdrop-filter, -webkit-backdrop-filter;
+		transition-duration: var(--kdar-drawer-out);
 		transition-timing-function: var(--kdar-drawer-ease);
 		transition-behavior: allow-discrete;
 	}
 	nav.kdar-menu-phone .wp-block-navigation__responsive-container:not(.is-menu-open) { pointer-events: none; }
-	/* The backdrop. Specific enough to beat core's white overlay (.wp-block-navigation:not(.has-background) ...). */
-	nav.wp-block-navigation.kdar-menu-phone .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) { background-color: rgba(35, 31, 32, 0.4); }
+	/* The backdrop: the page dimmed and blurred a little. Specific enough to beat core's white overlay
+	   (.wp-block-navigation:not(.has-background) ...). */
+	nav.wp-block-navigation.kdar-menu-phone .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) {
+		background-color: rgba(35, 31, 32, 0.35);
+		-webkit-backdrop-filter: blur(4px);
+		backdrop-filter: blur(4px);
+		transition-duration: var(--kdar-drawer-in);
+	}
 	nav.kdar-menu-phone .wp-block-navigation__responsive-close {
 		position: absolute;
 		inset-block: 0;
 		inset-inline-start: 0;
+		display: flex;
+		flex-direction: column;
 		box-sizing: border-box;
-		width: min(85%, 400px);
+		width: min(80%, 380px);
 		max-width: none;
 		margin: 0;
 		overflow-x: hidden;
@@ -170,26 +185,140 @@ nav.kdar-menu-phone { display: none; }
 		color: var(--wp--preset--color--ink);
 		box-shadow: 0 0 48px rgba(35, 31, 32, 0.25); /* DESIGN.md: the drawer shadow */
 		transform: translateX(var(--kdar-drawer-off));
-		transition: transform 0.3s var(--kdar-drawer-ease);
+		transition: transform var(--kdar-drawer-out) var(--kdar-drawer-ease);
 	}
-	nav.kdar-menu-phone .is-menu-open .wp-block-navigation__responsive-close { transform: none; }
+	nav.kdar-menu-phone .is-menu-open .wp-block-navigation__responsive-close { transform: none; transition-duration: var(--kdar-drawer-in); }
+	nav.kdar-menu-phone .wp-block-navigation__responsive-dialog { position: relative; display: flex; flex-direction: column; flex: 1 0 auto; margin: 0; }
+	/* The rows follow the panel in: a short fade and drift, one after another. */
+	nav.kdar-menu-phone .is-menu-open .wp-block-navigation__responsive-container-content > *,
+	nav.kdar-menu-phone .is-menu-open .wp-block-navigation__container > li {
+		transition: opacity 0.4s ease-out, translate 0.5s var(--kdar-drawer-ease);
+		transition-delay: calc(0.08s + var(--kdar-i, 0) * 0.035s);
+	}
+	nav.kdar-menu-phone .wp-block-navigation__container > li:nth-child(1) { --kdar-i: 1; }
+	nav.kdar-menu-phone .wp-block-navigation__container > li:nth-child(2) { --kdar-i: 2; }
+	nav.kdar-menu-phone .wp-block-navigation__container > li:nth-child(3) { --kdar-i: 3; }
+	nav.kdar-menu-phone .wp-block-navigation__container > li:nth-child(4) { --kdar-i: 4; }
+	nav.kdar-menu-phone .wp-block-navigation__container > li:nth-child(5) { --kdar-i: 5; }
+	nav.kdar-menu-phone .wp-block-navigation__container > li:nth-child(n+6) { --kdar-i: 6; }
+	nav.kdar-menu-phone .wp-block-navigation__container { --kdar-i: 0; }
 	@starting-style {
 		nav.kdar-menu-phone .is-menu-open .wp-block-navigation__responsive-close { transform: translateX(var(--kdar-drawer-off)); }
-		nav.wp-block-navigation.kdar-menu-phone .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) { background-color: rgba(35, 31, 32, 0); }
+		nav.wp-block-navigation.kdar-menu-phone .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) {
+			background-color: rgba(35, 31, 32, 0);
+			-webkit-backdrop-filter: blur(0);
+			backdrop-filter: blur(0);
+		}
+		nav.kdar-menu-phone .is-menu-open .kdar-nav-search,
+		nav.kdar-menu-phone .is-menu-open .wp-block-navigation__container > li { opacity: 0; translate: calc(var(--kdar-drawer-off) * 0.06) 0; }
 	}
-	/* Reduced motion: no slide and no fade; the drawer and backdrop appear and go at once. */
+
+	/* Inside the panel, rules start with nav.kdar-menu-phone:not(#kdar-boost): the :not() of an id that never exists
+	   adds one id of weight, enough to beat core's open-menu rules (several classes deep) without !important, and the
+	   rules hold while the menu closes too (when core's are gone). */
+	/* Close button at the panel's top inline end, in the top bar, as in the bag drawer. Above the Explore panel. */
+	nav.kdar-menu-phone .wp-block-navigation__responsive-container-close { inset-block-start: 6px; inset-inline-end: 6px; z-index: 3; }
+	nav.kdar-menu-phone:not(#kdar-boost) .wp-block-navigation__responsive-container-content {
+		display: flex;
+		flex-direction: column;
+		flex: 1 0 auto;
+		padding: 0 var(--kdar-drawer-pad);
+		transition: translate var(--kdar-drawer-out) var(--kdar-drawer-ease);
+	}
+	.kdar-nav-top {
+		display: flex;
+		align-items: center;
+		box-sizing: border-box;
+		min-height: 56px;
+		margin-inline: calc(var(--kdar-drawer-pad) * -1);
+		padding-inline: 6px 56px; /* the X sits in the end 56px */
+		border-bottom: 1px solid var(--wp--preset--color--line);
+	}
+	.kdar-nav-homeicon,
+	.kdar-nav-back {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0 10px;
+		border: 0;
+		background: none;
+		color: var(--wp--preset--color--ink);
+		font: inherit;
+		font-size: 14px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		cursor: pointer;
+	}
+	.kdar-nav-homeicon { padding: 0; }
+	:root[dir="rtl"] .kdar-nav-back { letter-spacing: 0; }
+	.kdar-nav-homeicon:focus-visible,
+	.kdar-nav-back:focus-visible,
+	.kdar-nav-more:focus-visible,
+	.kdar-nav-sub__link:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: -2px; }
+	nav.kdar-menu-phone:not(#kdar-boost) .wp-block-navigation__responsive-container .kdar-nav-search { display: block; width: 100%; max-width: none; margin-block: 16px 8px; }
+	nav.kdar-menu-phone:not(#kdar-boost) .wp-block-navigation__responsive-container .wp-block-navigation__container { width: 100%; flex: 1 0 auto; gap: 0; align-items: stretch; }
+	nav.kdar-menu-phone:not(#kdar-boost) .wp-block-navigation__responsive-container .wp-block-navigation-item { flex-direction: column; align-items: stretch; }
+	nav.kdar-menu-phone:not(#kdar-boost) .wp-block-navigation__responsive-container .wp-block-navigation-item__content,
+	nav.kdar-menu-phone:not(#kdar-boost) .kdar-nav-more {
+		display: flex; align-items: center; justify-content: space-between; gap: 12px;
+		min-width: 44px; min-height: 52px; padding: 0; border-bottom: 0;
+		font-size: 16px; font-weight: 500; text-align: start;
+	}
+	nav.kdar-menu-phone:not(#kdar-boost) .wp-block-navigation__responsive-container .wp-block-navigation-item__content[aria-current="page"] { font-weight: 600; }
+	/* Home is the icon in the top bar; Explore is its button (the link stays for the desktop menu). */
+	nav.kdar-menu-phone:not(#kdar-boost) .wp-block-navigation__responsive-container .kdar-nav-home { display: none; }
+	nav.kdar-menu-phone:not(#kdar-boost) .kdar-nav-explore > a.wp-block-navigation-item__content { display: none; }
+	.kdar-nav-more { width: 100%; border: 0; background: none; color: inherit; font-family: inherit; line-height: inherit; letter-spacing: 0.04em; cursor: pointer; }
+	:root[dir="rtl"] .kdar-nav-more { letter-spacing: 0; }
+	.kdar-nav-chev { flex: none; color: var(--wp--preset--color--muted); }
+	:root[dir="rtl"] .kdar-nav-chev { transform: scaleX(-1); }
+	/* Account: a tinted band at the foot of the panel. */
+	nav.kdar-menu-phone:not(#kdar-boost) .wp-block-navigation__responsive-container .wp-block-navigation-item.kdar-nav-account {
+		display: flex;
+		margin-block-start: auto;
+		margin-inline: calc(var(--kdar-drawer-pad) * -1);
+		padding: 4px var(--kdar-drawer-pad) calc(4px + env(safe-area-inset-bottom));
+		box-shadow: inset 0 0 0 100vmax var(--wp--preset--color--stage); /* core sets background: none !important on items */
+	}
+	nav.kdar-menu-phone:not(#kdar-boost) .kdar-nav-account .wp-block-navigation-item__content { font-size: 14px; letter-spacing: 0.04em; }
+	:root[dir="rtl"] nav.kdar-menu-phone:not(#kdar-boost) .kdar-nav-account .wp-block-navigation-item__content { letter-spacing: 0; }
+	/* A little space between the last row and the band, so the band never touches the list. */
+	nav.kdar-menu-phone:not(#kdar-boost) .wp-block-navigation__container > li:nth-last-child(2) { margin-block-end: 24px; }
+
+	/* The Explore panel: covers the list and slides in from the inline end; the list moves a little aside under it. */
+	.kdar-nav-sub {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		box-sizing: border-box;
+		padding: 0 var(--kdar-drawer-pad) 24px;
+		overflow-y: auto;
+		background: var(--wp--preset--color--paper);
+		visibility: hidden;
+		transform: translateX(var(--kdar-sub-off));
+		transition: transform var(--kdar-drawer-out) var(--kdar-drawer-ease), visibility 0s linear var(--kdar-drawer-out);
+	}
+	.kdar-nav-sub.is-open { visibility: visible; transform: none; transition: transform 0.4s var(--kdar-drawer-ease); }
+	.kdar-sub-open .wp-block-navigation__responsive-container-content { translate: calc(var(--kdar-sub-off) * -0.25) 0; transition-duration: 0.4s; }
+	.kdar-nav-sub .kdar-nav-top { padding-inline-start: 2px; }
+	.kdar-nav-sub__title { margin: 24px 0 8px; font-family: var(--wp--preset--font-family--display); font-size: 22px; font-weight: 500; line-height: 1.2; }
+	.kdar-nav-sub__list { margin: 0; padding: 0; list-style: none; }
+	.kdar-nav-sub__link { display: flex; align-items: center; min-height: 48px; font-size: 16px; color: var(--wp--preset--color--ink); text-decoration: none; }
+	.kdar-nav-sub__link[aria-current="page"] { font-weight: 600; }
+
+	/* Reduced motion: no slide, drift or fade; the drawer, its rows and the backdrop appear and go at once. */
 	@media (prefers-reduced-motion: reduce) {
 		nav.kdar-menu-phone .wp-block-navigation__responsive-container,
-		nav.kdar-menu-phone .wp-block-navigation__responsive-close { transition: none; }
+		nav.kdar-menu-phone .wp-block-navigation__responsive-close,
+		nav.kdar-menu-phone .wp-block-navigation__responsive-container-content,
+		nav.kdar-menu-phone .wp-block-navigation__responsive-container-content > *,
+		nav.kdar-menu-phone .wp-block-navigation__container > li,
+		.kdar-nav-sub,
+		.kdar-nav-sub.is-open { transition: none !important; }
 	}
-	/* Close button at the panel's top inline end, as in the bag drawer. */
-	nav.kdar-menu-phone .wp-block-navigation__responsive-container-close { inset-block-start: 8px; inset-inline-end: 8px; }
-	nav.kdar-menu-phone .wp-block-navigation__responsive-container-content { padding-block: calc(2rem + 24px) 24px; padding-inline: 24px; }
-	nav.kdar-menu-phone .wp-block-navigation__responsive-container .wp-block-navigation__container { width: 100%; }
-	nav.kdar-menu-phone .wp-block-navigation__responsive-container .wp-block-navigation-item { flex-direction: column; align-items: stretch; }
-	nav.kdar-menu-phone .wp-block-navigation__responsive-container .wp-block-navigation-item__content { display: flex; align-items: center; min-width: 44px; min-height: 48px; padding: 0; font-size: 15px; border-bottom: 0; }
-	nav.kdar-menu-phone .wp-block-navigation__responsive-container .kdar-nav-search { display: block; width: 100%; max-width: none; margin-block-end: 8px; }
-	nav.kdar-menu-phone .wp-block-navigation__responsive-container .wp-block-navigation-item.kdar-nav-account { display: flex; }
 	.kdar-header .wp-block-search__button { min-width: 44px; min-height: 44px; }
 	.kdar-cart-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 	.kdar-promo { padding-block: 10px; }

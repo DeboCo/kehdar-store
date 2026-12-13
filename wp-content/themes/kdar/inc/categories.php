@@ -37,6 +37,31 @@ function kdar_new_label() {
 	return kdar_by_locale( 'New & Notable', 'جديد ومميز' );
 }
 
+/**
+ * The shop's collection links, in house order: All, New & Notable (products tagged "new", when that tag exists), then
+ * each collection. Each item is array( label, address, is the page being viewed ). Used by the collection buttons on
+ * the shop pages (patterns/collection-row.php) and the Explore panel of the phone menu (functions.php).
+ */
+function kdar_collection_links() {
+	$items = array(
+		array( kdar_by_locale( 'All', 'الكل' ), wc_get_page_permalink( 'shop' ), function_exists( 'is_shop' ) && is_shop() ),
+	);
+	$new = get_term_by( 'slug', 'new', 'product_tag' );
+	if ( $new && ! is_wp_error( $new ) ) {
+		$url = get_term_link( $new );
+		if ( ! is_wp_error( $url ) ) {
+			$items[] = array( kdar_new_label(), $url, is_tax( 'product_tag', $new->term_id ) );
+		}
+	}
+	foreach ( kdar_ordered_categories() as $term ) {
+		$url = get_term_link( $term );
+		if ( ! is_wp_error( $url ) ) {
+			$items[] = array( kdar_category_label( $term->slug, $term->name ), $url, is_tax( 'product_cat', $term->term_id ) );
+		}
+	}
+	return $items;
+}
+
 /** A collection's label for the current site language; falls back to the given name for any other category. */
 function kdar_category_label( $slug, $fallback = '' ) {
 	$list = kdar_category_list();
