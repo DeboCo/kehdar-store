@@ -78,9 +78,9 @@
 			return;
 		}
 		if ( e.type === 'click' ) {
-			// Only controls that change the result: links, buttons (not the dropdown toggles, nor the sort already
-			// chosen), checkboxes.
-			var c = e.target.closest( 'a[href], button, input, label, [role="checkbox"], [role="option"]' );
+			// Native inputs (including label clicks) emit change when committed. Focusing a price
+			// field or touching a slider without changing it will never replace the grid.
+			var c = e.target.closest( 'a[href], button, [role="checkbox"]:not(input), [role="option"]' );
 			if ( ! c || c.closest( 'summary' ) || c.matches( 'summary' ) || c.getAttribute( 'aria-expanded' ) !== null || c.getAttribute( 'aria-current' ) === 'true' ) {
 				return;
 			}

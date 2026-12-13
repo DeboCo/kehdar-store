@@ -36,6 +36,15 @@ async function sortBy(page: Page, label: string) {
   await expect(box.locator('.kdar-sort__value')).toHaveText(label);
 }
 
+test('focusing the price field without editing keeps the grid usable', async ({ page }, info) => {
+  await page.goto(SHOP);
+  const price = await openFilter(page, L(info).price);
+  const input = price.locator('input[type="text"]').first();
+  await input.click();
+  await input.press('Tab');
+  expect(await page.locator('.kdar-shop-grid').first().getAttribute('aria-busy')).not.toBe('true');
+});
+
 test('filter by occasion narrows results, shows a chip and the new count', async ({ page }) => {
   await page.goto(LISTING);
   await expect(cards(page)).toHaveCount(7);
