@@ -543,6 +543,9 @@ function kdar_seed(): void {
 	update_option( 'woocommerce_price_num_decimals', '0' );
 	update_option( 'woocommerce_currency_pos', 'left_space' );
 	update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+	// Sign up (owner 2026-12-13): customers make an account on My account and choose their own password (DW23).
+	update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
+	update_option( 'woocommerce_registration_generate_password', 'no' );
 	// The checkout block asks every shopper for a phone number (delivery is by courier). All three field options are
 	// set together: if any is missing, WooCommerce re-reads the checkout block's attributes and resets the phone to optional.
 	update_option( 'woocommerce_checkout_phone_field', 'required' );
