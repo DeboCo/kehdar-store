@@ -32,12 +32,12 @@ add_filter(
 		// language. Pages saved earlier with the demo's list (Help centre, Online benefits...) show the current one.
 		$items = '';
 		foreach ( kdar_help_links() as $slug => $label ) {
-			$items .= '<li><a href="/' . esc_attr( $slug ) . '/">' . esc_html( $label ) . '</a></li>';
+			$items .= '<li><a href="' . esc_attr( kdar_site_link( '/' . $slug . '/' ) ) . '">' . esc_html( $label ) . '</a></li>';
 		}
 		$content = preg_replace( '#(<ul\b[^>]*kdar-help__list[^>]*>).*?(</ul>)#s', '$1' . $items . '$2', $content, 1 );
 		$here = '';
 		if ( is_singular() ) {
-			$here = untrailingslashit( (string) wp_parse_url( (string) get_permalink( get_queried_object_id() ), PHP_URL_PATH ) );
+			$here = kdar_site_path( (string) get_permalink( get_queried_object_id() ) );
 		}
 		$tags = new WP_HTML_Tag_Processor( $content );
 		while ( $tags->next_tag() ) {
@@ -45,7 +45,7 @@ add_filter(
 			if ( 'NAV' === $tag ) {
 				$tags->set_attribute( 'aria-label', kdar_t( 'Help and information', 'المساعدة والمعلومات' ) );
 			} elseif ( 'A' === $tag ) {
-				$path = untrailingslashit( (string) wp_parse_url( (string) $tags->get_attribute( 'href' ), PHP_URL_PATH ) );
+				$path = kdar_site_path( (string) $tags->get_attribute( 'href' ) );
 				if ( '' !== $here && $path === $here ) {
 					$tags->set_attribute( 'aria-current', 'page' );
 				}
@@ -114,7 +114,7 @@ add_filter(
 	'render_block_core/navigation-link',
 	function ( $content, $block ) {
 		$url = (string) ( $block['attrs']['url'] ?? '' );
-		if ( ! function_exists( 'is_product' ) || '/shop' !== untrailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) {
+		if ( ! function_exists( 'is_product' ) || '/shop' !== kdar_site_path( $url ) ) {
 			return $content;
 		}
 		if ( ! ( is_product() || is_product_taxonomy() || ( is_search() && 'product' === get_query_var( 'post_type' ) ) ) ) {

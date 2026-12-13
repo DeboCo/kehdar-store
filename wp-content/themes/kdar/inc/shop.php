@@ -317,8 +317,11 @@ function kdar_product_photos( $content, $post_id, $single ) {
 		$gallery[0],
 		'woocommerce_thumbnail',
 		false,
-		array( 'class' => 'kdar-card__alt', 'alt' => '', 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async' )
+		array( 'class' => 'kdar-card__alt', 'alt' => '', 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => kdar_card_sizes( 0 ) )
 	);
+	// The hover photo is fetched only when the card is first hovered or focused (assets/js/skeleton.js): a desktop
+	// visit no longer downloads one hidden photo per card. Its addresses wait in data-src / data-srcset.
+	$alt = preg_replace( '#\s(src|srcset)="#', ' data-$1="', $alt );
 	return preg_replace_callback(
 		'#<img\b[^>]*>#',
 		function ( $m ) use ( $alt ) {
@@ -349,6 +352,58 @@ add_filter(
 	2
 );
 
+/**
+ * The sizes attribute of a card photo: the width the card is drawn at (home.css, shop.css), so a phone downloads a
+ * copy near that width instead of the 1024 px one WooCommerce's generic sizes asks for.
+ *
+ * @param int $query_id The collection's queryId (1 is the home carousel).
+ */
+function kdar_card_sizes( $query_id ) {
+	return 1 === (int) $query_id
+		? '(max-width: 600px) 78vw, (max-width: 960px) 50vw, 400px'
+		: '(max-width: 960px) 50vw, 300px';
+}
+
+/**
+ * Loading hints of a product photo. The product page's main photo is the largest thing on screen: it loads at once
+ * with high priority. On the shop, a collection or a search, the first row of cards is on screen too: the first card
+ * gets high priority, the first two load at once. Every other card stays lazy. Each photo gets sizes for its box.
+ *
+ * @param string $content The block's markup.
+ * @param bool   $single  The product page's main photo.
+ * @param int    $query_id The collection's queryId (cards).
+ */
+function kdar_photo_hints( $content, $single, $query_id ) {
+	static $cards = 0;
+	$tags = new WP_HTML_Tag_Processor( $content );
+	if ( ! $tags->next_tag( 'img' ) || false !== strpos( (string) $tags->get_attribute( 'class' ), 'kdar-card__alt' ) ) {
+		return $content;
+	}
+	if ( $single ) {
+		$tags->set_attribute( 'loading', 'eager' );
+		$tags->set_attribute( 'fetchpriority', 'high' );
+		$tags->set_attribute( 'sizes', '(max-width: 960px) 100vw, 640px' );
+		return $tags->get_updated_html();
+	}
+	if ( null !== $tags->get_attribute( 'srcset' ) ) {
+		$tags->set_attribute( 'sizes', kdar_card_sizes( $query_id ) );
+	}
+	if ( 3 === (int) $query_id && ( is_shop() || is_product_taxonomy() || is_search() ) ) {
+		++$cards;
+		if ( $cards <= 2 ) {
+			$tags->set_attribute( 'loading', 'eager' );
+		}
+		if ( 1 === $cards ) {
+			$tags->set_attribute( 'fetchpriority', 'high' );
+		}
+	}
+	// A lazy photo keeps WordPress's "auto" first: the browser then picks by the width the card is laid out at.
+	if ( 'lazy' === $tags->get_attribute( 'loading' ) && null !== $tags->get_attribute( 'sizes' ) ) {
+		$tags->set_attribute( 'sizes', 'auto, ' . kdar_card_sizes( $query_id ) );
+	}
+	return $tags->get_updated_html();
+}
+
 add_filter(
 	'render_block_woocommerce/product-image',
 	function ( $content, $parsed_block, $block ) {
@@ -357,7 +412,9 @@ add_filter(
 			$content = preg_replace( '#<img\b[^>]*>#', '<span class="kdar-slot__art" aria-hidden="true"></span>' . ( kdar_staff_view() ? '<span class="kdar-slot__sign" aria-hidden="true">' . esc_html_x( 'Photo goes here', 'media slot sign', 'kdar' ) . '</span>' : '' ), $content, 1 );
 			$content = preg_replace( '#class="([^"]*wc-block-components-product-image[^"]*)"#', 'class="$1 kdar-slot"', $content, 1 );
 		} else {
-			$content = kdar_product_photos( $content, $post_id, ! empty( $parsed_block['attrs']['isDescendentOfSingleProductBlock'] ) );
+			$single  = ! empty( $parsed_block['attrs']['isDescendentOfSingleProductBlock'] );
+			$content = kdar_product_photos( $content, $post_id, $single );
+			$content = kdar_photo_hints( $content, $single, (int) ( $block->context['queryId'] ?? 0 ) );
 		}
 		// The picture's link is a second tab stop to the same page as the title link, and a link around a
 		// placeholder has no name at all. The title link names the product, so the picture link steps aside.
@@ -456,20 +513,47 @@ add_filter(
 	2
 );
 
+/** True when the request carries a product filter (a query key other than paging, sorting and the search itself). */
+function kdar_filter_is_set() {
+	foreach ( array_keys( $_GET ) as $key ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! in_array( $key, array( 'paged', 'orderby', 'product-page', 's', 'post_type' ), true ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
 /**
- * An empty collection (no products yet, no filter chosen) says so, instead of the filters' "No products match these
- * filters", which blamed filters nobody had set. It points to what can be explored now.
+ * The empty state names what actually came up empty, instead of always blaming filters:
+ * - a search with no filter set: no product matches the words; the words stay visible, with a new search and a way
+ *   back to the range;
+ * - a collection with no products yet and no filter set: it is coming soon, with what can be explored now;
+ * - anything else (a filter is set) keeps the filters' own message.
+ * WooCommerce renders this block as an empty string whenever the collection has products: that is kept as it is, so
+ * a stocked collection never shows an empty-state message.
  */
 add_filter(
 	'render_block_woocommerce/product-collection-no-results',
 	function ( $content ) {
-		if ( ! is_product_category() ) {
+		if ( '' === trim( (string) $content ) || kdar_filter_is_set() ) {
 			return $content;
 		}
-		foreach ( array_keys( $_GET ) as $key ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			if ( ! in_array( $key, array( 'paged', 'orderby', 'product-page' ), true ) ) {
-				return $content; // A filter, sort or search is set: the filters' own message is right.
-			}
+		if ( is_search() ) {
+			$terms = get_search_query();
+			$html  = '<div class="wp-block-group kdar-shop__empty kdar-shop__empty--search">';
+			$html .= '<h2 class="wp-block-heading has-text-align-center">' . esc_html( sprintf( kdar_t( 'No products found for “%s”', 'لا توجد منتجات تطابق “%s”' ), $terms ) ) . '</h2>';
+			$html .= '<p class="has-text-align-center">' . kdar_e( 'Check the spelling or try a different word, such as a note or a fragrance family.', 'تأكد من الكتابة أو جرّب كلمة مختلفة، مثل نوتة أو عائلة عطرية.' ) . '</p>';
+			$html .= '<form role="search" method="get" class="kdar-shop__empty-search" action="' . esc_url( home_url( '/' ) ) . '">';
+			$html .= '<label class="kdar-sr-only" for="kdar-empty-search">' . kdar_e( 'Search products', 'ابحث في المنتجات' ) . '</label>';
+			$html .= '<input type="search" id="kdar-empty-search" name="s" value="' . esc_attr( $terms ) . '" />';
+			$html .= '<input type="hidden" name="post_type" value="product" />';
+			$html .= '<button type="submit">' . kdar_e( 'Search', 'ابحث' ) . '</button></form>';
+			$html .= '<p class="has-text-align-center kdar-shop__empty-links"><a href="' . esc_url( home_url( '/shop/' ) ) . '">' . kdar_e( 'Explore all products', 'استكشف كل المنتجات' ) . '</a>';
+			$html .= '<a href="' . esc_url( home_url( '/find-your-scent/' ) ) . '">' . kdar_e( 'Find Your Scent', 'اكتشف عطرك' ) . '</a></p>';
+			return $html . '</div>';
+		}
+		if ( ! is_product_category() ) {
+			return $content;
 		}
 		$html  = '<div class="wp-block-group kdar-shop__empty kdar-shop__empty--soon">';
 		$html .= '<h2 class="wp-block-heading has-text-align-center">' . kdar_e( 'This collection is coming soon', 'هذه المجموعة قادمة قريبًا' ) . '</h2>';

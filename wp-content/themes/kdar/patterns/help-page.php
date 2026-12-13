@@ -17,23 +17,23 @@
 <div class="wp-block-group kdar-help"><!-- wp:group {"tagName":"nav","className":"kdar-help__nav","layout":{"type":"default"}} -->
 <nav class="wp-block-group kdar-help__nav"><!-- wp:list {"className":"kdar-help__list"} -->
 <ul class="wp-block-list kdar-help__list"><!-- wp:list-item -->
-<li><a href="/contact-us/"><?php echo esc_html( kdar_help_links()['contact-us'] ); ?></a></li>
+<li><a href="<?php echo esc_url( kdar_site_link( '/contact-us/' ) ); ?>"><?php echo esc_html( kdar_help_links()['contact-us'] ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="/faqs/"><?php echo esc_html( kdar_help_links()['faqs'] ); ?></a></li>
+<li><a href="<?php echo esc_url( kdar_site_link( '/faqs/' ) ); ?>"><?php echo esc_html( kdar_help_links()['faqs'] ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="/shipping-delivery/"><?php echo esc_html( kdar_help_links()['shipping-delivery'] ); ?></a></li>
+<li><a href="<?php echo esc_url( kdar_site_link( '/shipping-delivery/' ) ); ?>"><?php echo esc_html( kdar_help_links()['shipping-delivery'] ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="/returns-exchanges/"><?php echo esc_html( kdar_help_links()['returns-exchanges'] ); ?></a></li>
+<li><a href="<?php echo esc_url( kdar_site_link( '/returns-exchanges/' ) ); ?>"><?php echo esc_html( kdar_help_links()['returns-exchanges'] ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="/visit-us/"><?php echo esc_html( kdar_help_links()['visit-us'] ); ?></a></li>
+<li><a href="<?php echo esc_url( kdar_site_link( '/visit-us/' ) ); ?>"><?php echo esc_html( kdar_help_links()['visit-us'] ); ?></a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></nav>
 <!-- /wp:group -->

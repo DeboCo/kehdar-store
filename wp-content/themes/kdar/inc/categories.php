@@ -185,6 +185,56 @@ function kdar_legacy_menu_items() {
 	);
 }
 
+/**
+ * A site-relative path ('/shop/') under the site's own address. A site installed under a sub-path (an Arabic site at
+ * https://kehdar.com/ar/) then keeps its shoppers inside it; at the root nothing changes. Full addresses, '//' links
+ * and paths already under the site's path are returned as they are.
+ *
+ * @param string $url A link as saved.
+ */
+function kdar_site_link( $url ) {
+	$url = (string) $url;
+	if ( '' === $url || '/' !== $url[0] || 0 === strpos( $url, '//' ) ) {
+		return $url;
+	}
+	$base = untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
+	if ( '' === $base || $url === $base || 0 === strpos( $url, $base . '/' ) ) {
+		return $url;
+	}
+	return $base . $url;
+}
+
+/**
+ * A link's path relative to the site ('/ar/shop/' on a site at /ar/ is '/shop'), without its trailing slash, for
+ * comparing a link with a known page whatever address the site has.
+ *
+ * @param string $url A link.
+ */
+function kdar_site_path( $url ) {
+	$path = (string) wp_parse_url( (string) $url, PHP_URL_PATH );
+	$base = untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
+	if ( '' !== $base && ( $path === $base || 0 === strpos( $path, $base . '/' ) ) ) {
+		$path = substr( $path, strlen( $base ) );
+	}
+	return untrailingslashit( $path );
+}
+
+// The menu's links are saved as site-relative paths ('/shop/', see kdar_primary_menu_items()); they are printed
+// under the site's address, so the saved menu needs no change when a site lives under a sub-path.
+function kdar_nav_link_under_site( $content ) {
+	$tags = new WP_HTML_Tag_Processor( $content );
+	if ( $tags->next_tag( 'a' ) ) {
+		$href = $tags->get_attribute( 'href' );
+		if ( is_string( $href ) && kdar_site_link( $href ) !== $href ) {
+			$tags->set_attribute( 'href', kdar_site_link( $href ) );
+			return $tags->get_updated_html();
+		}
+	}
+	return $content;
+}
+add_filter( 'render_block_core/navigation-link', 'kdar_nav_link_under_site', 5 );
+add_filter( 'render_block_core/navigation-submenu', 'kdar_nav_link_under_site', 5 );
+
 /** One navigation-link block, as serialized block markup. */
 function kdar_nav_link_markup( $label, $url, $extra = array() ) {
 	return '<!-- wp:navigation-link ' . wp_json_encode(
