@@ -293,7 +293,7 @@ function kdar_discount_order_clauses( $clauses, $query ) {
  * drawn as a white tile with the whole photo shown.
  * - On a card, the gallery photo is added on top of the main one; on a device with a mouse it crossfades in, with a
  *   slow zoom, while the card is hovered (shop.css). Phones never load it (display: none with lazy loading).
- * - On the product page, every gallery photo follows the main one (stacked; a swipe row on phones).
+ * - On the product page, every gallery photo follows the main one, one photo at a time (assets/js/product-gallery.js).
  */
 function kdar_product_photos( $content, $post_id, $single ) {
 	$product = $post_id ? wc_get_product( $post_id ) : null;
@@ -332,7 +332,7 @@ function kdar_product_photos( $content, $post_id, $single ) {
 	);
 }
 
-// With more than one photo the product page's photo column becomes a swipe row on phones: a scrolling region,
+// With more than one photo the product page's photo column is a one-photo swipe row: a scrolling region,
 // so it is named and reachable from the keyboard.
 add_filter(
 	'render_block_core/group',

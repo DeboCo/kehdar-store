@@ -289,6 +289,22 @@ add_action(
 		if ( is_front_page() || is_page_template( 'page-house' ) ) {
 			wp_enqueue_script( 'kdar-carousel', get_theme_file_uri( 'assets/js/carousel.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/carousel.js' ) ), array( 'strategy' => 'defer' ) );
 		}
+		// Product page photos: arrows, thumbnails and Enlarge (assets/js/product-gallery.js).
+		if ( is_product() ) {
+			wp_enqueue_script( 'kdar-product-gallery', get_theme_file_uri( 'assets/js/product-gallery.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/product-gallery.js' ) ), array( 'strategy' => 'defer' ) );
+			wp_localize_script(
+				'kdar-product-gallery',
+				'kdarGallery',
+				array(
+					'prev'    => kdar_t( 'Previous photo', 'الصورة السابقة' ),
+					'next'    => kdar_t( 'Next photo', 'الصورة التالية' ),
+					'zoom'    => kdar_t( 'Enlarge photo', 'تكبير الصورة' ),
+					'close'   => kdar_t( 'Close', 'إغلاق' ),
+					/* translators: 1: photo number, 2: number of photos. */
+					'photoOf' => kdar_t( 'Photo %1$s of %2$s', 'صورة %1$s من %2$s' ),
+				)
+			);
+		}
 		// The K.INTELLIGENCE preview card on the home page saves the answer picked there for Find Your Scent.
 		if ( is_front_page() ) {
 			wp_enqueue_script( 'kdar-home-advisor', get_theme_file_uri( 'assets/js/home-advisor.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/home-advisor.js' ) ), array( 'strategy' => 'defer' ) );

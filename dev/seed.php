@@ -461,6 +461,44 @@ function kdar_seed_menu() {
 	kdar_create_primary_menu();
 }
 
+/**
+ * Three photos in the media library for the product-page gallery tests (tests/e2e/product-page.spec.ts attaches them
+ * to sample products for its own run and takes them off again). They belong to no product here, so the shop and
+ * product tests that expect the brand placeholder are untouched. Titled kdar-seed-photo-1..3; safe to run again.
+ */
+function kdar_seed_test_photos(): void {
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	foreach ( array( 'tile-paper', 'tile-gold', 'tile-glass' ) as $i => $name ) {
+		$title = 'kdar-seed-photo-' . ( $i + 1 );
+		$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'title' => $title, 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( $found ) {
+			continue;
+		}
+		$src = get_theme_file_path( 'assets/images/' . $name . '.webp' );
+		if ( ! is_readable( $src ) ) {
+			continue;
+		}
+		$upload = wp_upload_bits( $title . '.webp', null, (string) file_get_contents( $src ) );
+		if ( ! empty( $upload['error'] ) ) {
+			continue;
+		}
+		$id = wp_insert_attachment(
+			array( 'post_title' => $title, 'post_mime_type' => 'image/webp', 'post_status' => 'inherit' ),
+			$upload['file']
+		);
+		if ( ! $id || is_wp_error( $id ) ) {
+			continue;
+		}
+		update_post_meta( $id, '_wp_attachment_image_alt', 'Sample photo ' . ( $i + 1 ) );
+		$meta = wp_generate_attachment_metadata( $id, $upload['file'] );
+		if ( empty( $meta['width'] ) ) {
+			$size = getimagesize( $upload['file'] );
+			$meta = array( 'width' => (int) ( $size[0] ?? 800 ), 'height' => (int) ( $size[1] ?? 800 ), 'file' => _wp_relative_upload_path( $upload['file'] ) );
+		}
+		wp_update_attachment_metadata( $id, $meta );
+	}
+}
+
 function kdar_seed(): void {
 	// Make sure WooCommerce tables and store pages exist.
 	if ( ! get_option( 'woocommerce_shop_page_id' ) ) {
@@ -504,4 +542,5 @@ function kdar_seed(): void {
 	kdar_seed_sales();
 
 	kdar_seed_pages();
+	kdar_seed_test_photos();
 }

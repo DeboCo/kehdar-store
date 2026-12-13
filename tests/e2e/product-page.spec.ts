@@ -107,3 +107,128 @@ test.describe('product page layout and copy', () => {
     await expect(first.locator('.kdar-accordion__body')).toHaveText(`${ar ? 'طريقة الاستخدام:' : 'How to wear:'} Two sprays on the neck.`);
   });
 });
+
+// One photo at a time with arrows, thumbnails and an enlarge button (assets/js/product-gallery.js). The seed puts three
+// photos in the media library (dev/seed.php kdar_seed_test_photos); these tests attach them for their own run only.
+test.describe('product photo gallery', () => {
+  test.describe.configure({ mode: 'serial' });
+  const TWO = '/product/sample-sold-out/';
+  const ONE = '/product/sample-body-mist/';
+  const ids: Record<string, number> = {};
+
+  async function setPhotos(page: Page, photos: Record<string, number[]>) {
+    for (const [sku, list] of Object.entries(photos)) {
+      if (!ids[sku]) ids[sku] = ((await api(page, 'GET', `/wp-json/wc/v3/products?sku=${sku}`)) as Array<{ id: number }>)[0].id;
+      await api(page, 'PUT', `/wp-json/wc/v3/products/${ids[sku]}`, { images: list.map((id) => ({ id })) });
+    }
+  }
+
+  test.beforeAll(async ({ browser }, info) => {
+    test.setTimeout(300_000);
+    const page = await (await browser.newContext({ baseURL: info.project.use.baseURL })).newPage();
+    await login(page);
+    const media = (await api(page, 'GET', '/wp-json/wp/v2/media?search=kdar-seed-photo&per_page=10')) as Array<{ id: number; title: { rendered: string } }>;
+    const photo = (n: number) => {
+      const found = media.find((m) => m.title.rendered === `kdar-seed-photo-${n}`);
+      if (!found) throw new Error(`seed photo kdar-seed-photo-${n} missing (dev/seed.php kdar_seed_test_photos); media: ${JSON.stringify(media).slice(0, 300)}`);
+      return found.id;
+    };
+    await setPhotos(page, { 'KD-SAMPLE-SOLDOUT': [photo(1), photo(2)], 'KD-SAMPLE-LIPSTICK': [photo(3)] });
+    await page.context().close();
+  });
+
+  test.afterAll(async ({ browser }, info) => {
+    test.setTimeout(300_000);
+    const page = await (await browser.newContext({ baseURL: info.project.use.baseURL })).newPage();
+    await login(page);
+    await setPhotos(page, { 'KD-SAMPLE-SOLDOUT': [], 'KD-SAMPLE-LIPSTICK': [] });
+    await page.context().close();
+  });
+
+  test('two photos: arrows, thumbnails and arrow keys move one photo at a time', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(TWO);
+    const g = page.locator('.kdar-product__gallery');
+    const media = g.locator('.kdar-product__media');
+    await expect(media).toHaveAttribute('role', 'region');
+    const thumbs = g.locator('.kdar-gallery__thumbs button.kdar-gallery__thumb');
+    await expect(thumbs).toHaveCount(2);
+    await expect(thumbs.nth(0)).toHaveAccessibleName('Photo 1 of 2');
+    await expect(thumbs.nth(0)).toHaveAttribute('aria-current', 'true');
+    const prev = g.getByRole('button', { name: 'Previous photo' });
+    const next = g.getByRole('button', { name: 'Next photo' });
+    await expect(prev).toBeDisabled();
+    // Only one photo shows in the frame.
+    const shown = await media.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return [...el.querySelectorAll('img')].filter((img) => { const b = img.getBoundingClientRect(); return b.left >= r.left - 1 && b.right <= r.right + 1; }).length;
+    });
+    expect(shown).toBe(1);
+    await next.click();
+    await expect(thumbs.nth(1)).toHaveAttribute('aria-current', 'true');
+    await expect(thumbs.nth(0)).not.toHaveAttribute('aria-current', 'true');
+    await expect(next).toBeDisabled();
+    await thumbs.nth(0).click();
+    await expect(thumbs.nth(0)).toHaveAttribute('aria-current', 'true');
+    await media.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(thumbs.nth(1)).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('zoom: Enlarge opens the current photo full screen; Escape closes it and returns focus', async ({ page }) => {
+    await page.goto(TWO);
+    const zoom = page.getByRole('button', { name: 'Enlarge photo' });
+    await zoom.click();
+    const dialog = page.locator('dialog.kdar-gallery__dialog');
+    await expect(dialog).toHaveAttribute('open', '');
+    await expect(dialog.locator('img')).toHaveCount(1);
+    await expect(dialog.locator('img')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toHaveAttribute('open', '');
+    await expect(zoom).toBeFocused();
+  });
+
+  test('one photo: no arrows or thumbnails, Enlarge still there', async ({ page }) => {
+    await page.goto(ONE);
+    const g = page.locator('.kdar-product__gallery');
+    await expect(g.locator('.kdar-product__media img').first()).toBeVisible();
+    await expect(g.getByRole('button', { name: 'Enlarge photo' })).toBeVisible();
+    await expect(g.locator('.kdar-gallery__prev, .kdar-gallery__next, .kdar-gallery__thumbs')).toHaveCount(0);
+  });
+
+  test('no photo: the brand slot, no gallery controls', async ({ page }) => {
+    await page.goto(SIMPLE);
+    const g = page.locator('.kdar-product__gallery');
+    await expect(g.locator('.kdar-slot__art')).toHaveCount(1);
+    await expect(g.locator('button, dialog')).toHaveCount(0);
+  });
+
+  test('rtl keys: ArrowLeft moves to the next photo when the page reads right to left', async ({ page }) => {
+    await page.goto(TWO);
+    const g = page.locator('.kdar-product__gallery');
+    await expect(g.locator('.kdar-gallery__thumb')).toHaveCount(2);
+    await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+    await g.locator('.kdar-product__media').focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(g.locator('.kdar-gallery__thumb').nth(1)).toHaveAttribute('aria-current', 'true');
+  });
+
+  for (const width of [1440, 390]) {
+    test(`no shift at ${width}: the controls appear in reserved space; main photo loads first`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.addInitScript(() => {
+        (window as unknown as { cls: number }).cls = 0;
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries() as unknown as Array<{ value: number; hadRecentInput: boolean }>) if (!e.hadRecentInput) (window as unknown as { cls: number }).cls += e.value;
+        }).observe({ type: 'layout-shift', buffered: true });
+      });
+      await page.goto(TWO);
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(1000);
+      expect(await page.evaluate(() => (window as unknown as { cls: number }).cls)).toBeLessThan(0.01);
+      const main = page.locator('.kdar-product__media .wc-block-components-product-image img').first();
+      await expect(main).toHaveAttribute('loading', 'eager');
+      await expect(main).toHaveAttribute('fetchpriority', 'high');
+    });
+  }
+});
