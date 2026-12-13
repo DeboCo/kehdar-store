@@ -223,7 +223,9 @@ function kdar_cover_srcset( $file, $size, $class ) {
 	if ( preg_match( '/\bkdar-hero\b/', $class ) ) {
 		$sizes = '(max-width: 600px) 290vw, (max-width: 960px) 160vw, 100vw';
 	} elseif ( preg_match( '/\bkdar-banner\b/', $class ) ) {
-		$sizes = '(max-width: 600px) 170vw, 100vw';
+		// On a phone the banner is drawn about 170vw wide (cropped), which at 3x screens asked for the 2400 px
+		// original. A dimmed backdrop behind text needs less: 100vw everywhere (about 2x on those phones, 1200 px copy).
+		$sizes = '100vw';
 	} elseif ( preg_match( '/\bkdar-tile\b/', $class ) ) {
 		$sizes = '(max-width: 960px) 150vw, 65vw';
 	} elseif ( preg_match( '/\bkdar-house-row__media\b/', $class ) ) {

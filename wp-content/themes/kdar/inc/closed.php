@@ -31,8 +31,17 @@ add_action(
 /*
  * The notice is drawn shown, not hidden until WooCommerce's script shows it: showing it late pushed the whole page
  * down after the first paint (layout shift on every page). A visitor who dismissed it has WooCommerce's cookie
- * store_notice<id>=hidden; a line in the head reads it before the page is drawn and the CSS hides the bar.
+ * store_notice<id>=hidden, where <id> is the md5 of the notice text (as woocommerce_demo_store() computes it); a line
+ * in the head reads the cookie of the current notice only, before the page is drawn, and the CSS hides the bar. A
+ * changed notice has a new id, so a visitor who dismissed an earlier one still sees it.
  */
+function kdar_store_notice_id() {
+	$notice = get_option( 'woocommerce_demo_store_notice' );
+	if ( empty( $notice ) ) {
+		$notice = __( 'This is a demo store for testing purposes &mdash; no orders shall be fulfilled.', 'woocommerce' );
+	}
+	return md5( $notice );
+}
 add_filter(
 	'woocommerce_demo_store',
 	function ( $html ) {
@@ -45,7 +54,7 @@ add_action(
 		if ( ! function_exists( 'is_store_notice_showing' ) || ! is_store_notice_showing() ) {
 			return;
 		}
-		echo "<script>if(/(?:^|; )store_notice[^=]*=hidden/.test(document.cookie))document.documentElement.classList.add('kdar-notice-hidden');</script>\n";
+		echo "<script>if(/(?:^|; )store_notice" . esc_js( kdar_store_notice_id() ) . "=hidden(?:;|$)/.test(document.cookie))document.documentElement.classList.add('kdar-notice-hidden');</script>\n";
 	},
 	1
 );
@@ -120,4 +129,34 @@ add_filter(
 		$html .= '</p></section>';
 		return $html;
 	}
+);
+
+/*
+ * The same rule where orders are made, not only on the page: while orders are closed, placing an order through the
+ * Store API (the checkout block posts to /wc/store/v1/checkout, also inside a batch request) or the classic checkout
+ * form is refused with the same message. Browsing and the bag (the cart routes) are untouched.
+ */
+add_filter(
+	'rest_pre_dispatch',
+	function ( $result, $server, $request ) {
+		if ( null !== $result || ! kdar_orders_closed() || 'POST' !== $request->get_method() ) {
+			return $result;
+		}
+		if ( ! preg_match( '#^/wc/store(?:/v\d+)?/checkout(?:/|$)#', $request->get_route() ) ) {
+			return $result;
+		}
+		return new WP_Error( 'kdar_orders_closed', kdar_closed_note_text(), array( 'status' => 403 ) );
+	},
+	10,
+	3
+);
+add_action(
+	'woocommerce_after_checkout_validation',
+	function ( $data, $errors ) {
+		if ( kdar_orders_closed() ) {
+			$errors->add( 'kdar_orders_closed', esc_html( kdar_closed_note_text() ) );
+		}
+	},
+	10,
+	2
 );

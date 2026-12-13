@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'cache');
-// The sites boot WordPress from this URL (see package.json). Playground caches a URL download as
+// The sites boot WordPress from this URL (dev/serve.mjs and the blueprints' preferredVersions). Playground caches a URL download as
 // ~/.wordpress-playground/custom-<first 8 hex of sha1(url)>.zip and then never contacts wordpress.org.
 const wpUrl = 'https://wordpress.org/wordpress-7.1.5.zip';
 const wpCache = path.join(os.homedir(), '.wordpress-playground', 'custom-' + crypto.createHash('sha1').update(wpUrl).digest('hex').slice(0, 8) + '.zip');
@@ -27,6 +27,12 @@ fs.mkdirSync(dir, { recursive: true });
 for (const [name, url, pin] of files) {
   const dest = path.isAbsolute(name) ? name : path.join(dir, name);
   if (path.isAbsolute(name)) fs.mkdirSync(path.dirname(dest), { recursive: true });
+  // A file already here that matches its pin is kept: wordpress.org rebuilds translation zips now and then, and the
+  // reviewed copy is the one the suite passed with. Delete a file to fetch it again.
+  if (fs.existsSync(dest) && sha256(fs.readFileSync(dest)) === pin) {
+    console.log(`${path.basename(name)}: already here, matches its pin`);
+    continue;
+  }
   let ok = false;
   for (let attempt = 1; attempt <= 8 && !ok; attempt++) {
     try {
@@ -50,11 +56,18 @@ for (const [name, url, pin] of files) {
 }
 
 // Post-check: every file is present and matches its pin, and the WordPress zip sits exactly where Playground looks
-// for the URL in package.json (a wrong name or version there means Playground would download WordPress again).
-const pkg = fs.readFileSync(path.join(path.dirname(dir), '..', 'package.json'), 'utf8');
-if (!pkg.includes('--wp=' + wpUrl)) {
-  console.error(`package.json does not boot WordPress from ${wpUrl}; the cached zip would not be used`);
-  process.exitCode = 1;
+// for the URL the sites boot from (a wrong name or version there means Playground would download WordPress again).
+const devDir = path.dirname(dir);
+for (const [file, needle] of [
+  ['serve.mjs', '--wp=' + wpUrl],
+  ['blueprint.en.json', '"' + wpUrl + '"'],
+  ['blueprint.ar.json', '"' + wpUrl + '"'],
+  ['blueprint.kscent-local.json', '"' + wpUrl + '"'],
+]) {
+  if (!fs.readFileSync(path.join(devDir, file), 'utf8').includes(needle)) {
+    console.error(`dev/${file} does not boot WordPress from ${wpUrl}; the cached zip would not be used`);
+    process.exitCode = 1;
+  }
 }
 for (const [name, , pin] of files) {
   const dest = path.isAbsolute(name) ? name : path.join(dir, name);

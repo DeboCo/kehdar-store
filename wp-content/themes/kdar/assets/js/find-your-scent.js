@@ -15,6 +15,9 @@
 	var questions = {}; // mode => question list from the server
 	var state = fresh();
 	var busy = false;
+	// Which request owns the view: every render and every request takes a new number, and an answer that arrives
+	// after the shopper has moved on (switched mode, started over, changed an answer) is dropped.
+	var view = 0;
 	var focusNext = null; // after a re-render: { option: id } | { heading: true } | { search: true } | { mode: m }
 
 	function fresh() {
@@ -157,12 +160,22 @@
 	}
 
 	function render() {
+		var mine = ++view;
+		busy = false; // a request still on its way no longer owns the view
 		renderModes();
 		if ( state.last ) {
 			renderLast();
 			return;
 		}
-		getQuestions( state.mode ).then( renderQuestion ).catch( showError );
+		getQuestions( state.mode ).then( function ( list ) {
+			if ( mine === view ) {
+				renderQuestion( list );
+			}
+		} ).catch( function ( err ) {
+			if ( mine === view ) {
+				showError( err );
+			}
+		} );
 	}
 
 	function activeQuestions( list, answers, mode ) {
@@ -372,22 +385,34 @@
 		if ( ! message || busy ) {
 			return;
 		}
-		state.shown.chat = [];
 		var request = { mode: 'chat', message: message, previous: state.chat.slice( -3 ), shown: [] };
-		state.chat = state.chat.concat( [ message ] ).slice( -3 );
-		input.value = '';
-		send( 'chat', request );
+		// The box is cleared and the message joins the conversation only once it is answered: after an error the
+		// shopper retries with one press.
+		send( 'chat', request, false, function () {
+			state.shown.chat = [];
+			state.chat = state.chat.concat( [ message ] ).slice( -3 );
+			if ( input.value.trim() === message ) {
+				input.value = '';
+			}
+		} );
 	}
 
-	function send( kind, request, resume ) {
+	function send( kind, request, resume, answered ) {
 		if ( busy ) {
 			return;
 		}
 		busy = true;
+		var mine = ++view;
 		errbox.textContent = '';
 		live.textContent = L.loading;
 		api( 'match', { method: 'POST', body: JSON.stringify( request ) } ).then( function ( body ) {
+			if ( mine !== view ) {
+				return; // the shopper moved on while this was on its way
+			}
 			busy = false;
+			if ( answered ) {
+				answered();
+			}
 			( body.products || [] ).forEach( function ( p ) {
 				if ( state.shown[ kind ].indexOf( p.sku ) === -1 ) {
 					state.shown[ kind ].push( p.sku );
@@ -397,7 +422,11 @@
 			save();
 			render();
 		} ).catch( function ( err ) {
+			if ( mine !== view ) {
+				return;
+			}
 			busy = false;
+			moreAsked = false;
 			showError( err );
 			if ( resume ) {
 				render();

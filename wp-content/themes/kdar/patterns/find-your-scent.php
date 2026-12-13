@@ -21,6 +21,6 @@ $kdar_nojs = kdar_by_locale( 'Find Your Scent needs JavaScript. You can still br
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<div class="kdar-scent" data-kdar-scent><noscript><p><?php echo esc_html( $kdar_nojs ); ?> <a href="/shop/"><?php echo esc_html( kdar_by_locale( 'Explore', 'استكشف' ) ); ?></a></p></noscript></div>
+<div class="kdar-scent" data-kdar-scent><noscript><p><?php echo esc_html( $kdar_nojs ); ?> <a href="<?php echo esc_url( kdar_site_link( '/shop/' ) ); ?>"><?php echo esc_html( kdar_by_locale( 'Explore', 'استكشف' ) ); ?></a></p></noscript></div>
 <!-- /wp:html --></div>
 <!-- /wp:group -->

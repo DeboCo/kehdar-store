@@ -50,6 +50,28 @@
 		} );
 	} ).observe( document.documentElement, { childList: true, subtree: true } );
 
+	/* ---- card hover photos: fetched on the first hover or keyboard focus of their card (inc/shop.php keeps their
+	   addresses in data-src / data-srcset). Phones never hover, so they never fetch them. ---- */
+	function wakeAlt( e ) {
+		var card = e.target && e.target.closest && e.target.closest( '.wc-block-product' );
+		var alt = card && card.querySelector( 'img.kdar-card__alt[data-src]' );
+		if ( ! alt ) {
+			return;
+		}
+		if ( alt.dataset.srcset ) {
+			alt.srcset = alt.dataset.srcset;
+		}
+		alt.src = alt.dataset.src;
+		alt.removeAttribute( 'data-src' );
+		alt.removeAttribute( 'data-srcset' );
+	}
+	document.addEventListener( 'pointerover', function ( e ) {
+		if ( e.pointerType === 'mouse' ) {
+			wakeAlt( e );
+		}
+	}, { passive: true } );
+	document.addEventListener( 'focusin', wakeAlt );
+
 	/* ---- product grid while filters / sort / pages re-render ---- */
 	var busyTimer = 0;
 	function grids() {
@@ -78,10 +100,14 @@
 			return;
 		}
 		if ( e.type === 'click' ) {
-			// Only controls that change the result: links, buttons (not the dropdown toggles, nor the sort already
-			// chosen), checkboxes.
-			var c = e.target.closest( 'a[href], button, input, label, [role="checkbox"], [role="option"]' );
-			if ( ! c || c.closest( 'summary' ) || c.matches( 'summary' ) || c.getAttribute( 'aria-expanded' ) !== null || c.getAttribute( 'aria-current' ) === 'true' ) {
+			// A click counts only on a link or button that loads other results: a page number, a filter chip's
+			// remove, Clear all, a sort choice. Checkboxes, labels and the price boxes are left to their change event
+			// (a click that changes nothing must not grey out the grid). Not the dropdown boxes, the sort already
+			// chosen, nor the buttons that only open or close WooCommerce's filter panel ("Show results", ×): closing
+			// it loads nothing, and a skeleton then would block the loaded cards until the safety timeout.
+			var c = e.target.closest( 'a[href], button' );
+			if ( ! c || c.closest( 'summary' ) || c.getAttribute( 'aria-expanded' ) !== null || c.getAttribute( 'aria-current' ) === 'true' ||
+				c.closest( '.wc-block-product-filters__apply, .wc-block-product-filters__close-overlay, .wc-block-product-filters__open-overlay' ) ) {
 				return;
 			}
 		}

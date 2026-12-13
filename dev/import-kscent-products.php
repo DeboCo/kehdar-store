@@ -134,6 +134,7 @@ foreach ( array( 'KD-SAMPLE-PERFUME-VAR', 'KD-SAMPLE-PERFUME', 'KD-SAMPLE-LIPSTI
 }
 
 // Filter terms the theme made for the samples, now without products, are removed (data terms with products stay).
+// A product in any state other than the Trash keeps its terms: a draft, pending, scheduled or private product counts.
 $removed = array();
 foreach ( array( 'pa_fragrance-family' => array( 'Floral', 'Woody', 'Oriental', 'Fresh' ), 'pa_occasion' => array( 'Day', 'Evening', 'Special occasion' ) ) as $tax => $names ) {
 	foreach ( $names as $name ) {
@@ -141,7 +142,7 @@ foreach ( array( 'pa_fragrance-family' => array( 'Floral', 'Woody', 'Oriental', 
 		if ( ! $term ) {
 			continue;
 		}
-		$live = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'tax_query' => array( array( 'taxonomy' => $tax, 'terms' => (int) $term->term_id ) ) ) );
+		$live = get_posts( array( 'post_type' => 'product', 'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ), 'numberposts' => 1, 'fields' => 'ids', 'tax_query' => array( array( 'taxonomy' => $tax, 'terms' => (int) $term->term_id ) ) ) );
 		if ( ! $live ) {
 			wp_delete_term( (int) $term->term_id, $tax );
 			$removed[] = "$tax:$name";
