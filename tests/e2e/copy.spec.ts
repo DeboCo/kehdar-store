@@ -15,12 +15,13 @@ const HOME = {
     sub: 'Discover signature fragrances, beauty essentials and experiences made around you.',
     shop: 'Shop Now',
     find: 'Find Your Scent',
-    explore: 'Explore Our World',
-    tiles: ['Fragrances', 'Body Mists', 'Body Lotions'],
     featured: 'Discover Our Creations',
     featuredLink: 'Explore the Collection',
     ksentTitle: 'Our Creations. Your Expression.',
     ksentText: 'Explore our signature collection, developed with attention to fragrance quality, composition and the details of everyday use.',
+    giftTitle: 'A Gift From the House.',
+    giftText: 'Our fragrances, presented in the K.DAR gift box, for the people who matter to you.',
+    giftLink: 'Explore Fragrances',
     kiHead: 'Not sure which fragrance to choose?',
     kiText: 'Discover scents that match your taste with K.INTELLIGENCE.',
     persHead: 'Beauty, made around you.',
@@ -37,12 +38,13 @@ const HOME = {
     sub: 'اكتشف عطورنا المميزة ومنتجات الجمال والعناية، وتجارب صُممت حولك.',
     shop: 'تسوّق الآن',
     find: 'اكتشف عطرك',
-    explore: 'اكتشف عالم الدار',
-    tiles: ['العطور', 'معطرات الجسم', 'لوشن الجسم'],
     featured: 'اكتشف إبداعاتنا',
     featuredLink: 'استكشف المجموعة',
     ksentTitle: 'إبداعاتنا، بتفاصيل تشبهك.',
     ksentText: 'اكتشف مجموعتنا الخاصة، التي طوّرناها بعناية لتجمع بين جودة العطر وتوازن التركيبة وجمال تفاصيل الاستخدام.',
+    giftTitle: 'هدية من الدار.',
+    giftText: 'عطورنا في علبة هدايا K.DAR، للناس اللي تهمّك.',
+    giftLink: 'استكشف العطور',
     kiHead: 'مش عارف تختار عطرك؟',
     kiText: 'اكتشف الروائح التي تناسب ذوقك مع K.INTELLIGENCE.',
     persHead: 'عناية بتفاصيلك.',
@@ -55,7 +57,6 @@ const HOME = {
     meta: 'تسوّق عطور ومنتجات العناية من KEHDAR، واكتشف تجربة العناية المخصصة والعطر الذي يناسب ذوقك.',
   },
 };
-const SLUGS = ['perfumes', 'body-mists', 'body-lotions'];
 const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
 
 test('home page: every document string, in the right order and language', async ({ page }, info) => {
@@ -63,7 +64,7 @@ test('home page: every document string, in the right order and language', async 
   await page.goto('/');
   const main = flat(await page.locator('main').innerText());
   let at = 0;
-  for (const s of [t.headline, t.sub, t.shop, t.find, t.explore, ...t.tiles, t.featured, t.featuredLink, t.ksentTitle, t.ksentText, t.kiHead, t.kiText, t.find, t.persHead, t.persText, t.persLink, t.heritage, t.story]) {
+  for (const s of [t.headline, t.sub, t.shop, t.find, t.featured, t.featuredLink, t.ksentTitle, t.ksentText, t.giftTitle, t.giftText, t.giftLink, t.kiHead, t.kiText, t.find, t.persHead, t.persText, t.persLink, t.heritage, t.story]) {
     const i = main.indexOf(s, at);
     expect(i, `"${s}" after position ${at}`).toBeGreaterThanOrEqual(0);
     at = i + s.length;
@@ -77,14 +78,9 @@ test('home page links go to the contract URLs', async ({ page }, info) => {
   const path = (loc: ReturnType<Page['locator']>) => loc.evaluate((e) => new URL((e as HTMLAnchorElement).href).pathname);
   expect(await path(page.locator('.kdar-hero').getByRole('link', { name: t.shop, exact: true }))).toBe('/shop/');
   expect(await path(page.locator('.kdar-hero').getByRole('link', { name: t.find, exact: true }))).toBe('/find-your-scent/');
-  const tiles = page.locator('#collections .kdar-tile__title a');
-  await expect(tiles).toHaveCount(SLUGS.length);
-  for (let i = 0; i < SLUGS.length; i++) {
-    await expect(tiles.nth(i)).toHaveText(t.tiles[i]);
-    expect(await path(tiles.nth(i))).toBe(`/product-category/${SLUGS[i]}/`);
-  }
   expect(await path(page.locator('#notable').getByRole('link', { name: t.featuredLink }))).toBe('/shop/');
-  expect(await path(page.locator('.kdar-band--ink').getByRole('link', { name: t.find }))).toBe('/find-your-scent/');
+  expect(await path(page.locator('.kdar-gift').getByRole('link', { name: t.giftLink }))).toBe('/product-category/perfumes/');
+  expect(await path(page.locator('.kdar-ki .wp-block-button').getByRole('link', { name: t.find }))).toBe('/find-your-scent/');
   expect(await path(page.locator('.kdar-band--stage').getByRole('link', { name: t.persLink }))).toBe('/personalized-beauty/');
   expect(await path(page.locator('.kdar-heritage').getByRole('link', { name: t.story }))).toBe('/the-story-of-k-dar/');
 });
@@ -92,7 +88,7 @@ test('home page links go to the contract URLs', async ({ page }, info) => {
 test('no language mixing in the home sections and the footer', async ({ page }, info) => {
   await page.goto('/');
   // Demo product cards carry English sample names and the placeholder sign; the document's sections and the footer do not.
-  const copy = flat(await page.locator('.kdar-hero, #collections, #notable .kdar-section__head, .kdar-ksent, .kdar-band, .kdar-heritage, footer').evaluateAll((els) => els.map((e) => (e as HTMLElement).innerText).join(' ')));
+  const copy = flat(await page.locator('.kdar-hero, #notable .kdar-section__head, .kdar-ksent, .kdar-gift, .kdar-ki, .kdar-band, .kdar-heritage, footer').evaluateAll((els) => els.map((e) => (e as HTMLElement).innerText).join(' ')));
   if (isAr(info)) {
     expect(copy.replace(BRANDS, '')).not.toMatch(LATIN);
   } else {

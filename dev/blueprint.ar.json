@@ -3,7 +3,7 @@
   "landingPage": "/",
   "preferredVersions": { "php": "8.3", "wp": "https://wordpress.org/wordpress-7.1.5.zip" },
   "steps": [
-    { "step": "defineWpConfigConsts", "consts": { "WP_DEVELOPMENT_MODE": "theme" } },
+    { "step": "defineWpConfigConsts", "consts": { "WP_DEVELOPMENT_MODE": "theme", "AUTOMATIC_UPDATER_DISABLED": true, "WP_AUTO_UPDATE_CORE": false } },
     { "step": "mkdir", "path": "/wordpress/wp-content/languages/plugins" },
     { "step": "unzip", "zipFile": { "resource": "vfs", "path": "/kehdar-dev/cache/wp-core-ar-7.1.5.zip" }, "extractToPath": "/wordpress/wp-content/languages" },
     { "step": "unzip", "zipFile": { "resource": "vfs", "path": "/kehdar-dev/cache/woocommerce-ar-11.3.1.zip" }, "extractToPath": "/wordpress/wp-content/languages/plugins" },

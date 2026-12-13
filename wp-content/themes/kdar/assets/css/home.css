@@ -194,57 +194,83 @@ body:not(.kdar-staff-view) .kdar-slot__art::after { content: none; }
 .kdar-section__more { font-size: 14px; font-weight: 600; }
 .kdar-section__more a { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
 
-/* ---- Explore our world: four collection tiles ---- */
-.kdar-collections__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.kdar-collections__grid > * { margin: 0; }
-.kdar-tile.kdar-tile {
-	position: relative;
-	isolation: isolate;
-	overflow: hidden;
-	min-height: clamp(240px, 27vw, 420px);
-	margin: 0;
-	padding: 24px;
-	background: var(--wp--preset--color--stage);
-	color: var(--wp--preset--color--ink);
-}
-.kdar-tile--photo { color: var(--wp--preset--color--on-ink); }
-.kdar-tile .wp-block-cover__image-background { z-index: 0; transition: transform 0.4s; }
-.kdar-tile > .wp-block-cover__background { z-index: 1; }
-.kdar-tile .wp-block-cover__inner-container { position: relative; z-index: 2; width: 100%; }
-.kdar-tile__art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.kdar-tile__art::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: var(--wp--preset--color--ink);
-	opacity: 0.07;
-	-webkit-mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
-	mask: var(--kdar-pattern) 0 0 / 126.7px 136.4px repeat;
-}
-.kdar-tile:has(.wp-block-cover__image-background) .kdar-tile__art { display: none; }
-.kdar-tile__title { margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; color: inherit; }
-.kdar-tile__title a { color: inherit; text-decoration: none; }
-/* The whole tile is the link. */
-.kdar-tile__title a::after { content: ""; position: absolute; inset: 0; z-index: 3; }
-.kdar-tile:hover .kdar-tile__title a,
-.kdar-tile__title a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: var(--wp--preset--color--accent-light); }
-.kdar-tile__title a:focus-visible { outline: none; }
-.kdar-tile:has(a:focus-visible) { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
-@media (prefers-reduced-motion: no-preference) {
-	.kdar-tile:hover .wp-block-cover__image-background { transform: scale(1.03); }
-}
-
-/* ---- K.SCENT intro: the split with its closed-box picture ---- */
+/* ---- Creations intro and the gift box: two splits, the second mirrored (photo at the end) ---- */
 .kdar-ksent { padding-block: var(--wp--preset--spacing--section); }
+.kdar-gift { padding-block: 0 var(--wp--preset--spacing--section); }
+@media (max-width: 781px) {
+	/* Stacked, the photo leads in both, as in the creations split. */
+	.kdar-gift .kdar-split__media-col { order: -1; }
+}
 
-/* ---- Teaser bands (K.INTELLIGENCE dark, personalization light) ---- */
+/* ---- K.INTELLIGENCE: the owner's heading and line, three steps, and a preview of the advisor's real first question ---- */
+.kdar-ki {
+	margin-block: 0;
+	padding-block: var(--wp--preset--spacing--section);
+	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--on-ink);
+}
+.kdar-ki__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.kdar-ki__copy > * { margin-block: 0; }
+.kdar-ki__title { max-width: 16ch; font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.15; font-family: var(--wp--preset--font-family--display); font-weight: 400; color: inherit; text-wrap: balance; }
+.kdar-ki__text { margin-block-start: 16px !important; max-width: 34rem; font-size: 17px; line-height: 1.6; color: var(--wp--preset--color--accent-light); unicode-bidi: plaintext; }
+.kdar-ki__steps { margin-block: 36px 40px !important; padding: 0; list-style: none; display: grid; gap: 20px; max-width: 34rem; }
+.kdar-ki__step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; font-size: 16px; line-height: 1.55; color: var(--wp--preset--color--accent-light); }
+.kdar-ki__step strong { display: block; font-weight: 600; color: var(--wp--preset--color--on-ink); }
+.kdar-ki__num {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--wp--preset--color--accent);
+	border-radius: 50%;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 18px;
+	color: var(--wp--preset--color--accent-light);
+}
+.kdar-ki .wp-block-buttons { margin: 0; }
+
+/* The preview card wears the advisor's own question card (scent.css), on paper, so the step from home to tool is seamless. */
+.kdar-ki__card {
+	padding: clamp(24px, 3.2vw, 40px);
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+	box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55);
+}
+.kdar-ki__card-step { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp--preset--color--muted); }
+:root[dir="rtl"] .kdar-ki__card-step { letter-spacing: 0; }
+.kdar-ki__bar { height: 3px; margin-block: 8px 24px; background: var(--wp--preset--color--line); }
+.kdar-ki__bar span { display: block; height: 100%; background: var(--wp--preset--color--accent); }
+.kdar-ki__question { margin-block: 0 20px; font-size: clamp(19px, 2vw, 24px); font-weight: 600; line-height: 1.3; color: inherit; }
+.kdar-ki__options { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.kdar-ki__option {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding-inline: 18px;
+	border: 1px solid var(--wp--preset--color--border);
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--ink);
+	font-size: 15px;
+	text-decoration: none;
+}
+.kdar-ki__option:hover { border-color: var(--wp--preset--color--ink); background: var(--wp--preset--color--ink); color: var(--wp--preset--color--on-ink); }
+.kdar-ki__option:focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+	.kdar-ki__option { transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@media (max-width: 960px) {
+	.kdar-ki__inner { grid-template-columns: minmax(0, 1fr); }
+	.kdar-ki__title { max-width: 20ch; }
+}
+
+/* ---- Teaser band (personalization) ---- */
 .kdar-band {
 	margin-block: 0;
 	padding-block: clamp(48px, 6vw, 88px);
 	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
 	text-align: center;
 }
-.kdar-band--ink { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--on-ink); }
 .kdar-band--stage { background: var(--wp--preset--color--stage); color: var(--wp--preset--color--ink); }
 .kdar-band > * { max-width: 40rem; margin-inline: auto; }
 .kdar-band__title { margin-block: 0 14px; font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; color: inherit; }
@@ -272,7 +298,6 @@ body:not(.kdar-staff-view) .kdar-slot__art::after { content: none; }
 	.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: calc((100% - 32px) / 2); }
 	.kdar-shop-grid .wc-block-product-template.wc-block-product-template { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.kdar-hero { min-height: 480px; }
-	.kdar-collections__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 @media (max-width: 600px) {
 	.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: 78%; gap: 16px; }
@@ -281,5 +306,5 @@ body:not(.kdar-staff-view) .kdar-slot__art::after { content: none; }
 }
 
 /* One section gap between two plain (paper) home sections, not two: each section's own top and bottom padding used to
-   stack into a double gap (about 224 px) between Explore Our World, Discover Our Creations and the split. */
+   stack into a double gap (about 224 px) between Discover Our Creations and the splits. */
 main > :is(.kdar-section, .kdar-split) + :is(.kdar-section, .kdar-split) { padding-block-start: 0; }

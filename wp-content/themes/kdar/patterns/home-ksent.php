@@ -4,13 +4,14 @@
  * Slug: kdar/home-ksent
  * Inserter: no
  *
- * The K.SCENT intro: the closed K.SCENT box (assets/images/next-gifts.webp) beside the heading and paragraph.
+ * The creations intro: our black bottle with its white box (assets/images/creations.webp, made with Higgsfield from the
+ * real product photo, chosen 2026-12-13) beside the heading and paragraph.
  * Staff can replace the picture in the editor.
  *
  * @package kdar
  */
 
-$kdar_img = get_theme_file_uri( 'assets/images/next-gifts.webp' );
+$kdar_img = get_theme_file_uri( 'assets/images/creations.webp' );
 ?>
 <!-- wp:columns {"verticalAlignment":"center","className":"kdar-split kdar-ksent"} -->
 <div class="wp-block-columns are-vertically-aligned-center kdar-split kdar-ksent"><!-- wp:column {"verticalAlignment":"center"} -->

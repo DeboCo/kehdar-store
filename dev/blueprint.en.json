@@ -3,7 +3,7 @@
   "landingPage": "/",
   "preferredVersions": { "php": "8.3", "wp": "https://wordpress.org/wordpress-7.1.5.zip" },
   "steps": [
-    { "step": "defineWpConfigConsts", "consts": { "WP_DEVELOPMENT_MODE": "theme" } },
+    { "step": "defineWpConfigConsts", "consts": { "WP_DEVELOPMENT_MODE": "theme", "AUTOMATIC_UPDATER_DISABLED": true, "WP_AUTO_UPDATE_CORE": false } },
     { "step": "installPlugin", "pluginData": { "resource": "vfs", "path": "/kehdar-dev/cache/woocommerce.11.3.1.zip" }, "options": { "activate": true } },
     { "step": "activateTheme", "themeFolderName": "kdar" },
     { "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/", "blogname": "K.DAR" } },

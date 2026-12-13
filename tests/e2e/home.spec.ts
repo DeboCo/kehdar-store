@@ -36,15 +36,42 @@ test('the old placeholder sections and the home shop grid are gone', async ({ pa
   await expect(page.locator('.kdar-details, #shop, #newsletter, .kdar-draft-notice')).toHaveCount(0);
 });
 
-test('order: hero, explore, featured, K.SCENT, K.INTELLIGENCE, personalization, heritage', async ({ page }) => {
+test('order: hero, featured, creations, gift box, K.INTELLIGENCE, personalization, heritage', async ({ page }) => {
   await page.goto('/');
   const ys: number[] = [];
-  for (const sel of ['.kdar-hero', '#collections', '#notable', '.kdar-ksent', '.kdar-band--ink', '.kdar-band--stage', '.kdar-heritage']) {
+  for (const sel of ['.kdar-hero', '#notable', '.kdar-ksent', '.kdar-gift', '.kdar-ki', '.kdar-band--stage', '.kdar-heritage']) {
     const b = await page.locator(sel).first().boundingBox();
     expect(b, sel).not.toBeNull();
     ys.push(b!.y);
   }
   expect([...ys].sort((a, b) => a - b)).toEqual(ys);
+  await expect(page.locator('#collections, .kdar-tile')).toHaveCount(0); // Explore Our World was removed (2026-12-13).
+});
+
+test('the gift box photo sits at the end of its row on desktop and leads when stacked on phones', async ({ page }) => {
+  await page.goto('/');
+  const gift = page.locator('.kdar-gift');
+  const photo = gift.locator('.kdar-split__media');
+  const copy = gift.locator('.kdar-split__copy');
+  await gift.scrollIntoViewIfNeeded();
+  const p = (await photo.boundingBox())!;
+  const c = (await copy.boundingBox())!;
+  const rtl = (await page.locator('html').getAttribute('dir')) === 'rtl';
+  const width = page.viewportSize()!.width;
+  if (width > 781) expect(rtl ? p.x < c.x : p.x > c.x, 'photo at the end').toBe(true);
+  else expect(p.y < c.y, 'photo first when stacked').toBe(true);
+});
+
+test('K.INTELLIGENCE preview: the advisor\'s real first question; picking an answer opens the advisor on question 2', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.kdar-ki__card');
+  const options = card.locator('.kdar-ki__option');
+  await expect(options).toHaveCount(6);
+  await expect(page.locator('.kdar-ki__step')).toHaveCount(3);
+  await expect(card.locator('.kdar-ki__card-step')).toHaveText(/1\D+5/);
+  await options.last().click();
+  await expect(page).toHaveURL(/\/find-your-scent\/$/);
+  await expect(page.locator('.kdar-scent__step')).toHaveText(/2\D+5/, { timeout: 25_000 });
 });
 
 for (const width of [390, 768, 1440]) {

@@ -7,7 +7,7 @@ import pathlib
 from PIL import Image
 
 DIR = pathlib.Path(__file__).resolve().parent.parent / 'wp-content/themes/kdar/assets/images'
-NAMES = ['hero', 'banner-perfumes', 'banner-house', 'next-gifts', 'story']
+NAMES = ['hero', 'banner-perfumes', 'banner-house', 'creations', 'gift-box', 'story']
 WIDTHS = (800, 1200, 1600)
 
 for old in DIR.glob('*-*w.webp'):

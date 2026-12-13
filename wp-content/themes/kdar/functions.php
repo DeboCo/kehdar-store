@@ -155,7 +155,7 @@ add_filter(
 );
 
 /**
- * Cover blocks the theme dresses: the page banner, the collection tiles, the hero and the photo/video slots.
+ * Cover blocks the theme dresses: the page banner, the hero and the photo/video slots.
  * Each gets a decorative brand pattern layer (never a logo) right after the cover's own overlay; CSS hides the
  * layer when staff set an image or video. Slots also get a small framed sign naming what belongs there.
  */
@@ -166,8 +166,6 @@ add_filter(
 		$art   = '';
 		if ( false !== strpos( $class, 'kdar-banner' ) ) {
 			$art = '<div class="kdar-banner__art" aria-hidden="true"></div>';
-		} elseif ( false !== strpos( $class, 'kdar-tile' ) ) {
-			$art = '<div class="kdar-tile__art" aria-hidden="true"></div>';
 		} elseif ( false !== strpos( $class, 'kdar-next' ) ) {
 			$art = '<div class="kdar-next__art" aria-hidden="true"></div>';
 		} elseif ( false !== strpos( $class, 'kdar-slot' ) ) {
@@ -224,8 +222,6 @@ function kdar_cover_srcset( $file, $size, $class ) {
 		$sizes = '(max-width: 600px) 290vw, (max-width: 960px) 160vw, 100vw';
 	} elseif ( preg_match( '/\bkdar-banner\b/', $class ) ) {
 		$sizes = '(max-width: 600px) 170vw, 100vw';
-	} elseif ( preg_match( '/\bkdar-tile\b/', $class ) ) {
-		$sizes = '(max-width: 960px) 150vw, 65vw';
 	} elseif ( preg_match( '/\bkdar-house-row__media\b/', $class ) ) {
 		$sizes = sprintf( '(max-width: 781px) %dvw, %dvw', ceil( 100 * $wide ), ceil( 57 * $wide ) ); // A 1:1 box on phones, 4:5 beside the text.
 	} elseif ( preg_match( '/\bkdar-split__media\b/', $class ) ) {
@@ -290,6 +286,10 @@ add_action(
 		wp_enqueue_script( 'kdar-menu', get_theme_file_uri( 'assets/js/menu.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/menu.js' ) ), array( 'strategy' => 'defer' ) );
 		if ( is_front_page() || is_page_template( 'page-house' ) ) {
 			wp_enqueue_script( 'kdar-carousel', get_theme_file_uri( 'assets/js/carousel.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/carousel.js' ) ), array( 'strategy' => 'defer' ) );
+		}
+		// The K.INTELLIGENCE preview card on the home page saves the answer picked there for Find Your Scent.
+		if ( is_front_page() ) {
+			wp_enqueue_script( 'kdar-home-advisor', get_theme_file_uri( 'assets/js/home-advisor.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/home-advisor.js' ) ), array( 'strategy' => 'defer' ) );
 		}
 	}
 );

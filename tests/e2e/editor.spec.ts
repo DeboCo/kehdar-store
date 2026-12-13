@@ -22,7 +22,7 @@ test('theme patterns insert into the editor as valid blocks', async ({ page }, i
     .poll(() => page.evaluate(() => ((window as any).wp.data.select('core').getBlockPatterns() || []).some((p: any) => p.name === 'kdar/hero')), { timeout: 60_000 })
     .toBe(true);
 
-  for (const slug of ['kdar/page-banner', 'kdar/next-band', 'kdar/hero', 'kdar/home-collections', 'kdar/home-ksent', 'kdar/home-kintelligence', 'kdar/home-personalization', 'kdar/home-heritage', 'kdar/home-notable', 'kdar/editorial-split', 'kdar/promo-strip', 'kdar/footer-brand', 'kdar/footer-links', 'kdar/shop-banner', 'kdar/help-line', 'kdar/continue-shopping', 'kdar/product-related', 'kdar/product-accordion', 'kdar/help-page', 'kdar/house-story', 'kdar/house-banner', 'kdar/category-banner-perfumes', 'kdar/category-banner', 'kdar/teaser-find-your-scent', 'kdar/teaser-personalized-beauty']) {
+  for (const slug of ['kdar/page-banner', 'kdar/next-band', 'kdar/hero', 'kdar/home-gift', 'kdar/home-ksent', 'kdar/home-kintelligence', 'kdar/home-personalization', 'kdar/home-heritage', 'kdar/home-notable', 'kdar/editorial-split', 'kdar/promo-strip', 'kdar/footer-brand', 'kdar/footer-links', 'kdar/shop-banner', 'kdar/help-line', 'kdar/continue-shopping', 'kdar/product-related', 'kdar/product-accordion', 'kdar/help-page', 'kdar/house-story', 'kdar/house-banner', 'kdar/category-banner-perfumes', 'kdar/category-banner', 'kdar/teaser-find-your-scent', 'kdar/teaser-personalized-beauty']) {
     const found = await page.evaluate(async (s) => {
       const w = (window as any).wp;
       const pattern = w.data.select('core').getBlockPatterns().find((p: any) => p.name === s);

@@ -9,7 +9,7 @@
     {
       "step": "defineWpConfigConsts",
       "consts": {
-        "WP_DEVELOPMENT_MODE": "theme"
+        "WP_DEVELOPMENT_MODE": "theme", "AUTOMATIC_UPDATER_DISABLED": true, "WP_AUTO_UPDATE_CORE": false
       }
     },
     {
