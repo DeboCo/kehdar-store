@@ -12,7 +12,7 @@ test('every footer link returns 200 and shows a heading', async ({ page }) => {
   test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
   await page.goto('/');
   const hrefs = await page.locator('footer .kdar-footer-links a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!));
-  expect(hrefs.length).toBe(7);
+  expect(hrefs.length).toBe(10);
   for (const href of hrefs) {
     const res = await page.goto(href);
     expect(res?.status(), href).toBe(200);

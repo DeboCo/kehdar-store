@@ -4,39 +4,50 @@
  * Slug: kdar/footer-links
  * Inserter: no
  *
- * The footer's seven links, from the owner's copy document, in three columns (reach us, orders, legal).
- * The pages are created by the seed and the live migration (contact-us, visit-us, faqs, shipping-delivery,
- * returns-exchanges, privacy-policy, terms-conditions).
+ * Two headed columns (owner 2026-12-13, labels as in the reference footer): Help & Information and Terms &
+ * Conditions. Visit Us and Terms & Conditions stay from the earlier footer. The pages are created by the seed
+ * (live already has them).
  *
  * @package kdar
  */
 
 $kdar_columns = array(
 	array(
-		array( 'contact-us', kdar_t( 'Contact Us', 'تواصل معنا' ) ),
-		array( 'visit-us', kdar_t( 'Visit Us', 'زرنا' ) ),
-		array( 'faqs', kdar_t( 'FAQs', 'الأسئلة الشائعة' ) ),
+		kdar_t( 'Help & Information', 'المساعدة والمعلومات' ),
+		array(
+			array( 'contact-us', kdar_t( 'Contact Us', 'تواصل معنا' ) ),
+			array( 'faqs', kdar_t( 'Help Centre', 'مركز المساعدة' ) ),
+			array( 'returns-exchanges', kdar_t( 'Returns Policy', 'سياسة الاسترجاع' ) ),
+			array( 'shipping-delivery', kdar_t( 'Delivery Information', 'معلومات التوصيل' ) ),
+			array( 'online-benefits', kdar_t( 'Online Benefits', 'مزايا التسوق عبر الإنترنت' ) ),
+			array( 'visit-us', kdar_t( 'Visit Us', 'زرنا' ) ),
+		),
 	),
 	array(
-		array( 'shipping-delivery', kdar_t( 'Shipping & Delivery', 'الشحن والتوصيل' ) ),
-		array( 'returns-exchanges', kdar_t( 'Returns & Exchanges', 'الاسترجاع والاستبدال' ) ),
-	),
-	array(
-		array( 'privacy-policy', kdar_t( 'Privacy Policy', 'سياسة الخصوصية' ) ),
-		array( 'terms-conditions', kdar_t( 'Terms & Conditions', 'الشروط والأحكام' ) ),
+		kdar_t( 'Terms & Conditions', 'الشروط والأحكام' ),
+		array(
+			array( 'privacy-policy', kdar_t( 'Privacy Policy', 'سياسة الخصوصية' ) ),
+			array( 'terms-conditions', kdar_t( 'Terms & Conditions', 'الشروط والأحكام' ) ),
+			array( 'user-content-terms', kdar_t( 'User Content Terms', 'شروط محتوى المستخدم' ) ),
+			array( 'cookies-policy', kdar_t( 'Cookies Policy', 'سياسة ملفات تعريف الارتباط' ) ),
+		),
 	),
 );
-foreach ( $kdar_columns as $kdar_links ) :
+foreach ( $kdar_columns as $kdar_column ) :
 	?>
-<!-- wp:group {"className":"kdar-footer-col"} -->
-<div class="wp-block-group kdar-footer-col"><!-- wp:list {"className":"kdar-footer-links"} -->
+<!-- wp:group {"tagName":"nav","className":"kdar-footer-col"} -->
+<nav class="wp-block-group kdar-footer-col" aria-label="<?php echo esc_attr( $kdar_column[0] ); ?>"><!-- wp:heading {"level":2,"className":"kdar-footer-heading"} -->
+<h2 class="wp-block-heading kdar-footer-heading"><?php echo esc_html( $kdar_column[0] ); ?></h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"kdar-footer-links"} -->
 <ul class="wp-block-list kdar-footer-links">
-	<?php foreach ( $kdar_links as $kdar_link ) : ?>
+	<?php foreach ( $kdar_column[1] as $kdar_link ) : ?>
 <!-- wp:list-item -->
-<li><a href="<?php echo esc_url( home_url( '/' . $kdar_link[0] . '/' ) ); ?>"><?php echo esc_html( $kdar_link[1] ); ?></a></li>
+<li><a href="<?php echo esc_url( kdar_site_link( '/' . $kdar_link[0] . '/' ) ); ?>"><?php echo esc_html( $kdar_link[1] ); ?></a></li>
 <!-- /wp:list-item -->
 	<?php endforeach; ?>
 </ul>
-<!-- /wp:list --></div>
+<!-- /wp:list --></nav>
 <!-- /wp:group -->
 <?php endforeach; ?>

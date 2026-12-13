@@ -1,5 +1,17 @@
 /* K.DAR footer. Logical properties so RTL mirrors by itself. */
 
+/* Sign-up strip (owner 2026-12-13): line, Sign up, Connect with us + icons, between two thin lines. */
+.kdar-signup { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 24px 48px; padding-block: 28px; border-block-end: 1px solid var(--wp--preset--color--line); }
+.kdar-signup > * { margin: 0; }
+.kdar-signup__text { max-width: 46ch; font-size: 14px; line-height: 1.6; color: var(--wp--preset--color--ink); }
+.kdar-signup__buttons { margin: 0; }
+.kdar-social { display: flex; align-items: center; gap: 20px; }
+.kdar-social__label { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--wp--preset--color--ink); }
+:root[dir="rtl"] .kdar-social__label { letter-spacing: 0; }
+.kdar-social__list { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.kdar-social__icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--wp--preset--color--ink); }
+a.kdar-social__icon:hover { color: var(--wp--preset--color--accent); }
+
 .kdar-footer { margin-block: 0; }
 
 .kdar-btn-ink .wp-block-button__link {
@@ -24,7 +36,7 @@
 	color: var(--wp--preset--color--body);
 	padding-inline: max(var(--wp--preset--spacing--gutter), calc((100% - var(--wp--preset--spacing--wrap)) / 2 + var(--wp--preset--spacing--gutter)));
 }
-.kdar-footer__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; padding-block: 48px; }
+.kdar-footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-block: 48px; }
 .kdar-footer__grid > * { margin: 0; }
 .kdar-footer-logo { display: block; width: 120px; height: auto; }
 .kdar-footer-tagline { margin: 16px 0 0; font-size: 14px; font-weight: 500; color: var(--wp--preset--color--ink); }
@@ -39,9 +51,15 @@
 .kdar-footer__base p { margin: 0; }
 
 @media (max-width: 960px) {
+	.kdar-signup { grid-template-columns: minmax(0, 1fr) auto; }
+	.kdar-social { grid-column: 1 / -1; }
 	.kdar-footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
 	.kdar-footer__grid { grid-template-columns: repeat(2, 1fr); padding-block: 32px; }
 	.kdar-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+	.kdar-signup { grid-template-columns: 1fr; justify-items: start; }
+	.kdar-social { flex-wrap: wrap; gap: 8px 16px; }
 }
 @media (max-width: 520px) {
 	.kdar-footer__grid { grid-template-columns: 1fr; }
