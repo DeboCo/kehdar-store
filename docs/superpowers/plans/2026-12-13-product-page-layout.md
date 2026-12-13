@@ -115,7 +115,34 @@
 - Writes per product: excerpt = `tagline_en`; post content = `overview_en` as `<p>` paragraphs; custom attribute "How to Use" = `[how_en]` (visible, not for variations; replaces an existing one of that name); metas `_kdar_tagline_ar`, `_kdar_overview_ar` (paragraphs joined by a blank line), `_kdar_how_ar`, `_kdar_copy_source` = file `source`.
 - Run: `wp eval-file dev/import-kscent-descriptions.php [file] [--replace]`.
 
-- [ ] **Step 1: Write** the three approved samples (PRD SKUs of Great Way, Delina Exclusif, Ombre Leather, from `dev/data/kscent-products.json`) into the JSON exactly as approved in the conversation (spec "Decided").
+- [ ] **Step 1: Write** the three approved samples (PRD SKUs of Great Way, Delina Exclusif, Ombre Leather, from `dev/data/kscent-products.json`) into the JSON exactly as the owner approved them (look the SKUs up by `name`):
+
+```json
+"Great Way": {
+  "tagline_en": "Warm spice and soft oud, made for everyday warmth.",
+  "overview_en": ["It opens with heat: cardamom, ginger and saffron lifted by a bright crack of Sichuan pepper. At the heart, creamy magnolia meets the honeyed richness of date, softening the spice into something smooth and inviting. As it settles, sandalwood, ambroxan and oud leave a warm, lingering trail."],
+  "how_en": "Two or three sprays on the neck and wrists. Easy enough for a casual day out, rich enough to carry into the evening.",
+  "tagline_ar": "دفا التوابل مع نعومة العود، لكل يوم.",
+  "overview_ar": ["يبدأ بحرارة الهيل والزنجبيل والزعفران، مع لمسة منعشة من فلفل سيشوان. في القلب، زهرة الماغنوليا الكريمية مع حلاوة التمر تهدّي التوابل وتخليها أنعم. ومع الوقت، خشب الصندل والأمبروكسان والعود بيسيبوا أثر دافي يفضل معاك."],
+  "how_ar": "رشتين أو تلاتة على الرقبة والمعصمين. مناسب لخروجة عادية، وكمان يكمل معاك لآخر اليوم."
+},
+"Delina Exclusif": {
+  "tagline_en": "Juicy fruit and Damask rose, wrapped in vanilla.",
+  "overview_en": ["Sparkling bergamot opens onto ripe pear and lychee, fresh and a little playful. Then Damask rose takes centre stage, full and romantic. Vanilla and tonka bean warm the base, giving the rose a soft, sweet glow that lasts into the night."],
+  "how_en": "Spray on pulse points before you head out. Made for a night out, when you want to be remembered.",
+  "tagline_ar": "فواكه منعشة مع الورد الدمشقي، ولمسة فانيليا.",
+  "overview_ar": ["يفتح بالبرجموت مع الكمثرى والليتشي، منعش وفيه دلع. بعدها الورد الدمشقي بياخد مكانه، غني ورومانسي. وفي القاعدة، الفانيليا وحبوب التونكا بيدّوا الورد دفا وحلاوة يفضلوا معاك طول السهرة."],
+  "how_ar": "رشّه على نقاط النبض قبل ما تخرج. معمول لخروجة بالليل لما تحب تفضل في البال."
+},
+"Ombre Leather": {
+  "tagline_en": "Supple leather with a soft floral edge.",
+  "overview_en": ["A floral leather scent: the smooth, worn-in warmth of leather softened by a delicate floral thread. Bold without being heavy, it feels close and personal, with a quiet confidence that lasts."],
+  "how_en": "A couple of sprays on the neck. A scent for Valentine's Day and the moments that matter.",
+  "tagline_ar": "جلد ناعم بلمسة زهور رقيقة.",
+  "overview_ar": ["عطر جلدي زهري: دفا الجلد الناعم مع خيط رقيق من الزهور. جريء من غير ما يكون تقيل، قريب منك وشخصي، وفيه ثقة هادية بتدوم."],
+  "how_ar": "رشتين على الرقبة. عطر لعيد الحب واللحظات المهمة."
+}
+```
 - [ ] **Step 2: Implement** the importer: skip a product whose `_kdar_copy_source` is set and does not start with `agent placeholder` unless `--replace`; a product with no `_kdar_copy_source` but a non-empty description is also kept (staff text) unless `--replace`; log `updated / kept / missing SKU` counts.
 - [ ] **Step 3: Check locally** on the scent site (`npm run dev:scent`, it has the 150 products): run it via Playground's WP-CLI, open the Great Way product page and see tagline, Product Overview with "How to wear:", run again → expect `updated 3` (they are still placeholders); edit one product's description in wp-admin with `_kdar_copy_source` removed, run → that one `kept`; `--replace` → `updated 3`.
 - [ ] **Step 4: Commit** `Placeholder product copy: importer and the three approved samples`.
