@@ -16,7 +16,7 @@ First boot downloads WordPress and takes 1 to 3 minutes. Wait for the line `Read
 
 `npm run test:e2e` runs the Playwright projects `en` and `ar` one after the other, each in its own process with only its own site started (`npm run test:e2e:en`, `npm run test:e2e:ar` run one; they can also run side by side). Why: in one long process holding both Playground sites, the Arabic site once began answering HTTP 500 on archive pages; a fresh process per site was clean every time. Before starting, `dev/run-e2e.mjs` checks that at least 4 GB is free where Playground writes its temporary sites. Stop any manually started server on ports 9400/9401 first.
 
-`node dev/fetch-cache.mjs` pins every download by sha256 and fails loudly on a mismatch. Note that it writes one file outside the repo: WordPress 7.1.5 goes to `~/.wordpress-playground/custom-<hash>.zip` (Playground's own cache).
+`node dev/fetch-cache.mjs` pins every download by sha256 and fails loudly on a mismatch. A file already in place that matches its pin is kept, not downloaded again (wordpress.org rebuilds translation zips from time to time, and the newer zip no longer matches the reviewed pin). Its post-check confirms that `dev/serve.mjs` and the three blueprints boot the pinned WordPress URL. Note that it writes one file outside the repo: WordPress 7.1.5 goes to `~/.wordpress-playground/custom-<hash>.zip` (Playground's own cache).
 
 Specs and the plan live in `docs/superpowers/`.
 

@@ -108,6 +108,11 @@
 }
 .kdar-shop__empty-links a:first-child { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--on-ink); }
 :root[dir="rtl"] .kdar-shop__empty-links a { letter-spacing: 0; }
+/* A search that found nothing: the words stay in a box to change them, under the message. */
+.kdar-shop__empty-search { display: flex; max-width: 420px; margin-inline: auto !important; margin-block-start: 20px !important; border-bottom: 1px solid var(--wp--preset--color--ink); }
+.kdar-shop__empty-search input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; padding: 0; font: inherit; font-size: 15px; color: var(--wp--preset--color--ink); }
+.kdar-shop__empty-search button { min-height: 44px; padding: 0 16px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--wp--preset--color--ink); cursor: pointer; }
+.kdar-shop__empty-search :is(input, button):focus-visible { outline: 2px solid var(--wp--preset--color--ink); outline-offset: 2px; }
 
 /* ---- Filter bar ----
    One row of equal boxes on a pale band (owner, 2026-12-08): Sort first, then the filters. Each box is a native

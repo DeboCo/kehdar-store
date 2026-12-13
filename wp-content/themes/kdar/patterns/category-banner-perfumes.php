@@ -23,6 +23,6 @@ $kdar_intro = kdar_category_intro( $kdar_slug ); // empty when the owner's docum
 <!-- /wp:paragraph -->
 <?php endif; ?>
 <!-- wp:paragraph {"textColor":"on-ink","className":"kdar-banner__cta"} -->
-<p class="kdar-banner__cta has-on-ink-color has-text-color"><?php echo kdar_e( 'Not sure which fragrance to choose?', 'مش عارف تختار عطرك؟' ); ?> <a href="/find-your-scent/"><?php echo kdar_e( 'Find Your Scent', 'اكتشف عطرك' ); ?></a></p>
+<p class="kdar-banner__cta has-on-ink-color has-text-color"><?php echo kdar_e( 'Not sure which fragrance to choose?', 'مش عارف تختار عطرك؟' ); ?> <a href="<?php echo esc_url( kdar_site_link( '/find-your-scent/' ) ); ?>"><?php echo kdar_e( 'Find Your Scent', 'اكتشف عطرك' ); ?></a></p>
 <!-- /wp:paragraph --></div></div>
 <!-- /wp:cover -->
