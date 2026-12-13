@@ -232,3 +232,29 @@ test.describe('product photo gallery', () => {
     });
   }
 });
+
+// You May Also Like slides like the home page's New & Notable row (assets/js/carousel.js).
+test('related row: a sliding row with dots and arrows; four across on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(SIMPLE);
+  const related = page.locator('.kdar-related.kdar-carousel');
+  await expect(related).toHaveCount(1);
+  const list = related.locator('.wc-block-product-template');
+  const foot = page.locator('.kdar-related-wrap .kdar-carousel-foot');
+  await expect(foot).toBeVisible();
+  await expect(foot.getByRole('button', { name: /^(Next|التالي)$/ })).toBeVisible();
+  expect(await list.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(SIMPLE);
+  const cards = page.locator('.kdar-related .wc-block-product');
+  expect(await cards.count()).toBeGreaterThanOrEqual(4);
+  const lb = (await list.boundingBox())!;
+  for (let k = 0; k < 4; k++) {
+    const b = (await cards.nth(k).boundingBox())!;
+    expect(Math.abs(b.y - lb.y), `card ${k + 1} on the first row`).toBeLessThan(2);
+    expect(b.x + b.width, `card ${k + 1} inside the row`).toBeLessThanOrEqual(lb.x + lb.width + 1);
+    expect(b.x).toBeGreaterThanOrEqual(lb.x - 1);
+  }
+});

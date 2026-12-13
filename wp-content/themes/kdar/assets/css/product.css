@@ -264,10 +264,14 @@
 .kdar-product__notes dt { font-weight: 600; color: var(--wp--preset--color--ink); }
 .kdar-product__notes dd { margin: 0; }
 .kdar-related { margin-block-start: clamp(32px, 4vw, 56px); padding-inline: 0; }
+/* You May Also Like slides: four across on desktop, as in the home page's New & Notable row below that (home.css). */
+.kdar-related.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-template-columns: none; grid-auto-columns: calc((100% - 3 * 24px) / 4); }
+.kdar-related-wrap .kdar-carousel-foot { margin-top: 28px; }
 
 @media (max-width: 960px) {
 	.kdar-product__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "info" "details"; grid-template-rows: auto; gap: 28px; }
 	.kdar-product__media .wc-block-components-product-image { aspect-ratio: 1 / 1; }
+	.kdar-related.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: calc((100% - 24px) / 2); }
 	.kdar-product .woocommerce-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
 	.kdar-product .woocommerce-breadcrumb { padding-block: 0 12px; }
 	.kdar-product__kind a { display: inline-block; min-width: 44px; padding: 16px 8px; margin: -16px -8px; }
@@ -279,3 +283,6 @@
 /* The add-to-bag block (WooCommerce 11) prints its own stock line for simple products; the page already shows one
    right under the price, so the second is hidden. */
 .kdar-product__info .wp-block-add-to-cart-with-options .wc-block-components-product-stock-indicator { display: none; }
+@media (max-width: 600px) {
+	.kdar-related.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: 78%; gap: 16px; }
+}

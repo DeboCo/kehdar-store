@@ -356,12 +356,17 @@ add_filter(
  * The sizes attribute of a card photo: the width the card is drawn at (home.css, shop.css), so a phone downloads a
  * copy near that width instead of the 1024 px one WooCommerce's generic sizes asks for.
  *
- * @param int $query_id The collection's queryId (1 is the home carousel).
+ * @param int $query_id The collection's queryId (1 is the home carousel, 4 the product page's You May Also Like).
  */
 function kdar_card_sizes( $query_id ) {
-	return 1 === (int) $query_id
-		? '(max-width: 600px) 78vw, (max-width: 960px) 50vw, 400px'
-		: '(max-width: 960px) 50vw, 300px';
+	switch ( (int) $query_id ) {
+		case 1: // Home carousel, three across.
+			return '(max-width: 600px) 78vw, (max-width: 960px) 50vw, 400px';
+		case 4: // You May Also Like row, four across.
+			return '(max-width: 600px) 78vw, (max-width: 960px) 50vw, 300px';
+		default:
+			return '(max-width: 960px) 50vw, 300px';
+	}
 }
 
 /**

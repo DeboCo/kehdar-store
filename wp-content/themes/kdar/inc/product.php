@@ -287,7 +287,7 @@ add_filter(
  * "You May Also Like": the perfumes whose scent fingerprint is closest to this one (Find Your Scent profiles: freshness,
  * sweetness, warmth, season and the other axes), instead of WooCommerce's same-category list, which in a 146-perfume
  * collection gave every product the same four alphabetical neighbours. Products without a profile keep WooCommerce's list.
- * WooCommerce shuffles and trims what this returns, so it returns exactly the four best.
+ * WooCommerce shuffles and trims what this returns, so it returns exactly the eight best (the row shows eight).
  */
 add_filter(
 	'woocommerce_related_products',
@@ -311,7 +311,7 @@ add_filter(
 			return $related;
 		}
 		arsort( $scores );
-		return array_slice( array_keys( $scores ), 0, 4 );
+		return array_slice( array_keys( $scores ), 0, 8 );
 	},
 	10,
 	2
