@@ -117,7 +117,15 @@
 	form.appendChild( el( 'label', { for: 'kdar-scent-describe', class: 'kdar-scent__chat-label', text: L.describe } ) );
 	form.appendChild( el( 'div', { class: 'kdar-scent__chat-row' }, [ input, el( 'button', { type: 'submit', class: 'kdar-scent__btn', text: L.go } ) ] ) );
 	root.textContent = '';
-	root.appendChild( modes );
+	// The header row: the page's lead line (moved in from just before the tool, when it is there) beside the
+	// Quick / More detail switch (scent.css).
+	var head = el( 'div', { class: 'kdar-scent__head' } );
+	var lead = root.previousElementSibling;
+	if ( lead && lead.classList.contains( 'kdar-scent__lead' ) ) {
+		head.appendChild( lead );
+	}
+	head.appendChild( modes );
+	root.appendChild( head );
 	root.appendChild( stage );
 	root.appendChild( live );
 	root.appendChild( errbox );
@@ -284,7 +292,7 @@
 			if ( multi ) {
 				box.appendChild( el( 'p', { class: 'kdar-scent__hint', text: fmt( L.pickUpTo, q.max ) } ) );
 			}
-			var chips = el( 'div', { class: 'kdar-scent__chips' } );
+			var chips = el( 'div', { class: 'kdar-scent__chips kdar-scent__options' } );
 			q.options.forEach( function ( o ) {
 				var on = multi ? picked.indexOf( o.id ) !== -1 : picked === o.id;
 				chips.appendChild( el( 'button', { type: 'button', class: 'kdar-scent__chip', 'data-option': o.id, 'aria-pressed': String( on ), text: o.text, onclick: function () {
@@ -461,9 +469,16 @@
 		wrap.appendChild( el( 'h2', { id: 'kdar-scent-results', class: 'kdar-scent__q', text: L.resultsTitle } ) );
 		wrap.appendChild( summary( state.last ) );
 		wrap.appendChild( tools() );
-		var list = el( 'ul', { class: 'kdar-scent__list' } );
-		( body.products || [] ).forEach( function ( p ) {
-			list.appendChild( card( p ) );
+		var list = el( 'ol', { class: 'kdar-scent__list' } ); // ranked: the first suits best
+		( body.products || [] ).forEach( function ( p, i ) {
+			var item = card( p );
+			// The first pick is drawn large near the top: no lazy loading for its photo.
+			var img = i === 0 ? item.querySelector( 'img' ) : null;
+			if ( img ) {
+				img.setAttribute( 'loading', 'eager' );
+				img.setAttribute( 'fetchpriority', 'high' );
+			}
+			list.appendChild( item );
 		} );
 		wrap.appendChild( list );
 		if ( body.note && L[ body.note ] ) {

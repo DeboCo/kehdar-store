@@ -23,8 +23,8 @@
  "questions": {
   "Q-0002": {
    "type": "single_choice",
-   "en": "What are you shopping for today?",
-   "ar": "إيه الهدف من الترشيح النهارده؟",
+   "en": "Which occasion is it for?",
+   "ar": "العطر ده لأي مناسبة؟",
    "options": [
     {
      "id": "A-00005",

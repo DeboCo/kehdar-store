@@ -13,7 +13,7 @@ export const profiles: Record<string, Profile> =
 test('questions endpoint serves quick and complete sets', async ({ request }) => {
   const q = await (await request.get('/wp-json/kdar/v1/scent/questions?mode=quick')).json();
   expect(q.questions.map((x: { id: string }) => x.id)).toEqual(['Q-0002', 'Q-0001', 'Q-0015', 'Q-0017', 'Q-0016']);
-  expect(q.questions[0].text).toBe('What are you shopping for today?');
+  expect(q.questions[0].text).toBe('Which occasion is it for?');
   expect(q.questions[0].options[0]).toEqual({ id: 'A-00005', text: 'Daily use' });
   expect(q.catalog_size).toBe(150);
   const c = await (await request.get('/wp-json/kdar/v1/scent/questions?mode=complete')).json();
