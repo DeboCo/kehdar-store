@@ -59,6 +59,17 @@ function kdar_scent_labels() {
 	);
 }
 
+// The advisor page is drawn dark from the header to the footer (scent.css).
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( is_page( 'find-your-scent' ) ) {
+			$classes[] = 'kdar-scent-body';
+		}
+		return $classes;
+	}
+);
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {

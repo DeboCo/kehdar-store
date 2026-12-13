@@ -175,6 +175,13 @@ SLIDERS = {"Q-0015", "Q-0009", "Q-0010", "Q-0011", "Q-0012", "Q-0013"}
 MULTIPLE = {"Q-0017": 2, "Q-0016": 2, "Q-0019": 2, "Q-0022": 3, "Q-0023": 3}
 
 
+# The website's own wording for a question where it differs from the kiosk handoff (owner, 2026-12-13: the first
+# question reads as a perfume question). The kiosk keeps its wording; options and ids are unchanged.
+WEBSITE_TEXT = {
+    "Q-0002": {"en": "Which occasion is it for?", "ar": "العطر ده لأي مناسبة؟"},
+}
+
+
 def write_questions():
     src = json.load(io.open(os.path.join(root, "backend", "questionnaire_source.json"), encoding="utf-8"))
     out = {"version": src.get("source_revision", "1.0.0"), "quick": QUICK, "deep": DEEP, "questions": {}}
@@ -193,6 +200,8 @@ def write_questions():
         else:
             kind = "single_choice"
         item = {"type": kind, "en": q.get("english", "").strip(), "ar": q.get("prompt", "").strip()}
+        if qid in WEBSITE_TEXT:
+            item.update(WEBSITE_TEXT[qid])
         if qid in MULTIPLE:
             item["max"] = MULTIPLE[qid]
         if kind == "slider":
