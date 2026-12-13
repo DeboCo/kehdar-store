@@ -184,13 +184,17 @@ test.describe('phone', () => {
     await page.goto('/');
     await page.locator('.kdar-menu .wp-block-navigation__responsive-container-open').click();
     const overlay = page.locator('.kdar-menu .wp-block-navigation__responsive-container.is-menu-open');
-    for (const label of MENU[info.project.name as 'en' | 'ar']) await expect(overlay.locator('.wp-block-navigation__container > li > a', { hasText: label })).toBeVisible();
+    // Home is the icon in the drawer's top bar and Explore a button that opens the collections; the rest are links.
+    for (const label of MENU[info.project.name as 'en' | 'ar'])
+      await expect(overlay.getByRole('link', { name: label, exact: true }).or(overlay.getByRole('button', { name: label, exact: true })).filter({ visible: true }).first(), label).toBeVisible();
     await expect(overlay.locator('.wp-block-search')).toBeVisible();
   });
 });
 
-// The phone menu is core's navigation overlay drawn as a drawer (header.css, menu.js): 85% of the screen wide (at most
-// 400px), sliding in from the left (from the right on Arabic) in 0.3s over a dimmed page, and sliding back out on close.
+// The phone menu is core's navigation overlay drawn as a side drawer (header.css, menu.js): 80% of the screen wide (at
+// most 380px), sliding in from the left (from the right on Arabic) over a dimmed, softly blurred page, and sliding back
+// out on close. Inside: a top bar (Home icon, X), search, the rows left-aligned, Account in a band at the foot; the
+// Explore row opens a panel of the collections.
 test.describe('phone menu drawer', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const OPEN = 'nav.kdar-menu-phone .wp-block-navigation__responsive-container-open';
@@ -235,29 +239,123 @@ test.describe('phone menu drawer', () => {
       [selector, PANEL, isAr()] as const
     );
 
-  test('phone drawer: 85% wide from the start edge, over a dimmed page, search first and Account last', async ({ page }) => {
+  test('phone drawer: 80% wide from the start edge, over a dimmed and blurred page; top bar, search, rows, Account at the foot', async ({ page }) => {
     await page.goto('/');
     await openDrawer(page);
     const [vw, vh] = await page.evaluate(() => [window.innerWidth, window.innerHeight]);
     const r = (await page.locator(PANEL).boundingBox())!;
-    expect(r.width / vw).toBeGreaterThan(0.83);
-    expect(r.width / vw).toBeLessThan(0.87);
+    expect(r.width / vw).toBeGreaterThan(0.78);
+    expect(r.width / vw).toBeLessThan(0.82);
     if (isAr()) expect(Math.abs(r.x + r.width - vw)).toBeLessThanOrEqual(1);
     else expect(Math.abs(r.x)).toBeLessThanOrEqual(1);
     expect(r.y).toBeLessThanOrEqual(1);
     expect(r.height).toBeGreaterThanOrEqual(vh - 1);
-    // The page behind is dimmed (ink at 40%), and stays put: core locks its scroll.
-    expect(await page.locator(BOX).evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(35, 31, 32, 0.4)');
+    // The page behind is dimmed (ink at 35%) and a little blurred, and stays put: core locks its scroll.
+    const back = await page.locator(BOX).evaluate((el) => ({ bg: getComputedStyle(el).backgroundColor, blur: getComputedStyle(el).backdropFilter }));
+    expect(back.bg).toBe('rgba(35, 31, 32, 0.35)');
+    expect(back.blur).toBe('blur(4px)');
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
-    // Everything the menu had: search on top, the five items, Account at the end.
+
     const panel = page.locator(PANEL);
+    // Top bar: Home (an icon link to the home page) at the start, the X at the end, on one line above a hairline.
+    const home = panel.locator('.kdar-nav-top .kdar-nav-homeicon').first();
+    await expect(home).toBeVisible();
+    await expect(home).toHaveAccessibleName(isAr() ? 'الرئيسية' : 'Home');
+    expect(new URL((await home.getAttribute('href'))!, page.url()).pathname).toBe(new URL(page.url()).pathname.replace(/[^/]*$/, ''));
+    const hb = (await home.boundingBox())!;
+    const xb = (await page.locator(CLOSE).boundingBox())!;
+    expect(Math.abs(hb.y + hb.height / 2 - (xb.y + xb.height / 2))).toBeLessThanOrEqual(2);
+    if (isAr()) expect(hb.x).toBeGreaterThan(xb.x);
+    else expect(hb.x).toBeLessThan(xb.x);
+    // Then search, then the rows: no Home row (the icon is Home), Explore, the other three, Account last.
     const search = panel.locator('.kdar-nav-search');
-    const links = panel.locator('.wp-block-navigation__container > li > a');
+    const rows = panel.locator('.wp-block-navigation__container > li').filter({ visible: true });
     await expect(search).toBeVisible();
-    await expect(links).toHaveCount(6);
-    await expect(links.last()).toHaveText(isAr() ? 'حسابي' : 'Account');
-    expect((await search.boundingBox())!.y).toBeLessThan((await links.first().boundingBox())!.y);
+    await expect(rows).toHaveCount(5);
+    await expect(panel.locator('li.kdar-nav-home')).toBeHidden();
+    await expect(rows.first()).toHaveText(isAr() ? 'استكشف' : 'Explore', { useInnerText: true }); // its link is hidden, its button shows
+    await expect(rows.last()).toHaveText(isAr() ? 'حسابي' : 'Account');
+    expect((await search.boundingBox())!.y).toBeLessThan((await rows.first().boundingBox())!.y);
+    expect(hb.y).toBeLessThan((await search.boundingBox())!.y);
+    // Rows start at the panel's start edge (left; right on Arabic), not centred.
+    for (const label of await rows.locator('a, button').filter({ visible: true }).all()) {
+      const b = (await label.locator('span').first().boundingBox())!;
+      if (isAr()) expect(r.x + r.width - (b.x + b.width)).toBeLessThan(40);
+      else expect(b.x - r.x).toBeLessThan(40);
+    }
+    // Account sits at the foot of the panel, full width.
+    const acc = (await rows.last().boundingBox())!;
+    expect(acc.y + acc.height).toBeGreaterThanOrEqual(r.y + r.height - 2);
+    expect(Math.abs(acc.width - r.width)).toBeLessThanOrEqual(1);
     expect(await noSideScroll(page)).toBe(true);
+  });
+
+  test('phone drawer: Explore opens the collections panel; Back, Escape and closing the drawer shut it', async ({ page }) => {
+    await page.goto('/');
+    await openDrawer(page);
+    const more = page.locator(`${BOX} .kdar-nav-more`);
+    const sub = page.locator(`${BOX} .kdar-nav-sub`);
+    const back = sub.locator('.kdar-nav-back');
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    await expect(sub).toBeHidden();
+
+    await more.click();
+    await expect(more).toHaveAttribute('aria-expanded', 'true');
+    await expect(sub).toBeVisible();
+    await expect(back).toBeFocused();
+    await sub.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    // It covers the list, under the X, with the collections in house order.
+    const pr = (await page.locator(PANEL).boundingBox())!;
+    const sr = (await sub.boundingBox())!;
+    expect(Math.abs(sr.x - pr.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(sr.width - pr.width)).toBeLessThanOrEqual(1);
+    await expect(page.locator(CLOSE)).toBeVisible();
+    await expect(sub.locator('h2')).toHaveText(isAr() ? 'استكشف' : 'Explore');
+    const links = sub.locator('.kdar-nav-sub__link');
+    const texts = await links.allTextContents();
+    expect(texts[0]).toBe(isAr() ? 'الكل' : 'All');
+    expect(texts).toEqual(expect.arrayContaining(isAr() ? ['العطور', 'معطرات الجسم', 'لوشن الجسم'] : ['Fragrances', 'Body Mists', 'Body Lotions']));
+    const hrefs = await links.evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
+    expect(hrefs[0]).toMatch(/\/shop\/$/);
+    expect(hrefs.slice(1).every((h) => /\/product-(category|tag)\//.test(h))).toBe(true);
+    // The list under it is out of reach; Tab stays between the X and the panel.
+    expect(await page.locator(`${BOX} .wp-block-navigation__responsive-container-content`).evaluate((el) => (el as HTMLElement).inert)).toBe(true);
+    for (const key of ['Tab', 'Shift+Tab']) {
+      for (let i = 0; i < texts.length + 3; i++) {
+        await page.keyboard.press(key);
+        const where = await page.evaluate(() => { const a = document.activeElement!; return a.closest('.kdar-nav-sub') ? 'sub' : a.matches('.wp-block-navigation__responsive-container-close') ? 'x' : a.className; });
+        expect(['sub', 'x'], `${key} ${i + 1}`).toContain(where);
+      }
+    }
+
+    // Escape shuts the panel only; focus returns to Explore.
+    await back.focus();
+    await page.keyboard.press('Escape');
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    await expect(sub).toBeHidden();
+    await expect(page.locator(BOX)).toHaveClass(/\bis-menu-open\b/);
+    await expect(more).toBeFocused();
+
+    // Back does the same.
+    await more.click();
+    await expect(back).toBeFocused();
+    await back.click();
+    await expect(sub).toBeHidden();
+    await expect(more).toBeFocused();
+
+    // Closing the drawer with the panel open: it opens at the list next time.
+    await more.click();
+    await expect(sub).toBeVisible();
+    await page.locator(CLOSE).click();
+    await expect(page.locator(BOX)).toBeHidden();
+    await openDrawer(page);
+    await expect(sub).toBeHidden();
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+
+    // A collection link goes to its page.
+    await more.click();
+    await links.nth(1).click();
+    await expect(page).toHaveURL(new RegExp(hrefs[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
   });
 
   test('phone drawer: tapping the dimmed page closes it and focus returns to the menu button', async ({ page }) => {

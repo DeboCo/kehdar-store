@@ -71,7 +71,9 @@ test.describe('primary menu', () => {
       await page.goto('/');
       await page.locator('.kdar-menu .wp-block-navigation__responsive-container-open').click();
       const overlay = page.locator('.kdar-menu .wp-block-navigation__responsive-container.is-menu-open');
-      for (const m of MENU[lang()]) await expect(overlay.locator('.wp-block-navigation__container > li > a', { hasText: m.text })).toBeVisible();
+      // Home is the icon in the drawer's top bar and Explore a button that opens the collections; the rest are links.
+      for (const m of MENU[lang()])
+        await expect(overlay.getByRole('link', { name: m.text, exact: true }).or(overlay.getByRole('button', { name: m.text, exact: true })).filter({ visible: true }).first(), m.text).toBeVisible();
     });
   });
 
