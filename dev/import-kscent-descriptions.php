@@ -6,8 +6,11 @@
  *    attribute "How to Use" (the product page closes Product Overview with it);
  *  - Arabic: metas _kdar_tagline_ar, _kdar_overview_ar (paragraphs separated by a blank line) and _kdar_how_ar;
  *  - _kdar_copy_source: the file's "source", so placeholder copy can be told from staff copy.
- * Running it again updates only products still carrying placeholder copy: a product whose _kdar_copy_source does not
- * start with "agent placeholder", or that has a description but no _kdar_copy_source (staff wrote it), is kept.
+ *  - _kdar_copy_hash: a fingerprint of the English text it wrote (short description, description, How to Use).
+ * Running it again updates only products still carrying untouched placeholder copy. Kept: a product whose English text
+ * no longer matches the fingerprint (staff edited it in wp-admin, where the hidden metas never change), a product whose
+ * _kdar_copy_source does not start with "agent placeholder", and a product without _kdar_copy_source that already has
+ * a short description, a description or How to Use (staff wrote it).
  * The word "replace" overwrites every product in the file.
  * Run with WP-CLI:   wp eval-file dev/import-kscent-descriptions.php [path/to/kscent-descriptions.json] [replace]
  * Checked locally by dev/check-import-descriptions.php. Run on the live site only with the owner's go-ahead.
@@ -26,6 +29,21 @@ if ( empty( $kdar_data['products'] ) || empty( $kdar_data['source'] ) ) {
 }
 
 $kdar_count = array( 'updated' => 0, 'kept' => 0, 'missing' => 0 );
+// The English text a visitor reads: How to Use, the short description and the description, as stored.
+$kdar_how_of   = static function ( $product ) {
+	foreach ( $product->get_attributes() as $attr ) {
+		if ( ! $attr->is_taxonomy() && in_array( mb_strtolower( trim( $attr->get_name() ) ), array( 'how to use', 'طريقة الاستخدام' ), true ) ) {
+			return trim( implode( ' ', $attr->get_options() ) );
+		}
+	}
+	return '';
+};
+$kdar_english  = static function ( $product ) use ( $kdar_how_of ) {
+	return array( trim( $product->get_short_description() ), trim( $product->get_description() ), $kdar_how_of( $product ) );
+};
+$kdar_print    = static function ( $product ) use ( $kdar_english ) {
+	return md5( implode( "\x1f", $kdar_english( $product ) ) );
+};
 foreach ( $kdar_data['products'] as $kdar_sku => $kdar_copy ) {
 	$kdar_id = wc_get_product_id_by_sku( $kdar_sku );
 	$kdar_p  = $kdar_id ? wc_get_product( $kdar_id ) : null;
@@ -36,9 +54,14 @@ foreach ( $kdar_data['products'] as $kdar_sku => $kdar_copy ) {
 	}
 	if ( ! $kdar_replace ) {
 		$kdar_source = (string) get_post_meta( $kdar_id, '_kdar_copy_source', true );
-		$kdar_staff  = '' === $kdar_source
-			? '' !== trim( wp_strip_all_tags( $kdar_p->get_description() ) )
-			: 0 !== strpos( $kdar_source, 'agent placeholder' );
+		$kdar_hash   = (string) get_post_meta( $kdar_id, '_kdar_copy_hash', true );
+		if ( '' === $kdar_source ) {
+			$kdar_staff = '' !== implode( '', $kdar_english( $kdar_p ) );
+		} elseif ( 0 !== strpos( $kdar_source, 'agent placeholder' ) ) {
+			$kdar_staff = true;
+		} else {
+			$kdar_staff = '' !== $kdar_hash && $kdar_hash !== $kdar_print( $kdar_p );
+		}
 		if ( $kdar_staff ) {
 			++$kdar_count['kept'];
 			continue;
@@ -74,6 +97,8 @@ foreach ( $kdar_data['products'] as $kdar_sku => $kdar_copy ) {
 	update_post_meta( $kdar_id, '_kdar_overview_ar', implode( "\n\n", (array) $kdar_copy['overview_ar'] ) );
 	update_post_meta( $kdar_id, '_kdar_how_ar', $kdar_copy['how_ar'] );
 	update_post_meta( $kdar_id, '_kdar_copy_source', $kdar_data['source'] );
+	// Fingerprint of the text as WooCommerce stored it (read back, so its own clean-up does not count as an edit).
+	update_post_meta( $kdar_id, '_kdar_copy_hash', $kdar_print( wc_get_product( $kdar_id ) ) );
 	++$kdar_count['updated'];
 }
 WP_CLI::success( sprintf( 'Product copy: updated %d, kept %d (staff copy), missing SKU %d.', $kdar_count['updated'], $kdar_count['kept'], $kdar_count['missing'] ) );
