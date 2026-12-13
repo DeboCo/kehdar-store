@@ -96,9 +96,15 @@ function kdar_product_copy( $product ) {
  */
 function kdar_product_lede( $product ) {
 	$html   = '';
-	$family = taxonomy_exists( 'pa_fragrance-family' ) ? wc_get_product_terms( $product->get_id(), 'pa_fragrance-family', array( 'fields' => 'names' ) ) : array();
-	if ( $family && ! is_wp_error( $family ) ) {
-		$html .= '<p class="kdar-product__family">' . esc_html( implode( ', ', $family ) ) . '</p>';
+	$terms  = taxonomy_exists( 'pa_fragrance-family' ) ? wc_get_product_terms( $product->get_id(), 'pa_fragrance-family', array( 'fields' => 'all' ) ) : array();
+	$family = array();
+	foreach ( is_wp_error( $terms ) ? array() : $terms as $term ) {
+		// On the Arabic site: the Arabic name dev/import-kscent-products.php keeps as term meta, else the stored name.
+		$ar       = kdar_is_ar() ? trim( (string) get_term_meta( $term->term_id, 'kdar_name_ar', true ) ) : '';
+		$family[] = '' !== $ar ? $ar : $term->name;
+	}
+	if ( $family ) {
+		$html .= '<p class="kdar-product__family">' . esc_html( implode( kdar_is_ar() ? '، ' : ', ', $family ) ) . '</p>';
 	}
 	$tagline = kdar_product_copy( $product )['tagline'];
 	if ( '' !== $tagline ) {
