@@ -27,6 +27,11 @@
 		} );
 	}
 
+	// Match the server's stand-alone choices ("All year" and "All day") in both languages.
+	function exclusive( id ) {
+		return id === 'A-00029' || id === 'A-00041';
+	}
+
 	function load() {
 		var raw = null;
 		try {
@@ -41,6 +46,13 @@
 		if ( raw.last && ( typeof raw.last !== 'object' || ! raw.last.request || ! raw.last.kind ) ) {
 			raw.last = null;
 		}
+		// Older sessions could save a combination the server rejects. Keep the last pick.
+		[ 'Q-0016', 'Q-0019' ].forEach( function ( id ) {
+			var picks = raw.answers[ id ] && raw.answers[ id ].value;
+			if ( Array.isArray( picks ) && picks.length > 1 && picks.some( exclusive ) ) {
+				raw.answers[ id ].value = picks.slice( -1 );
+			}
+		} );
 		return raw;
 	}
 
@@ -217,10 +229,16 @@
 			advance( list );
 		} } ) );
 		card.appendChild( actions );
-		if ( Object.keys( state.answers ).some( answered ) ) {
+		function offerResults() {
 			card.appendChild( el( 'button', { type: 'button', class: 'kdar-scent__link kdar-scent__now', text: L.showNow, onclick: function () {
 				submitQuestions( false );
 			} } ) );
+		}
+		if ( list.some( function ( question ) { return answered( question.id ); } ) ) {
+			offerResults();
+		} else if ( q.type === 'slider' ) {
+			// Keep the same range element under the pointer or keyboard while dragging.
+			card.addEventListener( 'input', offerResults, { once: true } );
 		}
 		stage.textContent = '';
 		stage.appendChild( card );
@@ -279,6 +297,8 @@
 						var i = picked.indexOf( o.id );
 						if ( i !== -1 ) {
 							picked.splice( i, 1 );
+						} else if ( exclusive( o.id ) || picked.some( exclusive ) ) {
+							picked = [ o.id ];
 						} else if ( picked.length < q.max ) {
 							picked.push( o.id );
 						}
@@ -533,9 +553,13 @@
 		} else {
 			media.appendChild( el( 'span', { class: 'kdar-scent__art' } ) );
 		}
-		var add = el( 'button', { type: 'button', class: 'kdar-scent__btn kdar-scent__add', text: L.addToBag, 'aria-label': L.addToBag + ': ' + p.name, onclick: function () {
-			addToBag( p, add );
-		} } );
+		var action = p.link_label || L.addToBag;
+		var attrs = { class: 'kdar-scent__btn kdar-scent__add', text: action, 'aria-label': action + ': ' + p.name };
+		// A parent product ID alone cannot identify the size or shade to put in the bag.
+		var add = p.link_label ? el( 'a', Object.assign( attrs, { href: p.url } ) ) :
+			el( 'button', Object.assign( attrs, { type: 'button', onclick: function () {
+				addToBag( p, add );
+			} } ) );
 		var rate = el( 'button', { type: 'button', class: 'kdar-scent__link kdar-scent__rate', text: L.rate, 'aria-label': L.rate + ': ' + p.name, onclick: function () {
 			startRating( p, rate );
 		} } );
@@ -560,19 +584,22 @@
 			headers.Nonce = storeNonce;
 		}
 		return fetch( cfg.store + path, Object.assign( { credentials: 'same-origin', headers: headers }, opts || {} ) ).then( function ( res ) {
+			if ( ! res.ok ) {
+				throw new Error( 'cart' );
+			}
 			storeNonce = res.headers.get( 'Nonce' ) || storeNonce;
-			return res;
 		} );
 	}
 	function addToBag( p, button ) {
 		button.disabled = true;
 		var ready = storeNonce ? Promise.resolve() : storeFetch( 'cart', { method: 'GET' } );
 		ready.then( function () {
-			return storeFetch( 'cart/add-item', { method: 'POST', body: JSON.stringify( { id: p.id, quantity: 1 } ) } );
-		} ).then( function ( res ) {
-			if ( ! res.ok ) {
+			if ( ! storeNonce ) {
 				throw new Error( 'cart' );
 			}
+			return storeFetch( 'cart/add-item', { method: 'POST', body: JSON.stringify( { id: p.id, quantity: 1 } ) } );
+		} ).then( function () {
+			errbox.textContent = '';
 			live.textContent = L.added;
 			document.body.dispatchEvent( new Event( 'wc-blocks_added_to_cart', { bubbles: true, cancelable: true } ) );
 			setTimeout( function () {
@@ -584,6 +611,8 @@
 				}
 			}, 400 );
 		} ).catch( function () {
+			// A deliberate retry must get fresh cart state. Never replay an uncertain write.
+			storeNonce = null;
 			errbox.textContent = L.error;
 		} ).then( function () {
 			button.disabled = false;

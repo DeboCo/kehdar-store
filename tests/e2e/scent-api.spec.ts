@@ -119,6 +119,35 @@ test('a sold-out product is never suggested', async ({ browser, baseURL }) => {
   }
 });
 
+test('recommendations and favourite choices follow catalog visibility', async ({ request }) => {
+  await request.post('/wp-login.php', { form: { log: 'admin', pwd: 'password' }, maxRedirects: 0 });
+  const nonce = (await (await request.get('/wp-admin/admin-ajax.php?action=rest-nonce')).text()).trim();
+  const answers = skip(...QUICK);
+  const first = (await batch(request, { answers })).products[0];
+  const set = async (visibility: string) => {
+    const response = await request.put(`/wp-json/wc/v3/products/${first.id}`, {
+      headers: { 'X-WP-Nonce': nonce }, data: { catalog_visibility: visibility },
+    });
+    expect(response.status()).toBe(200);
+    expect((await response.json()).catalog_visibility).toBe(visibility);
+  };
+  try {
+    for (const visibility of ['hidden', 'search', 'catalog']) {
+      await set(visibility);
+      const visible = visibility === 'catalog';
+      const q = await (await request.get('/wp-json/kdar/v1/scent/questions?mode=complete')).json();
+      const favourites = q.questions.find((item: { id: string }) => item.id === 'Q-0024');
+      expect.soft(q.catalog_size, visibility).toBe(visible ? 150 : 149);
+      expect.soft(favourites.options.some((o: { id: string }) => o.id === first.sku), visibility).toBe(visible);
+      const { products } = await batch(request, { answers });
+      expect(products).toHaveLength(5);
+      expect.soft(products.some(p => p.sku === first.sku), visibility).toBe(visible);
+    }
+  } finally {
+    await set('visible');
+  }
+});
+
 test('bad input is a 400, never a 500', async ({ request }) => {
   const base = skip(...QUICK);
   const cases: Record<string, unknown>[] = [

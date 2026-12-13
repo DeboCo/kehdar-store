@@ -448,13 +448,15 @@ function kdar_scent_card( $sku, array $prefs, $lang ) {
 			break;
 		}
 	}
-	$name = 'ar' === $lang ? (string) $product->get_meta( '_kdar_name_ar' ) : '';
+	$name   = 'ar' === $lang ? (string) $product->get_meta( '_kdar_name_ar' ) : '';
+	$direct = $product->is_type( 'simple' ) && $product->is_purchasable() && ! $product->has_options();
 	list( $reason, $key ) = kdar_scent_reason( $profile, $prefs, $lang );
 	return array(
 		'id'         => $product->get_id(),
 		'sku'        => $sku,
 		'name'       => '' !== $name ? $name : $product->get_name(),
 		'url'        => get_permalink( $product->get_id() ),
+		'link_label' => $direct ? '' : $product->add_to_cart_text(),
 		'price_html' => $product->get_price_html(),
 		'image_html' => $product->get_image_id() ? $product->get_image( 'woocommerce_thumbnail' ) : '', // no photo yet: the page shows the brand pattern
 		'notes'      => $notes,

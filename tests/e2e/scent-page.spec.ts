@@ -22,6 +22,62 @@ async function quickWork(page: Page) {
   await expect(results(page)).toHaveCount(5);
 }
 
+for (const [all, specific, steps] of [['All year', 'Summer', 4], ['All day', 'Morning', 6]] as const) {
+  test(`${all} replaces specific choices and vice versa without breaking results`, async ({ page }) => {
+    await open(page);
+    const button = (name: string) => app(page).getByRole('button', { name, exact: true });
+    if (all === 'All day') {
+      await button('More detail').click();
+      await expect(app(page)).toContainText('Question 1 of 16');
+    }
+    for (let i = 0; i < steps; i++) await button('Skip').click();
+    await button(specific).click();
+    await button(all).click();
+    const selected = app(page).locator('.kdar-scent__chip[aria-pressed="true"]');
+    expect.soft(await selected.allTextContents()).toEqual([all]);
+    await button(specific).click();
+    expect.soft(await selected.allTextContents()).toEqual([specific]);
+    await button(all === 'All day' ? 'Night' : 'Winter').click();
+    expect.soft(await selected.count()).toBe(2);
+    await button(all).click();
+    expect.soft(await selected.allTextContents()).toEqual([all]);
+    const response = page.waitForResponse(/scent\/match/);
+    await button('Show my results now').click();
+    expect((await response).status()).toBe(200);
+    await expect(results(page)).toHaveCount(5);
+  });
+}
+
+test('resuming conflicting season picks from a previous version can still finish', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    sessionStorage.setItem('kdar-scent-v1', JSON.stringify({
+      v: 1, mode: 'quick', step: 4, shown: { questions: [], chat: [] }, chat: [], last: null,
+      answers: { 'Q-0016': { state: 'answered', value: ['A-00026', 'A-00029'] } },
+    }));
+  });
+  await page.reload();
+  const response = page.waitForResponse(/scent\/match/);
+  await app(page).getByRole('button', { name: 'Next', exact: true }).click();
+  expect((await response).status()).toBe(200);
+  await expect(results(page)).toHaveCount(5);
+});
+
+test('a slider as the first answer offers results without losing keyboard focus', async ({ page }) => {
+  await open(page);
+  for (let i = 0; i < 2; i++) await app(page).getByRole('button', { name: 'Skip' }).click();
+  const slider = app(page).getByRole('slider');
+  const now = app(page).getByRole('button', { name: 'Show my results now' });
+  await expect(now).toBeHidden();
+  await slider.press('ArrowRight');
+  await slider.press('ArrowRight');
+  await expect(slider).toBeFocused();
+  await expect(slider).toHaveValue('60');
+  await expect(now).toBeVisible({ timeout: 2000 });
+  await now.click();
+  await expect(results(page)).toHaveCount(5);
+});
+
 test('quick flow shows 5 results with price and Add to Bag', async ({ page }) => {
   await quickWork(page);
   for (const r of await results(page).all()) {
@@ -123,6 +179,60 @@ test('the English page shows no Arabic in the questions flow and results', async
   await app(page).getByRole('button', { name: 'Show my results now', exact: true }).click();
   await expect(results(page).first()).toBeVisible();
   expect(await app(page).innerText()).not.toMatch(arabic);
+});
+
+test('a recommendation requiring options opens the product instead of adding its parent ID', async ({ page }) => {
+  // The imported scent catalog contains only simple products. Supply one options action.
+  await page.route('**/scent/match', async route => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.products[0].link_label = 'Select options';
+    await route.fulfill({ response, json: body });
+  });
+  await quickWork(page);
+  const card = results(page).first();
+  const url = await card.locator('.kdar-scent__name').getAttribute('href');
+  const options = card.getByRole('link', { name: /Select options/ });
+  await expect(options).toHaveAttribute('href', url!);
+  await expect(card.getByRole('button', { name: /add to bag/i })).toHaveCount(0);
+  await options.click();
+  await expect(page).toHaveURL(url!);
+});
+
+test('a failed cart load stops the add and a manual retry adds exactly once', async ({ page }) => {
+  await quickWork(page);
+  const add = results(page).first().getByRole('button', { name: /add to bag/i });
+  const error = app(page).getByRole('alert', { includeHidden: true });
+  let writes = 0;
+  page.on('request', req => {
+    if (req.url().includes('/cart/add-item')) writes++;
+  });
+  await page.route('**/wc/store/v1/cart', route => route.fulfill({ status: 503, json: {} }), { times: 1 });
+  await add.click();
+  await expect(error).toBeVisible({ timeout: 10000 });
+  expect(writes).toBe(0);
+  await add.click();
+  await expect(page.locator('.wc-block-mini-cart__badge').first()).toHaveText('1');
+  expect(writes).toBe(1);
+  await expect(error).toBeEmpty();
+});
+
+test('a rejected add waits for a manual retry and reloads the cart first', async ({ page }) => {
+  await quickWork(page);
+  const add = results(page).first().getByRole('button', { name: /add to bag/i });
+  const calls: string[] = [];
+  page.on('request', req => {
+    if (/\/wc\/store\/v1\/cart(\/add-item)?$/.test(req.url())) calls.push(req.method());
+  });
+  await page.route('**/cart/add-item', route => route.fulfill({ status: 403, json: {} }), { times: 1 });
+  await add.click();
+  await expect(app(page).getByRole('alert')).toBeVisible();
+  expect(calls).toEqual(['GET', 'POST']);
+  await add.click();
+  await expect(page.locator('.wc-block-mini-cart__badge').first()).toHaveText('1');
+  // The mini-cart may make its own requests after the successful add.
+  expect(calls.slice(2, 4)).toEqual(['GET', 'POST']);
+  await expect(app(page).getByRole('alert')).toBeHidden();
 });
 
 test('Add to Bag from a result opens the bag with 1 item', async ({ page }) => {

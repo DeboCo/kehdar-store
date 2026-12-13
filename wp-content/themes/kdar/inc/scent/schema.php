@@ -88,8 +88,8 @@ function kdar_scent_questions() {
 }
 
 /**
- * Products that may be suggested right now: published, priced, in stock, with a matching profile.
- * Read fresh on every call (one query), so a product that sold out a minute ago is never suggested.
+ * Catalog products that may be suggested: public, priced, in stock, with a matching profile.
+ * Check stock and catalog visibility together once per request.
  *
  * @return array<string, int> SKU => product id.
  */
@@ -100,13 +100,22 @@ function kdar_scent_eligible() {
 		return $cache;
 	}
 	$profiles = kdar_scent_profiles();
-	if ( ! $profiles ) {
+	if ( ! $profiles || ! function_exists( 'wc_get_product_visibility_term_ids' ) ) {
 		return array();
 	}
-	$rows = $wpdb->get_results(
-		"SELECT l.sku, l.product_id FROM {$wpdb->prefix}wc_product_meta_lookup l
-		 INNER JOIN {$wpdb->posts} p ON p.ID = l.product_id
-		 WHERE p.post_type = 'product' AND p.post_status = 'publish' AND l.stock_status = 'instock' AND l.max_price > 0",
+	$visibility = wc_get_product_visibility_term_ids();
+	$rows       = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT l.sku, l.product_id FROM {$wpdb->prefix}wc_product_meta_lookup l
+			 INNER JOIN {$wpdb->posts} p ON p.ID = l.product_id
+			 WHERE p.post_type = 'product' AND p.post_status = 'publish' AND p.post_password = ''
+			 AND l.stock_status = 'instock' AND l.max_price > 0
+			 AND NOT EXISTS (
+				SELECT 1 FROM {$wpdb->term_relationships} tr
+				WHERE tr.object_id = p.ID AND tr.term_taxonomy_id = %d
+			 )",
+			$visibility['exclude-from-catalog']
+		),
 		ARRAY_A
 	);
 	$out = array();
