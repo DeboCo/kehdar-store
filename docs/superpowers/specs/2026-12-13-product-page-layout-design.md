@@ -90,7 +90,8 @@ notes and descriptions for all products later, and those replace ours without a 
 ### Photo area
 
 - Markup stays server-rendered: all photos in `.kdar-product__media` as today (main photo first). Without
-  JavaScript the photos remain stacked (desktop) or a swipe row (phone), as now.
+  JavaScript the photos are a one-photo swipe row at every width (changed during the build, 2026-12-13: a stacked
+  desktop column that collapses into one frame when the script starts would shift the page).
 - The script (new `assets/js/product-gallery.js`, product pages only, deferred) when there are 2+ photos:
   - shows one photo at a time in the main frame (a horizontal scroll-snap track, so phones keep swiping natively;
     desktop uses the arrows);
