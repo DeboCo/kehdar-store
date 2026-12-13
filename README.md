@@ -32,6 +32,10 @@ WordPress caches theme patterns keyed by the theme Version in `style.css`, and o
 
 After every deploy, also purge Hostinger's CDN and server cache (hPanel > Websites > kehdar.com > Cache Manager > Clear, or the Hostinger API `hosting_cache_clear` with scope all); otherwise pages stay cached for up to 7 days. The script prints this reminder at the end.
 
+## Product copy (placeholders)
+
+Until the owner sends the real descriptions, each K. Scent product carries placeholder copy from `dev/data/kscent-descriptions.json`: a tagline (short description), an overview (description), "How to wear" (the "How to Use" attribute) and the Arabic versions (metas `_kdar_tagline_ar`, `_kdar_overview_ar`, `_kdar_how_ar`). Load it with `wp eval-file dev/import-kscent-descriptions.php` (copy the script and the JSON to the server first). Running it again updates only products still carrying untouched placeholder copy: a product whose short description, description or How to Use staff changed in wp-admin is kept (the script stores a fingerprint of what it wrote in `_kdar_copy_hash`), and so is one that had its own copy before the first run. Add the word `replace` after the file path to overwrite everything. Check the script locally with `MSYS_NO_PATHCONV=1 npx wp-playground-cli run-blueprint --wp=https://wordpress.org/wordpress-7.1.5.zip --mount=./dev:/kehdar-dev --blueprint=dev/blueprint.check-descriptions.json`, which writes `dev/data/check-import-descriptions.log`. The local scent site (`npm run dev:scent`) loads the copy at start.
+
 ## Editing the menu
 
 The header menu is one navigation menu named "K.DAR primary menu", created when the theme is activated. Edit it under Appearance > Editor > Navigation > "K.DAR primary menu"; the phone overlay and the desktop menu row both show it. Its "Account" item is hidden on desktop by design (the header already has an Account link there) and appears in the phone menu. Edit the existing K.DAR primary menu; don't publish a second menu — the header shows the newest published menu.

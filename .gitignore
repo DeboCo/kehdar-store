@@ -5,5 +5,7 @@ dev/cache/
 .claude/worktrees/
 dev/data/product-images/
 dev/data/import-local.log
+dev/data/check-import-descriptions.log
+dev/data/check-theme-arabic.log
 .impeccable/config.local.json
 .impeccable/hook.cache.json

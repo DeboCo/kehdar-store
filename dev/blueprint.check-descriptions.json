@@ -1,0 +1,9 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": { "php": "8.3", "wp": "https://wordpress.org/wordpress-7.1.5.zip" },
+  "steps": [
+    { "step": "defineWpConfigConsts", "consts": { "AUTOMATIC_UPDATER_DISABLED": true, "WP_AUTO_UPDATE_CORE": false } },
+    { "step": "installPlugin", "pluginData": { "resource": "vfs", "path": "/kehdar-dev/cache/woocommerce.11.3.1.zip" }, "options": { "activate": true } },
+    { "step": "runPHP", "code": "<?php require '/kehdar-dev/check-import-descriptions.php';" }
+  ]
+}

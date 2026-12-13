@@ -1,4 +1,4 @@
-/* K.DAR product page: gallery slot, details column, size/shade chips, quantity, add to cart, accordion.
+/* K.DAR product page: photos and detail sections, details column, size/shade chips, quantity, add to cart, accordion.
    Logical properties so RTL mirrors by itself. Gold is decorative only (never text). */
 
 .kdar-product {
@@ -12,12 +12,20 @@
 .kdar-product .woocommerce-breadcrumb a { color: inherit; text-decoration: none; }
 .kdar-product .woocommerce-breadcrumb a:hover { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
 
+/* Two columns: photos with the detail sections under them, and the details column beside both (the details span two
+   rows so their height never pushes the sections down). One column on phones: photos, details, sections. */
 .kdar-product__grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-	gap: clamp(32px, 5vw, 80px);
+	grid-template-areas: "gallery info" "details info";
+	grid-template-rows: auto 1fr;
+	column-gap: clamp(32px, 5vw, 80px);
+	row-gap: 40px;
 	align-items: start;
 }
+.kdar-product__gallery { grid-area: gallery; min-width: 0; }
+.kdar-product__info { grid-area: info; }
+.kdar-product__grid > .kdar-product__accordion { grid-area: details; }
 .kdar-product__grid > * { margin-block: 0; }
 
 /* Gallery: the brand slot, until K.DAR adds product photos. */
@@ -25,12 +33,71 @@
 .kdar-product__media .wc-block-components-product-image { width: 100%; margin: 0; aspect-ratio: 4 / 5; }
 .kdar-product__media .wc-block-components-product-image__inner-container { display: none; }
 .kdar-product__media .wc-block-components-product-image img { width: 100%; height: 100%; object-fit: cover; }
-/* Real product photos (white backgrounds): square white tiles, the whole photo shown. More than one photo: stacked,
-   then a swipe row on phones (inc/shop.php). */
+/* Real product photos (white backgrounds): square white tiles, the whole photo shown. More than one photo: one photo
+   at a time in a swipe row (inc/shop.php names it a region); assets/js/product-gallery.js adds arrows, thumbnails and
+   Enlarge in the space reserved here, so nothing moves when it starts. */
+.kdar-product__gallery { position: relative; }
 .kdar-product__media .kdar-has-photo { aspect-ratio: 1 / 1; background: var(--wp--preset--color--surface); }
 .kdar-product__media .kdar-has-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.kdar-product__media:has(.kdar-product__more) { display: grid; gap: 12px; }
+.kdar-product__media:has(.kdar-product__more) {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 100%;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+.kdar-product__media:has(.kdar-product__more)::-webkit-scrollbar { display: none; }
+.kdar-product__media:has(.kdar-product__more) > * { scroll-snap-align: start; }
 .kdar-product__media:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 4px; }
+/* The thumbnail row's place (72 px thumbnails and a 12 px gap), reserved before the script fills it. */
+.kdar-product__gallery:has(.kdar-product__more) { padding-block-end: 84px; }
+.kdar-gallery__thumbs { position: absolute; inset-inline: 0; inset-block-end: 0; display: flex; gap: 12px; height: 72px; overflow-x: auto; scrollbar-width: none; }
+.kdar-gallery__thumb { flex: none; width: 72px; height: 72px; padding: 0; border: 1px solid var(--wp--preset--color--line); background: var(--wp--preset--color--surface); cursor: pointer; }
+.kdar-gallery__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.kdar-gallery__thumb[aria-current="true"] { border-color: var(--wp--preset--color--ink); }
+.kdar-gallery__prev,
+.kdar-gallery__next,
+.kdar-gallery__zoom,
+.kdar-gallery__close {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 0;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--ink);
+	cursor: pointer;
+}
+/* At the middle of the photo frame (the gallery minus the thumbnail row). */
+.kdar-gallery__prev,
+.kdar-gallery__next { inset-block-start: calc((100% - 84px) / 2); transform: translateY(-50%); }
+.kdar-gallery__prev { inset-inline-start: 12px; }
+.kdar-gallery__next { inset-inline-end: 12px; }
+.kdar-gallery__next svg,
+:root[dir="rtl"] .kdar-gallery__prev svg { transform: scaleX(-1); }
+:root[dir="rtl"] .kdar-gallery__next svg { transform: none; }
+.kdar-gallery__prev[aria-disabled="true"],
+.kdar-gallery__next[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.kdar-gallery__zoom { inset-block-start: 12px; inset-inline-end: 12px; }
+.kdar-gallery__prev:hover:not([aria-disabled="true"]),
+.kdar-gallery__next:hover:not([aria-disabled="true"]),
+.kdar-gallery__zoom:hover,
+.kdar-gallery__close:hover { border-color: var(--wp--preset--color--ink); }
+.kdar-gallery__prev:focus-visible,
+.kdar-gallery__next:focus-visible,
+.kdar-gallery__zoom:focus-visible,
+.kdar-gallery__close:focus-visible,
+.kdar-gallery__thumb:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+.kdar-gallery__dialog { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--wp--preset--color--surface); }
+.kdar-gallery__dialog[open] { display: grid; place-items: center; }
+.kdar-gallery__dialog::backdrop { background: var(--wp--preset--color--surface); }
+.kdar-gallery__dialog img { width: 100%; height: 100%; object-fit: contain; }
+.kdar-gallery__close { inset-block-start: 16px; inset-inline-end: 16px; z-index: 1; }
 
 /* Details column */
 .kdar-product__info > * { margin-block: 0; }
@@ -38,7 +105,11 @@
 .kdar-product__kind a { color: inherit; text-decoration: none; }
 .kdar-product__kind a:hover { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
 .kdar-product__info h1 { margin-block: 0 12px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; line-height: 1.15; color: var(--wp--preset--color--ink); }
-.kdar-product__info .wp-block-woocommerce-product-price { margin-block: 0 24px; }
+.kdar-product__lede { margin-block: 0 16px; }
+.kdar-product__family { margin: 0 0 6px; font-size: 13px; color: var(--wp--preset--color--muted); }
+.kdar-product__tagline { margin: 0; font-size: 15px; line-height: 1.5; color: var(--wp--preset--color--ink); }
+/* Price, then a hairline before the stock line and the buying controls. */
+.kdar-product__info .wp-block-woocommerce-product-price { margin-block: 0 20px; padding-block-end: 20px; border-block-end: 1px solid var(--wp--preset--color--line); }
 .kdar-product__info .wc-block-components-product-price { font-size: 20px; font-weight: 500; color: var(--wp--preset--color--ink); }
 
 /* Variation chips (size or shade) */
@@ -69,14 +140,16 @@
 .kdar-product .wc-block-product-filter-chips__item:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
 .kdar-product .wc-block-product-filter-chips__label { display: inline-flex; align-items: center; }
 
-/* Quantity and Add to cart sit on one row (demo: .product-buy) */
+/* Quantity above a full-width Add to Bag. */
 .kdar-product .wc-block-add-to-cart-with-options .wp-block-group:has(.wc-block-components-quantity-selector) {
 	display: flex;
-	flex-wrap: wrap;
+	flex-direction: column;
 	align-items: stretch;
 	gap: 12px;
 	margin-block: 0 28px;
 }
+/* WooCommerce's quantity wrapper carries its own border: keep it as wide as the - 1 + control, not the column. */
+.kdar-product .wc-block-add-to-cart-with-options__quantity-selector { align-self: flex-start; }
 .kdar-product .wc-block-components-quantity-selector {
 	display: inline-flex;
 	align-items: center;
@@ -124,7 +197,7 @@
 .kdar-product .wc-block-components-quantity-selector__button:focus-visible,
 .kdar-product .wc-block-components-quantity-selector__input:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
 
-.kdar-product .wp-block-woocommerce-product-button { flex: 1; min-width: 12rem; margin: 0; }
+.kdar-product .wp-block-woocommerce-product-button { width: 100%; margin: 0; }
 .kdar-product .wp-block-woocommerce-product-button .wp-block-button__link,
 .kdar-product .wp-block-woocommerce-product-button .wc-block-components-product-button__button {
 	display: inline-flex;
@@ -153,7 +226,8 @@
 .kdar-product .wp-block-woocommerce-add-to-cart-with-options-variation-description { margin: 0 0 16px !important; font-size: 14px; }
 
 /* Accordion */
-.kdar-product__accordion { margin-block-start: 8px; border-block-start: 1px solid var(--wp--preset--color--line); }
+.kdar-product__accordion { border-block-start: 1px solid var(--wp--preset--color--line); }
+.kdar-product__how strong { font-weight: 600; color: var(--wp--preset--color--ink); }
 .kdar-accordion { border-block-end: 1px solid var(--wp--preset--color--line); }
 .kdar-accordion > summary {
 	display: flex;
@@ -191,21 +265,17 @@
 .kdar-product__notes dt { font-weight: 600; color: var(--wp--preset--color--ink); }
 .kdar-product__notes dd { margin: 0; }
 .kdar-related { margin-block-start: clamp(32px, 4vw, 56px); padding-inline: 0; }
+/* You May Also Like slides: four across on desktop, as in the home page's New & Notable row below that (home.css). */
+.kdar-related.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-template-columns: none; grid-auto-columns: calc((100% - 3 * 24px) / 4); }
+/* The section's bottom space goes under the dots and arrows, not between them and the cards. */
+.kdar-related-wrap .kdar-related { padding-block-end: 0; }
+.kdar-related-wrap { padding-block-end: var(--wp--preset--spacing--section); }
+.kdar-related-wrap .kdar-carousel-foot { margin-top: 28px; }
 
 @media (max-width: 960px) {
-	.kdar-product__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+	.kdar-product__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "info" "details"; grid-template-rows: auto; gap: 28px; }
 	.kdar-product__media .wc-block-components-product-image { aspect-ratio: 1 / 1; }
-	/* Photos side by side, the next one peeking in, one swipe each. */
-	.kdar-product__media:has(.kdar-product__more) {
-		grid-auto-flow: column;
-		grid-auto-columns: 86%;
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-	}
-	.kdar-product__media:has(.kdar-product__more)::-webkit-scrollbar { display: none; }
-	.kdar-product__media:has(.kdar-product__more) > * { scroll-snap-align: start; }
+	.kdar-related.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: calc((100% - 24px) / 2); }
 	.kdar-product .woocommerce-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
 	.kdar-product .woocommerce-breadcrumb { padding-block: 0 12px; }
 	.kdar-product__kind a { display: inline-block; min-width: 44px; padding: 16px 8px; margin: -16px -8px; }
@@ -217,3 +287,6 @@
 /* The add-to-bag block (WooCommerce 11) prints its own stock line for simple products; the page already shows one
    right under the price, so the second is hidden. */
 .kdar-product__info .wp-block-add-to-cart-with-options .wc-block-components-product-stock-indicator { display: none; }
+@media (max-width: 600px) {
+	.kdar-related.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-auto-columns: 78%; gap: 16px; }
+}

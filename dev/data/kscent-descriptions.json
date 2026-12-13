@@ -1,0 +1,1805 @@
+{
+ "source": "agent placeholder 2026-12-13",
+ "products": {
+  "PRD-100001": {
+   "tagline_en": "Bright pineapple and citrus over smoky birch.",
+   "overview_en": [
+    "Calabrian bergamot and Sicilian lemon open fresh and sharp, then pineapple, pink pepper and jasmine bring a juicy, lively heart. Birch, patchouli and musk settle into a dry, lightly smoky woody base with real presence."
+   ],
+   "how_en": "Two sprays on the neck and chest. A confident choice for an anniversary dinner or any evening that counts.",
+   "tagline_ar": "أناناس وحمضيات منعشة على خشب البتولا المدخّن.",
+   "overview_ar": [
+    "يفتح بالبرجموت والليمون الصقلي، منعش وواضح، وبعدها الأناناس والفلفل الوردي والياسمين بيدّوا قلب مليان حيوية. وفي القاعدة، البتولا والباتشولي والمسك بيسيبوا أثر خشبي جاف فيه لمسة دخان وحضور قوي."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. اختيار واثق لعشاء الذكرى السنوية أو أي سهرة مهمة."
+  },
+  "PRD-100002": {
+   "tagline_en": "A clean, polished woody scent for the working day.",
+   "overview_en": [
+    "A woody fragrance with a clean, polished feel. Fresh at first, then smooth and quietly warm, it stays close and composed from the first meeting to the last."
+   ],
+   "how_en": "Two sprays on the neck before you leave. Made for the office: noticed, never too much.",
+   "tagline_ar": "عطر خشبي نضيف ومرتب ليوم الشغل.",
+   "overview_ar": [
+    "عطر خشبي إحساسه نضيف ومرتب. منعش في الأول، وبعدين بيبقى ناعم ودافي بهدوء، وبيفضل قريب منك ومتزن من أول اجتماع لآخر اليوم."
+   ],
+   "how_ar": "رشتين على الرقبة قبل ما تنزل. معمول للمكتب: بيتلاحظ من غير ما يبقى زيادة."
+  },
+  "PRD-100003": {
+   "tagline_en": "Sharp grapefruit and warm spice for a night out.",
+   "overview_en": [
+    "Grapefruit opens bright and bitter, then cinnamon, nutmeg and cardamom turn up the heat. Fresh and spicy at once, it moves from cool to warm as the night goes on."
+   ],
+   "how_en": "One or two sprays on the neck; it is strong, so go light. For a night out when you want to stand out.",
+   "tagline_ar": "جريب فروت منعش وتوابل دافية لسهرة بره.",
+   "overview_ar": [
+    "الجريب فروت بيفتح منعش وفيه مرارة خفيفة، وبعدها القرفة وجوزة الطيب والهيل بيرفعوا الدفا. منعش ومتبّل في نفس الوقت، وبيتحوّل من البرودة للدفا مع السهرة."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة، هو قوي فخليك خفيف. لخروجة بالليل لما تحب تبان."
+  },
+  "PRD-100004": {
+   "tagline_en": "Fresh bergamot with a crisp, citrus lift.",
+   "overview_en": [
+    "Calabrian bergamot leads, bright and clean, with a crisp citrus energy that feels awake and easy. Light on the skin, it keeps the day feeling fresh."
+   ],
+   "how_en": "Two or three sprays in the morning. An easy office scent that keeps you feeling fresh.",
+   "tagline_ar": "برجموت منعش بلمسة حمضيات خفيفة.",
+   "overview_ar": [
+    "البرجموت الكالابري في الصدارة، منوّر ونضيف، مع طاقة حمضيات خفيفة بتصحّيك. خفيف على البشرة وبيخلي يومك منعش."
+   ],
+   "how_ar": "رشتين أو تلاتة الصبح. عطر سهل للمكتب بيخليك فريش طول الشغل."
+  },
+  "PRD-100005": {
+   "tagline_en": "Tea and light freshness, made for the road.",
+   "overview_en": [
+    "A tea scent with an airy, open feel, calm and refreshing. It wears lightly and stays clean, like a deep breath somewhere new."
+   ],
+   "how_en": "Two sprays on the neck and one on your scarf. A good travel companion, easy to wear anywhere.",
+   "tagline_ar": "شاي وانتعاش خفيف، معمول للسفر.",
+   "overview_ar": [
+    "عطر بطابع الشاي، إحساسه خفيف ومفتوح، هادي ومنعش. بيتلبس بسهولة ويفضل نضيف، كأنك بتاخد نفس عميق في مكان جديد."
+   ],
+   "how_ar": "رشتين على الرقبة ورشة على الكوفية. رفيق حلو للسفر وسهل في أي مكان."
+  },
+  "PRD-100006": {
+   "tagline_en": "Cool freshness with a spicy edge, for the office.",
+   "overview_en": [
+    "A fresh, spicy scent: cool and open at first, with a gentle spice that gives it character. Clean and modern, it suits long days and busy rooms."
+   ],
+   "how_en": "Two sprays on the neck before work. Fresh enough for the office, with a little edge.",
+   "tagline_ar": "انتعاش بارد بلمسة توابل، للمكتب.",
+   "overview_ar": [
+    "عطر منعش ومتبّل: بارد ومفتوح في الأول، مع لمسة توابل خفيفة بتديله شخصية. نضيف وعصري، ويناسب الأيام الطويلة والأماكن المزحومة."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. منعش كفاية للمكتب، وفيه لمسة مميزة."
+  },
+  "PRD-100007": {
+   "tagline_en": "Sunny citrus that feels like a summer swim.",
+   "overview_en": [
+    "A bright citrus scent, juicy and sparkling, made for warm days. It feels like sun on the skin and a cool dip in the sea."
+   ],
+   "how_en": "Spray generously after a shower. Made for a summer vacation and long sunny days.",
+   "tagline_ar": "حمضيات مشمسة كأنها غطسة صيفية.",
+   "overview_ar": [
+    "عطر حمضيات منوّر، مليان عصارة وانتعاش، معمول للأيام الحر. إحساسه زي الشمس على البشرة وغطسة في البحر."
+   ],
+   "how_ar": "رشّ براحتك بعد الدش. معمول لإجازة الصيف والأيام المشمسة."
+  },
+  "PRD-100008": {
+   "tagline_en": "Honeyed tobacco and lavender, warm and romantic.",
+   "overview_en": [
+    "Lemon, bergamot and lavender open bright and aromatic. Jasmine sambac, honey and cinnamon bring a golden sweetness, and vanilla, tobacco leaf and tonka bean settle into a warm, rich base."
+   ],
+   "how_en": "Two sprays on the neck and wrists. For a romantic evening that calls for something warm.",
+   "tagline_ar": "تبغ بالعسل مع اللافندر، دافي ورومانسي.",
+   "overview_ar": [
+    "الليمون والبرجموت واللافندر بيفتحوا منعشين وعطريين. الياسمين سامباك والعسل والقرفة بيدّوا حلاوة دهبي، وبعدها الفانيليا وأوراق التبغ والتونكا بيستقروا في قاعدة دافية وغنية."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. لسهرة رومانسية محتاجة حاجة دافية."
+  },
+  "PRD-100009": {
+   "tagline_en": "Sparkling citrus and pineapple on clean woods.",
+   "overview_en": [
+    "Bergamot, pineapple and grapefruit sparkle at the top. Jasmine, patchouli and cedarwood give it shape, and a clean woody base keeps it smooth and elegant."
+   ],
+   "how_en": "Two sprays on the neck and chest. Bright and polished, made for a formal wedding.",
+   "tagline_ar": "حمضيات وأناناس منعشين على أخشاب نضيفة.",
+   "overview_ar": [
+    "البرجموت والأناناس والجريب فروت بيلمعوا في البداية. الياسمين والباتشولي وخشب الأرز بيدّوه شكل، وقاعدة خشبية نضيفة بتخليه ناعم وأنيق."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. منوّر وشيك، معمول لحفلة فرح رسمية."
+  },
+  "PRD-100010": {
+   "tagline_en": "Smooth oud wrapped in soft, warm woods.",
+   "overview_en": [
+    "An oud woody scent, smooth rather than heavy. Warm woods wrap the oud and keep it rounded and refined, with a quiet depth that suits the evening."
+   ],
+   "how_en": "Two sprays on the neck. For a night out when you want depth without too much noise.",
+   "tagline_ar": "عود ناعم ملفوف في أخشاب دافية.",
+   "overview_ar": [
+    "عطر خشبي بطابع العود، ناعم مش تقيل. الأخشاب الدافية بتلف العود وبتخليه مدوّر وراقي، مع عمق هادي يليق بالسهرة."
+   ],
+   "how_ar": "رشتين على الرقبة. لخروجة بالليل لما تحب عمق من غير دوشة."
+  },
+  "PRD-100011": {
+   "tagline_en": "Supple leather with a soft floral edge.",
+   "overview_en": [
+    "A floral leather scent: the smooth, worn-in warmth of leather softened by a delicate floral thread. Bold without being heavy, it feels close and personal, with a quiet confidence that lasts."
+   ],
+   "how_en": "A couple of sprays on the neck. A scent for Valentine's Day and the moments that matter.",
+   "tagline_ar": "جلد ناعم بلمسة زهور رقيقة.",
+   "overview_ar": [
+    "عطر جلدي زهري: دفا الجلد الناعم مع خيط رقيق من الزهور. جريء من غير ما يكون تقيل، قريب منك وشخصي، وفيه ثقة هادية بتدوم."
+   ],
+   "how_ar": "رشتين على الرقبة. عطر لعيد الحب واللحظات المهمة."
+  },
+  "PRD-100012": {
+   "tagline_en": "Crisp apple and lavender over vanilla woods.",
+   "overview_en": [
+    "Apple, bergamot and cardamom open fresh and crisp. Lavender, violet and geranium add an aromatic heart, and patchouli, vanilla, praline and guaiac wood leave a smooth, warm finish."
+   ],
+   "how_en": "Two sprays on the neck before work. Fresh in the morning, warmer by the afternoon.",
+   "tagline_ar": "تفاح ولافندر منعشين على أخشاب بالفانيليا.",
+   "overview_ar": [
+    "التفاح والبرجموت والهيل بيفتحوا منعشين ومقرمشين. اللافندر والبنفسج والجيرانيوم بيدّوا قلب عطري، والباتشولي والفانيليا والبرالين وخشب الجاياك بيسيبوا نهاية ناعمة ودافية."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. منعش الصبح، وأدفى بعد الضهر."
+  },
+  "PRD-100013": {
+   "tagline_en": "Orange blossom and spice melting into praline.",
+   "overview_en": [
+    "Bergamot, elemi and mandarin open bright and lightly resinous. Orange blossom, cinnamon and cardamom warm the heart, and praline with guaiac wood gives a soft vanilla sweetness."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Warm and smooth, easy to wear at the office.",
+   "tagline_ar": "زهر برتقال وتوابل بتدوب في البرالين.",
+   "overview_ar": [
+    "البرجموت والإيليمي واليوسفي بيفتحوا منوّرين بلمسة راتنج خفيفة. زهر البرتقال والقرفة والهيل بيدفّوا القلب، والبرالين مع خشب الجاياك بيدّوا حلاوة فانيليا ناعمة."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. دافي وناعم، وسهل تلبسه في المكتب."
+  },
+  "PRD-100014": {
+   "tagline_en": "Deep, glowing amber for formal nights.",
+   "overview_en": [
+    "An amber scent, rich and glowing, with a warmth that feels close and enveloping. Sweet and deep, it gives a formal evening a confident, memorable trail."
+   ],
+   "how_en": "One or two sprays on the neck; a little goes far. Made for a formal wedding.",
+   "tagline_ar": "عنبر عميق ومنوّر للسهرات الرسمية.",
+   "overview_ar": [
+    "عطر عنبري، غني ومنوّر، دفاه قريب منك وبيحضنك. حلو وعميق، وبيدي للسهرة الرسمية أثر واثق يفضل في البال."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة، القليل بيكفي. معمول لفرح رسمي."
+  },
+  "PRD-100015": {
+   "tagline_en": "Rich, velvety oud for romantic evenings.",
+   "overview_en": [
+    "A pure oud scent, deep and velvety, with a warmth that unfolds slowly. Intense but smooth, it is made for close moments."
+   ],
+   "how_en": "One spray on each side of the neck. For a romantic evening, close and personal.",
+   "tagline_ar": "عود غني ومخملي للسهرات الرومانسية.",
+   "overview_ar": [
+    "عطر عود صافي، عميق ومخملي، ودفاه بيظهر بالراحة. قوي بس ناعم، ومعمول للحظات القريبة."
+   ],
+   "how_ar": "رشة على كل جنب من الرقبة. لسهرة رومانسية، قريبة وشخصية."
+  },
+  "PRD-100016": {
+   "tagline_en": "Rum, lavender and vanilla over warm cedar.",
+   "overview_en": [
+    "Rum, bergamot and elemi open warm and a little sweet. Lavender softens the heart, and cedarwood with Madagascar vanilla leaves a cosy, earthy woody base."
+   ],
+   "how_en": "Two sprays on the neck and chest. For a romantic evening when you want warmth.",
+   "tagline_ar": "لافندر وفانيليا ولمسة معتّقة على خشب الأرز.",
+   "overview_ar": [
+    "بيفتح بلمسة معتّقة دافية مع البرجموت والإيليمي، فيها حلاوة خفيفة. اللافندر بيهدّي القلب، وخشب الأرز مع فانيليا مدغشقر بيسيبوا قاعدة خشبية ترابية دافية."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. لسهرة رومانسية لما تحب الدفا."
+  },
+  "PRD-100017": {
+   "tagline_en": "Glowing amber and airy jasmine, warm and radiant.",
+   "overview_en": [
+    "An amber scent with a radiant, airy glow. Jasmine grandiflorum brightens the heart, and the amber warmth around it feels smooth, sweet and luminous."
+   ],
+   "how_en": "One or two sprays on the neck; it carries well. For an evening out with friends.",
+   "tagline_ar": "عنبر منوّر مع ياسمين خفيف، دافي ومشع.",
+   "overview_ar": [
+    "عطر عنبري فيه إشعاع خفيف ومنوّر. الياسمين جراندي فلورم بينوّر القلب، والدفا العنبري حواليه ناعم وحلو ومشع."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة، أثره بيوصل. لخروجة بالليل مع الأصحاب."
+  },
+  "PRD-100018": {
+   "tagline_en": "Juicy fruit and Damask rose, wrapped in vanilla.",
+   "overview_en": [
+    "Sparkling bergamot opens onto ripe pear and lychee, fresh and a little playful. Then Damask rose takes centre stage, full and romantic. Vanilla and tonka bean warm the base, giving the rose a soft, sweet glow that lasts into the night."
+   ],
+   "how_en": "Spray on pulse points before you head out. Made for a night out, when you want to be remembered.",
+   "tagline_ar": "فواكه منعشة مع الورد الدمشقي، ولمسة فانيليا.",
+   "overview_ar": [
+    "يفتح بالبرجموت مع الكمثرى والليتشي، منعش وفيه دلع. بعدها الورد الدمشقي بياخد مكانه، غني ورومانسي. وفي القاعدة، الفانيليا وحبوب التونكا بيدّوا الورد دفا وحلاوة يفضلوا معاك طول السهرة."
+   ],
+   "how_ar": "رشّه على نقاط النبض قبل ما تخرج. معمول لخروجة بالليل لما تحب تفضل في البال."
+  },
+  "PRD-100019": {
+   "tagline_en": "White peach and orange blossom on soft musk.",
+   "overview_en": [
+    "Bergamot, white peach and mandarin open soft and luminous. Orange blossom blooms at the heart, and vanilla, vetiver and white musk leave a clean, elegant trail."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Graceful and bright, made for a formal wedding.",
+   "tagline_ar": "خوخ أبيض وزهر برتقال على مسك ناعم.",
+   "overview_ar": [
+    "البرجموت والخوخ الأبيض واليوسفي بيفتحوا ناعمين ومنوّرين. زهر البرتقال بيفتّح في القلب، والفانيليا والفيتيفر والمسك الأبيض بيسيبوا أثر نضيف وأنيق."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. رقيق ومنوّر، معمول لفرح رسمي."
+  },
+  "PRD-100020": {
+   "tagline_en": "Citrus and orange blossom with marshmallow sweetness.",
+   "overview_en": [
+    "Lemon, grapefruit and mandarin open sparkling and fresh. Orange blossom and jasmine bloom in the heart, and marshmallow, praline and white musk finish soft and sweet."
+   ],
+   "how_en": "Two sprays on pulse points before you go out. Playful and sweet for a night out.",
+   "tagline_ar": "حمضيات وزهر برتقال مع حلاوة المارشميلو.",
+   "overview_ar": [
+    "الليمون والجريب فروت واليوسفي بيفتحوا منعشين ولامعين. زهر البرتقال والياسمين بيفتّحوا في القلب، والمارشميلو والبرالين والمسك الأبيض بيختموا بنعومة وحلاوة."
+   ],
+   "how_ar": "رشتين على نقاط النبض قبل ما تخرج. مرح وحلو لخروجة بالليل."
+  },
+  "PRD-100021": {
+   "tagline_en": "A warm, sensual floral for romantic moments.",
+   "overview_en": [
+    "A floral scent with depth: full blooms warmed by a soft, sensual base. Elegant and close, it feels made for being near someone."
+   ],
+   "how_en": "Two sprays on the neck and wrists. For romantic moments and evenings for two.",
+   "tagline_ar": "زهور دافية وجذابة للحظات الرومانسية.",
+   "overview_ar": [
+    "عطر زهري فيه عمق: زهور مفتّحة مع قاعدة ناعمة ودافية. أنيق وقريب، كأنه معمول تكون جنب حد بتحبه."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. للحظات الرومانسية والسهرات لاتنين."
+  },
+  "PRD-100022": {
+   "tagline_en": "Jasmine and rose over earthy patchouli.",
+   "overview_en": [
+    "Jasmine and rose form a bright, graceful heart. Patchouli and vetiver give it an earthy, amber-warm depth that feels polished and modern."
+   ],
+   "how_en": "Two sprays on the neck. Easy and elegant for a casual day out.",
+   "tagline_ar": "ياسمين وورد على باتشولي ترابي.",
+   "overview_ar": [
+    "الياسمين والورد بيعملوا قلب منوّر ورقيق. والباتشولي والفيتيفر بيدّوه عمق ترابي ودفا عنبري، إحساسه شيك وعصري."
+   ],
+   "how_ar": "رشتين على الرقبة. سهل وأنيق لخروجة عادية."
+  },
+  "PRD-100023": {
+   "tagline_en": "Soft fruit and fresh flowers for the working day.",
+   "overview_en": [
+    "A fruity floral scent, light and tender. Juicy fruit meets fresh petals for a clean, cheerful feel that never overwhelms."
+   ],
+   "how_en": "Two or three sprays in the morning. Gentle enough for the office and easy to like.",
+   "tagline_ar": "فواكه ناعمة وزهور منعشة ليوم الشغل.",
+   "overview_ar": [
+    "عطر زهري فاكهي، خفيف ورقيق. فواكه مليانة عصارة مع ورد منعش، إحساسه نضيف ومبهج ومش تقيل أبداً."
+   ],
+   "how_ar": "رشتين أو تلاتة الصبح. رقيق كفاية للمكتب."
+  },
+  "PRD-100024": {
+   "tagline_en": "Sunlit florals with a golden glow.",
+   "overview_en": [
+    "A solar floral scent, warm and radiant. Rich white blooms glow like skin in the sun, smooth and luxurious from the first spray."
+   ],
+   "how_en": "Two sprays on the neck and décolleté. Golden and elegant for a wedding reception.",
+   "tagline_ar": "زهور مشمسة بلمعة دهبي.",
+   "overview_ar": [
+    "عطر زهري مشمس، دافي ومشع. زهور بيضاء غنية بتلمع زي البشرة تحت الشمس، ناعم وفخم من أول رشة."
+   ],
+   "how_ar": "رشتين على الرقبة وفتحة الصدر. دهبي وأنيق لحفلة استقبال الفرح."
+  },
+  "PRD-100025": {
+   "tagline_en": "A soft, mossy chypre for every day.",
+   "overview_en": [
+    "A chypre scent, refined and gently earthy. Soft woods and a mossy, slightly powdery feel make it understated and timeless."
+   ],
+   "how_en": "Two sprays on the neck. A quiet signature for every day.",
+   "tagline_ar": "شيبر ناعم بطابع الطحالب لكل يوم.",
+   "overview_ar": [
+    "عطر شيبر، راقي وترابي بهدوء. أخشاب ناعمة وإحساس طحالب مع لمسة بودرة خفيفة بيخلّوه بسيط ومايتقدمش."
+   ],
+   "how_ar": "رشتين على الرقبة. توقيع هادي لكل يوم."
+  },
+  "PRD-100026": {
+   "tagline_en": "Bright fruit and blooms for a wedding.",
+   "overview_en": [
+    "A fruity floral scent, luminous and joyful. Ripe fruit and fresh petals feel festive and light, with a soft, elegant finish."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Cheerful and polished for a formal wedding.",
+   "tagline_ar": "فواكه منوّرة وزهور لحفلة الفرح.",
+   "overview_ar": [
+    "عطر زهري فاكهي، منوّر ومبهج. فواكه مستوية وورد منعش، إحساسه احتفالي وخفيف، ونهايته ناعمة وأنيقة."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. مبهج وشيك لفرح رسمي."
+  },
+  "PRD-100027": {
+   "tagline_en": "Cognac, cinnamon and tonka for a cosy date.",
+   "overview_en": [
+    "Cognac opens warm and rich, then oak and cinnamon give it a spiced, woody heart. Tonka bean and sandalwood finish smooth, sweet and comforting."
+   ],
+   "how_en": "One or two sprays on the neck. Warm and cosy for a casual date.",
+   "tagline_ar": "قرفة وتونكا ولمسة معتّقة لخروجة دافية.",
+   "overview_ar": [
+    "بيفتح بلمسة معتّقة دافية وغنية، وبعدها خشب البلوط والقرفة بيدّوا قلب خشبي متبّل. وحبوب التونكا وخشب الصندل بيختموا بنعومة وحلاوة مريحة."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. دافي ومريح لخروجة رومانسية بسيطة."
+  },
+  "PRD-100028": {
+   "tagline_en": "Juicy citrus and fruit on soft vanilla musk.",
+   "overview_en": [
+    "Lemon and Calabrian bergamot open sunny and juicy, with a ripe, fruity sweetness. White musk and Madagascar vanilla settle into a soft, creamy finish that feels clean and easy."
+   ],
+   "how_en": "Two or three sprays on the neck and wrists. Easy and bright for a casual day out.",
+   "tagline_ar": "حمضيات وفواكه على مسك ناعم بالفانيليا.",
+   "overview_ar": [
+    "الليمون والبرجموت الكالابري بيفتحوا مشمسين ومليانين عصارة، مع حلاوة فاكهة مستوية. والمسك الأبيض وفانيليا مدغشقر بيستقروا في نهاية ناعمة وكريمية، إحساسها نضيف وسهل."
+   ],
+   "how_ar": "رشتين أو تلاتة على الرقبة والمعصمين. سهل ومنوّر لخروجة عادية."
+  },
+  "PRD-100029": {
+   "tagline_en": "Milky caramel, honey and vanilla, soft as a hug.",
+   "overview_en": [
+    "Caramel opens warm and creamy, then honey and coumarin add a soft, golden sweetness. Vanilla and white musk wrap it all in a comforting, milky softness."
+   ],
+   "how_en": "Two sprays on the neck. Soft and comforting, gentle enough for the office.",
+   "tagline_ar": "كراميل وعسل وفانيليا، ناعم زي الحضن.",
+   "overview_ar": [
+    "الكراميل بيفتح دافي وكريمي، وبعدها العسل والكومارين بيزوّدوا حلاوة دهبي ناعمة. والفانيليا والمسك الأبيض بيلفّوا كل ده في نعومة مريحة زي اللبن."
+   ],
+   "how_ar": "رشتين على الرقبة. ناعم ومريح، ورقيق كفاية للمكتب."
+  },
+  "PRD-100030": {
+   "tagline_en": "Pear and incense with saffron, rose and sandalwood.",
+   "overview_en": [
+    "Pear, frankincense and hazelnut open soft and a little smoky. Saffron, rose, jasmine sambac and osmanthus bloom in a rich floral heart, and sandalwood with vanilla gives a creamy, glowing finish."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Refined and warm, easy to make your everyday scent.",
+   "tagline_ar": "كمثرى وبخور مع زعفران وورد وصندل.",
+   "overview_ar": [
+    "الكمثرى واللبان والبندق بيفتحوا ناعمين بلمسة دخان خفيفة. الزعفران والورد والياسمين سامباك والأوسمانثوس بيفتّحوا في قلب زهري غني، وخشب الصندل مع الفانيليا بيدّوا نهاية كريمية ومنوّرة."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. راقي ودافي، وسهل يبقى عطرك اليومي."
+  },
+  "PRD-100031": {
+   "tagline_en": "Playful fruit and sweet treats for a casual date.",
+   "overview_en": [
+    "A fruity gourmand scent, juicy and dessert-sweet. Ripe fruit meets a soft, sugary warmth that feels playful and inviting."
+   ],
+   "how_en": "Two sprays on pulse points. Fun and sweet for a casual date.",
+   "tagline_ar": "فواكه مرحة وحلاوة لخروجة رومانسية بسيطة.",
+   "overview_ar": [
+    "عطر حلويات بالفاكهة، مليان عصارة وحلاوة زي الحلو. فواكه مستوية مع دفا سكّري ناعم، إحساسه مرح وجذاب."
+   ],
+   "how_ar": "رشتين على نقاط النبض. مرح وحلو لخروجة رومانسية بسيطة."
+  },
+  "PRD-100032": {
+   "tagline_en": "Layers of vanilla with a touch of lavender.",
+   "overview_en": [
+    "Vanilla from top to base, creamy and comforting, given air and lift by a touch of lavender. Sweet but never heavy, it feels warm and familiar."
+   ],
+   "how_en": "Two or three sprays on the neck and wrists. A cosy everyday vanilla.",
+   "tagline_ar": "طبقات من الفانيليا بلمسة لافندر.",
+   "overview_ar": [
+    "فانيليا من أول نوتة لآخر نوتة، كريمية ومريحة، واللافندر بيدّيها خفة وانتعاش. حلوة بس مش تقيلة، وإحساسها دافي ومألوف."
+   ],
+   "how_ar": "رشتين أو تلاتة على الرقبة والمعصمين. فانيليا مريحة لكل يوم."
+  },
+  "PRD-100033": {
+   "tagline_en": "Neroli in a warm amber glow.",
+   "overview_en": [
+    "Neroli brings a fresh, luminous floral heart, wrapped in a soft amber warmth. Modern and easy, it feels clean and quietly sensual."
+   ],
+   "how_en": "Two sprays on the neck. A light, warm signature for every day.",
+   "tagline_ar": "نيرولي في دفا عنبري منوّر.",
+   "overview_ar": [
+    "النيرولي بيدي قلب زهري منعش ومنوّر، ملفوف في دفا عنبري ناعم. عصري وسهل، وإحساسه نضيف وجذاب بهدوء."
+   ],
+   "how_ar": "رشتين على الرقبة. توقيع خفيف ودافي لكل يوم."
+  },
+  "PRD-100034": {
+   "tagline_en": "Jasmine and vanilla with a soft, woody warmth.",
+   "overview_en": [
+    "Jasmine sambac opens bright and floral, then cashmeran adds a soft, musky woodiness. Vanilla rounds it into a warm amber finish that feels close and inviting."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Warm and easy for a casual date.",
+   "tagline_ar": "ياسمين وفانيليا بدفا خشبي ناعم.",
+   "overview_ar": [
+    "الياسمين سامباك بيفتح منوّر وزهري، وبعدها الكشميران بيزوّد لمسة خشب ومسك ناعمة. والفانيليا بتدوّره في نهاية عنبرية دافية، قريبة وجذابة."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. دافي وسهل لخروجة رومانسية بسيطة."
+  },
+  "PRD-100035": {
+   "tagline_en": "Fig, black tea and iris, soft and sensual.",
+   "overview_en": [
+    "Fig, black tea and cardamom open green and gently spiced. Iris and vetiver give a powdery, earthy heart, and tonka bean with sandalwood finish warm and smooth."
+   ],
+   "how_en": "Two sprays on the neck. Quiet and sensual, made for romantic moments.",
+   "tagline_ar": "تين وشاي أسود وسوسن، ناعم وجذاب.",
+   "overview_ar": [
+    "التين والشاي الأسود والهيل بيفتحوا بإحساس أخضر وتوابل خفيفة. السوسن والفيتيفر بيدّوا قلب بودري ترابي، والتونكا وخشب الصندل بيختموا بدفا ونعومة."
+   ],
+   "how_ar": "رشتين على الرقبة. هادي وجذاب، معمول للحظات الرومانسية."
+  },
+  "PRD-100036": {
+   "tagline_en": "Crisp juniper with a clean, aromatic feel.",
+   "overview_en": [
+    "Juniper berry opens crisp and resinous, with a cool, herbal freshness. Clean and aromatic, it feels sharp and composed."
+   ],
+   "how_en": "Two or three sprays before work. Clean and focused for the office.",
+   "tagline_ar": "عرعر منعش بإحساس عطري نضيف.",
+   "overview_ar": [
+    "توت العرعر بيفتح منعش وفيه لمسة راتنج، مع انتعاش أعشاب بارد. نضيف وعطري، وإحساسه حاد ومتزن."
+   ],
+   "how_ar": "رشتين أو تلاتة قبل الشغل. نضيف ومركّز للمكتب."
+  },
+  "PRD-100037": {
+   "tagline_en": "Smoky incense and oud for the night.",
+   "overview_en": [
+    "An incense and oud scent, dark and smoky with a resinous warmth. Deep and mysterious, it leaves a trail that is hard to forget."
+   ],
+   "how_en": "One spray on each side of the neck; it is intense. For a night out.",
+   "tagline_ar": "بخور وعود مدخّن للسهرة.",
+   "overview_ar": [
+    "عطر عود وبخور، غامق ومدخّن بدفا راتنجي. عميق وغامض، وبيسيب أثر صعب يتنسي."
+   ],
+   "how_ar": "رشة على كل جنب من الرقبة، هو قوي. لخروجة بالليل."
+  },
+  "PRD-100038": {
+   "tagline_en": "Spiced apple and rose over oud and vanilla.",
+   "overview_en": [
+    "Apple, cinnamon, lavender and rosewood open bright and spiced. Cedarwood, lily of the valley and Bulgarian rose bring an elegant heart, and musk, sandalwood and vanilla leave a warm, rich base."
+   ],
+   "how_en": "Two sprays on the neck and chest. Rich and romantic for an evening for two.",
+   "tagline_ar": "تفاح بالقرفة وورد على عود وفانيليا.",
+   "overview_ar": [
+    "التفاح والقرفة واللافندر وخشب الورد بيفتحوا منوّرين ومتبّلين. خشب الأرز وزنبق الوادي والورد البلغاري بيدّوا قلب أنيق، والمسك وخشب الصندل والفانيليا بيسيبوا قاعدة دافية وغنية."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. غني ورومانسي لسهرة لاتنين."
+  },
+  "PRD-100039": {
+   "tagline_en": "Velvety rose and oud with a sweet glow.",
+   "overview_en": [
+    "Rose and oud meet in a smooth, velvety blend, sweet and deep. Rich but polished, it feels romantic and close to the skin."
+   ],
+   "how_en": "One or two sprays on the neck. For a casual date that deserves something special.",
+   "tagline_ar": "ورد وعود مخملي بلمعة حلوة.",
+   "overview_ar": [
+    "الورد والعود بيتقابلوا في مزيج ناعم ومخملي، حلو وعميق. غني بس شيك، وإحساسه رومانسي وقريب من البشرة."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. لخروجة رومانسية بسيطة تستاهل حاجة مميزة."
+  },
+  "PRD-100040": {
+   "tagline_en": "Tropical fruit over soft, smooth oud.",
+   "overview_en": [
+    "A fruity oud scent: juicy tropical fruit brightens a smooth, warm oud. Lively at first and rich underneath, it is easy to wear any time."
+   ],
+   "how_en": "Two sprays on the neck. Easy enough for daily errands.",
+   "tagline_ar": "فاكهة استوائية على عود ناعم.",
+   "overview_ar": [
+    "عطر عود فاكهي: فاكهة استوائية مليانة عصارة بتنوّر عود ناعم ودافي. حيوي في الأول وغني من تحت، وسهل تلبسه في أي وقت."
+   ],
+   "how_ar": "رشتين على الرقبة. سهل كفاية للمشاوير اليومية."
+  },
+  "PRD-100041": {
+   "tagline_en": "Saffron, praline and oud over leather.",
+   "overview_en": [
+    "Bergamot opens bright, then saffron, praline, lavender and clary sage form a sweet, aromatic heart. Patchouli, vetiver, leather and oud leave a deep, warm base."
+   ],
+   "how_en": "One or two sprays on the neck and wrists. Rich and comforting for quiet time at home.",
+   "tagline_ar": "زعفران وبرالين وعود على جلد.",
+   "overview_ar": [
+    "البرجموت بيفتح منوّر، وبعدها الزعفران والبرالين واللافندر والمريمية بيعملوا قلب حلو وعطري. والباتشولي والفيتيفر والجلد والعود بيسيبوا قاعدة عميقة ودافية."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة والمعصمين. غني ومريح لوقت هادي في البيت."
+  },
+  "PRD-100042": {
+   "tagline_en": "Saffron, cinnamon and vanilla in a warm amber glow.",
+   "overview_en": [
+    "Saffron opens rich and golden, then cinnamon adds gentle heat. Vanilla and sandalwood melt into a soft, glowing amber base."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Warm and tender for romantic evenings.",
+   "tagline_ar": "زعفران وقرفة وفانيليا في دفا عنبري.",
+   "overview_ar": [
+    "الزعفران بيفتح غني ودهبي، وبعدها القرفة بتزوّد دفا خفيف. والفانيليا وخشب الصندل بيدوبوا في قاعدة عنبرية ناعمة ومنوّرة."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. دافي ورقيق للسهرات الرومانسية."
+  },
+  "PRD-100043": {
+   "tagline_en": "Saffron, rose and oud on sweet tonka.",
+   "overview_en": [
+    "Bergamot and saffron open bright and spiced. Rose and oud form a deep heart, and tonka bean, leather, brown sugar and white musk finish sweet, smooth and warm."
+   ],
+   "how_en": "One or two sprays on the neck. Rich and sweet for a night out.",
+   "tagline_ar": "زعفران وورد وعود على تونكا حلوة.",
+   "overview_ar": [
+    "البرجموت والزعفران بيفتحوا منوّرين ومتبّلين. الورد والعود بيعملوا قلب عميق، والتونكا والجلد والسكر البني والمسك الأبيض بيختموا بحلاوة ونعومة ودفا."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. غني وحلو لخروجة بالليل."
+  },
+  "PRD-100044": {
+   "tagline_en": "Ginger, pineapple and spice over smoky woods.",
+   "overview_en": [
+    "Bergamot, ginger and grapefruit open bright and zesty. Cardamom, cinnamon and pineapple give a juicy, spiced heart, and labdanum, vetiver and patchouli leave a deep, woody trail."
+   ],
+   "how_en": "Two sprays on the neck and chest. Bold and refined for a formal wedding.",
+   "tagline_ar": "زنجبيل وأناناس وتوابل على أخشاب مدخّنة.",
+   "overview_ar": [
+    "البرجموت والزنجبيل والجريب فروت بيفتحوا منوّرين ومنعشين. الهيل والقرفة والأناناس بيدّوا قلب متبّل مليان عصارة، واللابدانوم والفيتيفر والباتشولي بيسيبوا أثر خشبي عميق."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. جريء وراقي لفرح رسمي."
+  },
+  "PRD-100045": {
+   "tagline_en": "Bright jasmine and bergamot on clean musk.",
+   "overview_en": [
+    "Bergamot opens fresh and sparkling, then jasmine grandiflorum brings a light, luminous heart. Sandalwood and white musk leave a clean, soft finish like fresh linen."
+   ],
+   "how_en": "Two or three sprays in the morning. Clean and easy for the office.",
+   "tagline_ar": "ياسمين وبرجموت منوّرين على مسك نضيف.",
+   "overview_ar": [
+    "البرجموت بيفتح منعش ولامع، وبعدها الياسمين جراندي فلورم بيدي قلب خفيف ومنوّر. وخشب الصندل والمسك الأبيض بيسيبوا نهاية نضيفة وناعمة زي الملايات المغسولة."
+   ],
+   "how_ar": "رشتين أو تلاتة الصبح. نضيف وسهل للمكتب."
+  },
+  "PRD-100046": {
+   "tagline_en": "Lime, mint and mimosa, fresh as a clear sky.",
+   "overview_en": [
+    "Lime, mint, neroli and blackcurrant open cool and green. Mimosa and rose add a soft floral heart, and white musk keeps it light and airy."
+   ],
+   "how_en": "Two or three sprays before work. Fresh and calm for the office.",
+   "tagline_ar": "ليم ونعناع وميموزا، منعش زي السما الصافية.",
+   "overview_ar": [
+    "الليم والنعناع والنيرولي والكشمش بيفتحوا بإحساس بارد وأخضر. الميموزا والورد بيزوّدوا قلب زهري ناعم، والمسك الأبيض بيخليه خفيف ومنعش."
+   ],
+   "how_ar": "رشتين أو تلاتة قبل الشغل. منعش وهادي للمكتب."
+  },
+  "PRD-100047": {
+   "tagline_en": "Cool, juicy fruit for easy days out.",
+   "overview_en": [
+    "A fresh fruity scent, cool and juicy, like a cold drink on a warm afternoon. Light and cheerful, it keeps things easy."
+   ],
+   "how_en": "Spray generously on the neck and wrists. Made for a casual day out.",
+   "tagline_ar": "فواكه باردة ومليانة عصارة للخروجات السهلة.",
+   "overview_ar": [
+    "عطر فاكهي منعش، بارد ومليان عصارة، زي مشروب ساقع في عصرية حر. خفيف ومبهج، وبيخلّي اليوم سهل."
+   ],
+   "how_ar": "رشّ براحتك على الرقبة والمعصمين. معمول لخروجة عادية."
+  },
+  "PRD-100048": {
+   "tagline_en": "Citrus and mint over spice, tobacco and vanilla.",
+   "overview_en": [
+    "Grapefruit, lime, mandarin, bitter orange and mint open sharp and fresh. Underneath, ginger, cinnamon, saffron, tobacco, cedarwood and vanilla build a warm, spiced base with real depth."
+   ],
+   "how_en": "Two sprays on the neck before work. Fresh at the start, warmer as the day goes on.",
+   "tagline_ar": "حمضيات ونعناع على توابل وتبغ وفانيليا.",
+   "overview_ar": [
+    "الجريب فروت والليم واليوسفي والنارنج والنعناع بيفتحوا حادين ومنعشين. ومن تحت، الزنجبيل والقرفة والزعفران والتبغ وخشب الأرز والفانيليا بيبنوا قاعدة دافية ومتبّلة فيها عمق حقيقي."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. منعش في الأول، وبيدفى مع اليوم."
+  },
+  "PRD-100049": {
+   "tagline_en": "Fresh herbs and woods, sharp and composed.",
+   "overview_en": [
+    "An aromatic scent with a fresh herbal lift over clean woods. Crisp and composed, it suits a focused working day."
+   ],
+   "how_en": "Two sprays on the neck. A smart, fresh choice for the office.",
+   "tagline_ar": "أعشاب منعشة وأخشاب، حاد ومتزن.",
+   "overview_ar": [
+    "عطر عطري فيه انتعاش أعشاب فوق أخشاب نضيفة. منعش ومتزن، ويناسب يوم شغل مركّز."
+   ],
+   "how_ar": "رشتين على الرقبة. اختيار شيك ومنعش للمكتب."
+  },
+  "PRD-100050": {
+   "tagline_en": "Smooth, refined woods for formal occasions.",
+   "overview_en": [
+    "A woody scent, smooth and refined, with a warm and polished depth. Elegant without trying too hard, it suits a formal evening."
+   ],
+   "how_en": "Two sprays on the neck and chest. Polished and warm for a formal wedding.",
+   "tagline_ar": "أخشاب ناعمة وراقية للمناسبات الرسمية.",
+   "overview_ar": [
+    "عطر خشبي، ناعم وراقي، فيه عمق دافي وشيك. أنيق من غير مجهود، ويناسب سهرة رسمية."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. شيك ودافي لفرح رسمي."
+  },
+  "PRD-100051": {
+   "tagline_en": "Spiced rose and jasmine on golden amber.",
+   "overview_en": [
+    "Bergamot, black pepper and cardamom open bright and spiced. Cumin, patchouli, jasmine sambac and Damask rose give a sensual heart, and tonka, amber, benzoin, vanilla and musk finish rich and warm."
+   ],
+   "how_en": "One or two sprays on the neck and wrists. Rich and romantic for an evening for two.",
+   "tagline_ar": "ورد وياسمين متبّلين على عنبر دهبي.",
+   "overview_ar": [
+    "البرجموت والفلفل الأسود والهيل بيفتحوا منوّرين ومتبّلين. الكمون والباتشولي والياسمين سامباك والورد الدمشقي بيدّوا قلب جذاب، والتونكا والعنبر والجاوي والفانيليا والمسك بيختموا بغنى ودفا."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة والمعصمين. غني ورومانسي لسهرة لاتنين."
+  },
+  "PRD-100052": {
+   "tagline_en": "Tonka and tobacco with rosemary and pine.",
+   "overview_en": [
+    "Rosemary and bergamot open fresh and herbal. Tonka bean, tobacco and jasmine form a warm, sweet heart, and pine with cedarwood leave a smooth woody finish."
+   ],
+   "how_en": "Two sprays on the neck. Warm and inviting for romantic evenings.",
+   "tagline_ar": "تونكا وتبغ مع روزماري وصنوبر.",
+   "overview_ar": [
+    "الروزماري والبرجموت بيفتحوا منعشين بطابع الأعشاب. التونكا والتبغ والياسمين بيعملوا قلب دافي وحلو، والصنوبر وخشب الأرز بيسيبوا نهاية خشبية ناعمة."
+   ],
+   "how_ar": "رشتين على الرقبة. دافي وجذاب للسهرات الرومانسية."
+  },
+  "PRD-100053": {
+   "tagline_en": "Smoky woods with a dark, confident edge.",
+   "overview_en": [
+    "A smoky woody scent, dry and dark, with a confident, slightly rugged character. It feels bold and grounded, made for the night."
+   ],
+   "how_en": "One or two sprays on the neck. For a night out with a bold mood.",
+   "tagline_ar": "أخشاب مدخّنة بلمسة غامقة وواثقة.",
+   "overview_ar": [
+    "عطر خشبي مدخّن، جاف وغامق، وفيه شخصية واثقة وخشنة شوية. إحساسه جريء وثابت، ومعمول للسهرة."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. لخروجة بالليل بمزاج جريء."
+  },
+  "PRD-100054": {
+   "tagline_en": "Mango and ginger over smoky oud.",
+   "overview_en": [
+    "Mango, lemon and ginger open juicy and bright. Jasmine adds a soft floral touch, and oud, cypriol and musk give an unexpected, smoky depth."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Bright and different for a summer vacation.",
+   "tagline_ar": "مانجا وزنجبيل على عود مدخّن.",
+   "overview_ar": [
+    "المانجا والليمون والزنجبيل بيفتحوا منوّرين ومليانين عصارة. الياسمين بيزوّد لمسة زهور ناعمة، والعود والسيبريول والمسك بيدّوا عمق مدخّن مش متوقع."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. منوّر ومختلف لإجازة الصيف."
+  },
+  "PRD-100055": {
+   "tagline_en": "Mango and rhubarb with caramel and almond.",
+   "overview_en": [
+    "Rhubarb and mango open tangy and tropical. Ambroxan and osmanthus add a warm, glowing heart, and caramel, almond and guaiac wood finish sweet and smooth."
+   ],
+   "how_en": "Two sprays on the neck and one on your scarf. A cheerful companion for travel.",
+   "tagline_ar": "مانجا وراوند مع كراميل ولوز.",
+   "overview_ar": [
+    "الراوند والمانجا بيفتحوا بطعم حامض واستوائي. الأمبروكسان والأوسمانثوس بيدّوا قلب دافي ومنوّر، والكراميل واللوز وخشب الجاياك بيختموا بحلاوة ونعومة."
+   ],
+   "how_ar": "رشتين على الرقبة ورشة على الكوفية. رفيق مبهج للسفر."
+  },
+  "PRD-100056": {
+   "tagline_en": "Citrus and sage over vanilla and warm woods.",
+   "overview_en": [
+    "Bergamot, lemon and grapefruit open bright, then ginger, clary sage and cypress add an aromatic heart. A deep base of patchouli, vetiver, cedarwood, sandalwood, vanilla, benzoin and cinnamon finishes warm and rich."
+   ],
+   "how_en": "Two sprays on the neck and chest. Warm and seductive for romantic evenings.",
+   "tagline_ar": "حمضيات ومريمية على فانيليا وأخشاب دافية.",
+   "overview_ar": [
+    "البرجموت والليمون والجريب فروت بيفتحوا منوّرين، وبعدها الزنجبيل والمريمية والسرو بيزوّدوا قلب عطري. وقاعدة عميقة من الباتشولي والفيتيفر وخشب الأرز والصندل والفانيليا والجاوي والقرفة بتختم بدفا وغنى."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. دافي وجذاب للسهرات الرومانسية."
+  },
+  "PRD-100057": {
+   "tagline_en": "Cool sea air and pepper over rose and sandalwood.",
+   "overview_en": [
+    "Water notes, ozone and pink and black pepper open cool, airy and lightly spiced. Ylang-ylang and Bulgarian rose bring a soft floral heart, and sandalwood, cedarwood and vanilla finish smooth and warm."
+   ],
+   "how_en": "Two sprays on the neck and chest. Fresh but deep, made for a night out.",
+   "tagline_ar": "هوا بحر وفلفل على ورد وخشب صندل.",
+   "overview_ar": [
+    "نوتات الميّه والأوزون والفلفل الوردي والأسود بيفتحوا باردين وخفاف بتوابل خفيفة. الإيلانج إيلانج والورد البلغاري بيدّوا قلب زهري ناعم، وخشب الصندل والأرز والفانيليا بيختموا بنعومة ودفا."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. منعش بس عميق، معمول لخروجة بالليل."
+  },
+  "PRD-100059": {
+   "tagline_en": "Pink pepper and incense over soft cedar.",
+   "overview_en": [
+    "Pink pepper, bergamot and cardamom open bright and gently spiced. Frankincense and myrrh add a calm, resinous heart, and patchouli, cedarwood and vanilla finish fresh and woody."
+   ],
+   "how_en": "Two sprays on the neck. Clear and calm for study days.",
+   "tagline_ar": "فلفل وردي وبخور على خشب أرز ناعم.",
+   "overview_ar": [
+    "الفلفل الوردي والبرجموت والهيل بيفتحوا منوّرين بتوابل خفيفة. اللبان والمر بيزوّدوا قلب راتنجي هادي، والباتشولي وخشب الأرز والفانيليا بيختموا بإحساس خشبي منعش."
+   ],
+   "how_ar": "رشتين على الرقبة. واضح وهادي لأيام المذاكرة."
+  },
+  "PRD-100060": {
+   "tagline_en": "Creamy woods and soft leather, quietly elegant.",
+   "overview_en": [
+    "A woody leather scent: creamy woods meet a soft, worn-in leather. Dry, smooth and quietly elegant, it has a style all its own."
+   ],
+   "how_en": "Two sprays on the neck and chest. Understated and refined for a formal wedding.",
+   "tagline_ar": "أخشاب كريمية وجلد ناعم، أنيق بهدوء.",
+   "overview_ar": [
+    "عطر جلدي خشبي: أخشاب كريمية مع جلد ناعم ومستعمل. جاف وناعم وأنيق بهدوء، وله أسلوبه الخاص."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. بسيط وراقي لفرح رسمي."
+  },
+  "PRD-100063": {
+   "tagline_en": "Double vanilla and caramel over dark oud.",
+   "overview_en": [
+    "Madagascar and Tahitian vanilla with tonka bean open rich and creamy. Caramel and patchouli deepen the heart, and oud adds a dark, warm finish."
+   ],
+   "how_en": "One or two sprays on the neck. Sweet and deep for a night out.",
+   "tagline_ar": "فانيليا مضاعفة وكراميل على عود غامق.",
+   "overview_ar": [
+    "فانيليا مدغشقر والفانيليا التاهيتي مع التونكا بيفتحوا غنيين وكريميين. الكراميل والباتشولي بيعمّقوا القلب، والعود بيزوّد نهاية غامقة ودافية."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. حلو وعميق لخروجة بالليل."
+  },
+  "PRD-100064": {
+   "tagline_en": "Pineapple and neroli over oud and vetiver.",
+   "overview_en": [
+    "Pineapple opens juicy and bright. Patchouli, neroli and jasmine give a fresh floral heart, and oud with vetiver leave a smooth, earthy depth."
+   ],
+   "how_en": "Two sprays on the neck. Fresh and easy for every day.",
+   "tagline_ar": "أناناس ونيرولي على عود وفيتيفر.",
+   "overview_ar": [
+    "الأناناس بيفتح منوّر ومليان عصارة. الباتشولي والنيرولي والياسمين بيدّوا قلب زهري منعش، والعود مع الفيتيفر بيسيبوا عمق ترابي ناعم."
+   ],
+   "how_ar": "رشتين على الرقبة. منعش وسهل لكل يوم."
+  },
+  "PRD-100065": {
+   "tagline_en": "Saffron, rose and caramel with a zesty spark.",
+   "overview_en": [
+    "Lime, ginger and saffron open zesty and warm. Magnolia, rose and caramel form a sweet, floral heart, and patchouli leaves a smooth, sensual finish."
+   ],
+   "how_en": "Two sprays on pulse points. Sweet and bold for a night out.",
+   "tagline_ar": "زعفران وورد وكراميل بلمسة منعشة.",
+   "overview_ar": [
+    "الليم والزنجبيل والزعفران بيفتحوا منعشين ودافيين. الماغنوليا والورد والكراميل بيعملوا قلب زهري حلو، والباتشولي بيسيب نهاية ناعمة وجذابة."
+   ],
+   "how_ar": "رشتين على نقاط النبض. حلو وجريء لخروجة بالليل."
+  },
+  "PRD-100066": {
+   "tagline_en": "Apple and vanilla with a clean amber warmth.",
+   "overview_en": [
+    "Bergamot opens fresh, then ambroxan, apple and vanilla give a smooth, slightly sweet heart. Tonka bean leaves a warm, clean finish."
+   ],
+   "how_en": "Two sprays on the neck before work. Clean and warm for the working day.",
+   "tagline_ar": "تفاح وفانيليا بدفا عنبري نضيف.",
+   "overview_ar": [
+    "البرجموت بيفتح منعش، وبعدها الأمبروكسان والتفاح والفانيليا بيدّوا قلب ناعم فيه حلاوة خفيفة. والتونكا بتسيب نهاية دافية ونضيفة."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. نضيف ودافي ليوم الشغل."
+  },
+  "PRD-100067": {
+   "tagline_en": "Bright, zesty citrus with an easy charm.",
+   "overview_en": [
+    "A citrus scent, zesty and sunny, with a clean, uplifting energy. Light and cheerful, it makes every day feel a little brighter."
+   ],
+   "how_en": "Spray generously on the neck and wrists. An easy everyday freshness.",
+   "tagline_ar": "حمضيات منعشة بجاذبية سهلة.",
+   "overview_ar": [
+    "عطر حمضيات، منعش ومشمس، فيه طاقة نضيفة بترفع المود. خفيف ومبهج، وبيخلّي أي يوم أنوَر شوية."
+   ],
+   "how_ar": "رشّ براحتك على الرقبة والمعصمين. انتعاش سهل لكل يوم."
+  },
+  "PRD-100068": {
+   "tagline_en": "Soft, sensual leather for romantic moments.",
+   "overview_en": [
+    "A leather scent, smooth and sensual, with a warm, skin-like softness. Intimate and confident, it feels made for being close."
+   ],
+   "how_en": "Two sprays on the neck. For romantic moments and evenings for two.",
+   "tagline_ar": "جلد ناعم وجذاب للحظات الرومانسية.",
+   "overview_ar": [
+    "عطر جلدي، ناعم وجذاب، فيه نعومة دافية زي البشرة. قريب وواثق، كأنه معمول للحظات القريبة."
+   ],
+   "how_ar": "رشتين على الرقبة. للحظات الرومانسية والسهرات لاتنين."
+  },
+  "PRD-100069": {
+   "tagline_en": "Rose and oud with jasmine and patchouli.",
+   "overview_en": [
+    "A rose and oud scent with a jasmine and patchouli heart. Velvety, warm and deep, it feels romantic and rich."
+   ],
+   "how_en": "One or two sprays on the neck. Made for romantic evenings.",
+   "tagline_ar": "ورد وعود مع ياسمين وباتشولي.",
+   "overview_ar": [
+    "عطر ورد وعود، قلبه ياسمين وباتشولي. مخملي ودافي وعميق، وإحساسه رومانسي وغني."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. معمول للسهرات الرومانسية."
+  },
+  "PRD-100070": {
+   "tagline_en": "Mate tea and pink pepper, soft and warm.",
+   "overview_en": [
+    "Bergamot, pink pepper and nutmeg open bright and lightly spiced. Mate tea brings a smooth, green warmth that feels calm and intimate."
+   ],
+   "how_en": "Two sprays on the neck. Gentle and warm for romantic moments.",
+   "tagline_ar": "شاي ماتيه وفلفل وردي، ناعم ودافي.",
+   "overview_ar": [
+    "البرجموت والفلفل الوردي وجوزة الطيب بيفتحوا منوّرين بتوابل خفيفة. وشاي الماتيه بيدّي دفا أخضر ناعم، إحساسه هادي وقريب."
+   ],
+   "how_ar": "رشتين على الرقبة. رقيق ودافي للحظات الرومانسية."
+  },
+  "PRD-100071": {
+   "tagline_en": "Fresh and spicy, with a bright, modern lift.",
+   "overview_en": [
+    "A fresh spicy scent: cool and sparkling up front, with a warm spice that gives it backbone. Modern and clean, it is a smart choice for work."
+   ],
+   "how_en": "Two sprays on the neck before work. Fresh and sharp for the office.",
+   "tagline_ar": "منعش ومتبّل، بلمسة عصرية منوّرة.",
+   "overview_ar": [
+    "عطر منعش ومتبّل: بارد ولامع في الأول، مع توابل دافية بتديله ثبات. عصري ونضيف، واختيار شيك للشغل."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. منعش وحاد للمكتب."
+  },
+  "PRD-100072": {
+   "tagline_en": "Salty sea air and open-water freshness.",
+   "overview_en": [
+    "A marine scent, salty and airy, like wind over open water. Fresh and clean, it carries the feeling of a long day by the sea."
+   ],
+   "how_en": "Two or three sprays on the neck and chest. A fresh companion for travel.",
+   "tagline_ar": "هوا البحر المالح وانتعاش الميّه المفتوحة.",
+   "overview_ar": [
+    "عطر بحري، مالح وخفيف، زي الهوا فوق البحر المفتوح. منعش ونضيف، وبيحمل إحساس يوم طويل جنب البحر."
+   ],
+   "how_ar": "رشتين أو تلاتة على الرقبة والصدر. رفيق منعش للسفر."
+  },
+  "PRD-100073": {
+   "tagline_en": "Smouldering incense and oud for the night.",
+   "overview_en": [
+    "An incense and oud scent, warm and smouldering, with a glowing, resinous depth. Dark and magnetic, it belongs to the night."
+   ],
+   "how_en": "One spray on each side of the neck; it is intense. For a night out.",
+   "tagline_ar": "بخور وعود بيولّعوا الدفا في السهرة.",
+   "overview_ar": [
+    "عطر بخور وعود، دافي وكأنه جمر، فيه عمق راتنجي منوّر. غامق وجذاب، ومكانه السهرة."
+   ],
+   "how_ar": "رشة على كل جنب من الرقبة، هو قوي. لخروجة بالليل."
+  },
+  "PRD-100074": {
+   "tagline_en": "Caramel and tobacco over oud and vanilla.",
+   "overview_en": [
+    "Bergamot and lemon open bright with a warm, aged-spirit note. Caramel, tobacco and cypriol give a rich, smoky heart, and sandalwood, vanilla and oud finish deep and sweet."
+   ],
+   "how_en": "One or two sprays on the neck. Rich and warm for a night out.",
+   "tagline_ar": "كراميل وتبغ على عود وفانيليا.",
+   "overview_ar": [
+    "البرجموت والليمون بيفتحوا منوّرين مع لمسة معتّقة دافية. الكراميل والتبغ والسيبريول بيدّوا قلب غني مدخّن، وخشب الصندل والفانيليا والعود بيختموا بعمق وحلاوة."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. غني ودافي لخروجة بالليل."
+  },
+  "PRD-100075": {
+   "tagline_en": "Incense and rose over saffron and suede.",
+   "overview_en": [
+    "Bergamot, pink pepper and frankincense open bright and resinous. Rose and sandalwood bring a smooth heart, and saffron, suede and vanilla finish soft and luxurious."
+   ],
+   "how_en": "Two sprays on the neck and chest. Refined and memorable for a formal wedding.",
+   "tagline_ar": "بخور وورد على زعفران وشمواه.",
+   "overview_ar": [
+    "البرجموت والفلفل الوردي واللبان بيفتحوا منوّرين بلمسة راتنج. الورد وخشب الصندل بيدّوا قلب ناعم، والزعفران والشمواه والفانيليا بيختموا بنعومة وفخامة."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. راقي ويفضل في البال لفرح رسمي."
+  },
+  "PRD-100076": {
+   "tagline_en": "Pear, ginger and orange blossom, fresh and bright.",
+   "overview_en": [
+    "Pear, bergamot, ginger and mandarin open fresh, juicy and lightly spiced. Orange blossom adds a clean, luminous floral heart."
+   ],
+   "how_en": "Two sprays on the neck and chest. Fresh and elegant for a formal wedding.",
+   "tagline_ar": "كمثرى وزنجبيل وزهر برتقال، منعش ومنوّر.",
+   "overview_ar": [
+    "الكمثرى والبرجموت والزنجبيل واليوسفي بيفتحوا منعشين ومليانين عصارة بتوابل خفيفة. وزهر البرتقال بيزوّد قلب زهري نضيف ومنوّر."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. منعش وأنيق لفرح رسمي."
+  },
+  "PRD-100077": {
+   "tagline_en": "Lush fruit and exotic blooms for a celebration.",
+   "overview_en": [
+    "A fruity floral scent, lush and colourful, with exotic petals and ripe fruit. Joyful and elegant, it suits a big celebration."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Festive and bright for a formal wedding.",
+   "tagline_ar": "فواكه غنية وزهور مميزة للاحتفال.",
+   "overview_ar": [
+    "عطر زهري فاكهي، غني ومليان ألوان، فيه زهور مميزة وفاكهة مستوية. مبهج وأنيق، ويناسب احتفال كبير."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. احتفالي ومنوّر لفرح رسمي."
+  },
+  "PRD-100078": {
+   "tagline_en": "Bitter orange, tobacco and tonka in warm amber.",
+   "overview_en": [
+    "Bitter orange opens bright and slightly tart. Tobacco adds a smooth, honeyed heart, and tonka bean finishes in a soft amber warmth."
+   ],
+   "how_en": "Two sprays on the neck. Warm and smooth for a night out.",
+   "tagline_ar": "نارنج وتبغ وتونكا في دفا عنبري.",
+   "overview_ar": [
+    "النارنج بيفتح منوّر وفيه حموضة خفيفة. التبغ بيدي قلب ناعم زي العسل، والتونكا بتختم في دفا عنبري ناعم."
+   ],
+   "how_ar": "رشتين على الرقبة. دافي وناعم لخروجة بالليل."
+  },
+  "PRD-100079": {
+   "tagline_en": "Blackcurrant and violet on soft musky woods.",
+   "overview_en": [
+    "Bergamot, blackcurrant and lemon open bright and fruity. Praline and violet add a soft, sweet heart, and cedarwood with vetiver keep it clean and musky."
+   ],
+   "how_en": "Two sprays on the neck before work. Soft and polished for the office.",
+   "tagline_ar": "كشمش وبنفسج على أخشاب ناعمة بالمسك.",
+   "overview_ar": [
+    "البرجموت والكشمش والليمون بيفتحوا منوّرين وفاكهيين. البرالين والبنفسج بيزوّدوا قلب ناعم وحلو، وخشب الأرز مع الفيتيفر بيخلّوه نضيف ومسكي."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. ناعم وشيك للمكتب."
+  },
+  "PRD-100080": {
+   "tagline_en": "Marshmallow, strawberry and coconut, sweet and fun.",
+   "overview_en": [
+    "Apple, freesia and lemon open bright and fresh. Marshmallow, strawberry, coconut and orange blossom bring a playful, sugary heart, and vanilla with musk finish soft."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Light and fun, easy for the office.",
+   "tagline_ar": "مارشميلو وفراولة وجوز هند، حلو ومرح.",
+   "overview_ar": [
+    "التفاح والفريزيا والليمون بيفتحوا منوّرين ومنعشين. المارشميلو والفراولة وجوز الهند وزهر البرتقال بيدّوا قلب مرح وسكّري، والفانيليا مع المسك بيختموا بنعومة."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. خفيف ومرح، وسهل للمكتب."
+  },
+  "PRD-100081": {
+   "tagline_en": "Clean white flowers with a soft glow.",
+   "overview_en": [
+    "A white floral scent, clean and luminous, with soft petals and a gentle warmth. Graceful and easy, it feels fresh from morning to evening."
+   ],
+   "how_en": "Two or three sprays before work. Clean and graceful for the office.",
+   "tagline_ar": "زهور بيضاء نضيفة بلمعة ناعمة.",
+   "overview_ar": [
+    "عطر زهور بيضاء، نضيف ومنوّر، فيه بتلات ناعمة ودفا خفيف. رقيق وسهل، وإحساسه منعش من الصبح لبالليل."
+   ],
+   "how_ar": "رشتين أو تلاتة قبل الشغل. نضيف ورقيق للمكتب."
+  },
+  "PRD-100082": {
+   "tagline_en": "Mango, coconut water and ylang-ylang.",
+   "overview_en": [
+    "Mango opens juicy and tropical. Coconut water, ylang-ylang and tuberose create a creamy floral heart, and vanilla with white musk finish soft and clean."
+   ],
+   "how_en": "Two sprays on the neck. Sunny and soft, easy for the office.",
+   "tagline_ar": "مانجا ومية جوز الهند وإيلانج إيلانج.",
+   "overview_ar": [
+    "المانجا بتفتح مليانة عصارة وإحساس استوائي. مية جوز الهند والإيلانج إيلانج والمسك الرومي بيعملوا قلب زهري كريمي، والفانيليا مع المسك الأبيض بيختموا بنعومة ونضافة."
+   ],
+   "how_ar": "رشتين على الرقبة. مشمس وناعم، وسهل للمكتب."
+  },
+  "PRD-100083": {
+   "tagline_en": "Mandarin and gardenia on creamy coconut.",
+   "overview_en": [
+    "Mandarin opens sunny and sweet. Gardenia brings a rich, golden floral heart, and coconut gives a soft, creamy finish."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Warm and sunny for every day.",
+   "tagline_ar": "يوسفي وجاردينيا على جوز هند كريمي.",
+   "overview_ar": [
+    "اليوسفي بيفتح مشمس وحلو. الجاردينيا بتدي قلب زهري غني ودهبي، وجوز الهند بيدي نهاية ناعمة وكريمية."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. دافي ومشمس لكل يوم."
+  },
+  "PRD-100085": {
+   "tagline_en": "Bergamot and geranium on warm balsams and woods.",
+   "overview_en": [
+    "Calabrian bergamot and musk open clean and bright. Geranium adds a fresh green heart, and Peru balsam, benzoin and guaiac wood finish in a warm, ambery glow."
+   ],
+   "how_en": "Two sprays on the neck. Smooth and warm for every day.",
+   "tagline_ar": "برجموت وجيرانيوم على بلسم وأخشاب دافية.",
+   "overview_ar": [
+    "البرجموت الكالابري والمسك بيفتحوا نضاف ومنوّرين. الجيرانيوم بيزوّد قلب أخضر منعش، وبلسم بيرو والجاوي وخشب الجاياك بيختموا بدفا عنبري منوّر."
+   ],
+   "how_ar": "رشتين على الرقبة. ناعم ودافي لكل يوم."
+  },
+  "PRD-100086": {
+   "tagline_en": "Cool marine freshness over patchouli and leather.",
+   "overview_en": [
+    "Bergamot and green mandarin open crisp and bright. Violet and calone add a cool, watery heart, and patchouli with leather give a deeper, polished base."
+   ],
+   "how_en": "Two or three sprays before work. Fresh and confident for the office.",
+   "tagline_ar": "انتعاش بحري بارد على باتشولي وجلد.",
+   "overview_ar": [
+    "البرجموت واليوسفي الأخضر بيفتحوا منعشين ومنوّرين. البنفسج والكالون بيزوّدوا قلب مائي بارد، والباتشولي مع الجلد بيدّوا قاعدة أعمق وشيك."
+   ],
+   "how_ar": "رشتين أو تلاتة قبل الشغل. منعش وواثق للمكتب."
+  },
+  "PRD-100087": {
+   "tagline_en": "Saffron, carnation and strawberry on vanilla.",
+   "overview_en": [
+    "Saffron and lily of the valley open bright and delicate. Carnation adds a gently spiced floral heart, and vanilla, white musk, strawberry and tonka finish sweet and warm."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Sweet and romantic for an evening for two.",
+   "tagline_ar": "زعفران وقرنفل وفراولة على فانيليا.",
+   "overview_ar": [
+    "الزعفران وزنبق الوادي بيفتحوا منوّرين ورقيقين. القرنفل بيزوّد قلب زهري بتوابل خفيفة، والفانيليا والمسك الأبيض والفراولة والتونكا بيختموا بحلاوة ودفا."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. حلو ورومانسي لسهرة لاتنين."
+  },
+  "PRD-100089": {
+   "tagline_en": "Blackcurrant and iris over a fresh sea breeze.",
+   "overview_en": [
+    "Bergamot, blackcurrant and violet leaf open crisp and green. Orris root brings a soft, powdery heart, and cedarwood, musk and sandalwood finish clean, like a sea breeze on warm skin."
+   ],
+   "how_en": "Two sprays on the neck and chest. Fresh and easy for a casual day out.",
+   "tagline_ar": "كشمش وسوسن على نسمة بحر منعشة.",
+   "overview_ar": [
+    "البرجموت والكشمش وورق البنفسج بيفتحوا منعشين بإحساس أخضر. جذر السوسن بيدي قلب بودري ناعم، وخشب الأرز والمسك والصندل بيختموا بنضافة زي نسمة بحر على بشرة دافية."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. منعش وسهل لخروجة عادية."
+  },
+  "PRD-100090": {
+   "tagline_en": "Fig and tuberose over creamy sandalwood.",
+   "overview_en": [
+    "Fig opens green and milky. Tuberose brings a rich, heady floral heart, and sandalwood gives a creamy, sensual finish."
+   ],
+   "how_en": "One or two sprays on the neck. Bold and seductive for a night out.",
+   "tagline_ar": "تين ومسك رومي على صندل كريمي.",
+   "overview_ar": [
+    "التين بيفتح أخضر وفيه إحساس لبني. المسك الرومي بيدي قلب زهري غني وفوّاح، وخشب الصندل بيدي نهاية كريمية وجذابة."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. جريء وجذاب لخروجة بالليل."
+  },
+  "PRD-100092": {
+   "tagline_en": "Bright neroli in a soft, modern floral.",
+   "overview_en": [
+    "Neroli opens fresh and luminous, the heart of a soft, modern floral. Clean and quietly warm, it feels effortless at work."
+   ],
+   "how_en": "Two sprays on the neck before work. Polished and light for the office.",
+   "tagline_ar": "نيرولي منوّر في زهور عصرية ناعمة.",
+   "overview_ar": [
+    "النيرولي بيفتح منعش ومنوّر، وهو قلب عطر زهري عصري وناعم. نضيف ودافي بهدوء، وإحساسه سهل في الشغل."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. شيك وخفيف للمكتب."
+  },
+  "PRD-100093": {
+   "tagline_en": "Pear, saffron and rose over sandalwood and incense.",
+   "overview_en": [
+    "Pear, frankincense, hazelnut and pink pepper open soft and lightly smoky. Saffron, rose, osmanthus and jasmine sambac form a rich floral heart, and sandalwood, vanilla and cypriol leave a deep, creamy trail."
+   ],
+   "how_en": "Two sprays on the neck and chest. Rich and elegant for a formal wedding.",
+   "tagline_ar": "كمثرى وزعفران وورد على صندل وبخور.",
+   "overview_ar": [
+    "الكمثرى واللبان والبندق والفلفل الوردي بيفتحوا ناعمين بلمسة دخان خفيفة. الزعفران والورد والأوسمانثوس والياسمين سامباك بيعملوا قلب زهري غني، وخشب الصندل والفانيليا والسيبريول بيسيبوا أثر عميق وكريمي."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. غني وأنيق لفرح رسمي."
+  },
+  "PRD-100094": {
+   "tagline_en": "Grapefruit and fresh woods, sporty and clean.",
+   "overview_en": [
+    "Grapefruit opens sharp and sparkling. Guaiac wood and patchouli give a fresh woody base that feels sporty, clean and energetic."
+   ],
+   "how_en": "Two or three sprays before you head out. Easy and fresh for daily errands.",
+   "tagline_ar": "جريب فروت وأخشاب منعشة، رياضي ونضيف.",
+   "overview_ar": [
+    "الجريب فروت بيفتح حاد ولامع. وخشب الجاياك والباتشولي بيدّوا قاعدة خشبية منعشة، إحساسها رياضي ونضيف ومليان طاقة."
+   ],
+   "how_ar": "رشتين أو تلاتة قبل ما تنزل. سهل ومنعش للمشاوير اليومية."
+  },
+  "PRD-100095": {
+   "tagline_en": "Smoky resins with a sweet tonka warmth.",
+   "overview_en": [
+    "Tonka bean opens warm and sweet over a smoky, resinous depth. Dark and smooth, it gives the evening a rich, magnetic trail."
+   ],
+   "how_en": "One or two sprays on the neck; it is intense. For a night out.",
+   "tagline_ar": "راتنج مدخّن مع دفا التونكا الحلو.",
+   "overview_ar": [
+    "التونكا بتفتح دافية وحلوة فوق عمق راتنجي مدخّن. غامق وناعم، وبيدي السهرة أثر غني وجذاب."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة، هو قوي. لخروجة بالليل."
+  },
+  "PRD-100096": {
+   "tagline_en": "Cardamom, lavender and iris over soft vanilla.",
+   "overview_en": [
+    "Cardamom opens fresh and gently spiced. Lavender and iris add a smooth, powdery heart, and vanilla leaves a warm, comforting finish."
+   ],
+   "how_en": "Two sprays on the neck. Warm and smooth for a casual date.",
+   "tagline_ar": "هيل ولافندر وسوسن على فانيليا ناعمة.",
+   "overview_ar": [
+    "الهيل بيفتح منعش بتوابل خفيفة. اللافندر والسوسن بيزوّدوا قلب ناعم وبودري، والفانيليا بتسيب نهاية دافية ومريحة."
+   ],
+   "how_ar": "رشتين على الرقبة. دافي وناعم لخروجة رومانسية بسيطة."
+  },
+  "PRD-100097": {
+   "tagline_en": "Cool mint over warm amber and resins.",
+   "overview_en": [
+    "Mint opens cool and bright, then a warm amber and resinous base takes over. Fresh on top and sweet underneath, it feels smooth and confident."
+   ],
+   "how_en": "Two sprays on the neck before work. Fresh but warm for the office.",
+   "tagline_ar": "نعناع بارد على عنبر وراتنج دافي.",
+   "overview_ar": [
+    "النعناع بيفتح بارد ومنوّر، وبعدها قاعدة عنبرية وراتنجية دافية بتاخد مكانه. منعش من فوق وحلو من تحت، وإحساسه ناعم وواثق."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. منعش بس دافي للمكتب."
+  },
+  "PRD-100098": {
+   "tagline_en": "Fresh herbs and clean woods for every errand.",
+   "overview_en": [
+    "An aromatic scent with fresh herbs and a clean woody base. Crisp and modern, it keeps you feeling sharp on the move."
+   ],
+   "how_en": "Two or three sprays before you head out. Easy and fresh for daily errands.",
+   "tagline_ar": "أعشاب منعشة وأخشاب نضيفة لكل مشوار.",
+   "overview_ar": [
+    "عطر عطري فيه أعشاب منعشة وقاعدة خشبية نضيفة. منعش وعصري، وبيخليك فايق وانت بتتحرك."
+   ],
+   "how_ar": "رشتين أو تلاتة قبل ما تنزل. سهل ومنعش للمشاوير اليومية."
+  },
+  "PRD-100099": {
+   "tagline_en": "Deep, polished woods with a quiet intensity.",
+   "overview_en": [
+    "A woody scent with depth and polish: smooth, warm woods with a dark, quiet intensity. Confident and refined, it holds its own in any meeting."
+   ],
+   "how_en": "Two sprays on the neck. Composed and strong for the office.",
+   "tagline_ar": "أخشاب عميقة وشيك بقوة هادية.",
+   "overview_ar": [
+    "عطر خشبي فيه عمق وشياكة: أخشاب ناعمة ودافية بقوة غامقة وهادية. واثق وراقي، ويثبت نفسه في أي اجتماع."
+   ],
+   "how_ar": "رشتين على الرقبة. متزن وقوي للمكتب."
+  },
+  "PRD-100100": {
+   "tagline_en": "Strawberries and buttery cake, sweet and playful.",
+   "overview_en": [
+    "A fruity gourmand mist: ripe strawberries over a soft, buttery cake sweetness. Light and playful, it feels like a little treat."
+   ],
+   "how_en": "Mist all over after a shower. A sweet everyday pick-me-up.",
+   "tagline_ar": "فراولة وكيك بالزبدة، حلو ومرح.",
+   "overview_ar": [
+    "بودي ميست حلويات بالفاكهة: فراولة مستوية فوق حلاوة كيك بالزبدة. خفيف ومرح، كأنه حاجة حلوة صغيرة لنفسك."
+   ],
+   "how_ar": "رشّه على الجسم كله بعد الدش. حلاوة بسيطة تفرّحك كل يوم."
+  },
+  "PRD-100101": {
+   "tagline_en": "Sage and narcissus over creamy woods.",
+   "overview_en": [
+    "Sage and cardamom open fresh and aromatic. Narcissus and vetiver give an unusual, earthy floral heart, and cedarwood, sandalwood and vanilla finish smooth and warm."
+   ],
+   "how_en": "Two sprays on the neck. Easy elegance for a casual day out.",
+   "tagline_ar": "مريمية ونرجس على أخشاب كريمية.",
+   "overview_ar": [
+    "المريمية والهيل بيفتحوا منعشين وعطريين. النرجس والفيتيفر بيدّوا قلب زهري ترابي مختلف، وخشب الأرز والصندل والفانيليا بيختموا بنعومة ودفا."
+   ],
+   "how_ar": "رشتين على الرقبة. أناقة سهلة لخروجة عادية."
+  },
+  "PRD-100102": {
+   "tagline_en": "Iris and cacao over warm patchouli woods.",
+   "overview_en": [
+    "Black pepper and geranium open bright and spiced. Orris root, iris and cacao add a powdery, chocolatey heart, and patchouli with sandalwood finish deep and warm."
+   ],
+   "how_en": "Two sprays on the neck and chest. Refined and warm for romantic evenings.",
+   "tagline_ar": "سوسن وكاكاو على أخشاب باتشولي دافية.",
+   "overview_ar": [
+    "الفلفل الأسود والجيرانيوم بيفتحوا منوّرين ومتبّلين. جذر السوسن والسوسن والكاكاو بيزوّدوا قلب بودري بطعم الشيكولاتة، والباتشولي مع خشب الصندل بيختموا بعمق ودفا."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. راقي ودافي للسهرات الرومانسية."
+  },
+  "PRD-100103": {
+   "tagline_en": "Cardamom, pine and eucalyptus, green and fresh.",
+   "overview_en": [
+    "Cardamom opens fresh and lightly spiced. Eucalyptus and pine bring a cool, green heart, and fir balsam with cedarwood leave a clean woody finish."
+   ],
+   "how_en": "Two or three sprays before you head out. Fresh and easy for daily errands.",
+   "tagline_ar": "هيل وصنوبر وكافور، أخضر ومنعش.",
+   "overview_ar": [
+    "الهيل بيفتح منعش بتوابل خفيفة. الكافور والصنوبر بيدّوا قلب أخضر بارد، وبلسم التنوب مع خشب الأرز بيسيبوا نهاية خشبية نضيفة."
+   ],
+   "how_ar": "رشتين أو تلاتة قبل ما تنزل. منعش وسهل للمشاوير اليومية."
+  },
+  "PRD-100104": {
+   "tagline_en": "Fresh rose with mandarin and mint.",
+   "overview_en": [
+    "Green mandarin and mint open bright and cool. Rose and musk bring a fresh, gentle floral heart, and cedarwood keeps it light and clean."
+   ],
+   "how_en": "Two or three sprays on the neck and wrists. A fresh rose for every day.",
+   "tagline_ar": "ورد منعش مع يوسفي ونعناع.",
+   "overview_ar": [
+    "اليوسفي الأخضر والنعناع بيفتحوا منوّرين وباردين. الورد والمسك بيدّوا قلب زهري منعش ورقيق، وخشب الأرز بيخليه خفيف ونضيف."
+   ],
+   "how_ar": "رشتين أو تلاتة على الرقبة والمعصمين. ورد منعش لكل يوم."
+  },
+  "PRD-100105": {
+   "tagline_en": "Blackcurrant, rose and freesia on soft patchouli.",
+   "overview_en": [
+    "Blackcurrant opens juicy and dark. Rose and freesia bring a soft, elegant heart, and patchouli gives a smooth, warm finish."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Elegant and easy for every day.",
+   "tagline_ar": "كشمش وورد وفريزيا على باتشولي ناعم.",
+   "overview_ar": [
+    "الكشمش بيفتح غامق ومليان عصارة. الورد والفريزيا بيدّوا قلب ناعم وأنيق، والباتشولي بيدي نهاية ناعمة ودافية."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. أنيق وسهل لكل يوم."
+  },
+  "PRD-100106": {
+   "tagline_en": "Mandarin, blackcurrant and neroli on soft vanilla.",
+   "overview_en": [
+    "Mandarin and blackcurrant open bright and fruity. Neroli and patchouli add a fresh floral heart, and vanilla with white musk finish soft and cosy."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Soft and comforting for time at home.",
+   "tagline_ar": "يوسفي وكشمش ونيرولي على فانيليا ناعمة.",
+   "overview_ar": [
+    "اليوسفي والكشمش بيفتحوا منوّرين وفاكهيين. النيرولي والباتشولي بيزوّدوا قلب زهري منعش، والفانيليا مع المسك الأبيض بيختموا بنعومة ودفا."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. ناعم ومريح للوقت في البيت."
+  },
+  "PRD-100107": {
+   "tagline_en": "Almond, jasmine and tuberose over cacao.",
+   "overview_en": [
+    "Almond opens soft and sweet. Jasmine sambac and tuberose form a rich, heady floral heart, and tonka bean with cacao finish dark and warm."
+   ],
+   "how_en": "Two sprays on pulse points. Sweet and seductive for a casual date.",
+   "tagline_ar": "لوز وياسمين ومسك رومي على كاكاو.",
+   "overview_ar": [
+    "اللوز بيفتح ناعم وحلو. الياسمين سامباك والمسك الرومي بيعملوا قلب زهري غني وفوّاح، والتونكا مع الكاكاو بيختموا بدفا غامق."
+   ],
+   "how_ar": "رشتين على نقاط النبض. حلو وجذاب لخروجة رومانسية بسيطة."
+  },
+  "PRD-100108": {
+   "tagline_en": "Peach and caramel with orange blossom.",
+   "overview_en": [
+    "Mandarin and peach open juicy and bright. Caramel, orange blossom and jasmine create a sweet, golden heart, and caramel with cedarwood, guaiac wood and sandalwood finish smooth and warm."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Sweet and glowing for a formal wedding.",
+   "tagline_ar": "خوخ وكراميل مع زهر البرتقال.",
+   "overview_ar": [
+    "اليوسفي والخوخ بيفتحوا منوّرين ومليانين عصارة. الكراميل وزهر البرتقال والياسمين بيعملوا قلب حلو ودهبي، والكراميل مع خشب الأرز والجاياك والصندل بيختموا بنعومة ودفا."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. حلو ومنوّر لفرح رسمي."
+  },
+  "PRD-100109": {
+   "tagline_en": "Black pepper and cinnamon over warm vanilla.",
+   "overview_en": [
+    "Black pepper opens sharp and spicy. Cinnamon brings a hot, sweet heart, and vanilla wraps it in a smooth, woody warmth."
+   ],
+   "how_en": "One or two sprays on the neck. Warm and spicy for a casual date.",
+   "tagline_ar": "فلفل أسود وقرفة على فانيليا دافية.",
+   "overview_ar": [
+    "الفلفل الأسود بيفتح حاد ومتبّل. القرفة بتدي قلب سخن وحلو، والفانيليا بتلفّه في دفا خشبي ناعم."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. دافي ومتبّل لخروجة رومانسية بسيطة."
+  },
+  "PRD-100110": {
+   "tagline_en": "Orange blossom and jasmine with a soft glow.",
+   "overview_en": [
+    "Orange blossom opens luminous and fresh. Jasmine and patchouli bring a warm, radiant white floral heart, elegant and quietly rich."
+   ],
+   "how_en": "Two sprays on the neck and décolleté. Radiant and graceful for a formal wedding.",
+   "tagline_ar": "زهر برتقال وياسمين بلمعة ناعمة.",
+   "overview_ar": [
+    "زهر البرتقال بيفتح منوّر ومنعش. الياسمين والباتشولي بيدّوا قلب زهور بيضاء دافي ومشع، أنيق وغني بهدوء."
+   ],
+   "how_ar": "رشتين على الرقبة وفتحة الصدر. مشع ورقيق لفرح رسمي."
+  },
+  "PRD-100111": {
+   "tagline_en": "Marshmallow, vanilla and caramel, sweet as candy.",
+   "overview_en": [
+    "Pear, marshmallow, vanilla and ylang-ylang open sweet and soft, with a warm, aged note. Caramel, labdanum and jasmine add a rich heart, and tonka, vetiver, patchouli and sandalwood keep it smooth."
+   ],
+   "how_en": "Two sprays on the neck. A sweet, comforting scent for study days.",
+   "tagline_ar": "مارشميلو وفانيليا وكراميل، حلو زي الملبس.",
+   "overview_ar": [
+    "الكمثرى والمارشميلو والفانيليا والإيلانج إيلانج بيفتحوا حلوين وناعمين، مع لمسة معتّقة دافية. الكراميل واللابدانوم والياسمين بيزوّدوا قلب غني، والتونكا والفيتيفر والباتشولي والصندل بيخلّوه ناعم."
+   ],
+   "how_ar": "رشتين على الرقبة. عطر حلو ومريح لأيام المذاكرة."
+  },
+  "PRD-100112": {
+   "tagline_en": "Crisp red apple and lychee with jasmine.",
+   "overview_en": [
+    "Red apple, blackcurrant, pink grapefruit and lychee open crisp and juicy. Jasmine and rose add a light floral heart, and musk keeps it clean."
+   ],
+   "how_en": "Two or three sprays before work. Fresh and cheerful for the office.",
+   "tagline_ar": "تفاح أحمر وليتشي مع ياسمين.",
+   "overview_ar": [
+    "التفاح الأحمر والكشمش والجريب فروت الوردي والليتشي بيفتحوا منعشين ومليانين عصارة. الياسمين والورد بيزوّدوا قلب زهري خفيف، والمسك بيخليه نضيف."
+   ],
+   "how_ar": "رشتين أو تلاتة قبل الشغل. منعش ومبهج للمكتب."
+  },
+  "PRD-100113": {
+   "tagline_en": "Brown sugar and tonka with a touch of jasmine.",
+   "overview_en": [
+    "Jasmine opens soft and floral. Tonka bean brings a warm, sweet heart, and brown sugar, musk and patchouli finish cosy and smooth."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Cosy and sweet for time at home.",
+   "tagline_ar": "سكر بني وتونكا بلمسة ياسمين.",
+   "overview_ar": [
+    "الياسمين بيفتح ناعم وزهري. التونكا بتدي قلب دافي وحلو، والسكر البني والمسك والباتشولي بيختموا بدفا ونعومة."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. دافي وحلو للوقت في البيت."
+  },
+  "PRD-100114": {
+   "tagline_en": "Fresh woods with a breezy, open-air feel.",
+   "overview_en": [
+    "A woody scent with a breezy, open-air freshness. Clean woods and a light airy feel make it calm, composed and easy to wear."
+   ],
+   "how_en": "Two sprays on the neck before work. Clean and calm for the office.",
+   "tagline_ar": "أخشاب منعشة بإحساس هوا طلق.",
+   "overview_ar": [
+    "عطر خشبي فيه انتعاش هوا طلق. أخشاب نضيفة وإحساس خفيف بيخلّوه هادي ومتزن وسهل تلبسه."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. نضيف وهادي للمكتب."
+  },
+  "PRD-100115": {
+   "tagline_en": "Pineapple and cardamom over tonka and vanilla.",
+   "overview_en": [
+    "Cardamom opens bright and spiced. Pineapple and tonka bean form a juicy, sweet heart, and vanilla finishes warm and golden."
+   ],
+   "how_en": "Two sprays on the neck. Sweet and lively for a night out.",
+   "tagline_ar": "أناناس وهيل على تونكا وفانيليا.",
+   "overview_ar": [
+    "الهيل بيفتح منوّر ومتبّل. الأناناس والتونكا بيعملوا قلب حلو ومليان عصارة، والفانيليا بتختم بدفا دهبي."
+   ],
+   "how_ar": "رشتين على الرقبة. حلو وحيوي لخروجة بالليل."
+  },
+  "PRD-100116": {
+   "tagline_en": "Rose and bergamot over guaiac wood and musk.",
+   "overview_en": [
+    "Bergamot and rose open fresh and floral. Guaiac wood, jasmine and patchouli bring a warm, ambery heart, and cedarwood with musk finish soft and smooth."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Warm and floral for romantic evenings.",
+   "tagline_ar": "ورد وبرجموت على خشب جاياك ومسك.",
+   "overview_ar": [
+    "البرجموت والورد بيفتحوا منعشين وزهريين. خشب الجاياك والياسمين والباتشولي بيدّوا قلب دافي عنبري، وخشب الأرز مع المسك بيختموا بنعومة."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. دافي وزهري للسهرات الرومانسية."
+  },
+  "PRD-100117": {
+   "tagline_en": "Pink pepper and oud over leather and vetiver.",
+   "overview_en": [
+    "Pink pepper and bergamot open bright and spiced. Oud forms a deep, smooth heart, and musk, leather and Haitian vetiver leave a dry, polished trail."
+   ],
+   "how_en": "Two sprays on the neck. A refined oud for every day.",
+   "tagline_ar": "فلفل وردي وعود على جلد وفيتيفر.",
+   "overview_ar": [
+    "الفلفل الوردي والبرجموت بيفتحوا منوّرين ومتبّلين. العود بيعمل قلب عميق وناعم، والمسك والجلد والفيتيفر الهايتي بيسيبوا أثر جاف وشيك."
+   ],
+   "how_ar": "رشتين على الرقبة. عود راقي لكل يوم."
+  },
+  "PRD-100118": {
+   "tagline_en": "Bergamot and orange blossom on fresh woods.",
+   "overview_en": [
+    "Bergamot opens clean and bright. Orange blossom brings a soft, luminous heart, and patchouli gives a fresh, woody finish."
+   ],
+   "how_en": "Two or three sprays before work. Clean and modern for the office.",
+   "tagline_ar": "برجموت وزهر برتقال على أخشاب منعشة.",
+   "overview_ar": [
+    "البرجموت بيفتح نضيف ومنوّر. زهر البرتقال بيدي قلب ناعم ومنوّر، والباتشولي بيدي نهاية خشبية منعشة."
+   ],
+   "how_ar": "رشتين أو تلاتة قبل الشغل. نضيف وعصري للمكتب."
+  },
+  "PRD-100119": {
+   "tagline_en": "Ginger and cardamom with orange blossom woods.",
+   "overview_en": [
+    "Bergamot, ginger and cardamom open bright and spiced. Orange blossom softens the heart, and patchouli leaves a warm, woody depth."
+   ],
+   "how_en": "Two sprays on the neck. Warm and confident for every day.",
+   "tagline_ar": "زنجبيل وهيل مع زهر برتقال وأخشاب.",
+   "overview_ar": [
+    "البرجموت والزنجبيل والهيل بيفتحوا منوّرين ومتبّلين. زهر البرتقال بيهدّي القلب، والباتشولي بيسيب عمق خشبي دافي."
+   ],
+   "how_ar": "رشتين على الرقبة. دافي وواثق لكل يوم."
+  },
+  "PRD-100120": {
+   "tagline_en": "Plum, hazelnut and honey over cedar.",
+   "overview_en": [
+    "Plum, grapefruit and bergamot open juicy and bright. Hazelnut and honey bring a nutty, golden heart, and cedarwood with patchouli finish warm."
+   ],
+   "how_en": "Two sprays on the neck before you head out. Sweet and easy for daily errands.",
+   "tagline_ar": "برقوق وبندق وعسل على خشب أرز.",
+   "overview_ar": [
+    "البرقوق والجريب فروت والبرجموت بيفتحوا منوّرين ومليانين عصارة. البندق والعسل بيدّوا قلب دهبي بطعم المكسرات، وخشب الأرز مع الباتشولي بيختموا بدفا."
+   ],
+   "how_ar": "رشتين على الرقبة قبل ما تنزل. حلو وسهل للمشاوير اليومية."
+  },
+  "PRD-100121": {
+   "tagline_en": "Grapefruit and mint with cinnamon and rose.",
+   "overview_en": [
+    "Grapefruit and mint open fresh and sharp. Cinnamon and rose bring a warm, spicy heart, and patchouli gives a smooth woody finish."
+   ],
+   "how_en": "Two sprays on the neck and chest. Bold and fresh for a night out.",
+   "tagline_ar": "جريب فروت ونعناع مع قرفة وورد.",
+   "overview_ar": [
+    "الجريب فروت والنعناع بيفتحوا منعشين وحادين. القرفة والورد بيدّوا قلب دافي ومتبّل، والباتشولي بيدي نهاية خشبية ناعمة."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. جريء ومنعش لخروجة بالليل."
+  },
+  "PRD-100122": {
+   "tagline_en": "Pear and gardenia over warm coffee vanilla.",
+   "overview_en": [
+    "Bergamot, pear and freesia open bright and soft. Gardenia and orange blossom bring a creamy floral heart, and vanilla adds a warm, coffee-tinged sweetness."
+   ],
+   "how_en": "Two sprays on the neck before work. Sweet and polished for the office.",
+   "tagline_ar": "كمثرى وجاردينيا على فانيليا بالقهوة.",
+   "overview_ar": [
+    "البرجموت والكمثرى والفريزيا بيفتحوا منوّرين وناعمين. الجاردينيا وزهر البرتقال بيدّوا قلب زهري كريمي، والفانيليا بتزوّد حلاوة دافية بلمسة قهوة."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. حلو وشيك للمكتب."
+  },
+  "PRD-100123": {
+   "tagline_en": "Dark coffee sweetness with a romantic edge.",
+   "overview_en": [
+    "A coffee gourmand scent, dark and sweet, with a rich roasted warmth. Bold and sensual, it is made for a night of romance."
+   ],
+   "how_en": "Two sprays on pulse points. Deep and romantic for Valentine's Day.",
+   "tagline_ar": "حلاوة قهوة غامقة بلمسة رومانسية.",
+   "overview_ar": [
+    "عطر حلويات بالقهوة، غامق وحلو، فيه دفا محمّص غني. جريء وجذاب، ومعمول لليلة رومانسية."
+   ],
+   "how_ar": "رشتين على نقاط النبض. عميق ورومانسي لعيد الحب."
+  },
+  "PRD-100124": {
+   "tagline_en": "Spiced coffee and praline, warm and inviting.",
+   "overview_en": [
+    "Ginger, cinnamon and cardamom open warm and spiced. Praline adds a sweet, nutty heart, and coffee, vanilla, tonka, benzoin and musk finish rich and cosy."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Warm and inviting for a first date.",
+   "tagline_ar": "قهوة متبّلة وبرالين، دافي وجذاب.",
+   "overview_ar": [
+    "الزنجبيل والقرفة والهيل بيفتحوا دافيين ومتبّلين. البرالين بيزوّد قلب حلو بطعم المكسرات، والقهوة والفانيليا والتونكا والجاوي والمسك بيختموا بغنى ودفا."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. دافي وجذاب لأول خروجة رومانسية."
+  },
+  "PRD-100125": {
+   "tagline_en": "Bright bergamot over deep, ambery oud.",
+   "overview_en": [
+    "Bergamot opens bright and clean, then a deep oud takes over, warmed by a soft amber glow. Rich and refined, it suits an elegant dinner."
+   ],
+   "how_en": "One or two sprays on the neck. Refined and warm for fine dining.",
+   "tagline_ar": "برجموت منوّر على عود عميق بالعنبر.",
+   "overview_ar": [
+    "البرجموت بيفتح منوّر ونضيف، وبعدها عود عميق بياخد مكانه، ودفا عنبري ناعم بيدفّيه. غني وراقي، ويناسب عشاء أنيق."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. راقي ودافي لعشاء في مطعم راقٍ."
+  },
+  "PRD-100126": {
+   "tagline_en": "Saffron, chestnut and lavender over sandalwood.",
+   "overview_en": [
+    "Saffron opens warm and golden. Lavender and chestnut bring a soft, roasted heart, and sandalwood, vanilla and cedarwood finish smooth and spicy."
+   ],
+   "how_en": "Two sprays on the neck and chest. Warm and comforting for romantic evenings.",
+   "tagline_ar": "زعفران وكستناء ولافندر على صندل.",
+   "overview_ar": [
+    "الزعفران بيفتح دافي ودهبي. اللافندر والكستناء بيدّوا قلب ناعم بطعم المحمّص، وخشب الصندل والفانيليا والأرز بيختموا بنعومة وتوابل."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. دافي ومريح للسهرات الرومانسية."
+  },
+  "PRD-100127": {
+   "tagline_en": "Pineapple and orange blossom, bright and easy.",
+   "overview_en": [
+    "Pineapple opens juicy and sunny. Orange blossom brings a soft floral heart, and patchouli adds a smooth, warm finish."
+   ],
+   "how_en": "Two or three sprays on the neck and wrists. Bright and easy for every day.",
+   "tagline_ar": "أناناس وزهر برتقال، منوّر وسهل.",
+   "overview_ar": [
+    "الأناناس بيفتح مشمس ومليان عصارة. زهر البرتقال بيدي قلب زهري ناعم، والباتشولي بيزوّد نهاية دافية وناعمة."
+   ],
+   "how_ar": "رشتين أو تلاتة على الرقبة والمعصمين. منوّر وسهل لكل يوم."
+  },
+  "PRD-100131": {
+   "tagline_en": "Passionfruit and guava with raspberry and rose.",
+   "overview_en": [
+    "Passionfruit, blackcurrant, banana and guava open lush and tropical. Raspberry, jasmine, rose and spices bring a warm floral heart, and musk with cedarwood keep it smooth."
+   ],
+   "how_en": "Two sprays on the neck and one on your scarf. A bright companion for travel.",
+   "tagline_ar": "باشن فروت وجوافة مع توت وورد.",
+   "overview_ar": [
+    "الباشن فروت والكشمش والموز والجوافة بيفتحوا غنيين بإحساس استوائي. التوت والياسمين والورد والتوابل بيدّوا قلب زهري دافي، والمسك مع خشب الأرز بيخلّوه ناعم."
+   ],
+   "how_ar": "رشتين على الرقبة ورشة على الكوفية. رفيق منوّر للسفر."
+  },
+  "PRD-100134": {
+   "tagline_en": "Soft, clean musk like fresh silk on skin.",
+   "overview_en": [
+    "A musk scent, soft and clean, with a smooth, skin-like warmth. Gentle and comforting, it feels like fresh silk."
+   ],
+   "how_en": "Spray freely on the neck, wrists and clothes. A soft everyday musk.",
+   "tagline_ar": "مسك ناعم ونضيف زي الحرير على البشرة.",
+   "overview_ar": [
+    "عطر مسك، ناعم ونضيف، فيه دفا هادي زي البشرة. رقيق ومريح، وإحساسه زي حرير لسه مغسول."
+   ],
+   "how_ar": "رشّ براحتك على الرقبة والمعصمين والهدوم. مسك ناعم لكل يوم."
+  },
+  "PRD-100140": {
+   "tagline_en": "Dark, smoky woods with a resinous depth.",
+   "overview_en": [
+    "A smoky woody scent, dark and resinous, with a deep, almost incense-like warmth. Intense and magnetic, it is built for the night."
+   ],
+   "how_en": "One spray on each side of the neck; it is strong. For a night out.",
+   "tagline_ar": "أخشاب غامقة مدخّنة بعمق راتنجي.",
+   "overview_ar": [
+    "عطر خشبي مدخّن، غامق وراتنجي، فيه دفا عميق قريب من البخور. قوي وجذاب، ومعمول للسهرة."
+   ],
+   "how_ar": "رشة على كل جنب من الرقبة، هو قوي. لخروجة بالليل."
+  },
+  "PRD-100141": {
+   "tagline_en": "Mandarin and gardenia with a candy-sweet finish.",
+   "overview_en": [
+    "Green mandarin and blackcurrant open bright and juicy. Gardenia brings a creamy floral heart, and sandalwood with musk finish soft and sweet."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Sweet and light for work.",
+   "tagline_ar": "يوسفي وجاردينيا بنهاية حلوة زي الملبس.",
+   "overview_ar": [
+    "اليوسفي الأخضر والكشمش بيفتحوا منوّرين ومليانين عصارة. الجاردينيا بتدي قلب زهري كريمي، وخشب الصندل مع المسك بيختموا بنعومة وحلاوة."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. حلو وخفيف للشغل."
+  },
+  "PRD-100142": {
+   "tagline_en": "Juicy fruit and soft flowers for every day.",
+   "overview_en": [
+    "A fruity floral scent, juicy and soft, with fresh petals and a gentle sweetness. Easy and feminine, it suits any day."
+   ],
+   "how_en": "Two or three sprays on the neck and wrists. An easy everyday favourite.",
+   "tagline_ar": "فواكه مليانة عصارة وزهور ناعمة لكل يوم.",
+   "overview_ar": [
+    "عطر زهري فاكهي، مليان عصارة وناعم، فيه ورد منعش وحلاوة خفيفة. سهل وأنثوي، ويناسب أي يوم."
+   ],
+   "how_ar": "رشتين أو تلاتة على الرقبة والمعصمين. المفضّل السهل لكل يوم."
+  },
+  "PRD-100144": {
+   "tagline_en": "A soft, fruity floral mist for home.",
+   "overview_en": [
+    "A fruity floral body mist, light and fresh, with ripe fruit and soft petals. Gentle and cheerful, it is perfect for slow days at home."
+   ],
+   "how_en": "Mist all over after a shower and again whenever you like. Made for time at home.",
+   "tagline_ar": "بودي ميست زهري فاكهي ناعم للبيت.",
+   "overview_ar": [
+    "بودي ميست زهري فاكهي، خفيف ومنعش، فيه فاكهة مستوية وبتلات ناعمة. رقيق ومبهج، ومثالي للأيام الهادية في البيت."
+   ],
+   "how_ar": "رشّه على الجسم بعد الدش وكل ما تحب. معمول للوقت في البيت."
+  },
+  "PRD-100145": {
+   "tagline_en": "Apple, jasmine and caramel on sandalwood.",
+   "overview_en": [
+    "Apple opens crisp and fresh. Jasmine and caramel bring a sweet floral heart, and sandalwood leaves a soft, creamy finish."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Sweet and easy for every day.",
+   "tagline_ar": "تفاح وياسمين وكراميل على صندل.",
+   "overview_ar": [
+    "التفاح بيفتح منعش ومقرمش. الياسمين والكراميل بيدّوا قلب زهري حلو، وخشب الصندل بيسيب نهاية ناعمة وكريمية."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. حلو وسهل لكل يوم."
+  },
+  "PRD-100148": {
+   "tagline_en": "Pistachio and salted caramel, creamy and sunny.",
+   "overview_en": [
+    "Pistachio and almond open creamy and nutty. Heliotrope adds a soft, powdery heart, and vanilla, salted caramel and sandalwood finish warm and sunny."
+   ],
+   "how_en": "Mist all over after a shower. A creamy, cheerful scent for work days.",
+   "tagline_ar": "فستق وكراميل مملّح، كريمي ومشمس.",
+   "overview_ar": [
+    "الفستق واللوز بيفتحوا كريميين بطعم المكسرات. الهليوتروب بيزوّد قلب بودري ناعم، والفانيليا والكراميل المملّح وخشب الصندل بيختموا بدفا وإحساس مشمس."
+   ],
+   "how_ar": "رشّه على الجسم بعد الدش. ريحة كريمية ومبهجة لأيام الشغل."
+  },
+  "PRD-100150": {
+   "tagline_en": "Blackberry, raspberry and blackcurrant on vanilla.",
+   "overview_en": [
+    "Blackberry, blackcurrant and raspberry open juicy and deep. Vanilla wraps the berries in a soft, sweet warmth that feels elegant and calm."
+   ],
+   "how_en": "Two sprays on the neck before work. Fruity and polished for the office.",
+   "tagline_ar": "توت أسود وتوت أحمر وكشمش على فانيليا.",
+   "overview_ar": [
+    "التوت الأسود والكشمش والتوت الأحمر بيفتحوا غامقين ومليانين عصارة. والفانيليا بتلف التوت في دفا ناعم وحلو، إحساسه أنيق وهادي."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. فاكهي وشيك للمكتب."
+  },
+  "PRD-100152": {
+   "tagline_en": "Fruity freesia, soft and sweet, for home.",
+   "overview_en": [
+    "A fruity floral body mist with a fresh freesia heart, soft and lightly sweet. Easy and comforting, it suits a relaxed day at home."
+   ],
+   "how_en": "Mist all over after a shower. A sweet, easy scent for time at home.",
+   "tagline_ar": "فريزيا فاكهية، ناعمة وحلوة، للبيت.",
+   "overview_ar": [
+    "بودي ميست زهري فاكهي قلبه فريزيا منعشة، ناعم وفيه حلاوة خفيفة. سهل ومريح، ويناسب يوم رايق في البيت."
+   ],
+   "how_ar": "رشّه على الجسم بعد الدش. ريحة حلوة وسهلة للوقت في البيت."
+  },
+  "PRD-100155": {
+   "tagline_en": "Citrus, ginger and rose over vetiver and tonka.",
+   "overview_en": [
+    "Grapefruit, bergamot, ginger, rosemary and mandarin open bright and spiced. Magnolia and Damask rose bring a fresh floral heart, and vetiver, patchouli, musk and tonka finish warm."
+   ],
+   "how_en": "Two sprays on the neck before work. Fresh and refined for the office.",
+   "tagline_ar": "حمضيات وزنجبيل وورد على فيتيفر وتونكا.",
+   "overview_ar": [
+    "الجريب فروت والبرجموت والزنجبيل والروزماري واليوسفي بيفتحوا منوّرين ومتبّلين. الماغنوليا والورد الدمشقي بيدّوا قلب زهري منعش، والفيتيفر والباتشولي والمسك والتونكا بيختموا بدفا."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. منعش وراقي للمكتب."
+  },
+  "PRD-100156": {
+   "tagline_en": "Patchouli and cedar, smooth and composed.",
+   "overview_en": [
+    "Patchouli and Atlas cedar form a smooth, earthy woody heart. Quietly elegant and composed, it feels refined in any room."
+   ],
+   "how_en": "Two sprays on the neck. Understated and smart for the office.",
+   "tagline_ar": "باتشولي وأرز، ناعم ومتزن.",
+   "overview_ar": [
+    "الباتشولي وخشب أرز الأطلس بيعملوا قلب خشبي ترابي ناعم. أنيق بهدوء ومتزن، وإحساسه راقي في أي مكان."
+   ],
+   "how_ar": "رشتين على الرقبة. بسيط وشيك للمكتب."
+  },
+  "PRD-100157": {
+   "tagline_en": "Citrus and lavender over classic woods.",
+   "overview_en": [
+    "Lemon, bergamot, lime, mandarin and basil open crisp and green. Lavender adds a clean aromatic heart, and vetiver, patchouli, sandalwood and cedarwood leave a classic woody finish."
+   ],
+   "how_en": "Two sprays on the neck before work. A timeless choice for the office.",
+   "tagline_ar": "حمضيات ولافندر على أخشاب كلاسيك.",
+   "overview_ar": [
+    "الليمون والبرجموت والليم واليوسفي والريحان بيفتحوا منعشين بإحساس أخضر. اللافندر بيزوّد قلب عطري نضيف، والفيتيفر والباتشولي والصندل والأرز بيسيبوا نهاية خشبية كلاسيك."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. اختيار ما بيقدمش للمكتب."
+  },
+  "PRD-100158": {
+   "tagline_en": "Rum and nutmeg over patchouli and vanilla.",
+   "overview_en": [
+    "Rum and nutmeg open warm and lightly spiced. Patchouli brings an earthy heart, and vanilla with cedarwood finish smooth and woody."
+   ],
+   "how_en": "Two sprays on the neck. Warm and easy for a casual date.",
+   "tagline_ar": "جوزة الطيب ولمسة معتّقة على باتشولي وفانيليا.",
+   "overview_ar": [
+    "بيفتح بلمسة معتّقة دافية مع جوزة الطيب. الباتشولي بيدي قلب ترابي، والفانيليا مع خشب الأرز بيختموا بنعومة وإحساس خشبي."
+   ],
+   "how_ar": "رشتين على الرقبة. دافي وسهل لخروجة رومانسية بسيطة."
+  },
+  "PRD-100160": {
+   "tagline_en": "Rose and saffron over tobacco and vanilla.",
+   "overview_en": [
+    "Bulgarian rose, cedarwood, patchouli and saffron form a rich, spiced floral heart. Tobacco, musk and vanilla leave a warm, sweet trail."
+   ],
+   "how_en": "One or two sprays on the neck. Rich and romantic for an evening for two.",
+   "tagline_ar": "ورد وزعفران على تبغ وفانيليا.",
+   "overview_ar": [
+    "الورد البلغاري وخشب الأرز والباتشولي والزعفران بيعملوا قلب زهري غني ومتبّل. والتبغ والمسك والفانيليا بيسيبوا أثر دافي وحلو."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. غني ورومانسي لسهرة لاتنين."
+  },
+  "PRD-100162": {
+   "tagline_en": "Citrus and neroli over cardamom, tobacco and vanilla.",
+   "overview_en": [
+    "Bergamot, lemon and mandarin open bright. Geranium, neroli and heliotrope bring a soft heart, and cardamom, ginger, cognac, tobacco, sandalwood, benzoin and vanilla build a rich, warm base."
+   ],
+   "how_en": "Two sprays on the neck and chest. Rich and elegant for a formal wedding.",
+   "tagline_ar": "حمضيات ونيرولي على هيل وتبغ وفانيليا.",
+   "overview_ar": [
+    "البرجموت والليمون واليوسفي بيفتحوا منوّرين. الجيرانيوم والنيرولي والهليوتروب بيدّوا قلب ناعم، والهيل والزنجبيل ولمسة معتّقة والتبغ والصندل والجاوي والفانيليا بيبنوا قاعدة غنية ودافية."
+   ],
+   "how_ar": "رشتين على الرقبة والصدر. غني وأنيق لفرح رسمي."
+  },
+  "PRD-100163": {
+   "tagline_en": "Dark incense and resins for the night.",
+   "overview_en": [
+    "An incense and resin scent, dark and smoky, with a deep, glowing warmth. Mysterious and intense, it makes a statement after dark."
+   ],
+   "how_en": "One spray on each side of the neck; it is intense. For a night out.",
+   "tagline_ar": "بخور غامق وراتنج للسهرة.",
+   "overview_ar": [
+    "عطر بخور وراتنج، غامق ومدخّن، فيه دفا عميق ومنوّر. غامض وقوي، وبيقول كلمته بعد المغرب."
+   ],
+   "how_ar": "رشة على كل جنب من الرقبة، هو قوي. لخروجة بالليل."
+  },
+  "PRD-100164": {
+   "tagline_en": "Tropical fruit and sea air for summer days.",
+   "overview_en": [
+    "A tropical fruity scent, juicy and sunny, with the easy feel of a beach day. Bright and carefree, it brings summer with it."
+   ],
+   "how_en": "Spray generously after a shower. Made for a summer vacation.",
+   "tagline_ar": "فاكهة استوائية وهوا بحر لأيام الصيف.",
+   "overview_ar": [
+    "عطر فاكهة استوائية، مليان عصارة ومشمس، بإحساس يوم على البحر. منوّر ورايق، وبيجيب معاه الصيف."
+   ],
+   "how_ar": "رشّ براحتك بعد الدش. معمول لإجازة الصيف."
+  },
+  "PRD-100165": {
+   "tagline_en": "Rich vanilla and amber on soft musk.",
+   "overview_en": [
+    "A rich vanilla and amber scent, deep and creamy, softened by a smooth musk base. Warm and celebratory, it feels like a treat."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Warm and festive for a birthday party.",
+   "tagline_ar": "فانيليا غنية وعنبر على مسك ناعم.",
+   "overview_ar": [
+    "عطر فانيليا وعنبر غني، عميق وكريمي، والمسك الناعم بيهدّيه. دافي وفيه روح احتفال، كأنه هدية لنفسك."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. دافي واحتفالي لعيد ميلاد."
+  },
+  "PRD-100166": {
+   "tagline_en": "Nutmeg and cedar over leathery oud.",
+   "overview_en": [
+    "Nutmeg opens warm and spicy. Cedarwood brings a dry, woody heart, and a leathery oud gives it a bold, rugged depth."
+   ],
+   "how_en": "One or two sprays on the neck. Bold and confident for a night out.",
+   "tagline_ar": "جوزة الطيب وأرز على عود جلدي.",
+   "overview_ar": [
+    "جوزة الطيب بتفتح دافية ومتبّلة. خشب الأرز بيدي قلب خشبي جاف، والعود الجلدي بيديله عمق جريء وخشن."
+   ],
+   "how_ar": "رشة أو اتنين على الرقبة. جريء وواثق لخروجة بالليل."
+  },
+  "PRD-100167": {
+   "tagline_en": "Sparkling citrus, light and cheerful.",
+   "overview_en": [
+    "A citrus scent, sparkling and light, with a clean, cheerful energy. Simple and fresh, it lifts any ordinary day."
+   ],
+   "how_en": "Spray generously in the morning. A bright, easy everyday scent.",
+   "tagline_ar": "حمضيات لامعة، خفيفة ومبهجة.",
+   "overview_ar": [
+    "عطر حمضيات، لامع وخفيف، فيه طاقة نضيفة ومبهجة. بسيط ومنعش، وبيرفع مود أي يوم عادي."
+   ],
+   "how_ar": "رشّ براحتك الصبح. عطر منوّر وسهل لكل يوم."
+  },
+  "PRD-100168": {
+   "tagline_en": "Apple and citrus with plum, cardamom and musk.",
+   "overview_en": [
+    "Apple, bergamot, lemon and cinnamon open fresh and juicy. Orange blossom, cardamom and plum bring a sweet, spiced heart, and patchouli, driftwood and musk finish clean."
+   ],
+   "how_en": "Two or three sprays on the neck and chest. Fresh and easy for every day.",
+   "tagline_ar": "تفاح وحمضيات مع برقوق وهيل ومسك.",
+   "overview_ar": [
+    "التفاح والبرجموت والليمون والقرفة بيفتحوا منعشين ومليانين عصارة. زهر البرتقال والهيل والبرقوق بيدّوا قلب حلو ومتبّل، والباتشولي وخشب البحر والمسك بيختموا بنضافة."
+   ],
+   "how_ar": "رشتين أو تلاتة على الرقبة والصدر. منعش وسهل لكل يوم."
+  },
+  "PRD-100169": {
+   "tagline_en": "Raspberry and basil over incense and musk.",
+   "overview_en": [
+    "Rosemary, bergamot and blackcurrant open bright and herbal. Raspberry and basil bring a playful, fruity heart, and patchouli, olibanum and musk finish soft and musky."
+   ],
+   "how_en": "Two sprays on pulse points. Playful and bold for a night out.",
+   "tagline_ar": "توت وريحان على بخور ومسك.",
+   "overview_ar": [
+    "الروزماري والبرجموت والكشمش بيفتحوا منوّرين بإحساس الأعشاب. التوت والريحان بيدّوا قلب مرح وفاكهي، والباتشولي واللبان والمسك بيختموا بنعومة ومسك."
+   ],
+   "how_ar": "رشتين على نقاط النبض. مرح وجريء لخروجة بالليل."
+  },
+  "PRD-100170": {
+   "tagline_en": "Ginger, pepper and neroli over warm resins.",
+   "overview_en": [
+    "Bergamot, ginger and black pepper open bright and spicy. Neroli adds a clean floral heart, and labdanum with benzoin finish warm and smooth."
+   ],
+   "how_en": "Two sprays on the neck before work. Fresh, spiced and polished for the office.",
+   "tagline_ar": "زنجبيل وفلفل ونيرولي على راتنج دافي.",
+   "overview_ar": [
+    "البرجموت والزنجبيل والفلفل الأسود بيفتحوا منوّرين ومتبّلين. النيرولي بيزوّد قلب زهري نضيف، واللابدانوم مع الجاوي بيختموا بدفا ونعومة."
+   ],
+   "how_ar": "رشتين على الرقبة قبل الشغل. منعش ومتبّل وشيك للمكتب."
+  },
+  "PRD-100171": {
+   "tagline_en": "Blood orange and rose over caramel and vanilla.",
+   "overview_en": [
+    "Blood orange and bergamot open bright and tangy. Cinnamon, jasmine and rose bring a warm floral heart, and caramel, musk and vanilla finish sweet and cosy."
+   ],
+   "how_en": "Two sprays on the neck and wrists. Sweet and warm for work days.",
+   "tagline_ar": "برتقال أحمر وورد على كراميل وفانيليا.",
+   "overview_ar": [
+    "البرتقال الأحمر والبرجموت بيفتحوا منوّرين بحموضة خفيفة. القرفة والياسمين والورد بيدّوا قلب زهري دافي، والكراميل والمسك والفانيليا بيختموا بحلاوة ودفا."
+   ],
+   "how_ar": "رشتين على الرقبة والمعصمين. حلو ودافي لأيام الشغل."
+  },
+  "PRD-100172": {
+   "tagline_en": "Dragon fruit and peony on soft vanilla.",
+   "overview_en": [
+    "Dragon fruit opens juicy and exotic. Frangipani and peony bring a lush floral heart, and vanilla finishes soft and sweet."
+   ],
+   "how_en": "Two sprays on pulse points. Fun and vibrant for a night out.",
+   "tagline_ar": "دراجون فروت وفاوانيا على فانيليا ناعمة.",
+   "overview_ar": [
+    "الدراجون فروت بيفتح مليان عصارة وإحساس مميز. الفرانجيباني والفاوانيا بيدّوا قلب زهري غني، والفانيليا بتختم بنعومة وحلاوة."
+   ],
+   "how_ar": "رشتين على نقاط النبض. مرح ومليان حيوية لخروجة بالليل."
+  },
+  "PRD-100174": {
+   "tagline_en": "Banana and coconut with gardenia and vanilla.",
+   "overview_en": [
+    "Banana and coconut open creamy and tropical. Gardenia and jasmine bring a sunny floral heart, and rum, sandalwood and vanilla finish warm and sweet."
+   ],
+   "how_en": "Spray generously after a shower. Made for a summer vacation.",
+   "tagline_ar": "موز وجوز هند مع جاردينيا وفانيليا.",
+   "overview_ar": [
+    "الموز وجوز الهند بيفتحوا كريميين بإحساس استوائي. الجاردينيا والياسمين بيدّوا قلب زهري مشمس، ولمسة معتّقة مع خشب الصندل والفانيليا بيختموا بدفا وحلاوة."
+   ],
+   "how_ar": "رشّ براحتك بعد الدش. معمول لإجازة الصيف."
+  },
+  "PRD-100175": {
+   "tagline_en": "Cardamom, cinnamon and saffron, sweet and warm.",
+   "overview_en": [
+    "Cardamom, cinnamon and saffron open warm and golden. A soft, dessert-like sweetness settles in, smooth and comforting."
+   ],
+   "how_en": "Two sprays on the neck. Warm and composed for the office.",
+   "tagline_ar": "هيل وقرفة وزعفران، حلو ودافي.",
+   "overview_ar": [
+    "الهيل والقرفة والزعفران بيفتحوا دافيين ودهبي. وبعدها حلاوة ناعمة زي الحلو بتستقر، ناعمة ومريحة."
+   ],
+   "how_ar": "رشتين على الرقبة. دافي ومتزن للمكتب."
+  },
+  "PRD-100176": {
+   "tagline_en": "Warm spice and soft oud, made for everyday warmth.",
+   "overview_en": [
+    "It opens with heat: cardamom, ginger and saffron lifted by a bright crack of Sichuan pepper. At the heart, creamy magnolia meets the honeyed richness of date, softening the spice into something smooth and inviting. As it settles, sandalwood, ambroxan and oud leave a warm, lingering trail."
+   ],
+   "how_en": "Two or three sprays on the neck and wrists. Easy enough for a casual day out, rich enough to carry into the evening.",
+   "tagline_ar": "دفا التوابل مع نعومة العود، لكل يوم.",
+   "overview_ar": [
+    "يبدأ بحرارة الهيل والزنجبيل والزعفران، مع لمسة منعشة من فلفل سيشوان. في القلب، زهرة الماغنوليا الكريمية مع حلاوة التمر تهدّي التوابل وتخليها أنعم. ومع الوقت، خشب الصندل والأمبروكسان والعود بيسيبوا أثر دافي يفضل معاك."
+   ],
+   "how_ar": "رشتين أو تلاتة على الرقبة والمعصمين. مناسب لخروجة عادية، وكمان يكمل معاك لآخر اليوم."
+  }
+ }
+}

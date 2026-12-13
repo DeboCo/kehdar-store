@@ -340,7 +340,8 @@ add_filter(
 	2
 );
 
-// New & notable carousel: dots and arrows are built from the product list, on the home page and The House of K.DAR page.
+// New & notable carousel: dots and arrows are built from the product list, on the home page, The House of K.DAR page
+// and the product page's You May Also Like row.
 add_action(
 	'wp_enqueue_scripts',
 	function () {
@@ -350,8 +351,24 @@ add_action(
 		// Every page has the mini-cart drawer.
 		wp_enqueue_script( 'kdar-cart', get_theme_file_uri( 'assets/js/cart.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/cart.js' ) ), array( 'strategy' => 'defer' ) );
 		wp_enqueue_script( 'kdar-menu', get_theme_file_uri( 'assets/js/menu.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/menu.js' ) ), array( 'strategy' => 'defer' ) );
-		if ( is_front_page() || is_page_template( 'page-house' ) ) {
+		if ( is_front_page() || is_page_template( 'page-house' ) || is_product() ) {
 			wp_enqueue_script( 'kdar-carousel', get_theme_file_uri( 'assets/js/carousel.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/carousel.js' ) ), array( 'strategy' => 'defer' ) );
+		}
+		// Product page photos: arrows, thumbnails and Enlarge (assets/js/product-gallery.js).
+		if ( is_product() ) {
+			wp_enqueue_script( 'kdar-product-gallery', get_theme_file_uri( 'assets/js/product-gallery.js' ), array(), (string) filemtime( get_theme_file_path( 'assets/js/product-gallery.js' ) ), array( 'strategy' => 'defer' ) );
+			wp_localize_script(
+				'kdar-product-gallery',
+				'kdarGallery',
+				array(
+					'prev'    => kdar_t( 'Previous photo', 'الصورة السابقة' ),
+					'next'    => kdar_t( 'Next photo', 'الصورة التالية' ),
+					'zoom'    => kdar_t( 'Enlarge photo', 'تكبير الصورة' ),
+					'close'   => kdar_t( 'Close', 'إغلاق' ),
+					/* translators: 1: photo number, 2: number of photos. */
+					'photoOf' => kdar_t( 'Photo %1$s of %2$s', 'صورة %1$s من %2$s' ),
+				)
+			);
 		}
 		// The K.INTELLIGENCE preview card on the home page saves the answer picked there for Find Your Scent.
 		if ( is_front_page() ) {
