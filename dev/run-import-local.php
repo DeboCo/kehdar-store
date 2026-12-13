@@ -27,6 +27,9 @@ require '/kehdar-dev/import-kscent-products.php';
 // Find Your Scent matching profiles for the same products.
 $args = array( '/kehdar-dev/data/kscent-profiles.json' );
 require '/kehdar-dev/import-kscent-profiles.php';
+// The placeholder product copy (tagline, overview, how to wear; English and Arabic).
+$args = array( '/kehdar-dev/data/kscent-descriptions.json' );
+require '/kehdar-dev/import-kscent-descriptions.php';
 // The owner's product photos, only when they were prepared on this machine (python dev/build-product-images.py
 // --download, into the git-ignored dev/data/product-images/). Without that folder the site keeps the placeholders.
 if ( is_dir( '/kehdar-dev/data/product-images' ) ) {

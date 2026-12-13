@@ -68,7 +68,8 @@ function kdar_product_copy( $product ) {
 
 	$tagline = $meta( '_kdar_tagline_ar' );
 	if ( '' === $tagline ) {
-		$tagline = trim( wp_strip_all_tags( (string) get_post_field( 'post_excerpt', $id ) ) );
+		// Plain text: tags dropped and entities decoded (the caller escapes it once).
+		$tagline = trim( html_entity_decode( wp_strip_all_tags( (string) get_post_field( 'post_excerpt', $id ) ), ENT_QUOTES, 'UTF-8' ) );
 	}
 
 	$overview = $meta( '_kdar_overview_ar' );
