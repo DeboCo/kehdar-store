@@ -6,7 +6,9 @@ const expect = baseExpect.configure({ timeout: 60_000 }); // form posts on Playg
 // phone) with an unticked news box; the choice can be changed on Account details; opted-in accounts go to Hostinger
 // Reach, and wait on the site while Reach is missing or not connected (the dev sites have no Reach plugin).
 test.describe.configure({ mode: 'serial', timeout: 400_000 }); // Playground's PHP is slow, wp-admin most of all
-test.skip(({}, info) => info.project.name !== 'en', 'English labels; the Arabic site is not on live (DW27/DW59)');
+test.beforeEach(({}, info) => {
+  test.skip(info.project.name !== 'en', 'English labels; the Arabic site is not on live (DW27/DW59)');
+});
 
 const BOX = 'Send me news and early access to new launches from K.DAR.';
 const LEAVE = 'To stop the emails, use the unsubscribe link at the bottom of any K.DAR email.';

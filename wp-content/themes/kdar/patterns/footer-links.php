@@ -13,7 +13,7 @@
 
 $kdar_columns = array(
 	array(
-		kdar_t( 'Help & Information', 'المساعدة والمعلومات' ),
+		kdar_t( 'Help & Information', 'مساعدة ومعلومات' ),
 		array(
 			array( 'contact-us', kdar_t( 'Contact Us', 'تواصل معنا' ) ),
 			array( 'faqs', kdar_t( 'Help Centre', 'مركز المساعدة' ) ),

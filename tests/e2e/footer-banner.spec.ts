@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 // Owner 2026-12-13 (spec 2026-12-13-footer-signup-design.md): two headed columns, Creed-style labels.
 const HEADINGS: Array<[string, string]> = [
-  ['Help & Information', 'المساعدة والمعلومات'],
+  ['Help & Information', 'مساعدة ومعلومات'], // not the help pages' side-list name
   ['Terms & Conditions', 'الشروط والأحكام'],
 ];
 const FOOTER_LINKS: Array<[string, string, string]> = [
