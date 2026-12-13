@@ -1,4 +1,4 @@
-/* K.DAR product page: gallery slot, details column, size/shade chips, quantity, add to cart, accordion.
+/* K.DAR product page: photos and detail sections, details column, size/shade chips, quantity, add to cart, accordion.
    Logical properties so RTL mirrors by itself. Gold is decorative only (never text). */
 
 .kdar-product {
@@ -12,12 +12,20 @@
 .kdar-product .woocommerce-breadcrumb a { color: inherit; text-decoration: none; }
 .kdar-product .woocommerce-breadcrumb a:hover { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
 
+/* Two columns: photos with the detail sections under them, and the details column beside both (the details span two
+   rows so their height never pushes the sections down). One column on phones: photos, details, sections. */
 .kdar-product__grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-	gap: clamp(32px, 5vw, 80px);
+	grid-template-areas: "gallery info" "details info";
+	grid-template-rows: auto 1fr;
+	column-gap: clamp(32px, 5vw, 80px);
+	row-gap: 40px;
 	align-items: start;
 }
+.kdar-product__gallery { grid-area: gallery; min-width: 0; }
+.kdar-product__info { grid-area: info; }
+.kdar-product__grid > .kdar-product__accordion { grid-area: details; }
 .kdar-product__grid > * { margin-block: 0; }
 
 /* Gallery: the brand slot, until K.DAR adds product photos. */
@@ -38,7 +46,11 @@
 .kdar-product__kind a { color: inherit; text-decoration: none; }
 .kdar-product__kind a:hover { color: var(--wp--preset--color--ink); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-underline-offset: 4px; }
 .kdar-product__info h1 { margin-block: 0 12px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-family: var(--wp--preset--font-family--display); font-weight: 400; line-height: 1.15; color: var(--wp--preset--color--ink); }
-.kdar-product__info .wp-block-woocommerce-product-price { margin-block: 0 24px; }
+.kdar-product__lede { margin-block: 0 16px; }
+.kdar-product__family { margin: 0 0 6px; font-size: 13px; color: var(--wp--preset--color--muted); }
+.kdar-product__tagline { margin: 0; font-size: 15px; line-height: 1.5; color: var(--wp--preset--color--ink); }
+/* Price, then a hairline before the stock line and the buying controls. */
+.kdar-product__info .wp-block-woocommerce-product-price { margin-block: 0 20px; padding-block-end: 20px; border-block-end: 1px solid var(--wp--preset--color--line); }
 .kdar-product__info .wc-block-components-product-price { font-size: 20px; font-weight: 500; color: var(--wp--preset--color--ink); }
 
 /* Variation chips (size or shade) */
@@ -69,14 +81,15 @@
 .kdar-product .wc-block-product-filter-chips__item:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
 .kdar-product .wc-block-product-filter-chips__label { display: inline-flex; align-items: center; }
 
-/* Quantity and Add to cart sit on one row (demo: .product-buy) */
+/* Quantity above a full-width Add to Bag. */
 .kdar-product .wc-block-add-to-cart-with-options .wp-block-group:has(.wc-block-components-quantity-selector) {
 	display: flex;
-	flex-wrap: wrap;
+	flex-direction: column;
 	align-items: stretch;
 	gap: 12px;
 	margin-block: 0 28px;
 }
+.kdar-product .wc-block-add-to-cart-with-options .wc-block-components-quantity-selector { align-self: flex-start; }
 .kdar-product .wc-block-components-quantity-selector {
 	display: inline-flex;
 	align-items: center;
@@ -124,7 +137,7 @@
 .kdar-product .wc-block-components-quantity-selector__button:focus-visible,
 .kdar-product .wc-block-components-quantity-selector__input:focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
 
-.kdar-product .wp-block-woocommerce-product-button { flex: 1; min-width: 12rem; margin: 0; }
+.kdar-product .wp-block-woocommerce-product-button { width: 100%; margin: 0; }
 .kdar-product .wp-block-woocommerce-product-button .wp-block-button__link,
 .kdar-product .wp-block-woocommerce-product-button .wc-block-components-product-button__button {
 	display: inline-flex;
@@ -153,7 +166,8 @@
 .kdar-product .wp-block-woocommerce-add-to-cart-with-options-variation-description { margin: 0 0 16px !important; font-size: 14px; }
 
 /* Accordion */
-.kdar-product__accordion { margin-block-start: 8px; border-block-start: 1px solid var(--wp--preset--color--line); }
+.kdar-product__accordion { border-block-start: 1px solid var(--wp--preset--color--line); }
+.kdar-product__how strong { font-weight: 600; color: var(--wp--preset--color--ink); }
 .kdar-accordion { border-block-end: 1px solid var(--wp--preset--color--line); }
 .kdar-accordion > summary {
 	display: flex;
@@ -193,7 +207,7 @@
 .kdar-related { margin-block-start: clamp(32px, 4vw, 56px); padding-inline: 0; }
 
 @media (max-width: 960px) {
-	.kdar-product__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+	.kdar-product__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "info" "details"; grid-template-rows: auto; gap: 28px; }
 	.kdar-product__media .wc-block-components-product-image { aspect-ratio: 1 / 1; }
 	/* Photos side by side, the next one peeking in, one swipe each. */
 	.kdar-product__media:has(.kdar-product__more) {

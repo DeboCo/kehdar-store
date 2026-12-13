@@ -75,7 +75,7 @@ test('product page layout: slot left, category, name, price, quantity, add to ba
   await expect(media.locator('.kdar-slot__sign')).toHaveCount(0);
   await expect(media.locator('.kdar-slot__art')).toHaveCount(1);
   await expect(media.locator('img')).toHaveCount(0);
-  const m = (await media.boundingBox())!;
+  const m = (await page.locator('.kdar-product__gallery').boundingBox())!;
   const i = (await info.boundingBox())!;
   const rtl = (await page.locator('html').getAttribute('dir')) === 'rtl';
   if (rtl) expect(m.x).toBeGreaterThan(i.x);
@@ -86,7 +86,8 @@ test('product page layout: slot left, category, name, price, quantity, add to ba
   await expect(info.getByRole('spinbutton')).toBeVisible();
   await expect(info.getByRole('button', { name: ADD })).toBeVisible();
   // The sample carries only a size (no description, notes, ingredients ...): only that panel shows, never an empty one.
-  await expect(info.locator('.kdar-accordion > summary')).toHaveText([SIZE()]);
+  // The sections sit under the photos (2026-12-13).
+  await expect(page.locator('.kdar-product__gallery ~ .kdar-product__accordion .kdar-accordion > summary')).toHaveText([SIZE()]);
 });
 
 test('add to cart opens the drawer with count 1', async ({ page }) => {

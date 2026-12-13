@@ -191,15 +191,17 @@ test.describe('product page sections', () => {
       ],
     });
     await page.goto('/product/sample-perfume-simple/');
-    const heads = (await page.locator('.kdar-product__info .kdar-accordion > summary').allTextContents()).map((h) => h.trim());
+    const heads = (await page.locator('.kdar-product .kdar-accordion > summary').allTextContents()).map((h) => h.trim());
     // The sample also has a seeded size, which sits in the document order between Fragrance Notes and Concentration.
-    expect(heads).toEqual(ar ? ['الوصف', 'النوتات العطرية', 'الحجم', 'التركيز', 'طريقة الاستخدام'] : ['Description', 'Fragrance Notes', 'Size', 'Concentration', 'How to Use']);
+    // How to Use closes the Product Overview instead of having a section of its own (2026-12-13).
+    expect(heads).toEqual(ar ? ['نظرة عامة', 'النوتات العطرية', 'الحجم', 'التركيز'] : ['Product Overview', 'Fragrance Notes', 'Size', 'Concentration']);
+    await expect(page.locator('.kdar-product .kdar-accordion').first().locator('.kdar-accordion__body > :last-child')).toHaveText(`${ar ? 'طريقة الاستخدام:' : 'How to wear:'} Spray on pulse points.`);
     const notes = page.locator('.kdar-product__notes');
     await expect(notes.locator('dt')).toHaveText(ar ? ['النوتات الافتتاحية', 'النوتات الأساسية'] : ['Top Notes', 'Base Notes']);
     await expect(notes.locator('dd')).toHaveText(['Bergamot, Pink pepper', 'Cedar']);
     // Opens and closes with the keyboard.
-    const second = page.locator('.kdar-product__info .kdar-accordion').nth(1);
-    await expect(page.locator('.kdar-product__info .kdar-accordion').first()).toHaveAttribute('open', '');
+    const second = page.locator('.kdar-product .kdar-accordion').nth(1);
+    await expect(page.locator('.kdar-product .kdar-accordion').first()).toHaveAttribute('open', '');
     await expect(second).not.toHaveAttribute('open', '');
     await second.locator('summary').focus();
     await page.keyboard.press('Enter');
