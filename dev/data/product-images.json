@@ -1,5 +1,8 @@
 {
- "source": "https://drive.google.com/drive/folders/1z2L-RW5SgQ2acx86_6dZAN4Eud2eLNkU",
+ "sources": [
+  "https://drive.google.com/drive/folders/1z2L-RW5SgQ2acx86_6dZAN4Eud2eLNkU",
+  "https://drive.google.com/drive/folders/1Ihobw6mtGbXnlHqf2-OTHR5Qi91CxEMa"
+ ],
  "products": [
   {
    "sku": "PRD-100001",
@@ -284,6 +287,12 @@
    "box": "1vpbBH0HZpormifGVq1juVFFSon75zNqw"
   },
   {
+   "sku": "PRD-100048",
+   "folder": "Roja Dove Burlington",
+   "notes": "19WGH487XR4Zuj81sVDfZ9nWrif5JHuFR",
+   "box": "1ytKoDuhdDZ2zeh8ZEnbHHy66UN_rBLiz"
+  },
+  {
    "sku": "PRD-100049",
    "folder": "Bois Impérial",
    "notes": "1xU90FDZqqD1L2U90oRnaEZpx39eNnj5B",
@@ -296,10 +305,22 @@
    "box": "1fy3SYCsQfQ9tmSCFnZGxZik04dQ8eP9o"
   },
   {
+   "sku": "PRD-100051",
+   "folder": "Masque Milano Tango",
+   "notes": "1Cf4eW9dKhBClMotaW3DUmSjlchGm1jY9",
+   "box": "1sb4VSguP0mFbKc_6UGFyOFBhtm8lw0rN"
+  },
+  {
    "sku": "PRD-100052",
    "folder": "Tonka Imperiale",
    "notes": "1OvEQ5BFZ-Po2-sez1kCMY8M04qq-5r7M",
    "box": "1_0c_vRUwaemvpB4BI0JCgB0lY005Zemm"
+  },
+  {
+   "sku": "PRD-100053",
+   "folder": "Orto Parisi Terroni",
+   "notes": "16Ef4wCW8VkgwdVrwGtr7y_7Ja6HF3SrN",
+   "box": "10eyf0oqz66AdIDWE-o4G2sQUbHHn-4zG"
   },
   {
    "sku": "PRD-100054",
@@ -392,6 +413,12 @@
    "box": "1385pgqnJt_ufvcJQVGGo1CFu7c_sxcng"
   },
   {
+   "sku": "PRD-100072",
+   "folder": "Orto Parisi Megamare",
+   "notes": "14M0sqL8dJL7jef2izB40qPQ3ZmVCpIYe",
+   "box": "19yFI9Tq92C2Yo8kcAD7vT0MzlapHZf7n"
+  },
+  {
    "sku": "PRD-100073",
    "folder": "Nuit de Feu",
    "notes": "1AZq7dBB_pAcb7vaWYSJ0bZHPa0ImuDG9",
@@ -422,6 +449,12 @@
    "box": "1t8TZo7wUHkr343eRvp0ZaF6Wdz6rrY_g"
   },
   {
+   "sku": "PRD-100078",
+   "folder": "Clive Christian Blonde Amber",
+   "notes": "1HloETU3rVZS2yfBKpyRzNjmp7DNypqhZ",
+   "box": "1PoVEv2Vssf5r0OsWvcTDXFtwr6DoOwYk"
+  },
+  {
    "sku": "PRD-100079",
    "folder": "Bal d'Afrique Absolu",
    "notes": "1Ezzggy42fMIvo262oCEe_Z_Xm4K0387k",
@@ -432,6 +465,12 @@
    "folder": "Yum Boujee Marshmallow",
    "notes": "1OlazuFnzzVOJrrMCLVEpMRFuUGBkw17m",
    "box": "147smESj-TpTsF_PQ9hLgWrS4uVpT6kaz"
+  },
+  {
+   "sku": "PRD-100081",
+   "folder": "Elie Saab Le Parfum In White",
+   "notes": "1Hf42px7MLH1fYv1t-nqyMusH0tSe7Nh6",
+   "box": "1NV8ZX75jHMwin5KRyzgpMArY62Yyj6FQ"
   },
   {
    "sku": "PRD-100082",
@@ -470,10 +509,22 @@
    "box": "14v4QTvQdXkfSzyvacKEg7EHezamF9DA9"
   },
   {
+   "sku": "PRD-100090",
+   "folder": "Jean Paul Gaultier Scandal absolu",
+   "notes": "19WK6Qa91IsYYDLh9sMJK1GnwKcZE2NzZ",
+   "box": "1hbJ6mwwAFsLsCeCuHxcEx4UHgf4bVnRp"
+  },
+  {
    "sku": "PRD-100092",
    "folder": "Prada paradoxe intense",
    "notes": "1YeRIKYA_QFew_trbmKRZvlZd-uGdlYgX",
    "box": "1OykbV0wdqX3hrVjGxKgjvDfy45Nzm2LJ"
+  },
+  {
+   "sku": "PRD-100093",
+   "folder": "Amouage 46",
+   "notes": "1YZntW-wzRVrJGb_TNy9XIOgsQFKoTX4d",
+   "box": "1q6pUNJTw94ILq3p8lIlv9D13m57eZBts"
   },
   {
    "sku": "PRD-100094",
@@ -512,6 +563,12 @@
    "box": "1mglipXA0FdnFKjVF6bOPSFbuqbtu0_tk"
   },
   {
+   "sku": "PRD-100100",
+   "folder": "Bath & Body Works Strawberry Pound Cake - Fine Fragrance Mist",
+   "notes": "1TBdoy3TcyjdwUS8QJLHe0es22iXUMFW4",
+   "box": "1QkWolF1i0PXpcuuToICM9KaeUuQhF4FU"
+  },
+  {
    "sku": "PRD-100101",
    "folder": "Gentleman Society",
    "notes": "1nJIa2iyu_A3kIsjCf49_FGt5PitL6nIs",
@@ -522,6 +579,18 @@
    "folder": "Gentleman Eau de Parfum Boisée",
    "notes": "1uzTwmDZZCmW_HoiZZGYHplV2_RNSRzFS",
    "box": "1QPa3sDE2EmYR8y_zDvd1G3njyJCPCYDC"
+  },
+  {
+   "sku": "PRD-100103",
+   "folder": "Lacoste Fragrances Lacoste white",
+   "notes": "1Xi5w7AlCapfZz3OhrmDgrCLm5YmfaxoJ",
+   "box": "1zMbkeKx_VpTbhKyebN5wkKq8To4Feu4A"
+  },
+  {
+   "sku": "PRD-100104",
+   "folder": "Lacoste Fragrances Lacoste la rose",
+   "notes": "1y_SrTDx0MO1abct_Cssjfr57KVZKLhoi",
+   "box": "1Lfq_3SWwBSUBTBhrFz6qJXkDBFcDGjQm"
   },
   {
    "sku": "PRD-100105",
@@ -576,6 +645,12 @@
    "folder": "Vanilla | 28",
    "notes": "192yFuKloqCLzNtFF41a8qm-FqrY10RFi",
    "box": "1WwejGMmnLx9N2xoOQDYY7PGA5Op_cObD"
+  },
+  {
+   "sku": "PRD-100114",
+   "folder": "Xerjoff 40 Knot",
+   "notes": "1X0sqyfv_VdvSCmbFQPUBx1zeQqFqa92Z",
+   "box": "1E91UblC1HAWxRZi6osrJvi6PH6qttp5p"
   },
   {
    "sku": "PRD-100115",
@@ -668,10 +743,28 @@
    "box": "1YtchM45kwoQt-GiPZoUGBpSEhLBhKjes"
   },
   {
+   "sku": "PRD-100140",
+   "folder": "Nasomatto Black Afgano",
+   "notes": "1LCEH7E2Yk_OgSzNNeeZqWNddP0q9E64p",
+   "box": "1jP2LS53B-jWRwSYACcywMVsXvbL1VZ3J"
+  },
+  {
    "sku": "PRD-100141",
    "folder": "Yara candy",
    "notes": "1XEaQrNqwtA8WvBXo90P4euf0DWYFTs2t",
    "box": "1Pz0zqO81K9Acaw9wVQjw_bwMYLENnXMM"
+  },
+  {
+   "sku": "PRD-100142",
+   "folder": "Bath & Body Works Dark Kiss Eau de Parfum",
+   "notes": "1lC36XFsNO0YOdHq3waZ0HJnFiPptkaTW",
+   "box": "102SBYRd3iGWMSUQkRG7zYJ8C3WeW1Sqj"
+  },
+  {
+   "sku": "PRD-100144",
+   "folder": "Bath & Body Works Dahlia",
+   "notes": "1-xOHRYCPHS8t6CflPJhxAlnd4xlbXlrS",
+   "box": "1geEShoZ4mRGTbhrC32nY-DIoaWfEc0Gv"
   },
   {
    "sku": "PRD-100145",
@@ -704,6 +797,12 @@
    "box": "1hQaApRtpvzo8JOUk76x8cg2eneN3hyAF"
   },
   {
+   "sku": "PRD-100156",
+   "folder": "Dior Homme",
+   "notes": "1foHcSwlrnmBthresP3rgMc2CYqMFVmYa",
+   "box": "138KqdU9BOj3BtUFmefSH1DZhukHEYoBz"
+  },
+  {
    "sku": "PRD-100157",
    "folder": "Bois du Portugal",
    "notes": "1V7XwaKaXRR4xl1IvREwSel2E2FMs3J8Q",
@@ -726,6 +825,12 @@
    "folder": "Enigma Pour Homme",
    "notes": "1YhRqZYsz6wobP64a-SpLbaINoKwBi83o",
    "box": "1q_AYMT_8vKkwyPRh-nCrq-JcAHungTcs"
+  },
+  {
+   "sku": "PRD-100163",
+   "folder": "Francesca Bianchi The Dark Side",
+   "notes": "1kpxwzPxFrxnnhrdh2GgXRXYvmQkh4TPt",
+   "box": "1bRaaXTJCUA1S2DMdO4vmqwvc4iI73IiE"
   },
   {
    "sku": "PRD-100164",
