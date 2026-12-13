@@ -82,8 +82,9 @@
 
 		function show(i) {
 			current = i;
-			prev.disabled = i === 0;
-			next.disabled = i === slides.length - 1;
+			// aria-disabled, not disabled: a disabled button would drop keyboard focus to the page (as in carousel.js).
+			prev.setAttribute('aria-disabled', i === 0 ? 'true' : 'false');
+			next.setAttribute('aria-disabled', i === slides.length - 1 ? 'true' : 'false');
 			thumbButtons.forEach(function (b, k) {
 				if (k === i) b.setAttribute('aria-current', 'true');
 				else b.removeAttribute('aria-current');
@@ -94,8 +95,8 @@
 			show(i);
 			track.scrollTo({ left: (rtl() ? -1 : 1) * i * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
 		}
-		prev.addEventListener('click', function () { go(current - 1); });
-		next.addEventListener('click', function () { go(current + 1); });
+		prev.addEventListener('click', function () { if (prev.getAttribute('aria-disabled') !== 'true') go(current - 1); });
+		next.addEventListener('click', function () { if (next.getAttribute('aria-disabled') !== 'true') go(current + 1); });
 
 		// A swipe (or the arrows' smooth scroll) settles on a photo: follow it.
 		var queued = false;

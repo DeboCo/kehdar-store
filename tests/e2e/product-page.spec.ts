@@ -175,6 +175,21 @@ test.describe('product photo gallery', () => {
     await expect(thumbs.nth(1)).toHaveAttribute('aria-current', 'true');
   });
 
+  test('keyboard: focus stays on the arrow that reaches the last photo', async ({ page }) => {
+    await page.goto(TWO);
+    const g = page.locator('.kdar-product__gallery');
+    const next = g.getByRole('button', { name: 'Next photo' });
+    await expect(g.locator('.kdar-gallery__thumb')).toHaveCount(2);
+    await next.focus();
+    await page.keyboard.press('Enter');
+    await expect(g.locator('.kdar-gallery__thumb').nth(1)).toHaveAttribute('aria-current', 'true');
+    await expect(next).toBeDisabled();
+    // A disabled button drops keyboard focus to the page; the arrow keeps it (aria-disabled, as carousel.js does).
+    await expect(next).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(g.locator('.kdar-gallery__thumb').nth(1)).toHaveAttribute('aria-current', 'true');
+  });
+
   test('zoom: Enlarge opens the current photo full screen; Escape closes it and returns focus', async ({ page }) => {
     await page.goto(TWO);
     const zoom = page.getByRole('button', { name: 'Enlarge photo' });

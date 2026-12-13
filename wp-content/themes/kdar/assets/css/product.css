@@ -81,11 +81,11 @@
 .kdar-gallery__next svg,
 :root[dir="rtl"] .kdar-gallery__prev svg { transform: scaleX(-1); }
 :root[dir="rtl"] .kdar-gallery__next svg { transform: none; }
-.kdar-gallery__prev:disabled,
-.kdar-gallery__next:disabled { opacity: 0.35; cursor: default; }
+.kdar-gallery__prev[aria-disabled="true"],
+.kdar-gallery__next[aria-disabled="true"] { opacity: 0.35; cursor: default; }
 .kdar-gallery__zoom { inset-block-start: 12px; inset-inline-end: 12px; }
-.kdar-gallery__prev:hover:not(:disabled),
-.kdar-gallery__next:hover:not(:disabled),
+.kdar-gallery__prev:hover:not([aria-disabled="true"]),
+.kdar-gallery__next:hover:not([aria-disabled="true"]),
 .kdar-gallery__zoom:hover,
 .kdar-gallery__close:hover { border-color: var(--wp--preset--color--ink); }
 .kdar-gallery__prev:focus-visible,
@@ -148,7 +148,8 @@
 	gap: 12px;
 	margin-block: 0 28px;
 }
-.kdar-product .wc-block-add-to-cart-with-options .wc-block-components-quantity-selector { align-self: flex-start; }
+/* WooCommerce's quantity wrapper carries its own border: keep it as wide as the - 1 + control, not the column. */
+.kdar-product .wc-block-add-to-cart-with-options__quantity-selector { align-self: flex-start; }
 .kdar-product .wc-block-components-quantity-selector {
 	display: inline-flex;
 	align-items: center;
@@ -266,6 +267,9 @@
 .kdar-related { margin-block-start: clamp(32px, 4vw, 56px); padding-inline: 0; }
 /* You May Also Like slides: four across on desktop, as in the home page's New & Notable row below that (home.css). */
 .kdar-related.kdar-carousel .wc-block-product-template.wc-block-product-template { grid-template-columns: none; grid-auto-columns: calc((100% - 3 * 24px) / 4); }
+/* The section's bottom space goes under the dots and arrows, not between them and the cards. */
+.kdar-related-wrap .kdar-related { padding-block-end: 0; }
+.kdar-related-wrap { padding-block-end: var(--wp--preset--spacing--section); }
 .kdar-related-wrap .kdar-carousel-foot { margin-top: 28px; }
 
 @media (max-width: 960px) {
