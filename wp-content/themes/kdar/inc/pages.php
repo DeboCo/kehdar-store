@@ -129,3 +129,27 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * The footer's social icons (owner 2026-12-13: Instagram, Facebook, X, TikTok, as in the reference). Icons only for
+ * now: an icon whose url is '' is shown but cannot be clicked. To link one, put its address in 'url'.
+ */
+function kdar_social_links() {
+	return array(
+		array( 'key' => 'instagram', 'label' => 'Instagram', 'url' => '' ),
+		array( 'key' => 'facebook', 'label' => 'Facebook', 'url' => '' ),
+		array( 'key' => 'x', 'label' => 'X', 'url' => '' ),
+		array( 'key' => 'tiktok', 'label' => 'TikTok', 'url' => '' ),
+	);
+}
+
+/** Line icons for kdar_social_links(), drawn in the text colour (24-unit grid). */
+function kdar_social_icon( $key ) {
+	$paths = array(
+		'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>',
+		'facebook'  => '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/>',
+		'x'         => '<path d="M4 4l16 16M20 4L4 20"/>',
+		'tiktok'    => '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5.5 5.2"/>',
+	);
+	return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ( $paths[ $key ] ?? '' ) . '</svg>';
+}

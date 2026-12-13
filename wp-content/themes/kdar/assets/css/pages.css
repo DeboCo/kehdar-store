@@ -109,3 +109,15 @@
 .kdar-teaser__soon::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--wp--preset--color--accent); }
 :root[dir="rtl"] .kdar-teaser__soon { letter-spacing: 0; text-transform: none; }
 .kdar-teaser__link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--wp--preset--color--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+/* K.DAR news box on My account (inc/news.php): the whole label is the 44 px target. */
+.kdar-news-box label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.kdar-news-box input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--wp--preset--color--ink); }
+.kdar-news-leave { margin-block: 0 24px; font-size: 13px; color: var(--wp--preset--color--muted); }
+
+/* Register form: WooCommerce adds its password meter ("Strong") under the password when the field loses focus. That
+   blur is the press on Register, so the growing row moved the button away from the pointer and the first press did
+   nothing. The row keeps room for the meter from the start (the meter sits in it); the weak-password hint stays in
+   the flow (Register is disabled while the password is weak). */
+.woocommerce-form-register .woocommerce-form-row:has(#reg_password) { position: relative; padding-block-end: 28px; }
+.woocommerce-form-register .woocommerce-form-row:has(#reg_password) .woocommerce-password-strength { position: absolute; inset-inline-start: 0; inset-block-end: 0; margin: 0; }

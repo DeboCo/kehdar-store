@@ -40,6 +40,14 @@ Until the owner sends the real descriptions, each K. Scent product carries place
 
 The header menu is one navigation menu named "K.DAR primary menu", created when the theme is activated. Edit it under Appearance > Editor > Navigation > "K.DAR primary menu"; the phone overlay and the desktop menu row both show it. Its "Account" item is hidden on desktop by design (the header already has an Account link there) and appears in the phone menu. Edit the existing K.DAR primary menu; don't publish a second menu — the header shows the newest published menu.
 
+## Footer sign-up and K.DAR news
+
+The footer's Sign up button opens My account, where customers create an account (email, password, optional phone) and may tick "Send me news and early access to new launches from K.DAR" (`inc/news.php`). A ticked box goes to **Hostinger Reach** (group "K.DAR newsletter") through the Reach plugin's `hostinger_reach_submit` action. Until Reach is connected (WordPress admin > Hostinger Reach > Connect) those accounts wait; they are sent when Reach connects and by a daily retry. Each user's status is on their admin profile under "K.DAR news". Leaving the list is through the unsubscribe link in Reach's emails: the plugin cannot remove contacts, so unticking on the site only stops a waiting account from being sent.
+
+The social icons (Instagram, Facebook, X, TikTok) are not clickable until their addresses are filled in `kdar_social_links()` in `inc/pages.php`.
+
+On live, `dev/live-footer-signup.php` (one-off, WP-CLI) turns on account creation and writes the Cookies Policy into the `cookies-policy` page while it still holds its placeholder.
+
 ## Depends on WooCommerce markup
 
 The theme dresses a few WooCommerce pieces by their markup or attributes. After a WooCommerce update, run `npx playwright test tests/e2e/buy.spec.ts` (it fails loudly if one of these changes):

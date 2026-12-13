@@ -264,11 +264,15 @@ function kdar_seed_footer_page_defs() {
 		'returns-exchanges' => array( 'Returns & Exchanges', 'الاسترجاع والاستبدال' ),
 		'privacy-policy'    => array( 'Privacy Policy', 'سياسة الخصوصية' ),
 		'terms-conditions'  => array( 'Terms & Conditions', 'الشروط والأحكام' ),
+		// Footer columns since 2026-12-13 (live already has these three pages).
+		'online-benefits'    => array( 'Online Benefits', 'مزايا التسوق عبر الإنترنت' ),
+		'user-content-terms' => array( 'User Content Terms', 'شروط محتوى المستخدم' ),
+		'cookies-policy'     => array( 'Cookies Policy', 'سياسة ملفات تعريف الارتباط' ),
 	);
 	$defs   = array();
 	foreach ( $titles as $slug => $tt ) {
 		$title         = $t( $tt[0], $tt[1] );
-		$policy        = in_array( $slug, array( 'privacy-policy', 'terms-conditions' ), true );
+		$policy        = in_array( $slug, array( 'privacy-policy', 'terms-conditions', 'user-content-terms', 'cookies-policy' ), true );
 		$defs[ $slug ] = array( $title, $policy ? $legal : $later, $title, $later );
 	}
 	$defs['visit-us'][1] = $t( 'Experience KEHDAR in person. Explore our products and discover what suits you with help from our team.', 'عِش تجربة KEHDAR عن قرب. استكشف منتجاتنا واكتشف ما يناسبك بمساعدة فريقنا.' );
@@ -288,10 +292,72 @@ function kdar_seed_old_page_markers() {
 	);
 }
 
+/**
+ * The Cookies Policy page content (help page layout), written 2026-12-13 from what the site really sets: WooCommerce
+ * session and bag cookies, WordPress sign-in cookies, the store notice cookie (inc/closed.php), WooCommerce order
+ * attribution (sbjs_*), and session storage for Find Your Scent and page-to-page scrolling. No advertising or analytics
+ * trackers were found. Also used by dev/live-footer-signup.php. Keeps the draft notice for K.DAR to review.
+ */
+function kdar_cookies_policy_content() {
+	$t     = 'kdar_by_locale';
+	$title = $t( 'Cookies Policy', 'سياسة ملفات تعريف الارتباط' );
+	$base  = kdar_seed_content(
+		'kdar/help-page',
+		array(
+			'title'   => $title,
+			'intro'   => $t( 'How the K.DAR website uses cookies and similar storage in your browser.', 'كيف يستخدم موقع K.DAR ملفات تعريف الارتباط وما يشبهها من تخزين في متصفحك.' ),
+			'heading' => $t( 'What cookies are', 'ما هي ملفات تعريف الارتباط' ),
+			'body'    => $t( 'Cookies are small text files a website saves in your browser so it can remember things from page to page, such as what is in your bag.', 'ملفات تعريف الارتباط (الكوكيز) ملفات نصية صغيرة يحفظها الموقع في متصفحك ليتذكر أشياء أثناء تنقلك بين الصفحات، مثل محتويات حقيبتك.' ),
+		)
+	);
+	$h  = static function ( $text ) {
+		return "<!-- wp:heading {\"level\":2} -->\n<h2 class=\"wp-block-heading\">" . esc_html( $text ) . "</h2>\n<!-- /wp:heading -->\n\n";
+	};
+	$p  = static function ( $html ) {
+		return "<!-- wp:paragraph -->\n<p>" . $html . "</p>\n<!-- /wp:paragraph -->\n\n";
+	};
+	$ul = static function ( array $items ) {
+		$out = "<!-- wp:list -->\n<ul class=\"wp-block-list\">";
+		foreach ( $items as $item ) {
+			$out .= "<!-- wp:list-item -->\n<li>" . $item . "</li>\n<!-- /wp:list-item -->";
+		}
+		return $out . "</ul>\n<!-- /wp:list -->\n\n";
+	};
+	$c  = static function ( $name ) {
+		return '<code>' . esc_html( $name ) . '</code>';
+	};
+	$extra  = $h( $t( 'Cookies the shop needs', 'ملفات تعريف الارتباط التي يحتاجها المتجر' ) );
+	$extra .= $ul(
+		array(
+			$t( 'Your bag and checkout: ', 'حقيبتك وإتمام الطلب: ' ) . $c( 'wp_woocommerce_session_*' ) . ', ' . $c( 'woocommerce_cart_hash' ) . ', ' . $c( 'woocommerce_items_in_cart' ) . $t( ' keep what you added while you shop.', ' تحفظ ما أضفته أثناء التسوق.' ),
+			$t( 'Signing in: ', 'تسجيل الدخول: ' ) . $c( 'wordpress_logged_in_*' ) . ', ' . $c( 'wordpress_sec_*' ) . $t( ' keep you signed in to your account.', ' تبقيك مسجّل الدخول إلى حسابك.' ),
+			$t( 'Notices: ', 'التنبيهات: ' ) . $c( 'store_notice*' ) . $t( ' remembers that you closed a notice on the site, so it stays closed.', ' يتذكر أنك أغلقت تنبيهًا على الموقع فيبقى مغلقًا.' ),
+		)
+	);
+	$extra .= $p( esc_html( $t( 'Without these the bag, checkout and your account cannot work, so they are always on.', 'لا تعمل الحقيبة وإتمام الطلب وحسابك من دونها، لذلك تبقى مفعّلة دائمًا.' ) ) );
+	$extra .= $h( $t( 'Where a visit came from', 'من أين جاءت الزيارة' ) );
+	$extra .= $p( $c( 'sbjs_*' ) . esc_html( $t( ' cookies (WooCommerce order attribution) note where a visit came from, for example Instagram, a search engine or typing our address. If you place an order, that source is saved with it, so we learn how customers find us. It stays with K.DAR and is not sold or shared.', ' (ملفات إسناد الطلبات من WooCommerce) تسجّل مصدر الزيارة، مثل إنستغرام أو محرك بحث أو كتابة عنواننا مباشرة. إذا أتممت طلبًا يُحفظ هذا المصدر معه لنعرف كيف يصل إلينا العملاء. تبقى هذه المعلومة لدى K.DAR ولا تُباع ولا تُشارك.' ) ) );
+	$extra .= $h( $t( 'Storage in your browser', 'التخزين في متصفحك' ) );
+	$extra .= $p( esc_html( $t( "Find Your Scent remembers your answers, and moving from page to page remembers where you were, using your browser's session storage. It is not a cookie, and it is cleared when you close the tab.", 'تتذكر «اكتشف عطرك» إجاباتك، ويتذكر التنقل بين الصفحات موضعك، باستخدام تخزين الجلسة في متصفحك. هذا ليس ملف تعريف ارتباط، ويُمحى عند إغلاق علامة التبويب.' ) ) );
+	$extra .= $h( $t( 'No advertising or analytics trackers', 'لا أدوات تتبع إعلانية أو تحليلية' ) );
+	$extra .= $p( esc_html( $t( 'K.DAR does not use advertising or analytics trackers.', 'لا تستخدم K.DAR أدوات تتبع إعلانية أو تحليلية.' ) ) );
+	$extra .= $h( $t( 'Deleting or blocking cookies', 'حذف ملفات تعريف الارتباط أو حظرها' ) );
+	$extra .= $p( esc_html( $t( "You can delete or block cookies in your browser's settings. If you block the cookies the shop needs, your bag, checkout and account will not work.", 'يمكنك حذف ملفات تعريف الارتباط أو حظرها من إعدادات متصفحك. إذا حظرت الملفات التي يحتاجها المتجر فلن تعمل الحقيبة وإتمام الطلب وحسابك.' ) ) );
+	$extra .= $h( $t( 'Questions', 'أسئلة' ) );
+	$extra .= $p( esc_html( $t( 'Questions about this policy? ', 'هل لديك أسئلة عن هذه السياسة؟ ' ) ) . '<a href="/contact-us/">' . esc_html( $t( 'Contact Us', 'تواصل معنا' ) ) . '</a>' );
+	$extra .= $p( esc_html( $t( 'Last updated: 13 December 2026.', 'آخر تحديث: 13 ديسمبر 2026.' ) ) );
+
+	$marker = '<!-- wp:paragraph {"className":"kdar-draft-notice"} -->';
+	if ( 1 !== substr_count( $base, $marker ) ) {
+		throw new RuntimeException( 'Seed: the help page pattern has no single draft notice (class names changed?)' );
+	}
+	return str_replace( $marker, $extra . $marker, $base );
+}
+
 /** The footer pages, the two teaser pages and the story page's banner. Non-destructive (see kdar_seed_page()). */
 function kdar_seed_pages() {
 	foreach ( kdar_seed_footer_page_defs() as $slug => $p ) {
-		$c = kdar_seed_content( 'kdar/help-page', array( 'title' => $p[0], 'intro' => $p[1], 'heading' => $p[2], 'body' => $p[3] ) );
+		$c = 'cookies-policy' === $slug ? kdar_cookies_policy_content() : kdar_seed_content( 'kdar/help-page', array( 'title' => $p[0], 'intro' => $p[1], 'heading' => $p[2], 'body' => $p[3] ) );
 		kdar_seed_page( $slug, $p[0], $c );
 	}
 
@@ -515,6 +581,9 @@ function kdar_seed(): void {
 	update_option( 'woocommerce_price_num_decimals', '0' );
 	update_option( 'woocommerce_currency_pos', 'left_space' );
 	update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+	// Sign up (owner 2026-12-13): customers make an account on My account and choose their own password (DW23).
+	update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
+	update_option( 'woocommerce_registration_generate_password', 'no' );
 	// The checkout block asks every shopper for a phone number (delivery is by courier). All three field options are
 	// set together: if any is missing, WooCommerce re-reads the checkout block's attributes and resets the phone to optional.
 	update_option( 'woocommerce_checkout_phone_field', 'required' );

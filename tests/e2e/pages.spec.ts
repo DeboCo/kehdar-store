@@ -12,7 +12,7 @@ test('every footer link returns 200 and shows a heading', async ({ page }) => {
   test.setTimeout(300_000); // Playground's PHP is slow: many pages in one test
   await page.goto('/');
   const hrefs = await page.locator('footer .kdar-footer-links a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!));
-  expect(hrefs.length).toBe(7);
+  expect(hrefs.length).toBe(10);
   for (const href of hrefs) {
     const res = await page.goto(href);
     expect(res?.status(), href).toBe(200);
@@ -94,4 +94,21 @@ test('phone: side list links are finger-sized (44 px)', async ({ page }) => {
 test('a page without a banner keeps its title as the one h1', async ({ page }) => {
   await page.goto('/my-account/');
   await expect(page.locator('main h1')).toHaveCount(1);
+});
+
+// Owner 2026-12-13: the footer links Online Benefits, User Content Terms and Cookies Policy; the agent writes the
+// Cookies Policy from what the site really sets (spec 2026-12-13-footer-signup-design.md).
+test('cookies policy names the cookies the site sets; the two new footer pages exist', async ({ page }, info) => {
+  const ar = info.project.name === 'ar';
+  const res = await page.goto('/cookies-policy/');
+  expect(res?.status()).toBe(200);
+  await expect(page.locator('main h1')).toHaveText(ar ? 'سياسة ملفات تعريف الارتباط' : 'Cookies Policy');
+  const text = await page.locator('main').innerText();
+  for (const name of ['wp_woocommerce_session_', 'wordpress_logged_in_', 'store_notice', 'sbjs_']) expect(text).toContain(name);
+  expect(text).toContain(ar ? 'لا تستخدم K.DAR أدوات تتبع إعلانية أو تحليلية.' : 'K.DAR does not use advertising or analytics trackers.');
+  for (const slug of ['online-benefits', 'user-content-terms']) {
+    const r = await page.goto(`/${slug}/`);
+    expect(r?.status(), slug).toBe(200);
+    await expect(page.locator('main h1'), slug).not.toBeEmpty();
+  }
 });
