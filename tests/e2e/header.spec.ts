@@ -260,6 +260,23 @@ test.describe('phone menu drawer', () => {
     expect(await noSideScroll(page)).toBe(true);
   });
 
+  test('phone drawer releases the page when rotating into the desktop layout', async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/');
+    await openDrawer(page);
+    const overflow = () => page.evaluate(() => getComputedStyle(document.documentElement).overflowY);
+    expect(await overflow()).toBe('hidden');
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await expect(page.locator('nav.kdar-menu-desktop')).toBeVisible();
+    await expect.poll(overflow, { timeout: 3000 }).not.toBe('hidden');
+    await expect(page.locator(BOX)).not.toHaveClass(/\bis-menu-open\b/);
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await expect(page.locator(BOX)).toBeHidden();
+    await openDrawer(page);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(OPEN)).toBeFocused();
+  });
+
   test('phone drawer: tapping the dimmed page closes it and focus returns to the menu button', async ({ page }) => {
     await page.goto('/');
     await openDrawer(page);
@@ -349,22 +366,23 @@ test.describe('menu data', () => {
   });
 
   test('loading the front end does not create navigation menus', async ({ page, browser, baseURL }) => {
-    // Log in as the Playground admin and count wp_navigation posts before and after anonymous page loads.
+    // WordPress can already have a default navigation alongside the store menu.
     const ctx = await browser.newContext({ baseURL });
     const api = ctx.request;
     const login = await api.post('/wp-login.php', { form: { log: 'admin', pwd: 'password' }, maxRedirects: 0 });
     expect([200, 302]).toContain(login.status());
     const nonce = (await (await api.get('/wp-admin/admin-ajax.php?action=rest-nonce')).text()).trim();
-    const count = async () => {
+    const menus = async () => {
       const res = await api.get('/wp-json/wp/v2/navigation?per_page=100&status=publish,draft,private', { headers: { 'X-WP-Nonce': nonce } });
       expect(res.status()).toBe(200);
-      return (await res.json()).length;
+      const posts: { id: number; slug: string }[] = await res.json();
+      return posts.map(({ id, slug }) => ({ id, slug })).sort((a, b) => a.id - b.id);
     };
-    const before = await count();
-    expect(before).toBe(1);
+    const before = await menus();
+    expect(before.filter(menu => /^kdar-primary-menu(?:-\d+)?$/.test(menu.slug))).toHaveLength(1);
     await page.goto('/');
     await page.goto('/');
-    expect(await count()).toBe(before);
+    expect(await menus()).toEqual(before);
     await ctx.close();
   });
 });
