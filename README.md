@@ -6,13 +6,16 @@ WordPress + WooCommerce store for K.DAR (perfumes and cosmetics, Egypt). Block t
 
 | Feature | Open the source |
 | --- | --- |
-| **Validation** | [JavaScript – star rating check and message](wp-content/themes/kdar/assets/js/find-your-scent.js#L730-L738) · [PHP – checkout phone regex](wp-content/themes/kdar/inc/checkout.php#L41-L63) · [PHP – product code checks and errors](wp-content/themes/kdar/inc/scent/rest.php#L103-L116) |
-| Theme setup | [PHP entry point](wp-content/themes/kdar/functions.php) · [Theme settings](wp-content/themes/kdar/theme.json) |
-| Homepage | [HTML template](wp-content/themes/kdar/templates/front-page.html) · [All templates](wp-content/themes/kdar/templates/) |
-| Styling | [Main stylesheet](wp-content/themes/kdar/style.css) · [CSS files](wp-content/themes/kdar/assets/css/) |
-| JavaScript | [All scripts](wp-content/themes/kdar/assets/js/) · [Find Your Scent](wp-content/themes/kdar/assets/js/find-your-scent.js) |
-| Shopping | [Catalog and filters](wp-content/themes/kdar/inc/shop.php) · [Product and cart](wp-content/themes/kdar/inc/product.php) · [Checkout and phone validation](wp-content/themes/kdar/inc/checkout.php) |
-| Scent recommendations | [JSON questions](wp-content/themes/kdar/inc/scent/questions.json) · [REST endpoints](wp-content/themes/kdar/inc/scent/rest.php) · [PHP matching logic](wp-content/themes/kdar/inc/scent/engine.php) |
+| **HTML** | [Homepage](wp-content/themes/kdar/templates/front-page.html) · [All templates](wp-content/themes/kdar/templates/) |
+| **CSS** | [Stylesheet](wp-content/themes/kdar/style.css) · [Selectors and combinators](wp-content/themes/kdar/assets/css/scent.css#L57-L71) · [Responsive layouts](wp-content/themes/kdar/assets/css/scent.css#L41-L50) · [All CSS](wp-content/themes/kdar/assets/css/) |
+| **JavaScript** | [Reusable element helper](wp-content/themes/kdar/assets/js/find-your-scent.js#L59-L85) · [Function calls](wp-content/themes/kdar/assets/js/find-your-scent.js#L110-L124) · [Cart](wp-content/themes/kdar/assets/js/cart.js) · [All scripts](wp-content/themes/kdar/assets/js/) |
+| **Validation** | [JS rating check and message](wp-content/themes/kdar/assets/js/find-your-scent.js#L730-L738) · [PHP rating check](wp-content/themes/kdar/inc/scent/ratings.php#L61-L70) · [Phone regex](wp-content/themes/kdar/inc/checkout.php#L41-L63) · [Product code errors](wp-content/themes/kdar/inc/scent/rest.php#L103-L116) |
+| **XML or JSON-based AJAX** | [JSON questions](wp-content/themes/kdar/inc/scent/questions.json) · [Serialize and send](wp-content/themes/kdar/assets/js/find-your-scent.js#L410-L420) · [Fetch and parse JSON](wp-content/themes/kdar/assets/js/find-your-scent.js#L87-L101) · [PHP endpoints](wp-content/themes/kdar/inc/scent/rest.php#L166-L189) |
+| **Server-side PHP** | [Theme setup](wp-content/themes/kdar/functions.php) · [Answer validation](wp-content/themes/kdar/inc/scent/engine.php#L155-L180) · [Matching logic](wp-content/themes/kdar/inc/scent/engine.php) · [Checkout](wp-content/themes/kdar/inc/checkout.php) |
+| **Database** | [Profile and rating tables](wp-content/themes/kdar/inc/scent/schema.php#L18-L39) · [Save ratings](wp-content/themes/kdar/inc/scent/ratings.php#L74-L85) · [Read averages](wp-content/themes/kdar/inc/scent/ratings.php#L17-L30) · [Product price query](wp-content/themes/kdar/inc/shop.php#L271-L289) |
+| **Functionality and features** | [Catalog filters](wp-content/themes/kdar/inc/shop.php) · [Product and cart](wp-content/themes/kdar/inc/product.php) · [Scent advisor](wp-content/themes/kdar/assets/js/find-your-scent.js) · [Feature tests](tests/e2e/scent-api.spec.ts#L13-L68) |
+| **UX and design** | [Menu focus](wp-content/themes/kdar/assets/js/menu.js) · [Mobile layout](wp-content/themes/kdar/assets/css/scent.css#L41-L50) · [Motion preferences](wp-content/themes/kdar/assets/css/scent.css#L61-L71) · [Theme settings](wp-content/themes/kdar/theme.json) |
+| **Documentation** | [Goals](docs/superpowers/specs/2026-12-01-find-your-scent-design.md#L22-L29) · [Constraints](docs/superpowers/specs/2026-12-01-find-your-scent-design.md#L52-L60) · [Design specification](docs/superpowers/specs/2026-12-01-find-your-scent-design.md) · [Project docs](docs/superpowers/) |
 
 ## Local sites (WordPress Playground, no PHP/Docker needed)
 
