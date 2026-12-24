@@ -2,6 +2,17 @@
 
 WordPress + WooCommerce store for K.DAR (perfumes and cosmetics, Egypt). Block theme: `wp-content/themes/kdar`.
 
+## [Browse the store source code](wp-content/themes/kdar/)
+
+| Feature | Open the source |
+| --- | --- |
+| Theme setup | [PHP entry point](wp-content/themes/kdar/functions.php) · [Theme settings](wp-content/themes/kdar/theme.json) |
+| Homepage | [HTML template](wp-content/themes/kdar/templates/front-page.html) · [All templates](wp-content/themes/kdar/templates/) |
+| Styling | [Main stylesheet](wp-content/themes/kdar/style.css) · [CSS files](wp-content/themes/kdar/assets/css/) |
+| JavaScript | [All scripts](wp-content/themes/kdar/assets/js/) · [Find Your Scent](wp-content/themes/kdar/assets/js/find-your-scent.js) |
+| Shopping | [Catalog and filters](wp-content/themes/kdar/inc/shop.php) · [Product and cart](wp-content/themes/kdar/inc/product.php) · [Checkout and phone validation](wp-content/themes/kdar/inc/checkout.php) |
+| Scent recommendations | [JSON questions](wp-content/themes/kdar/inc/scent/questions.json) · [REST endpoints](wp-content/themes/kdar/inc/scent/rest.php) · [PHP matching logic](wp-content/themes/kdar/inc/scent/engine.php) |
+
 ## Local sites (WordPress Playground, no PHP/Docker needed)
 
 - `npm run dev:en` serves the English site at http://127.0.0.1:9400
