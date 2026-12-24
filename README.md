@@ -6,6 +6,7 @@ WordPress + WooCommerce store for K.DAR (perfumes and cosmetics, Egypt). Block t
 
 | Feature | Open the source |
 | --- | --- |
+| **Validation** | [JavaScript – star rating check and message](wp-content/themes/kdar/assets/js/find-your-scent.js#L730-L738) · [PHP – checkout phone regex](wp-content/themes/kdar/inc/checkout.php#L41-L63) · [PHP – product code checks and errors](wp-content/themes/kdar/inc/scent/rest.php#L103-L116) |
 | Theme setup | [PHP entry point](wp-content/themes/kdar/functions.php) · [Theme settings](wp-content/themes/kdar/theme.json) |
 | Homepage | [HTML template](wp-content/themes/kdar/templates/front-page.html) · [All templates](wp-content/themes/kdar/templates/) |
 | Styling | [Main stylesheet](wp-content/themes/kdar/style.css) · [CSS files](wp-content/themes/kdar/assets/css/) |
