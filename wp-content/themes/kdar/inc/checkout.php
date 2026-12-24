@@ -65,3 +65,77 @@ add_filter(
 	10,
 	3
 );
+
+/**
+ * A database view of WooCommerce orders, one row per purchased line.
+ * WooCommerce owns the writes. A view follows edits and status changes without
+ * a second checkout write or a copy of customer addresses and payment details.
+ */
+function kdar_order_lines_sql( $hpos ) {
+	global $wpdb;
+	$p = $wpdb->prefix;
+	if ( $hpos ) {
+		$orders = "{$p}wc_orders o";
+		$fields = "o.date_created_gmt AS ordered_gmt, o.status AS order_status,
+			o.currency AS currency, o.total_amount AS order_total";
+		$where  = "o.type = 'shop_order' AND o.status";
+	} else {
+		$orders = "{$p}posts o
+			LEFT JOIN {$p}postmeta cur ON cur.post_id = o.ID AND cur.meta_key = '_order_currency'
+			LEFT JOIN {$p}postmeta tot ON tot.post_id = o.ID AND tot.meta_key = '_order_total'";
+		$fields = "o.post_date_gmt AS ordered_gmt, o.post_status AS order_status,
+			cur.meta_value AS currency, tot.meta_value AS order_total";
+		$where  = "o.post_type = 'shop_order' AND o.post_status";
+	}
+
+	return "SELECT i.order_id, i.order_item_id, $fields,
+		i.order_item_name AS product_name, prod.meta_value AS product_id,
+		vari.meta_value AS variation_id, qty.meta_value AS quantity,
+		amt.meta_value AS line_total_ex_tax,
+		1.0 * CAST(amt.meta_value AS DECIMAL(26,8)) / NULLIF(CAST(qty.meta_value AS DECIMAL(26,8)),0) AS unit_price_ex_tax
+		FROM $orders
+		INNER JOIN {$p}woocommerce_order_items i ON i.order_id = o.id AND i.order_item_type = 'line_item'
+		LEFT JOIN {$p}woocommerce_order_itemmeta prod ON prod.order_item_id = i.order_item_id AND prod.meta_key = '_product_id'
+		LEFT JOIN {$p}woocommerce_order_itemmeta vari ON vari.order_item_id = i.order_item_id AND vari.meta_key = '_variation_id'
+		LEFT JOIN {$p}woocommerce_order_itemmeta qty ON qty.order_item_id = i.order_item_id AND qty.meta_key = '_qty'
+		LEFT JOIN {$p}woocommerce_order_itemmeta amt ON amt.order_item_id = i.order_item_id AND amt.meta_key = '_line_total'
+		WHERE $where NOT IN ('wc-checkout-draft','auto-draft','trash')";
+}
+
+/** Install once on a normal page load, outside checkout submissions. */
+function kdar_install_order_lines_view() {
+	global $wpdb;
+	if ( 'GET' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! class_exists( 'Automattic\\WooCommerce\\Utilities\\OrderUtil' ) ) {
+		return;
+	}
+	$hpos = \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+	$mode = $hpos ? 'hpos-v1' : 'posts-v1';
+	if ( get_option( 'kdar_order_lines_view' ) === $mode || get_transient( 'kdar_order_lines_retry' ) ) {
+		return;
+	}
+
+	$sqlite = defined( 'DB_ENGINE' ) && 'sqlite' === DB_ENGINE;
+	$view = $wpdb->prefix . 'kdar_order_lines';
+	$old  = $wpdb->suppress_errors();
+	try {
+		// Never replace an unknown object on first installation.
+		$verb = get_option( 'kdar_order_lines_view' ) ? 'CREATE OR REPLACE' : 'CREATE';
+		$sql  = "$verb SQL SECURITY INVOKER VIEW `$view` AS " . kdar_order_lines_sql( $hpos );
+		if ( $sqlite ) {
+			// SQLite supports plain CREATE VIEW. Do not drop an existing view.
+			$sql = "CREATE VIEW `$view` AS " . kdar_order_lines_sql( $hpos );
+		}
+		if ( false !== $wpdb->query( $sql ) ) {
+			update_option( 'kdar_order_lines_view', $mode );
+		} else {
+			// A restricted database account may lack CREATE VIEW. Leave checkout independent.
+			set_transient( 'kdar_order_lines_retry', 1, HOUR_IN_SECONDS );
+		}
+	} catch ( Throwable $error ) {
+		// Some adapters throw for unsupported view DDL.
+		set_transient( 'kdar_order_lines_retry', 1, HOUR_IN_SECONDS );
+	} finally {
+		$wpdb->suppress_errors( $old );
+	}
+}
+add_action( 'wp', 'kdar_install_order_lines_view', 20 );
