@@ -67,6 +67,35 @@ add_filter(
 );
 
 /**
+ * Orders without a payment method: when the store has no payment method a shopper could use, checkout does not ask
+ * for one and the order is saved unpaid. Enabling a method in WooCommerce > Settings > Payments restores the
+ * normal payment step.
+ */
+function kdar_no_payment_methods() {
+	return function_exists( 'WC' ) && ! WC()->payment_gateways()->get_available_payment_gateways();
+}
+function kdar_skip_payment( $needs_payment ) {
+	return $needs_payment && ! kdar_no_payment_methods();
+}
+add_filter( 'woocommerce_cart_needs_payment', 'kdar_skip_payment' );
+add_filter( 'woocommerce_order_needs_payment', 'kdar_skip_payment' );
+
+/** WooCommerce treats an order that needs no payment as paid. Keep these on hold with no paid date: no money came in. */
+add_filter(
+	'woocommerce_payment_complete_order_status',
+	function ( $status, $order_id, $order ) {
+		// Only while the order is being placed: WooCommerce asks again on later status changes to set the paid date.
+		if ( $order && $order->has_status( array( 'checkout-draft', 'pending', 'failed' ) ) && '' === $order->get_payment_method() && $order->get_total() > 0 && kdar_no_payment_methods() ) {
+			$order->set_date_paid( null );
+			return 'on-hold';
+		}
+		return $status;
+	},
+	10,
+	3
+);
+
+/**
  * A database view of WooCommerce orders, one row per purchased line.
  * WooCommerce owns the writes. A view follows edits and status changes without
  * a second checkout write or a copy of customer addresses and payment details.
