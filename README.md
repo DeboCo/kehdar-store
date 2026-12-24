@@ -12,10 +12,48 @@ WordPress + WooCommerce store for K.DAR (perfumes and cosmetics, Egypt). Block t
 | **Validation** | [JS rating check and message](wp-content/themes/kdar/assets/js/find-your-scent.js#L730-L738) · [PHP rating check](wp-content/themes/kdar/inc/scent/ratings.php#L61-L70) · [Phone regex](wp-content/themes/kdar/inc/checkout.php#L41-L63) · [Product code errors](wp-content/themes/kdar/inc/scent/rest.php#L103-L116) |
 | **XML or JSON-based AJAX** | [JSON questions](wp-content/themes/kdar/inc/scent/questions.json) · [Serialize and send](wp-content/themes/kdar/assets/js/find-your-scent.js#L410-L420) · [Fetch and parse JSON](wp-content/themes/kdar/assets/js/find-your-scent.js#L87-L101) · [PHP endpoints](wp-content/themes/kdar/inc/scent/rest.php#L166-L189) |
 | **Server-side PHP** | [Theme setup](wp-content/themes/kdar/functions.php) · [Answer validation](wp-content/themes/kdar/inc/scent/engine.php#L155-L180) · [Matching logic](wp-content/themes/kdar/inc/scent/engine.php) · [Checkout](wp-content/themes/kdar/inc/checkout.php) |
-| **Database** | [Profile and rating tables](wp-content/themes/kdar/inc/scent/schema.php#L18-L39) · [Save ratings](wp-content/themes/kdar/inc/scent/ratings.php#L74-L85) · [Read averages](wp-content/themes/kdar/inc/scent/ratings.php#L17-L30) · [Product price query](wp-content/themes/kdar/inc/shop.php#L271-L289) |
+| **Database** | [Orders and SQL](#order-database) · [Profile and rating tables](wp-content/themes/kdar/inc/scent/schema.php#L18-L39) · [Save ratings](wp-content/themes/kdar/inc/scent/ratings.php#L74-L85) · [Read averages](wp-content/themes/kdar/inc/scent/ratings.php#L17-L30) · [Product price query](wp-content/themes/kdar/inc/shop.php#L271-L289) |
 | **Functionality and features** | [Catalog filters](wp-content/themes/kdar/inc/shop.php) · [Product and cart](wp-content/themes/kdar/inc/product.php) · [Scent advisor](wp-content/themes/kdar/assets/js/find-your-scent.js) · [Feature tests](tests/e2e/scent-api.spec.ts#L13-L68) |
 | **UX and design** | [Menu focus](wp-content/themes/kdar/assets/js/menu.js) · [Mobile layout](wp-content/themes/kdar/assets/css/scent.css#L41-L50) · [Motion preferences](wp-content/themes/kdar/assets/css/scent.css#L61-L71) · [Theme settings](wp-content/themes/kdar/theme.json) |
 | **Documentation** | [Goals](docs/superpowers/specs/2026-12-01-find-your-scent-design.md#L22-L29) · [Constraints](docs/superpowers/specs/2026-12-01-find-your-scent-design.md#L52-L60) · [Design specification](docs/superpowers/specs/2026-12-01-find-your-scent-design.md) · [Project docs](docs/superpowers/) |
+
+## Order database
+
+Open **WooCommerce → Orders** in the **same site's** WordPress dashboard. Refresh after checkout and compare the order number, status and total with the confirmation. A saved order can still be unpaid. The [pre-launch setting](wp-content/themes/kdar/inc/closed.php) can close checkout. The local Playground sites use separate databases and the default demo rebuilds on startup.
+
+<details>
+<summary>Read-only SQL for the latest 20 orders</summary>
+
+Use the active storage mode under WooCommerce → Settings → Advanced → Features. Replace `wp_` with the site's table prefix. Keep results private.
+
+**High-performance order storage (HPOS)**
+
+```sql
+SELECT id, date_created_gmt, status, total_amount, currency
+FROM wp_wc_orders
+WHERE type = 'shop_order'
+  AND status NOT IN ('wc-checkout-draft', 'auto-draft', 'trash')
+ORDER BY date_created_gmt DESC, id DESC
+LIMIT 20;
+```
+
+**Legacy WordPress storage**
+
+```sql
+SELECT p.ID, p.post_date_gmt, p.post_status,
+       MAX(CASE WHEN m.meta_key = '_order_total' THEN m.meta_value END) AS total_amount,
+       MAX(CASE WHEN m.meta_key = '_order_currency' THEN m.meta_value END) AS currency
+FROM wp_posts p
+LEFT JOIN wp_postmeta m ON m.post_id = p.ID
+  AND m.meta_key IN ('_order_total', '_order_currency')
+WHERE p.post_type = 'shop_order'
+  AND p.post_status NOT IN ('wc-checkout-draft', 'auto-draft', 'trash')
+GROUP BY p.ID, p.post_date_gmt, p.post_status
+ORDER BY p.post_date_gmt DESC, p.ID DESC
+LIMIT 20;
+```
+
+</details>
 
 ## Local sites (WordPress Playground, no PHP/Docker needed)
 
